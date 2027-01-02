@@ -474,14 +474,4 @@ module.exports = t => {
       assert.equal(sb.getTabSymbolWebText("palm"), ["ur", "ar"].includes(lang) ? "\u2066PM---\u2069" : "PM---", lang);
     }
   });
-
-  t.test("Anleitung nennt alle 19 Zeichen samt Internet-Form", { tier: "fast" }, ctx => {
-    ctx.resetAppState();
-    const { sections } = sb.getLocalizedCategoryHelpGuide("tablature-symbols");
-    const guide = String(sections).replace(/&#92;/g, "\\");
-    for (const [key, { name, web }] of Object.entries(catalog())) {
-      assert.ok(guide.includes(`<strong>${name()}`), `${key}: Name fehlt`);
-      if (web.length === 1) for (const form of web[0].split(" ").filter(part => /\d|[xdu]$|---/.test(part))) assert.ok(guide.includes(sb.escapeHtml(form)), `${key}: ${form} fehlt`);
-    }
-  });
 };

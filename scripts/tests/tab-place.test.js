@@ -584,6 +584,5 @@ module.exports = t => {
     const { root, low } = getLex("TAB_PLACE_CHORD_DEMO");
     assert.equal(kindOf("0:maj", Array.from(root)), "ok");
     assert.equal(kindOf("0:maj", Array.from(low)), "bass");
-    assert.ok(sb.getLocalizedCategoryHelpGuide("tablature-place").sections.includes("Stufe 5"));
   });
 };

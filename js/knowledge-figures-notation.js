@@ -23,7 +23,8 @@ const NOTATION_FIGURE_PIANO = Object.freeze({ low: 21, high: 108 });
 /**
  * Notenzeile mit beschrifteten Noten im Maß der übrigen Notensysteme (js/notation.js).
  *   clef:        "treble", "bass", "alto", "tenor" oder null für Linien ohne Schlüssel
- *   notes:       [{ step, accidental, label, role, id }] – role färbt den Hof um die Note, id lässt sie beim Wechsel wandern
+ *   notes:       [{ step, accidental, label, role, id, stack }] – stack = Plätze eines Akkords statt einer Note,
+ *                 role färbt den Hof um die Note, id lässt sie beim Wechsel wandern
  *   low/high:    tiefster und höchster Platz, damit Bilder beim Wechsel gleich hoch bleiben
  *   lineNumbers: nummeriert die Linien am rechten Rand, markedStep hebt eine Linie hervor
  */
@@ -43,7 +44,8 @@ function buildFigureNotationStaffSVG({ clef, keySignatureId = "none", notes, low
   const marks = notes.map((note, i) => {
     const x = Number((first + i * gap).toFixed(1));
     const y = notationStepToY(note.step);
-    const item = getNotationNoteFromStaffStep(clef || "treble", note.step, note.accidental || 0, keySignatureId);
+    const toItem = step => getNotationNoteFromStaffStep(clef || "treble", step, note.accidental || 0, keySignatureId);
+    const item = note.stack ? { isChord: true, chordTones: note.stack.map(toItem) } : toItem(note.step);
     return `<g data-kf-step="${i}"><g data-kf-tone="${note.id ?? i}" data-x="${x}" data-y="${y}"><g>` +
       `<circle class="kf-staff-halo${note.role ? ` is-${note.role}` : ""}" cx="${x}" cy="${y}" r="11"/>${buildNotationNoteGlyph(item, x).html}</g></g>` +
       (note.label ? `<text class="kf-staff-label" x="${x}" y="${labelY}">${escapeHtml(note.label)}</text>` : "") + "</g>";

@@ -4,12 +4,13 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | Alle 16 Anleitungen „So funktioniert’s“ neu: viel weniger Text, dafür Probe-Aufgaben und Grafiken zum Antippen und Anhören, in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [315](https://github.com/jbkstr/lauscher/pull/315) |
 | 02.01.2027 | Gemini | Suche & Search Console: englische Seiten unter `/en/…` (`/en/android`, `/en/teachers`, `/en/discover`, `/en/knowledge`) mit 301- und Schrägstrich-Weiterleitungen, `404.html`, `noindex` für APK/Sync, erweiterte JSON-LD-Daten, gekürzte Titel/Beschreibungen, statische `/entdecken`-Übersicht, lokalisierter Erststart mit Querverlinkung, Asset-Caching und schlankere Font-Preloads. App-Änderungen mit dem nächsten Release. | [314](https://github.com/jbkstr/lauscher/pull/314) |
 | 01.01.2027 | Claude 2 | Startseite beim ersten Besuch schneller: 45 Übungs-Skripte laden erst danach, frühe Tipps werden nachgeholt, der Lauschebär erscheint früher, nichts verrutscht mehr. In den Apps mit dem nächsten Release. | [313](https://github.com/jbkstr/lauscher/pull/313) |
 | 01.01.2027 | Claude 1 | Alle 34 Wissensartikel haben eigene Seiten auf Deutsch und Englisch (`lauscher.app/wissen`, `/knowledge`), erzeugt aus den Texten der App. Hörbeispiele und die passende Übung öffnen sich von dort in Lauscher. Die Apps öffnen solche Links ab dem nächsten Release. | [312](https://github.com/jbkstr/lauscher/pull/312) |

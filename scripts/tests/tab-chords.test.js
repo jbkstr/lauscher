@@ -384,6 +384,5 @@ module.exports = t => {
       assert.ok(recipe.guided.actText(null, ex).includes(ex.targetItem.short));
     }
     assert.deepEqual(Array.from(recipe.lens.contrastOptions(), option => option.title), ["E", "Am"]);
-    assert.ok(sb.getLocalizedCategoryHelpGuide("tablature-chords").sections.includes("Stufe 4"));
   });
 };

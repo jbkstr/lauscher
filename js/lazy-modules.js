@@ -138,6 +138,46 @@ const LAZY_MODULE_SPECS = {
     deps: ["knowledge-figures-rhythm"],
     check: () => typeof TAB_FIGURE_SIGNS !== "undefined"
   },
+  "guide-figures": {
+    deps: ["knowledge-figures", "knowledge-demos"],
+    check: () => typeof registerGuideLayout === "function"
+  },
+  "guide-figures-harmony": {
+    deps: ["guide-figures", "knowledge-figures-scales"],
+    check: () => typeof GUIDE_INTERVAL_TASKS !== "undefined"
+  },
+  "guide-figures-chords": {
+    deps: ["guide-figures"],
+    check: () => typeof GUIDE_CHORD_TASKS !== "undefined"
+  },
+  "guide-figures-scales": {
+    deps: ["guide-figures", "knowledge-figures-scales"],
+    check: () => typeof GUIDE_MODE_TASKS !== "undefined"
+  },
+  "guide-figures-rhythm": {
+    deps: ["guide-figures", "knowledge-figures-rhythm"],
+    check: () => typeof GUIDE_RHYTHM_TASKS !== "undefined"
+  },
+  "guide-figures-warmup": {
+    deps: ["guide-figures", "knowledge-figures-rhythm", "warmup"],
+    check: () => typeof GUIDE_WARMUP_STEPS !== "undefined"
+  },
+  "guide-figures-tablature": {
+    deps: ["guide-figures"],
+    check: () => typeof GUIDE_TAB_TASKS !== "undefined"
+  },
+  "guide-figures-tab-exercises": {
+    deps: ["guide-figures-tablature", "knowledge-figures-tablature"],
+    check: () => typeof GUIDE_TAB_EAR_TASKS !== "undefined"
+  },
+  "guide-figures-notation": {
+    deps: ["guide-figures", "knowledge-figures-notation"],
+    check: () => typeof GUIDE_NOTATION_TASKS !== "undefined"
+  },
+  "guide-figures-production": {
+    deps: ["guide-figures", "knowledge-figures-sound"],
+    check: () => typeof GUIDE_MIX_TASKS !== "undefined"
+  },
   "knowledge-ui": {
     deps: [
       "knowledge-demos", "knowledge-figures-chords", "knowledge-figures-scales", "knowledge-figures-cadences",

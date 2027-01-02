@@ -50,385 +50,1252 @@ registerEntry("CATEGORY_HELP_GUIDES", "production", {
     hu: "Így működik a produkciós és keverési gyakorlat"
   }),
   lead: text({
-    "de": "Schule dein Studio-Gehör von den Grundlagen bis in den Band-Mix: reine Sinustöne und Pink-Noise-EQ sowie Stereobild, EQ-Boost/Cut, Lautstärke-Balance, Halltiefe und Kompression auf echten Mehrspur-Grooves.",
-    "en": "Train your studio ears from fundamentals straight into a band mix: isolated sine waves and pink-noise EQ plus soundstage panning, EQ boost/cut, volume balance, reverb depth, and compression on real multi-track grooves.",
-    "fr": "Affûte ton oreille de studio des bases jusqu’au mix de groupe : ondes sinusoïdales isolées et EQ sur bruit rose, plus placement panoramique, boost/cut EQ, équilibre des volumes, profondeur de réverb et compression sur de vrais grooves multipistes.",
-    "es": "Entrena tu oído de estudio desde los fundamentos hasta la mezcla de banda: ondas senoidales aisladas y EQ en ruido rosa, además de panorama estéreo, boost/cut de EQ, balance de volumen, profundidad de reverb y compresión sobre grooves multipista reales.",
-    "it": "Allena il tuo orecchio da studio dalle basi fino al mix della band: sinusoidi pure ed EQ su rumore rosa, oltre a immagine stereo, boost/cut di EQ, bilanciamento del volume, profondità di riverbero e compressione su veri groove multitraccia.",
-    "nl": "Train je studiogehoor van de basis tot in de bandmix: zuivere sinustonen en roze-ruis-EQ, plus stereobeeld, EQ-boost/cut, volumebalans, galmdiepte en compressie op echte meersporengrooves.",
-    "da": "Træn studioøret fra grunden af og helt ind i bandmixet: rene sinustoner og rosa støj-EQ samt stereobillede, EQ-boost/cut, lydstyrkebalance, klangdybde og kompression på ægte flerspors-grooves.",
-    "no": "Tren studioøret fra grunnen av og helt inn i bandmiksen: rene sinustoner og rosa støy-EQ samt stereobilde, EQ-boost/cut, lydstyrkebalanse, klangdybde og kompresjon på ekte flerspors-groover.",
-    "pl": "Trenuj słuch studyjny od podstaw aż po miks zespołu: czyste sinusoidy i EQ w szumie różowym, a także scenę stereo, Boost/Cut EQ, balans głośności, głębię pogłosu oraz kompresję na prawdziwych wielościeżkowych groovach.",
-    "cs": "Trénuj své studiové ucho od základů až po mix kapely: čisté sinusové tóny a EQ v růžovém šumu, stereo obraz, zesílení a zeslabení EQ, vyvážení hlasitostí, hloubka dozvuku a komprese ve skutečných vícestopých groovech.",
-    "tr": "Stüdyo kulağını temellerden doğrudan grup miksine kadar eğit: yalın sinüs tonları ve pembe gürültü EQ'sunun yanı sıra gerçek çok kanallı groove'larda ses sahnesi panoraması, EQ Boost/Cut, ses seviyesi dengesi, yankı derinliği ve kompresyon.",
-    "uk": "Тренуй студійний слух від основ до міксу гурту: чисті синусоїди та EQ у рожевому шумі, а також стереопанораму, Boost/Cut EQ, баланс гучності, глибину реверберації та компресію на справжніх багатодоріжкових ґрувах.",
-    "ur": "بنیادی باتوں سے سیدھا بینڈ مکس تک اپنے اسٹوڈیو کانوں کو تربیت دیں: خالص سائن ویوز اور پنک نوائز EQ کے ساتھ حقیقی ملٹی ٹریک گرووز پر ساؤنڈ اسٹیج پینوراما، EQ بوسٹ/کٹ، والیوم بیلنس، ریورب کی گہرائی اور کمپریشن۔",
-    "ar": "درّب أذن الاستوديو لديك من الأساسيات وصولًا إلى مزيج الفرقة: موجات جيبية نقية ومعادل EQ في الضوضاء الوردية، إلى جانب توزيع البانوراما والمجال الستيريو، وتعزيز/خفض الـ EQ، وتوازن الصوت، وعمق الصدى، والضغط على إيقاعات حقيقية متعددة المسارات.",
-    sv: "Träna ditt studioöra från grunderna rakt in i bandmixen: rena sinustoner och rosa brus-EQ samt stereobild, EQ-boost/cut, volymbalans, reverbdjup och kompression på riktiga flerspårsgrooves.",
-    el: "Εκπαίδευσε το αυτί σου για το στούντιο από τα βασικά μέχρι τη μίξη μπάντας: καθαρά ημίτονα και EQ σε ροζ θόρυβο, καθώς και στερεοφωνικό πανόραμα, EQ boost/cut, ισορροπία έντασης, βάθος αντήχησης και συμπίεση πάνω σε αληθινά πολυκάναλα groove.",
-    fi: "Harjoitat studiokorvaasi perusteista suoraan bändimiksiin: yksittäiset siniäänet ja EQ vaaleanpunaisessa kohinassa sekä oikeissa moniraitaisissa grooveissa äänikuva ja panorointi, EQ-korostus ja -leikkaus, voimakkuuksien tasapaino, kaiun syvyys ja kompressio.",
-    pt: "Treine o ouvido de estúdio, dos fundamentos até a mix da banda: tons senoidais isolados e EQ em ruído rosa, além de panorama, reforço e corte de EQ, equilíbrio de volumes, profundidade do reverb e compressão em grooves multipista reais.",
-    ja: "基礎からバンドミックスまで、スタジオの耳を育てます。単独のサイン波、ピンクノイズのEQに加えて、本物のマルチトラックのグルーヴで、定位、EQのブースト／カット、音量バランス、リバーブの奥行き、コンプレッションを練習します。",
-    ko: "스튜디오에서 필요한 귀를 기초부터 밴드 믹스까지 길러요. 순수한 사인파와 핑크 노이즈 EQ, 그리고 진짜 멀티트랙 그루브에서 듣는 스테레오 이미지, EQ 부스트/컷, 음량 밸런스, 리버브 깊이, 컴프레션이 있어요.",
-    hu: "Fejleszd a stúdióhallásodat az alapoktól az együttes keverékéig: tiszta szinuszhangok és EQ rózsazajban, valamint sztereókép, EQ-kiemelés és -vágás, hangerőegyensúly, zengésmélység és kompresszió valódi többsávos groove-okon."
+    "de": "Höre heraus, was im Studio an einem Klang verändert wird.",
+    "en": "Hear what changes when a sound is shaped in the studio.",
+    "fr": "Entends ce qui change quand on travaille un son en studio.",
+    "es": "Descubre qué cambia en un sonido cuando se trabaja en el estudio.",
+    "it": "Scopri che cosa cambia in un suono quando viene lavorato in studio.",
+    "nl": "Hoor wat er in de studio aan een klank verandert.",
+    "da": "Hør, hvad der bliver ændret ved en lyd i studiet.",
+    "no": "Hør hva som blir endret på en klang i studio.",
+    "pl": "Usłysz, co w studiu zmienia się w brzmieniu.",
+    "tr": "Stüdyoda bir sesin nasıl değiştirildiğini duy.",
+    "uk": "Почуй, що в студії змінюють у звучанні.",
+    "ur": "سن کر پہچانیں کہ اسٹوڈیو میں آواز میں کیا بدلا جاتا ہے۔",
+    "ar": "اكتشف بالسمع ما الذي يتغير في الصوت داخل الاستوديو.",
+    "sv": "Hör vad som förändras i ett ljud i studion.",
+    "el": "Άκου τι αλλάζει σε έναν ήχο μέσα στο στούντιο.",
+    "fi": "Kuule, mitä äänessä muutetaan studiossa.",
+    "pt": "Perceba o que muda em um som quando ele é trabalhado no estúdio.",
+    "ja": "スタジオで音がどう加工されるのかを聴き取ります。",
+    "cs": "Poslouchej, co se ve studiu na zvuku mění.",
+    "ko": "스튜디오에서 소리가 어떻게 달라지는지 알아들어요.",
+    "hu": "Halld meg, mi változik egy hangzáson a stúdióban."
   }),
-  sections: html({
-    de: `
-      <h3>Die Übungen</h3>
-      <ul class="article-steps-list">
-        <li><strong>Frequenzen erkennen (Sinuston):</strong> Höre einen ausgeglichenen Sinuston zwischen Subbass (<code>63 Hz</code>) und Air-Höhen (<code>12 kHz</code>) über <strong>5 Bänder</strong>, <strong>8 Oktavbänder</strong> oder <strong>12 Bänder</strong> und ordne ihn zu. Über <strong>„Ref: 1 kHz“</strong> kalibrierst du dein Ohr jederzeit neu.</li>
-        <li><strong>EQ-Boost im Pink Noise:</strong> Im <strong>freien Training</strong> startet das Rosa Rauschen sofort dauerhaft mit dem angehobenen Ziel-EQ (Stufe 1: Breiter EQ <code>+10 dB / Q 1,6</code>, Stufe 2: Oktav-EQ <code>+8,5 dB / Q 2,6</code>, Stufe 3: Chirurgisch <code>+7 dB / Q 4,2</code>). Über die obere Karte <strong>Neutral</strong> oder den Knopf <strong>„Neutral hören“</strong> schaltest du jederzeit auf neutrales Rauschen um. Im Modus <strong>Nur hören</strong> spielt die App erst kurz <em>neutrales Rauschen</em>, dann länger den <em>EQ-Boost</em> und zeigt nach kurzer Denkpause automatisch das Band.</li>
-        <li><strong>Stereobild &amp; Panorama:</strong> Höre kurze, mehrspurige Band-Arrangements (z. B. <em>Soul-Funk, Akustik-Pop, Jazz-Bossa, Chamber-Pop</em>) und orte das gesuchte Instrument zwischen Links und Rechts: <strong>Stufe 1</strong> fragt <strong>5 Zonen</strong> (<code>L 100 %</code> bis <code>R 100 %</code>), <strong>Stufe 2</strong> verfeinert auf <strong>7 Nuancen</strong>, <strong>Stufe 3</strong> nutzt einen <strong>stufenlosen Regler</strong> (<code>±15 %</code> Toleranz) und <strong>Stufe 4</strong> lässt dich <strong>3 Instrumente gleichzeitig</strong> auf der Bühne platzieren. Die <strong>Endlosschleife (Loop)</strong> ist automatisch aktiv; mit <strong>„L / R Test“</strong> prüfst du deine Kopfhörer-Seiten, und nach dem Lösen zeigen die <strong>Halbkreis-Bühne</strong> sowie <strong>„Vollmix“ / „Solo“</strong> den gesamten Mix.</li>
-        <li><strong>EQ im Band-Mix (Boost &amp; Cut):</strong> Höre parametrische EQ-Eingriffe direkt auf der Band-Summe oder auf einer Einzelspur – von <strong>5 Hauptbändern (+Boost)</strong> über <strong>Boost &amp; Cut</strong> und <strong>7 Bänder</strong> bis zur <strong>Einzelspur im Mix</strong> (mit Live-A/B-Umschalter gegen <strong>Neutral</strong> und Solo-Vergleich nach dem Lösen).</li>
-        <li><strong>Lautstärke-Balance:</strong> Schätze Pegel-Abweichungen eines Instruments in <strong>5 oder 7 dB-Zonen</strong> ein oder ziehe auf <strong>Stufe 3 und 4</strong> ein bzw. zwei Instrumente mit <strong>Live-Fadern</strong> exakt in die ausgewogene Referenz-Balance (<code>±1,5 dB</code> Toleranz).</li>
-        <li><strong>Halltiefe &amp; Raum:</strong> Erkenne die dritte Dimension im Mix – wie nah oder tief ein Instrument im Raum steht (<strong>3 oder 4 Tiefen-Ebenen</strong>), unterscheide <strong>Raumgrößen</strong> (<em>Trocken · Kleiner Raum · Platte · Großer Saal</em>) und ordne auf <strong>Stufe 4</strong> <strong>3 Instrumente</strong> von vorn nach hinten in den Raum ein.</li>
-        <li><strong>Kompression &amp; Dynamik:</strong> Trainiere Dynamik-Hören ohne Lautheits-Trick (mit automatischem Lautheitsausgleich): erkenne im <strong>A/B-Vergleich</strong> den komprimierten Mix, unterscheide <strong>Kompressions-Stärke</strong>, <strong>Attack-Zeit</strong> (<em>Schnell / weich</em> vs. <em>Langsam / knackig</em>) und <strong>Dynamik-Charakter</strong> (<em>Punchy · Weich · Pumpend</em>) – nach der Lösung mit Kennlinie und Live-Gain-Reduction-Meter.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Kopfhörer, Gehörschutz &amp; Prüfung</h4>
-        <p>Für <strong>Stereobild &amp; Panorama</strong> empfehlen sich geschlossene oder offene <strong>Kopfhörer</strong> (oder sauber ausgerichtete Studio-Monitore); die Band-Mix-Übungen sind zusätzlich so kalibriert, dass sie auch unterwegs auf Mobilgeräten klar hörbar bleiben. Ein -14 dBFS Schutz-Limiter, Lautheits-Ausgleich rund um 2–4 kHz und weiche Blenden verhindern ermüdende Spitzen. Nach Fehlversuchen helfen <strong>Warum? (mit Lösung)</strong>, direkter <strong>Neutral-Vergleich</strong> sowie im Stereobild ein sanftes <strong>Fokus-Anheben</strong> des gesuchten Instruments. Wenn du sicher bist, teste dich in der <strong>Kategorie-Prüfung</strong> – bis hin zu den Studio-Mix-Prüfungen <strong>Stufe 5 (EQ &amp; Balance)</strong> und <strong>Stufe 6 (Raum &amp; Dynamik)</strong>.</p>
-      </div>
-    `,
-    en: `
-      <h3>The Exercises</h3>
-      <ul class="article-steps-list">
-        <li><strong>Frequency Recognition (Sine Wave):</strong> Hear a level-matched sine tone from Sub-Bass (<code>63 Hz</code>) to Air highs (<code>12 kHz</code>) across <strong>5 Main Bands</strong>, <strong>8 Octave Bands</strong>, or <strong>12 Bands</strong>. Tap <strong>“Ref: 1 kHz”</strong> anytime to recalibrate your ear.</li>
-        <li><strong>Pink Noise EQ Boost:</strong> In <strong>free practice</strong>, continuous pink noise starts straightaway <strong>with the active EQ boost</strong> (Level 1: Wide EQ <code>+10 dB / Q 1.6</code>, Level 2: Octave EQ <code>+8.5 dB / Q 2.6</code>, Level 3: Surgical <code>+7 dB / Q 4.2</code>). Toggle between boosted and raw sound smoothly anytime via the upper <strong>Neutral</strong> card or the <strong>“Hear Neutral”</strong> button. In <strong>Listen Only</strong> mode, the app plays neutral noise first, then switches to the longer <em>EQ boost</em> before automatically revealing the band.</li>
-        <li><strong>Soundstage &amp; Panorama:</strong> Listen to short multi-track band grooves (<em>Soul-Funk, Acoustic Pop, Jazz Bossa, Chamber Pop</em>) and pinpoint the target instrument from Left to Right: <strong>Level 1</strong> uses <strong>5 zones</strong> (<code>L 100%</code> to <code>R 100%</code>), <strong>Level 2</strong> sharpens to <strong>7 nuanced positions</strong>, <strong>Level 3</strong> gives you a <strong>continuous pan slider</strong> (<code>±15%</code> tolerance), and <strong>Level 4</strong> asks you to map <strong>3 instruments at once</strong> on the soundstage. <strong>Loop</strong> turns on automatically, <strong>“L / R Check”</strong> verifies headphone orientation, and after solving, the <strong>semicircle stage</strong> plus <strong>“Full Mix” / “Solo”</strong> let you inspect the mix.</li>
-        <li><strong>EQ in Band Mix (Boost &amp; Cut):</strong> Spot parametric EQ moves directly on the full band bus or on a single track — from <strong>5 main bands (+Boost)</strong> to <strong>Boost &amp; Cut</strong>, <strong>7 bands</strong>, and <strong>Single Track in Mix</strong> (with live A/B switching against <strong>Neutral</strong> and solo comparison after solving).</li>
-        <li><strong>Volume Balance:</strong> Judge level offsets of a target instrument in <strong>5 or 7 dB zones</strong>, or on <strong>Levels 3 and 4</strong> ride <strong>one or two live faders</strong> until the track matches the balanced reference mix (<code>±1.5 dB</code> tolerance).</li>
-        <li><strong>Reverb Depth &amp; Space:</strong> Hear the third dimension in a mix — how close or far back an instrument sits (<strong>3 or 4 depth layers</strong>), tell apart <strong>room sizes</strong> (<em>Dry · Small Room · Plate · Concert Hall</em>), and on <strong>Level 4</strong> place <strong>3 instruments</strong> from front to back.</li>
-        <li><strong>Compression &amp; Dynamics:</strong> Train dynamic listening without loudness tricks (using automatic makeup gain): pick the compressed mix in <strong>A/B comparison</strong>, distinguish <strong>compression amount</strong>, <strong>attack time</strong> (<em>Fast / soft</em> vs. <em>Slow / snappy</em>), and <strong>dynamics character</strong> (<em>Punchy · Smooth · Pumping</em>) — complete with transfer curve and live gain-reduction meter once solved.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Headphones, Hearing Safety &amp; Exam</h4>
-        <p>Use <strong>headphones</strong> (or balanced stereo monitors) for <strong>Soundstage &amp; Panorama</strong>; the band-mix exercises are also calibrated so differences stay unmistakable on mobile speakers and everyday headphones. A built-in -14 dBFS safety limiter, equal-loudness compensation around 2–4 kHz, and smooth fades protect your ears. After a miss, <strong>Why? (with answer)</strong>, live <strong>Neutral</strong> comparison, and optional gentle <strong>focus lift</strong> on the soundstage target track help you lock in. Once you feel confident, test yourself in the <strong>Category Exam</strong> — including the studio-mix exams at <strong>Level 5 (EQ &amp; Balance)</strong> and <strong>Level 6 (Space &amp; Dynamics)</strong>.</p>
-      </div>
-    `,
-    fr: `
-      <h3>Les exercices</h3>
-      <ul class="article-steps-list">
-        <li><strong>Reconnaître les fréquences (onde sinusoïdale) :</strong> Écoute une onde sinusoïdale à niveau égalisé des sub-graves (<code>63 Hz</code>) jusqu’à l’air des aigus (<code>12 kHz</code>) sur <strong>5 bandes principales</strong>, <strong>8 bandes d’octave</strong> ou <strong>12 bandes</strong> et identifie-la. Touche <strong>« Réf. : 1 kHz »</strong> à tout moment pour recalibrer ton oreille.</li>
-        <li><strong>Boost EQ dans du bruit rose :</strong> En <strong>entraînement libre</strong>, un bruit rose continu démarre aussitôt avec le boost EQ cible actif (Niveau 1 : EQ large <code>+10 dB / Q 1,6</code>, Niveau 2 : EQ d’octave <code>+8,5 dB / Q 2,6</code>, Niveau 3 : Chirurgical <code>+7 dB / Q 4,2</code>). Passe en douceur au son brut à tout moment via la carte supérieure <strong>Neutre</strong> ou le bouton <strong>« Écouter neutre »</strong>. En mode <strong>Écoute seule</strong>, l’app joue d’abord un bref <em>bruit neutre</em>, puis plus longuement le <em>boost EQ</em> avant d’afficher automatiquement la bande.</li>
-        <li><strong>Image stéréo &amp; Panorama :</strong> Écoute de courts arrangements multipistes (<em>Soul-Funk, Pop acoustique, Jazz-Bossa, Chamber-Pop</em>) et situe l’instrument demandé de gauche à droite : le <strong>Niveau 1</strong> propose <strong>5 zones</strong> (<code>L 100 %</code> à <code>R 100 %</code>), le <strong>Niveau 2</strong> affine à <strong>7 nuances</strong>, le <strong>Niveau 3</strong> offre un <strong>curseur continu</strong> (tolérance <code>±15 %</code>) et le <strong>Niveau 4</strong> te fait placer <strong>3 instruments à la fois</strong> sur la scène. La <strong>boucle continue (Loop)</strong> s’active automatiquement ; <strong>« Test G / D »</strong> vérifie l’orientation de ton casque et, après résolution, la <strong>scène en demi-cercle</strong> ainsi que <strong>« Mix complet » / « Solo »</strong> dévoilent tout le mix.</li>
-        <li><strong>EQ dans le mix de groupe (Boost &amp; Cut) :</strong> Repère des corrections paramétriques directement sur le bus complet du groupe ou sur une piste isolée — des <strong>5 bandes principales (+Boost)</strong> jusqu’à <strong>Boost &amp; Cut</strong>, <strong>7 bandes</strong> et <strong>Piste seule dans le mix</strong> (avec bascule A/B instantanée contre <strong>Neutre</strong> et écoute Solo après résolution).</li>
-        <li><strong>Équilibre des volumes :</strong> Estime les écarts de niveau d’un instrument sur <strong>5 ou 7 zones en dB</strong> ou, aux <strong>Niveaux 3 et 4</strong>, ajuste <strong>un ou deux faders en direct</strong> jusqu’à retrouver exactement l’équilibre de référence (tolérance <code>±1,5 dB</code>).</li>
-        <li><strong>Profondeur &amp; Espace :</strong> Perçois la troisième dimension du mix — à quel point un instrument se tient devant ou loin dans la pièce (<strong>3 ou 4 plans de profondeur</strong>), distingue les <strong>tailles de salle</strong> (<em>Sec · Petite salle · Plate · Grande salle</em>) et, au <strong>Niveau 4</strong>, étage <strong>3 instruments</strong> d’avant en arrière.</li>
-        <li><strong>Compression &amp; Dynamique :</strong> Entraîne l’écoute dynamique sans piège de volume (avec compensation automatique de gain) : repère le mix compressé en <strong>comparaison A/B</strong>, distingue le <strong>taux de compression</strong>, le <strong>temps d’attaque</strong> (<em>Rapide / doux</em> vs <em>Lent / percutant</em>) et le <strong>caractère dynamique</strong> (<em>Punchy · Doux · Pompant</em>) — avec courbe de transfert et indicateur de réduction de gain en direct une fois résolu.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Casque, protection auditive &amp; examen</h4>
-        <p>Pour <strong>Image stéréo &amp; Panorama</strong>, un <strong>casque</strong> fermé ou ouvert (ou des moniteurs studio bien placés) est idéal ; les exercices de mixage de groupe sont en plus calibrés pour rester parfaitement audibles en déplacement sur smartphone. Un limiteur de sécurité à -14 dBFS, une compensation d’isosonie autour de 2–4 kHz et des fondus doux évitent toute fatigue. Après une erreur, <strong>Pourquoi ? (avec solution)</strong>, la comparaison directe <strong>Neutre</strong> ainsi qu’un léger <strong>rehaussement focus</strong> sur l’instrument cible en stéréo t’aident à progresser. Quand tu te sens prêt, passe l’<strong>examen de la catégorie</strong> — jusqu’aux examens de mix studio <strong>Niveau 5 (EQ &amp; Balance)</strong> et <strong>Niveau 6 (Espace &amp; Dynamique)</strong>.</p>
-      </div>
-    `,
-    es: `
-      <h3>Los ejercicios</h3>
-      <ul class="article-steps-list">
-        <li><strong>Reconocer frecuencias (onda senoidal):</strong> Escucha una onda senoidal nivelada desde el subgrave (<code>63 Hz</code>) hasta el aire de los agudos (<code>12 kHz</code>) en <strong>5 bandas principales</strong>, <strong>8 bandas de octava</strong> o <strong>12 bandas</strong> e identifícala. Con <strong>“Ref.: 1 kHz”</strong> recalibras tu oído en cualquier momento.</li>
-        <li><strong>Realce de EQ en ruido rosa:</strong> En la <strong>práctica libre</strong>, el ruido rosa continuo arranca de inmediato con el realce de EQ objetivo activo (Nivel 1: EQ ancho <code>+10 dB / Q 1,6</code>, Nivel 2: EQ de octava <code>+8,5 dB / Q 2,6</code>, Nivel 3: Quirúrgico <code>+7 dB / Q 4,2</code>). Cambia con suavidad a la señal sin procesar cuando quieras desde la tarjeta superior <strong>Neutro</strong> o el botón <strong>“Oír neutro”</strong>. En el modo <strong>Solo escuchar</strong>, la app reproduce primero un breve <em>ruido neutro</em>, luego más largo el <em>realce de EQ</em> y muestra la banda automáticamente tras una breve pausa.</li>
-        <li><strong>Imagen estéreo y Panorama:</strong> Escucha arreglos multipista cortos (<em>Soul-Funk, Pop acústico, Jazz-Bossa, Chamber-Pop</em>) y ubica el instrumento pedido entre izquierda y derecha: el <strong>Nivel 1</strong> usa <strong>5 zonas</strong> (<code>L 100 %</code> a <code>R 100 %</code>), el <strong>Nivel 2</strong> afina a <strong>7 matices</strong>, el <strong>Nivel 3</strong> ofrece un <strong>control continuo</strong> (tolerancia de <code>±15 %</code>) y el <strong>Nivel 4</strong> te pide colocar <strong>3 instrumentos a la vez</strong> en el escenario. El <strong>bucle continuo (Loop)</strong> se activa automáticamente; con <strong>“Prueba I / D”</strong> compruebas tus auriculares y, tras resolver, el <strong>escenario semicircular</strong> junto con <strong>“Mezcla completa” / “Solo”</strong> te dejan explorar toda la mezcla.</li>
-        <li><strong>EQ en mezcla de banda (Boost y Cut):</strong> Detecta ajustes paramétricos directamente sobre el bus general de la banda o en una pista individual — desde <strong>5 bandas principales (+Boost)</strong> hasta <strong>Boost y Cut</strong>, <strong>7 bandas</strong> y <strong>Pista individual en mezcla</strong> (con conmutación A/B en vivo frente a <strong>Neutro</strong> y comparación Solo tras resolver).</li>
-        <li><strong>Balance de volumen:</strong> Calcula desviaciones de nivel de un instrumento en <strong>5 o 7 zonas en dB</strong> o, en los <strong>Niveles 3 y 4</strong>, mueve <strong>uno o dos faders en vivo</strong> hasta igualar exactamente la mezcla de referencia (tolerancia de <code>±1,5 dB</code>).</li>
-        <li><strong>Profundidad y Espacio:</strong> Percibe la tercera dimensión de la mezcla — qué tan cerca o atrás se sitúa un instrumento en la sala (<strong>3 o 4 planos de profundidad</strong>), distingue <strong>tamaños de sala</strong> (<em>Seco · Sala pequeña · Plate · Gran sala</em>) y, en el <strong>Nivel 4</strong>, coloca <strong>3 instrumentos</strong> de delante hacia atrás.</li>
-        <li><strong>Compresión y Dinámica:</strong> Entrena el oído dinámico sin trucos de volumen (con compensación automática de ganancia): elige la mezcla comprimida en la <strong>comparación A/B</strong>, distingue el <strong>nivel de compresión</strong>, el <strong>tiempo de ataque</strong> (<em>Rápido / suave</em> frente a <em>Lento / con pegada</em>) y el <strong>carácter dinámico</strong> (<em>Punchy · Suave · Bombeo</em>) — con curva de transferencia y medidor de reducción de ganancia en vivo al resolver.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Auriculares, cuidado auditivo y examen</h4>
-        <p>Para <strong>Imagen estéreo y Panorama</strong> se recomiendan <strong>auriculares</strong> cerrados o abiertos (o monitores de estudio bien alineados); además, los ejercicios de mezcla de banda están calibrados para seguir siendo claros incluso en dispositivos móviles. Un limitador de seguridad a -14 dBFS, compensación de sonoridad en 2–4 kHz y fundidos suaves evitan la fatiga. Tras un fallo, te ayudan <strong>¿Por qué? (con solución)</strong>, la comparación directa con <strong>Neutro</strong> y un ligero <strong>realce de enfoque</strong> del instrumento buscado en imagen estéreo. Cuando te sientas seguro, ponte a prueba en el <strong>examen de la categoría</strong> — hasta los exámenes de mezcla de estudio <strong>Nivel 5 (EQ y Balance)</strong> y <strong>Nivel 6 (Espacio y Dinámica)</strong>.</p>
-      </div>
-    `,
-    it: `
-      <h3>Gli esercizi</h3>
-      <ul class="article-steps-list">
-        <li><strong>Riconoscere le frequenze (tono puro / sinusoide):</strong> Ascolta un tono puro calibrato dai sub-bassi (<code>63 Hz</code>) agli alti d’aria (<code>12 kHz</code>) su <strong>5 bande</strong>, <strong>8 bande d’ottava</strong> o <strong>12 bande</strong>. Tocca <strong>«Rif.: 1 kHz»</strong> per ricalibrare l’orecchio in qualsiasi momento.</li>
-        <li><strong>Boost EQ nel rumore rosa:</strong> Nella <strong>pratica libera</strong>, il rumore rosa parte subito in modo continuo con il boost EQ selezionato (livello 1: EQ largo <code>+10 dB / Q 1,6</code>, livello 2: EQ d’ottava <code>+8,5 dB / Q 2,6</code>, livello 3: chirurgico <code>+7 dB / Q 4,2</code>). Con la scheda superiore <strong>Neutro</strong> o il pulsante <strong>«Ascolta neutro»</strong> passi in qualsiasi momento al rumore neutro. Nella modalità <strong>Solo ascolto</strong> l’app suona prima brevemente <em>rumore neutro</em>, poi più a lungo il <em>boost EQ</em> e mostra automaticamente la banda dopo una breve pausa di riflessione.</li>
-        <li><strong>Immagine stereo e Panorama:</strong> Ascolta brevi arrangiamenti multitraccia (es. <em>Soul-Funk, Pop acustico, Jazz-Bossa, Chamber Pop</em>) e localizza lo strumento cercato da sinistra a destra: il <strong>livello 1</strong> propone <strong>5 zone</strong> (<code>L 100 %</code> a <code>R 100 %</code>), il <strong>livello 2</strong> affina a <strong>7 sfumature</strong>, il <strong>livello 3</strong> usa un <strong>cursore continuo</strong> (tolleranza <code>±15 %</code>) e il <strong>livello 4</strong> ti fa posizionare <strong>3 strumenti insieme</strong> sul palco. Il <strong>Loop</strong> si attiva in automatico; con <strong>«Test S / D»</strong> verifichi i lati delle cuffie, e dopo la risposta il <strong>palco semicircolare</strong> e <strong>«Mix completo» / «Solo»</strong> mostrano l’intero mix.</li>
-        <li><strong>EQ nel mix della band (Boost &amp; Cut):</strong> Ascolta interventi parametrici di EQ direttamente sul bus della band o su una singola traccia — da <strong>5 bande principali (+Boost)</strong> fino a <strong>Boost &amp; Cut</strong>, <strong>7 bande</strong> e <strong>Traccia singola nel mix</strong> (con selettore A/B dal vivo rispetto a <strong>Neutro</strong> e confronto Solo dopo la risposta).</li>
-        <li><strong>Bilanciamento del volume:</strong> Valuta gli scarti di livello di uno strumento in <strong>5 o 7 zone in dB</strong>, oppure nei <strong>livelli 3 e 4</strong> regola uno o due strumenti con i <strong>fader dal vivo</strong> esattamente sul bilanciamento di riferimento (tolleranza <code>±1,5 dB</code>).</li>
-        <li><strong>Profondità di riverbero e spazio:</strong> Riconosci la terza dimensione del mix — quanto è vicino o profondo uno strumento nello spazio (<strong>3 o 4 piani di profondità</strong>), distingui le <strong>dimensioni della stanza</strong> (<em>Asciutto · Stanza piccola · Plate · Sala grande</em>) e al <strong>livello 4</strong> disponi <strong>3 strumenti</strong> dal davanti al fondo nello spazio.</li>
-        <li><strong>Compressione e dinamica:</strong> Allena l’ascolto della dinamica senza trucchi di volume (con compensazione automatica del volume): individua nel <strong>confronto A/B</strong> il mix compresso, distingui l’<strong>intensità di compressione</strong>, il <strong>tempo di attacco</strong> (<em>Veloce / morbido</em> vs. <em>Lento / incisivo</em>) e il <strong>carattere dinamico</strong> (<em>Punchy · Morbido · Effetto pump</em>) — con curva caratteristica e misuratore di gain reduction dal vivo dopo la soluzione.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Cuffie, protezione uditiva &amp; esame</h4>
-        <p>Per <strong>Immagine stereo e Panorama</strong> sono consigliate <strong>cuffie</strong> chiuse o aperte (o monitor da studio ben allineati); gli esercizi sui mix della band sono inoltre calibrati per restare chiaramente udibili anche in mobilità su dispositivi mobili. Un limiter di protezione a -14 dBFS, la compensazione di loudness attorno a 2–4 kHz e dissolvenze morbide prevengono picchi affaticanti. Dopo gli errori aiutano <strong>Perché? (con soluzione)</strong>, il confronto diretto con <strong>Neutro</strong> e nell’immagine stereo un leggero <strong>aumento di focus</strong> dello strumento cercato. Quando ti senti pronto, mettiti alla prova nell’<strong>Esame di categoria</strong> — fino agli esami di mix da studio <strong>Livello 5 (EQ e bilanciamento)</strong> e <strong>Livello 6 (Spazio e dinamica)</strong>.</p>
-      </div>
-    `,
-    nl: `
-      <h3>De oefeningen</h3>
-      <ul class="article-steps-list">
-        <li><strong>Frequenties herkennen (sinustoon):</strong> Luister naar een uitgebalanceerde sinustoon tussen subbas (<code>63 Hz</code>) en luchtig hoog (<code>12 kHz</code>) over <strong>5 banden</strong>, <strong>8 octaafbanden</strong> of <strong>12 banden</strong> en plaats hem juist. Met <strong>“Ref: 1 kHz”</strong> kalibreer je je oor op elk moment opnieuw.</li>
-        <li><strong>EQ-boost in roze ruis:</strong> Bij <strong>vrij oefenen</strong> start de roze ruis meteen doorlopend met de versterkte doel-EQ (Niveau 1: Brede EQ <code>+10 dB / Q 1,6</code>, Niveau 2: Octaaf-EQ <code>+8,5 dB / Q 2,6</code>, Niveau 3: Chirurgisch <code>+7 dB / Q 4,2</code>). Via de bovenste kaart <strong>Neutraal</strong> of de knop <strong>“Neutraal luisteren”</strong> schakel je op elk moment over naar neutrale ruis. In de modus <strong>Alleen luisteren</strong> speelt de app eerst kort <em>neutrale ruis</em>, daarna langer de <em>EQ-boost</em> en toont na een korte denkpauze automatisch de band.</li>
-        <li><strong>Stereobeeld &amp; panorama:</strong> Luister naar korte meersporige bandarrangementen (bijv. <em>soul-funk, akoestische pop, jazz-bossa, chamber pop</em>) en plaats het gezochte instrument tussen links en rechts: <strong>Niveau 1</strong> vraagt om <strong>5 zones</strong> (<code>L 100%</code> tot <code>R 100%</code>), <strong>Niveau 2</strong> verfijnt naar <strong>7 nuances</strong>, <strong>Niveau 3</strong> gebruikt een <strong>traploze regelaar</strong> (<code>±15%</code> tolerantie) en <strong>Niveau 4</strong> laat je <strong>3 instrumenten tegelijk</strong> op het podium plaatsen. De <strong>eindeloze herhaling (Loop)</strong> staat automatisch aan; met <strong>“L / R-test”</strong> controleer je de kanten van je koptelefoon, en na het oplossen tonen het <strong>halfronde podium</strong> en <strong>“Volledige mix” / “Solo”</strong> de hele mix.</li>
-        <li><strong>EQ in bandmix (Boost &amp; Cut):</strong> Hoor parametrische EQ-ingrepen direct op de band-som of op één spoor – van <strong>5 hoofdbanden (+Boost)</strong> via <strong>Boost &amp; Cut</strong> en <strong>7 banden</strong> tot het <strong>enkele spoor in de mix</strong> (met live A/B-schakelaar tegenover <strong>Neutraal</strong> en solovergelijking na het oplossen).</li>
-        <li><strong>Volumebalans:</strong> Schat niveau-afwijkingen van een instrument in <strong>5 of 7 dB-zones</strong> in, of schuif op <strong>Niveau 3 en 4</strong> één of twee instrumenten met <strong>live-faders</strong> precies naar de uitgebalanceerde referentiebalans (<code>±1,5 dB</code> tolerantie).</li>
-        <li><strong>Galmdiepte &amp; ruimte:</strong> Herken de derde dimensie in de mix – hoe dichtbij of diep een instrument in de ruimte staat (<strong>3 of 4 dieptelagen</strong>), onderscheid <strong>ruimtegroottes</strong> (<em>Droog · Kleine ruimte · Plate · Grote zaal</em>) en plaats op <strong>Niveau 4</strong> <strong>3 instrumenten</strong> van voor naar achter in de ruimte.</li>
-        <li><strong>Compressie &amp; dynamiek:</strong> Train dynamisch luisteren zonder luidheidstruc (met automatische luidheidscompensatie): herken in de <strong>A/B-vergelijking</strong> de gecomprimeerde mix, onderscheid <strong>compressiesterkte</strong>, <strong>attacktijd</strong> (<em>Snel / zacht</em> vs. <em>Langzaam / pittig</em>) en <strong>dynamiekkarakter</strong> (<em>Punchy · Zacht · Pompend</em>) – na het oplossen met curve en live gain-reductionmeter.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Koptelefoon, gehoorbescherming &amp; examen</h4>
-        <p>Voor <strong>Stereobeeld &amp; panorama</strong> zijn een gesloten of open <strong>koptelefoon</strong> (of netjes uitgelijnde studiomonitoren) aanbevolen; de bandmix-oefeningen zijn bovendien zo gekalibreerd dat ze ook onderweg op mobiele apparaten duidelijk hoorbaar blijven. Een -14 dBFS beschermingslimiter, luidheidscompensatie rond 2–4 kHz en zachte fades voorkomen vermoeiende pieken. Na fouten helpen <strong>Waarom? (met antwoord)</strong>, directe <strong>Neutraal-vergelijking</strong> en in het stereobeeld een zachte <strong>focusversterking</strong> van het gezochte instrument. Zodra je zeker bent, test je jezelf in het <strong>Categorie-examen</strong> – tot aan de studiomix-examens <strong>Niveau 5 (EQ &amp; balans)</strong> en <strong>Niveau 6 (Ruimte &amp; dynamiek)</strong>.</p>
-      </div>
-    `,
-    da: `
-      <h3>Øvelserne</h3>
-      <ul class="article-steps-list">
-        <li><strong>Genkende frekvenser (sinustone):</strong> Hør en niveautilpasset sinustone mellem subbas (<code>63 Hz</code>) og luftig diskant (<code>12 kHz</code>) over <strong>5 bånd</strong>, <strong>8 oktavbånd</strong> eller <strong>12 bånd</strong> og placer den rigtige. Med <strong>»Ref: 1 kHz«</strong> kalibrerer du øret igen når som helst.</li>
-        <li><strong>EQ i rosa støj</strong> I <strong>fri træning</strong> hører du rosa støj med et fremhævet frekvensbånd. På niveau 1 er båndet bredt (<code>+10 dB / Q 1,6</code>), på niveau 2 er det en oktav bredt (<code>+8,5 dB / Q 2,6</code>), og på niveau 3 er det smalt (<code>+7 dB / Q 4,2</code>). Vælg <strong>Neutral</strong> eller <strong>»Hør neutral«</strong> for at sammenligne med den ubehandlede støj. I <strong>Lyt kun</strong> hører du først kortvarigt <em>neutral støj</em> og derefter <em>støjen med EQ</em>. Efter en kort pause viser appen frekvensbåndet.</li>
-        <li><strong>Stereobillede &amp; panorama:</strong> Hør korte flerspors bandarrangementer (f.eks. <em>Soul-Funk, Akustisk Pop, Jazz-Bossa, Chamber-Pop</em>) og find hvor målinstrumentet står fra venstre til højre: <strong>Niveau 1</strong> spørg om <strong>5 soner</strong> (<code>L 100 %</code> til <code>R 100 %</code>), <strong>Niveau 2</strong> finjusterer til <strong>7 nuancer</strong>, <strong>Niveau 3</strong> bruger en <strong>trinløs skyder</strong> (<code>±15 %</code> tolerance) og <strong>Niveau 4</strong> lader dig placere <strong>3 instrumenter samtidig</strong> på scenen. <strong>Kontinuerlig løkke (loop)</strong> er aktiv automatisk; med <strong>»L / R-test«</strong> tjekker du hovedtelefonsiderne, og efter løsningen viser <strong>halvcirkelscenen</strong> samt <strong>»Fuldt mix« / »Solo«</strong> hele mixet.</li>
-        <li><strong>EQ i bandmix (Boost &amp; Cut):</strong> Hør parametriske EQ-indgreb lige på hele bandmixet eller på et enkeltspor – fra <strong>5 hovedbånd (+Boost)</strong> via <strong>Boost &amp; Cut</strong> og <strong>7 bånd</strong> til <strong>Enkeltspor i mix</strong> (med direkte A/B-skifter mod <strong>Neutral</strong> og solo-sammenligning efter løsningen).</li>
-        <li><strong>Lydstyrkebalance:</strong> Vurder niveauafvigelse for et instrument i <strong>5 eller 7 dB-soner</strong>, eller træk på <strong>niveau 3 og 4</strong> ét eller to instrumenter med <strong>live-fadere</strong> præcis ind i den afbalancerede referencemix (<code>±1,5 dB</code> tolerance).</li>
-        <li><strong>Klangdybde &amp; rum:</strong> Hør den tredje dimension i mixet – hvor nær eller dybt et instrument står i rummet (<strong>3 eller 4 dybdelag</strong>), skeln mellem <strong>rumstørrelser</strong> (<em>Tør · Lidt rum · Plate · Stor sal</em>) og placer på <strong>niveau 4</strong> <strong>3 instrumenter</strong> fra foran til bag i rummet.</li>
-        <li><strong>Kompression &amp; dynamik:</strong> Træn dynamiklytning uden lydstyrketrick (med automatisk niveauudjævnning): genkend den komprimerede mix i <strong>A/B-sammenligning</strong>, skeln mellem <strong>kompressionsgrad</strong>, <strong>attack-tid</strong> (<em>Hurtig / blød</em> vs. <em>Langsom / snert</em>) og <strong>dynamisk karakter</strong> (<em>Punchy · Blød · Pumpende</em>) – efter løsningen med overføringskurve og live gain-reduction-måler.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Hovedtelefoner, høreværn &amp; prøve</h4>
-        <p>Brug gerne <strong>hovedtelefoner</strong> eller to korrekt placerede højttalere til <strong>Stereobillede &amp; panorama</strong>. I øvelserne med band kan du også høre forskellene på mobilen. Efter et forkert svar kan du vælge <strong>Hvorfor? (med løsning)</strong> og sammenligne med <strong>Neutral</strong>. I stereobilledet kan et lille <strong>fokusløft</strong> gøre det lettere at følge det instrument, du skal lytte efter. Prøv <strong>Kategoriprøven</strong>, når du er klar. På <strong>niveau 5</strong> træner du EQ og balance, og på <strong>niveau 6</strong> træner du rum og dynamik.</p>
-      </div>
-    `,
-    no: `
-      <h3>Øvelsene</h3>
-      <ul class="article-steps-list">
-        <li><strong>Gjenkjenne frekvenser (sinustone):</strong> Hør en nivåtilpasset sinustone mellom subbass (<code>63 Hz</code>) og luftig diskant (<code>12 kHz</code>) over <strong>5 bånd</strong>, <strong>8 oktavbånd</strong> eller <strong>12 bånd</strong> og plasser den riktig. Med <strong>«Ref: 1 kHz»</strong> kalibrerer du øret på nytt når som helst.</li>
-        <li><strong>EQ-boost i rosa støy:</strong> I <strong>fri trening</strong> starter den rosa støyen straks kontinuerlig med den aktiverte mål-EQ-en (Nivå 1: Bred EQ <code>+10 dB / Q 1,6</code>, Nivå 2: Oktav-EQ <code>+8,5 dB / Q 2,6</code>, Nivå 3: Kirurgisk <code>+7 dB / Q 4,2</code>). Via det øverste kortet <strong>Nøytral</strong> eller knappen <strong>«Hør nøytral»</strong> bytter du når som helst mykt til ubehandlet støy. I modusen <strong>Bare lytt</strong> spiller appen først kort <em>nøytral støy</em>, deretter lenger <em>EQ-boosten</em> og viser automatisk båndet etter en kort tenkepause.</li>
-        <li><strong>Stereobilde &amp; panorama:</strong> Hør korte flerspors bandarrangementer (f.eks. <em>Soul-Funk, Akustisk Pop, Jazz-Bossa, Chamber-Pop</em>) og finn hvor målinstrumentet står fra venstre til høyre: <strong>Nivå 1</strong> spør om <strong>5 soner</strong> (<code>L 100 %</code> til <code>R 100 %</code>), <strong>Nivå 2</strong> finjusterer til <strong>7 nyanser</strong>, <strong>Nivå 3</strong> bruker en <strong>trinnløs glidebryter</strong> (<code>±15 %</code> toleranse) og <strong>Nivå 4</strong> lar deg plassere <strong>3 instrumenter samtidig</strong> på scenen. <strong>Kontinuerlig sløyfe (loop)</strong> er aktiv automatisk; med <strong>«L / R-test»</strong> sjekker du hodetelefonsidene, og etter løsningen viser <strong>halvsirkelscenen</strong> samt <strong>«Full miks» / «Solo»</strong> hele miksen.</li>
-        <li><strong>EQ i bandmiks (Boost &amp; Cut):</strong> Hør parametriske EQ-inngrep rett på hele bandmiksen eller på et enkeltspor – fra <strong>5 hovedbånd (+Boost)</strong> via <strong>Boost &amp; Cut</strong> og <strong>7 bånd</strong> til <strong>Enkeltspor i miks</strong> (med direkte A/B-bryter mot <strong>Nøytral</strong> og solo-sammenligning etter løsningen).</li>
-        <li><strong>Lydstyrkebalanse:</strong> Vurder nivåavvik for et instrument i <strong>5 eller 7 dB-soner</strong>, eller dra på <strong>nivå 3 og 4</strong> ett eller to instrumenter med <strong>live-fadere</strong> nøyaktig inn i den balanserte referansemiksen (<code>±1,5 dB</code> toleranse).</li>
-        <li><strong>Klangdybde &amp; rom:</strong> Hør den tredje dimensjonen i miksen – hvor nær eller dypt et instrument står i rommet (<strong>3 eller 4 dybdelag</strong>), skill mellom <strong>romstørrelser</strong> (<em>Tørr · Lite rom · Plate · Stor sal</em>) og plasser på <strong>nivå 4</strong> <strong>3 instrumenter</strong> fra foran til bak i rommet.</li>
-        <li><strong>Kompresjon &amp; dynamikk:</strong> Tren dynamikklytting uten lydstyrketriks (med automatisk nivåutjevning): kjenn igjen den komprimerte miksen i <strong>A/B-sammenligning</strong>, skill mellom <strong>kompresjonsstyrke</strong>, <strong>attack-tid</strong> (<em>Rask / myk</em> vs. <em>Langsom / snert</em>) og <strong>dynamikkarakter</strong> (<em>Punchy · Myk · Pumpende</em>) – etter løsningen med overføringskurve og live gain-reduction-måler.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Hodetelefoner, hørselsvern &amp; prøve</h4>
-        <p>Til <strong>Stereobilde &amp; panorama</strong> anbefales lukkede eller åpne <strong>hodetelefoner</strong> (eller nøyaktig oppstilte studiomonitorer); bandmiksøvelsene er i tillegg kalibrert slik at forskjellene høres tydelig også på farten med mobilenheter. En innebygd -14 dBFS beskyttelseslimiter, nivåutjevning rundt 2–4 kHz og myke overganger hindrer trettende topper. Etter feil svar hjelper <strong>Hvorfor? (med løsning)</strong>, direkte <strong>Nøytral</strong>-sammenligning samt i stereobildet et skånsomt <strong>fokusløft</strong> på målinstrumentet. Når du føler deg trygg, kan du teste deg i <strong>Kategoriprøven</strong> – helt opp til studiomiksprøvene på <strong>Nivå 5 (EQ &amp; balanse)</strong> og <strong>Nivå 6 (Rom &amp; dynamikk)</strong>.</p>
-      </div>
-    `,
-    pl: `
-      <h3>Ćwiczenia</h3>
-      <ul class="article-steps-list">
-        <li><strong>Rozpoznawaj częstotliwości (czysty ton / sinus):</strong> Słyszysz wyrównany ton sinusowy od subbasu (<code>63 Hz</code>) po pasmo powietrza (<code>12 kHz</code>) w układzie <strong>5 pasm</strong>, <strong>8 pasm oktawowych</strong> lub <strong>12 pasm</strong>. Przycisk <strong>„Ref: 1 kHz”</strong> przypomina ton odniesienia w każdej chwili.</li>
-        <li><strong>Podbicie EQ w szumie różowym:</strong> W <strong>swobodnym treningu</strong> szum różowy startuje od razu w trybie ciągłym <strong>z aktywnym podbiciem EQ</strong> (Poziom 1: Szeroki EQ <code>+10 dB / Q 1,6</code>, Poziom 2: Oktawowy <code>+8,5 dB / Q 2,6</code>, Poziom 3: Chirurgiczny <code>+7 dB / Q 4,2</code>). Płynnie przełączaj na czysty szum poprzez górną kartę <strong>Neutralny</strong> lub przycisk <strong>„Posłuchaj neutralnego”</strong>. W trybie <strong>Tylko słuchaj</strong> najpierw gra krótko <em>szum neutralny</em>, potem dłużej <em>podbicie EQ</em> i po krótkiej pauzie pojawia się pasmo.</li>
-        <li><strong>Scena stereo i Panorama:</strong> Słuchaj krótkich, wielościeżkowych aranżacji (np. <em>Soul-Funk, Pop akustyczny, Jazz-Bossa, Chamber Pop</em>) i wskaż położenie szukanego instrumentu od lewej do prawej: <strong>Poziom 1</strong> to <strong>5 stref</strong> (<code>L 100 %</code> do <code>R 100 %</code>), <strong>Poziom 2</strong> daje <strong>7 niuansów</strong>, <strong>Poziom 3</strong> oferuje <strong>płynny suwak</strong> (tolerancja <code>±15 %</code>), a <strong>Poziom 4</strong> pozwala rozmieścić <strong>3 instrumenty naraz</strong> na scenie. <strong>Pętla (Loop)</strong> włącza się automatycznie, <strong>„Test L / P”</strong> sprawdza słuchawki, a po rozwiązaniu <strong>półkolista scena</strong> oraz <strong>„Pełny miks” / „Solowy”</strong> ułatwiają porównanie.</li>
-        <li><strong>EQ w miksie zespołu (Boost i Cut):</strong> Słuchaj parametrycznych zmian EQ bezpośrednio na sumie zespołu lub pojedynczej ścieżce — od <strong>5 głównych pasm (+Boost)</strong> przez <strong>Boost i Cut</strong> oraz <strong>7 pasm</strong> po <strong>Pojedyncza ścieżka w miksie</strong> (z przełącznikiem A/B na żywo względem <strong>Neutralny</strong> i porównaniem <strong>Solowy</strong> po rozwiązaniu).</li>
-        <li><strong>Balans głośności:</strong> Oceniaj odchyłki poziomu instrumentu w <strong>5 lub 7 strefach dB</strong> albo na <strong>Poziomie 3 i 4</strong> ustaw jeden lub dwa instrumenty dokładnie na zrównoważony miks referencyjny za pomocą <strong>suwaków na żywo</strong> (tolerancja <code>±1,5 dB</code>).</li>
-        <li><strong>Głębia pogłosu i przestrzeń:</strong> Rozpoznawaj trzeci wymiar w miksie — jak blisko lub głęboko w przestrzeni stoi instrument (<strong>3 lub 4 plany głębi</strong>), rozróżniaj <strong>wielkości przestrzeni</strong> (<em>Suchy · Mały pokój · Płyta · Duża sala</em>), a na <strong>Poziomie 4</strong> rozmieść <strong>3 instrumenty</strong> od przodu do tyłu.</li>
-        <li><strong>Kompresja i dynamika:</strong> Trenuj słyszenie dynamiki bez sztuczki z głośnością (z automatycznym wyrównaniem głośności): wskaż skompresowany miks w <strong>porównaniu A/B</strong>, rozróżniaj <strong>siłę kompresji</strong>, <strong>czas ataku</strong> (<em>Szybki / miękki</em> vs. <em>Wolny / sprężysty</em>) oraz <strong>charakter dynamiki</strong> (<em>Punchy · Miękki · Pompujący</em>) — po rozwiązaniu z krzywą przejścia i miernikiem Gain Reduction na żywo.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Słuchawki, ochrona słuchu i Egzamin</h4>
-        <p>Do ćwiczenia <strong>Scena stereo i panorama</strong> najlepiej użyć zamkniętych lub otwartych <strong>słuchawek</strong> (lub dobrze ustawionych monitorów studyjnych); ćwiczenia w miksie zespołu są dodatkowo skalibrowane tak, by różnice były wyraźne także w podróży na urządzeniach mobilnych. Wbudowany limiter ochronny -14 dBFS, wyrównanie głośności wokół 2–4 kHz i miękkie przejścia chronią słuch. Po błędzie pomogą <strong>Dlaczego? (z odpowiedzią)</strong>, bezpośrednie porównanie z <strong>Neutralny</strong> oraz delikatne <strong>podbicie skupienia</strong> na szukanym instrumencie w scenie stereo. Gdy poczujesz się pewnie, sprawdź się w <strong>Egzaminie kategorii</strong> — aż po egzaminy miksu studyjnego <strong>Poziom 5 (EQ i balans)</strong> oraz <strong>Poziom 6 (Przestrzeń i dynamika)</strong>.</p>
-      </div>
-    `,
-    cs: `
-      <h3>Cvičení</h3>
-      <ul class="article-steps-list">
-        <li><strong>Poznávání frekvencí (sinusový tón):</strong> Poslechni si vyrovnaný sinusový tón mezi subbasem (<code>63 Hz</code>) a vzdušnými výškami (<code>12 kHz</code>) v <strong>5 pásmech</strong>, <strong>8 oktávových pásmech</strong> nebo <strong>12 pásmech</strong> a zařaď ho. Pomocí <strong>„Ref: 1 kHz“</strong> si ucho kdykoli znovu zkalibruješ.</li>
-        <li><strong>Zesílení EQ v růžovém šumu:</strong> Ve <strong>volném tréninku</strong> začne nepřetržitý růžový šum hned <strong>se zesíleným hledaným pásmem</strong> (úroveň 1: široký EQ <code>+10 dB / Q 1,6</code>, úroveň 2: oktávový EQ <code>+8,5 dB / Q 2,6</code>, úroveň 3: chirurgický <code>+7 dB / Q 4,2</code>). Horní kartou <strong>Neutrálně</strong> nebo tlačítkem <strong>„Poslechnout neutrálně“</strong> kdykoli přepneš na neutrální šum. V režimu <strong>Jen poslech</strong> zahraje aplikace nejdřív krátce neutrální šum, potom déle <em>zesílení EQ</em> a po krátké pauze na rozmyšlenou automaticky ukáže pásmo.</li>
-        <li><strong>Stereo obraz a panorama:</strong> Poslouchej krátká vícestopá aranžmá kapely (např. <em>soul-funk, akustický pop, jazz-bossa, komorní pop</em>) a najdi hledaný nástroj mezi levou a pravou stranou: <strong>úroveň 1</strong> má <strong>5 zón</strong> (<code>L 100 %</code> až <code>P 100 %</code>), <strong>úroveň 2</strong> zjemňuje na <strong>7 odstínů</strong>, <strong>úroveň 3</strong> používá <strong>plynulý ovladač</strong> (tolerance <code>±15 %</code>) a na <strong>úrovni 4</strong> umístíš na pódium <strong>3 nástroje současně</strong>. <strong>Nekonečná smyčka</strong> se zapne automaticky; pomocí <strong>„Test L / P“</strong> zkontroluješ strany sluchátek a po vyřešení ukáže <strong>půlkruhové pódium</strong> a také <strong>„Celý mix“ / „Sólo“</strong> celý mix.</li>
-        <li><strong>EQ v mixu kapely (zesílení a zeslabení):</strong> Poslouchej zásahy parametrického EQ přímo na celé kapele nebo na jedné stopě – od <strong>5 hlavních pásem (zesílení)</strong> přes <strong>zesílení i zeslabení</strong> a <strong>7 pásem</strong> až po <strong>jednu stopu v mixu</strong> (s živým přepínačem A/B proti <strong>Neutrálně</strong> a sólovým srovnáním po vyřešení).</li>
-        <li><strong>Vyvážení hlasitostí:</strong> Odhadni odchylku hlasitosti nástroje v <strong>5 nebo 7 zónách v dB</strong>, nebo na <strong>úrovních 3 a 4</strong> přesuň jeden či dva nástroje <strong>živými fadery</strong> přesně do vyvážené referenční polohy (tolerance <code>±1,5 dB</code>).</li>
-        <li><strong>Hloubka dozvuku a prostor:</strong> Poznej třetí rozměr mixu – jak blízko nebo hluboko v prostoru nástroj stojí (<strong>3 nebo 4 hloubkové roviny</strong>), rozliš <strong>velikosti prostoru</strong> (<em>suše · malá místnost · deskový dozvuk · velký sál</em>) a na <strong>úrovni 4</strong> seřaď v prostoru <strong>3 nástroje</strong> zepředu dozadu.</li>
-        <li><strong>Komprese a dynamika:</strong> Trénuj poslech dynamiky bez triku s hlasitostí (s automatickým vyrovnáním hlasitosti): poznej <strong>porovnáním A/B</strong> komprimovaný mix, rozliš <strong>sílu komprese</strong>, <strong>dobu náběhu (attack)</strong> (<em>rychlý / měkký</em> vs. <em>pomalý / úderný</em>) a <strong>charakter dynamiky</strong> (<em>úderný · hladký · pumpující</em>) – po vyřešení s křivkou kompresoru a živým měřičem gain reduction.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Sluchátka, ochrana sluchu a zkouška</h4>
-        <p>Pro <strong>stereo obraz a panorama</strong> se hodí uzavřená nebo otevřená <strong>sluchátka</strong> (nebo správně nasměrované studiové monitory); cvičení s mixem kapely jsou navíc zkalibrovaná tak, aby byla dobře slyšet i na cestách na mobilních zařízeních. Ochranný limiter na -14 dBFS, vyrovnání hlasitosti kolem 2–4 kHz a měkké prolínání brání únavným špičkám. Po neúspěšných pokusech pomůže <strong>Proč? (s odpovědí)</strong>, přímé <strong>srovnání s neutrálním zvukem</strong> a ve stereo obrazu jemné <strong>zvýraznění</strong> hledaného nástroje. Až si budeš věřit, vyzkoušej se ve <strong>zkoušce kategorie</strong> – až po studiové zkoušky mixu <strong>úroveň 5 (EQ a vyvážení)</strong> a <strong>úroveň 6 (prostor a dynamika)</strong>.</p>
-      </div>
-    `,
-    tr: `
-      <h3>Alıştırmalar</h3>
-      <ul class="article-steps-list">
-        <li><strong>Frekansları tanıma (Sinüs tonu):</strong> Sub-bas (<code>63 Hz</code>) ile Air tizler (<code>12 kHz</code>) arasında seviyesi dengelenmiş bir sinüs tonunu <strong>5 bant</strong>, <strong>8 oktav bandı</strong> veya <strong>12 bant</strong> üzerinden dinle ve eşleştir. İstediğin an <strong>“Ref: 1 kHz”</strong> ile kulağını yeniden kalibre et.</li>
-        <li><strong>Pembe Gürültüde EQ Boost:</strong> <strong>Serbest alıştırmada</strong> sürekli pembe gürültü doğrudan etkin hedef EQ yükseltmesiyle başlar (Seviye 1: Geniş EQ <code>+10 dB / Q 1,6</code>, Seviye 2: Oktav EQ <code>+8,5 dB / Q 2,6</code>, Seviye 3: Hassas <code>+7 dB / Q 4,2</code>). Üstteki <strong>Nötr</strong> kartı veya <strong>“Nötrü dinle”</strong> düğmesiyle istediğin an nötr gürültüye geçebilirsin. <strong>Sadece Dinle</strong> kipinde uygulama önce kısaca <em>nötr gürültü</em>, ardından daha uzun <em>EQ Boost</em> çalar ve kısa bir düşünme payından sonra bandı otomatik gösterir.</li>
-        <li><strong>Ses Sahnesi ve Panorama:</strong> Kısa çok kanallı grup düzenlemelerini dinle (ör. <em>Soul-Funk, Akustik Pop, Caz Bossa, Oda Popu</em>) ve aranan enstrümanı Sol ile Sağ arasında konumlandır: <strong>Seviye 1</strong> <strong>5 bölge</strong> (<code>L 100 %</code> – <code>R 100 %</code>) sorar, <strong>Seviye 2</strong> <strong>7 nüansa</strong> inceltir, <strong>Seviye 3</strong> <strong>kademesiz bir sürgü</strong> (<code>±15 %</code> tolerans) sunar ve <strong>Seviye 4</strong> sahneye <strong>aynı anda 3 enstrüman</strong> yerleştirmeni ister. <strong>Sonsuz döngü (Loop)</strong> otomatik açıktır; <strong>“L / R Testi”</strong> ile kulaklık yönünü kontrol edersin ve çözümden sonra <strong>yarım daire sahne</strong> ile <strong>“Tam Miks” / “Solo”</strong> tüm miksi gösterir.</li>
-        <li><strong>Grup Miksinde EQ (Boost &amp; Cut):</strong> Parametrik EQ müdahalelerini doğrudan grup toplamında veya tek bir kanalda duy – <strong>5 ana bant (+Boost)</strong> ile başlayıp <strong>Boost &amp; Cut</strong>, <strong>7 bant</strong> ve <strong>Mikste Tek Kanal</strong> seviyesine uzanır (<strong>Nötr</strong> karşısında canlı A/B anahtarı ve çözümden sonra solo karşılaştırması ile).</li>
-        <li><strong>Ses Seviyesi Dengesi:</strong> Bir enstrümanın seviye sapmalarını <strong>5 veya 7 dB bölgesinde</strong> tahmin et ya da <strong>Seviye 3 ve 4</strong>'te bir veya iki enstrümanı <strong>canlı fader'larla</strong> tam dengeli referans miksine getir (<code>±1,5 dB</code> tolerans).</li>
-        <li><strong>Yankı Derinliği ve Alan:</strong> Miksteki üçüncü boyutu duy – bir enstrümanın alanda ne kadar yakında veya derinde durduğunu (<strong>3 veya 4 derinlik katmanı</strong>) yakala, <strong>oda boyutlarını</strong> (<em>Kuru · Küçük Oda · Plate · Büyük Salon</em>) ayırt et ve <strong>Seviye 4</strong>'te <strong>3 enstrümanı</strong> önden arkaya yerleştir.</li>
-        <li><strong>Kompresyon ve Dinamik:</strong> Ses yüksekliği hilesi olmadan dinamik dinlemeyi çalış (otomatik seviye telafisiyle): <strong>A/B karşılaştırmada</strong> sıkıştırılmış miksi bul, <strong>kompresyon yoğunluğunu</strong>, <strong>attack süresini</strong> (<em>Hızlı / yumuşak</em> vs. <em>Yavaş / keskin</em>) ve <strong>dinamik karakterini</strong> (<em>Punchy · Yumuşak · Pompalayan</em>) ayırt et – çözümden sonra aktarım eğrisi ve canlı Gain-Reduction göstergesiyle.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Kulaklık, İşitme Koruması ve Sınav</h4>
-        <p><strong>Ses Sahnesi ve Panorama</strong> için kapalı veya açık <strong>kulaklık</strong> (ya da dengeli stüdyo monitörleri) önerilir; grup miksi alıştırmaları ayrıca mobil cihazlarda da farkların net duyulacağı biçimde kalibre edilmiştir. Yerleşik -14 dBFS koruma limiter'ı, 2–4 kHz çevresinde eşit gürlük dengelemesi ve yumuşak geçişler kulak yorgunluğunu önler. Hatalı denemelerden sonra <strong>Neden? (yanıtlı)</strong>, canlı <strong>Nötr</strong> karşılaştırması ve ses sahnesinde aranan enstrüman için hafif <strong>odak yükseltmesi</strong> kulağını oturtmana yardımcı olur. Kendini hazır hissettiğinde <strong>Kategori Sınavı</strong>nda kendini dene – <strong>Seviye 5 (EQ ve Denge)</strong> ile <strong>Seviye 6 (Alan ve Dinamik)</strong> stüdyo miksi sınavlarına kadar.</p>
-      </div>
-    `,
-    uk: `
-      <h3>Вправи</h3>
-      <ul class="article-steps-list">
-        <li><strong>Розпізнати частоти (чистий синусоїдальний тон):</strong> Почуй вирівняний за гучністю синус від саб-басу (<code>63 Гц</code>) до повітряних верхів (<code>12 кГц</code>) у наборах <strong>5 смуг</strong>, <strong>8 октавних смуг</strong> або <strong>12 смуг</strong>. Натискай <strong>«Опора: 1 кГц»</strong> будь-коли, щоб знову відкалібрувати слух.</li>
-        <li><strong>Підсилення EQ у рожевому шумі:</strong> У <strong>вільному тренуванні</strong> рожевий шум одразу звучить безперервно з увімкненим цільовим підсиленням EQ (Рівень 1: Широкий EQ <code>+10 дБ / Q 1,6</code>, Рівень 2: Октавний <code>+8,5 дБ / Q 2,6</code>, Рівень 3: Хірургічний <code>+7 дБ / Q 4,2</code>). Плавно перемикайся на чистий шум через верхню картку <strong>Нейтральний</strong> або кнопку <strong>«Слухати нейтральний»</strong>. У режимі <strong>Лише слухати</strong> застосунок спершу коротко вмикає <em>нейтральний шум</em>, далі довше — <em>підсилення EQ</em>, і після короткої паузи автоматично показує смугу.</li>
-        <li><strong>Стереопанорама:</strong> Слухай короткі багатодоріжкові аранжування (наприклад, <em>Soul-Funk, Акустичний поп, Джаз-боса, Камерний поп</em>) і визначай місце потрібного інструмента між лівим і правим каналами: <strong>Рівень 1</strong> — <strong>5 зон</strong> (<code>L 100 %</code> до <code>R 100 %</code>), <strong>Рівень 2</strong> — <strong>7 нюансів</strong>, <strong>Рівень 3</strong> — <strong>плавний повзунок</strong> (допуск <code>±15 %</code>), а <strong>Рівень 4</strong> пропонує розмістити <strong>3 інструменти одночасно</strong> на сцені. <strong>Петля (Loop)</strong> вмикається автоматично, <strong>«Тест L / R»</strong> перевіряє навушники, а після відповіді <strong>півкругла сцена</strong> та <strong>«Повний мікс» / «Сольний»</strong> показують увесь мікс.</li>
-        <li><strong>EQ у міксі гурту (Boost і Cut):</strong> Почуй параметричну еквалізацію безпосередньо на шині гурту або окремій доріжці — від <strong>5 основних смуг (+Boost)</strong> через <strong>Boost і Cut</strong> та <strong>7 смуг</strong> до <strong>Окрема доріжка в міксі</strong> (з живим A/B-перемикачем проти <strong>Нейтральний</strong> і порівнянням <strong>Сольний</strong> після розв’язання).</li>
-        <li><strong>Баланс гучності:</strong> Оцінюй відхилення гучності інструмента в <strong>5 або 7 зонах дБ</strong> чи на <strong>Рівнях 3 і 4</strong> підводь одну або дві доріжки <strong>живими фейдерами</strong> точно до збалансованого референсного міксу (допуск <code>±1,5 дБ</code>).</li>
-        <li><strong>Глибина реверберації та простір:</strong> Розпізнавай третій вимір у міксі — наскільки близько чи далеко в просторі звучить інструмент (<strong>3 або 4 плани глибини</strong>), розрізняй <strong>розміри приміщення</strong> (<em>Сухий · Мала кімната · Плита · Велика зала</em>), а на <strong>Рівні 4</strong> розстав <strong>3 інструменти</strong> від переднього плану вглиб.</li>
-        <li><strong>Компресія та динаміка:</strong> Тренуй слух до динаміки без обману гучністю (з автоматичним вирівнюванням гучності): визначай скомпресований мікс у <strong>порівнянні A/B</strong>, розрізняй <strong>силу компресії</strong>, <strong>час атаки</strong> (<em>Швидка / м’яка</em> vs. <em>Повільна / хльостка</em>) та <strong>характер динаміки</strong> (<em>Punchy · М’який · Пампінг</em>) — після відповіді з графіком передатної характеристики та живим індикатором Gain Reduction.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Навушники, безпека слуху та Іспит</h4>
-        <p>Для вправи <strong>Стереопанорама</strong> радимо закриті або відкриті <strong>навушники</strong> (або правильно розташовані студійні монітори); вправи з міксом гурту також відкалібровані так, щоб різниця залишалася чіткою навіть у дорозі на мобільних пристроях. Захисний лімітер на -14 dBFS, вирівнювання гучності навколо 2–4 кГц і плавні переходи бережуть слух. Після помилки допомагають <strong>Чому? (з відповіддю)</strong>, пряме порівняння з <strong>Нейтральний</strong>, а також м’яке <strong>виділення фокусу</strong> потрібного інструмента на стереосцені. Коли відчуєш упевненість, перевір себе в <strong>Іспиті категорії</strong> — аж до іспитів студійного зведення <strong>Рівень 5 (EQ і баланс)</strong> та <strong>Рівень 6 (Простір і динаміка)</strong>.</p>
-      </div>
-    `,
-    ur: `
-      <h3>مشقیں</h3>
-      <ul class="article-steps-list">
-        <li><strong>فریکوئنسی کی پہچان (سائن ویو):</strong> سب باس (<code>63 Hz</code>) سے Air ہائیز (<code>12 kHz</code>) تک <strong>5 بینڈز</strong>، <strong>8 آکٹیو بینڈز</strong> یا <strong>12 بینڈز</strong> میں متوازن سائن ٹون سنیں اور پہچانیں۔ اپنے کان کو دوبارہ متوازن کرنے کے لیے کسی بھی وقت <strong>«حوالہ: 1 kHz»</strong> دبائیں۔</li>
-        <li><strong>پنک نوائز میں EQ بوسٹ:</strong> <strong>آزاد مشق</strong> میں پنک نوائز فوراً مسلسل <strong>فعال EQ بوسٹ کے ساتھ</strong> شروع ہوتا ہے (لیول 1: چوڑا EQ <code>+10 dB / Q 1.6</code>، لیول 2: آکٹیو EQ <code>+8.5 dB / Q 2.6</code>، لیول 3: سرجیکل <code>+7 dB / Q 4.2</code>)۔ اوپری <strong>غیر جانبدار</strong> خانے یا <strong>«غیر جانبدار سنیں»</strong> بٹن سے کسی بھی وقت غیر جانبدار نوائز پر سوئچ کریں۔ <strong>صرف سنیں</strong> موڈ میں ایپ پہلے مختصر <em>غیر جانبدار نوائز</em>، پھر طویل <em>EQ بوسٹ</em> چلاتی ہے اور مختصر وقفے کے بعد خودکار بینڈ دکھاتی ہے۔</li>
-        <li><strong>ساؤنڈ اسٹیج اور پینوراما:</strong> مختصر ملٹی ٹریک بینڈ مکس (<em>سول فنک، اکوسٹک پاپ، جاز بوسا، چیمبر پاپ</em>) سنیں اور مطلوبہ ساز کو بائیں سے دائیں پہچانیں: <strong>لیول 1</strong> میں <strong>5 زونز</strong> (<code>L 100 %</code> تا <code>R 100 %</code>)، <strong>لیول 2</strong> میں <strong>7 باریک مقامات</strong>، <strong>لیول 3</strong> میں <strong>مسلسل سلائیڈر</strong> (<code>±15 %</code> گنجائش) اور <strong>لیول 4</strong> میں ایک ساتھ <strong>3 سازوں</strong> کو اسٹیج پر رکھنا شامل ہے۔ <strong>لوپ (Loop)</strong> خودکار فعال رہتا ہے، <strong>«L / R ٹیسٹ»</strong> ہیڈ فون کی سمت چیک کرتا ہے، اور حل کے بعد <strong>نیم دائرہ اسٹیج</strong> نیز <strong>«مکمل مکس» / «سولو»</strong> پورا مکس دکھاتے ہیں۔</li>
-        <li><strong>بینڈ مکس میں EQ (Boost اور Cut):</strong> پیرامیٹرک EQ تبدیلیوں کو براہِ راست پورے بینڈ مکس یا سنگل ٹریک پر سنیں – <strong>5 بنیادی بینڈز (+Boost)</strong> سے <strong>Boost اور Cut</strong>، <strong>7 بینڈز</strong> اور <strong>مکس میں سنگل ٹریک</strong> تک (<strong>غیر جانبدار</strong> کے مقابلے میں لائیو A/B سوئچ اور حل کے بعد سولو موازنے کے ساتھ)۔</li>
-        <li><strong>والیوم بیلنس:</strong> کسی ساز کے لیول فرق کو <strong>5 یا 7 dB زونز</strong> میں پرکھیں، یا <strong>لیول 3 اور 4</strong> میں ایک یا دو سازوں کو <strong>لائیو فیڈرز</strong> سے بالکل متوازن حوالہ بیلنس کے مطابق لائیں (<code>±1.5 dB</code> گنجائش)۔</li>
-        <li><strong>ریورب کی گہرائی اور اسپیس:</strong> مکس کی تیسری جہت پہچانیں – کوئی ساز اسپیس میں کتنا قریب یا دور ہے (<strong>3 یا 4 گہرائی کی سطحیں</strong>)، <strong>کمرے کے سائز</strong> میں فرق کریں (<em>خشک · چھوٹا کمرہ · پلیٹ · بڑا ہال</em>) اور <strong>لیول 4</strong> میں <strong>3 سازوں</strong> کو آگے سے پیچھے ترتیب دیں۔</li>
-        <li><strong>کمپریشن اور ڈائنامکس:</strong> بلندی کے دھوکے کے بغیر (خودکار میک اپ گین کے ساتھ) ڈائنامکس سننے کی مشق کریں: <strong>A/B موازنے</strong> میں کمپریسڈ مکس پہچانیں، <strong>کمپریشن کی شدت</strong>، <strong>اٹیک ٹائم</strong> (<em>تیز / نرم</em> بمقابلہ <em>سست / تیکھا</em>) اور <strong>ڈائنامکس کا انداز</strong> (<em>پنچ والا · نرم · پمپنگ</em>) میں فرق کریں – حل کے بعد ٹرانسفر کرو اور لائیو گین ریڈکشن میٹر کے ساتھ۔</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>ہیڈ فون، سماعت کا تحفظ اور امتحان</h4>
-        <p><strong>ساؤنڈ اسٹیج اور پینوراما</strong> کے لیے بند یا کھلے <strong>ہیڈ فون</strong> (یا متوازن اسٹوڈیو مانیٹرز) تجویز کیے جاتے ہیں؛ بینڈ مکس کی مشقیں اس طرح بھی کیلیبریٹ کی گئی ہیں کہ چلتے پھرتے موبائل ڈیوائسز پر بھی واضح سنائی دیں۔ بلٹ ان -14 dBFS حفاظتی لِمٹر، 2–4 kHz کے گرد یکساں بلندی کا توازن اور نرم فیڈز تھکا دینے والی چوٹیوں سے بچاتے ہیں۔ غلطی کے بعد <strong>کیوں؟ (جواب کے ساتھ)</strong>، براہِ راست <strong>غیر جانبدار</strong> موازنہ اور ساؤنڈ اسٹیج میں ہدف ساز کا ہلکا <strong>فوکس ابھار</strong> مددگار ثابت ہوتے ہیں۔ جب اعتماد آ جائے تو <strong>زمرہ امتحان</strong> میں خود کو آزمائیں – <strong>لیول 5 (EQ اور بیلنس)</strong> اور <strong>لیول 6 (اسپیس اور ڈائنامکس)</strong> کے اسٹوڈیو مکس امتحانات تک۔</p>
-      </div>
-    `,
-    ar: `
-      <h3>التمارين</h3>
-      <ul class="article-steps-list">
-        <li><strong>تمييز الترددات (موجة جيبية):</strong> اسمع نغمة جيبية متوازنة الشدة بين تحت-الباص (<code>63 Hz</code>) والهواء العالي (<code>12 kHz</code>) عبر <strong>5 نطاقات</strong> أو <strong>8 نطاقات أوكتاف</strong> أو <strong>12 نطاقًا</strong> وصنّفها. انقر <strong>«مرجع: 1 kHz»</strong> في أي وقت لإعادة معايرة أذنك.</li>
-        <li><strong>تعزيز EQ في الضوضاء الوردية:</strong> في <strong>التمرين الحر</strong>، تبدأ الضوضاء الوردية فورًا وبشكل متواصل مع معادل EQ الهدف المعزّز (المستوى 1: EQ عريض <code>+10 dB / Q 1.6</code>، المستوى 2: EQ أوكتاف <code>+8.5 dB / Q 2.6</code>، المستوى 3: دقيق <code>+7 dB / Q 4.2</code>). بدّل في أي وقت إلى الضوضاء المحايدة عبر بطاقة <strong>محايد</strong> العلوية أو زر <strong>«سماع المحايد»</strong>. وفي وضع <strong>الاستماع فقط</strong>، يشغّل التطبيق <em>الضوضاء المحايدة</em> بإيجاز أولًا، ثم <em>تعزيز الـ EQ</em> لفترة أطول قبل كشف النطاق تلقائيًا.</li>
-        <li><strong>المجال الستيريو والبانوراما:</strong> استمع لتوزيعات فرقة قصيرة متعددة المسارات (مثل <em>سول-فانك، بوب أكوستيك، جاز بوسا، تشامبر بوب</em>) وحدّد موقع الآلة المطلوبة بين اليسار واليمين: <strong>المستوى 1</strong> يسأل عن <strong>5 مناطق</strong> (<code>L 100 %</code> إلى <code>R 100 %</code>)، و<strong>المستوى 2</strong> يدقّق إلى <strong>7 درجات</strong>، و<strong>المستوى 3</strong> يستخدم <strong>منزلقًا متدرجًا</strong> (هامش <code>±15 %</code>)، و<strong>المستوى 4</strong> يتيح لك وضع <strong>3 آلات معًا</strong> على المسرح. يعمل <strong>التكرار (Loop)</strong> تلقائيًا؛ وبـ<strong>«اختبار L / R»</strong> تفحص جهتي السماعات، وبعد الحل يعرض <strong>المسرح نصف الدائري</strong> و<strong>«المزيج الكامل» / «منفرد (Solo)»</strong> المزيج بأكمله.</li>
-        <li><strong>EQ في مزيج الفرقة (Boost وCut):</strong> اسمع تدخلات الـ EQ البارامتري مباشرة على مجموع الفرقة أو على مسار منفرد — من <strong>5 نطاقات رئيسية (+Boost)</strong> عبر <strong>Boost وCut</strong> و<strong>7 نطاقات</strong> وصولًا إلى <strong>مسار منفرد في المزيج</strong> (مع تبديل A/B حيّ مقابل <strong>محايد</strong> ومقارنة <strong>منفرد (Solo)</strong> بعد الحل).</li>
-        <li><strong>توازن الصوت:</strong> قدّر انحرافات مستوى آلة ما في <strong>5 أو 7 مناطق dB</strong>، أو اسحب في <strong>المستويين 3 و4</strong> آلة أو اثنتين عبر <strong>منزلقات حية</strong> بدقة إلى توازن المرجع المتناسق (هامش <code>±1.5 dB</code>).</li>
-        <li><strong>عمق الصدى والفضاء:</strong> التقط البُعد الثالث في المزيج — مدى قرب الآلة أو عمقها في الفضاء (<strong>3 أو 4 طبقات عمق</strong>)، وميّز <strong>أحجام الغرف</strong> (<em>جاف · غرفة صغيرة · لوح (Plate) · قاعة كبيرة</em>)، ورتّب في <strong>المستوى 4</strong> <strong>3 آلات</strong> من الأمام إلى الخلف داخل الفضاء.</li>
-        <li><strong>الضغط والديناميكا:</strong> درّب سماع الديناميكا دون خدعة العلوّ (مع تعويض علوّ تلقائي): تعرّف في <strong>مقارنة A/B</strong> على المزيج المضغوط، وميّز <strong>مقدار الضغط</strong> و<strong>زمن الهجوم (Attack)</strong> (<em>سريع / ناعم</em> مقابل <em>بطيء / خاطف</em>) و<strong>طابع الديناميكا</strong> (<em>خاطف · سلس · نابض</em>) — مع منحنى الاستجابة ومؤشّر خفض الكسب (GR) الحيّ بعد الحل.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>السماعات، حماية السمع والاختبار</h4>
-        <p>لتمرين <strong>المجال الستيريو والبانوراما</strong> يُنصح باستخدام <strong>سماعات رأس</strong> مغلقة أو مفتوحة (أو سماعات استوديو مضبوطة جيدًا)؛ كما عُويرت تمارين مزيج الفرقة لتبقى واضحة أثناء التنقّل على الأجهزة المحمولة. ويحمي أذنيك محدّد أمان -14 dBFS وتعويض تساوي العلوّ حول 2–4 kHz وتلاشٍ ناعم لتجنّب القمم المرهقة. وبعد الإخفاقات تساعدك <strong>لماذا؟ (مع الإجابة)</strong> والمقارنة المباشرة مع <strong>محايد</strong>، وفي المجال الستيريو <strong>رفع التركيز</strong> اللطيف للآلة المطلوبة. وعندما تصبح واثقًا، اختبر نفسك في <strong>اختبار الفئة</strong> — وصولًا إلى اختبارات مكس الاستوديو في <strong>المستوى 5 (الـ EQ والتوازن)</strong> و<strong>المستوى 6 (الفضاء والديناميكا)</strong>.</p>
-      </div>
-    `,
-    sv: `
-      <h3>Övningarna</h3>
-      <ul class="article-steps-list">
-        <li><strong>Känn igen frekvenser (sinuston):</strong> Hör en nivåmatchad sinuston mellan subbas (<code>63 Hz</code>) och luftig diskant (<code>12 kHz</code>) över <strong>5 band</strong>, <strong>8 oktavband</strong> eller <strong>12 band</strong> och placera den rätt. Med <strong>”Ref: 1 kHz”</strong> kalibrerar du örat när som helst.</li>
-        <li><strong>EQ-boost i rosa brus:</strong> I <strong>fri träning</strong> startar det rosa bruset direkt kontinuerligt med mål-EQ:n aktiv (Nivå 1: Bred EQ <code>+10 dB / Q 1,6</code>, Nivå 2: Oktav-EQ <code>+8,5 dB / Q 2,6</code>, Nivå 3: Kirurgisk <code>+7 dB / Q 4,2</code>). Via det övre kortet <strong>Neutralt</strong> eller knappen <strong>”Lyssna neutralt”</strong> växlar du när som helst mjukt till obearbetat brus. I läget <strong>Bara lyssna</strong> spelar appen först kort <em>neutralt brus</em>, sedan längre <em>EQ-höjningen</em> och visar automatiskt bandet efter en kort betänketid.</li>
-        <li><strong>Stereobild &amp; panorama:</strong> Lyssna på korta flerspåriga bandarrangemang (t.ex. <em>Soul-Funk, Akustisk Pop, Jazz-Bossa, Chamber-Pop</em>) och lokalisera målinstrumentet mellan vänster och höger: <strong>Nivå 1</strong> frågar efter <strong>5 zoner</strong> (<code>L 100 %</code> till <code>R 100 %</code>), <strong>Nivå 2</strong> förfinar till <strong>7 nyanser</strong>, <strong>Nivå 3</strong> använder ett <strong>steglöst reglage</strong> (<code>±15 %</code> tolerans) och <strong>Nivå 4</strong> låter dig placera <strong>3 instrument samtidigt</strong> på scenen. <strong>Slinga (loop)</strong> är aktiv automatiskt; med <strong>”V/H-test”</strong> kontrollerar du hörlurarnas sidor, och efter lösningen visar den <strong>halvrunda scenen</strong> samt <strong>”Hela mixen” / ”Solo”</strong> hela mixen.</li>
-        <li><strong>EQ i bandmix (Boost &amp; Cut):</strong> Hör parametriska EQ-ingrepp direkt på bandets summa eller på ett enskilt spår – från <strong>5 huvudband (+Boost)</strong> via <strong>Boost &amp; Cut</strong> och <strong>7 band</strong> till <strong>Enskilt spår i mix</strong> (med direkt A/B-växling mot <strong>Neutralt</strong> och solo-jämförelse efter lösningen).</li>
-        <li><strong>Volymbalans:</strong> Bedöm nivåavvikelser för ett instrument i <strong>5 eller 7 dB-zoner</strong>, eller dra på <strong>nivå 3 och 4</strong> ett eller två instrument med <strong>live-faders</strong> exakt till den balanserade referensmixen (<code>±1,5 dB</code> tolerans).</li>
-        <li><strong>Reverbdjup &amp; rum:</strong> Hör den tredje dimensionen i mixen – hur nära eller långt bak ett instrument sitter i rummet (<strong>3 eller 4 djuplager</strong>), skilj mellan <strong>rumsstorlekar</strong> (<em>Torr · Litet rum · Plåt · Stor sal</em>) och placera på <strong>nivå 4</strong> <strong>3 instrument</strong> framifrån och bakåt i rummet.</li>
-        <li><strong>Kompression &amp; dynamik:</strong> Träna dynamiklyssning utan volymtrick (med automatisk nivåkompensation): känn igen den komprimerade mixen i <strong>A/B-jämförelse</strong>, skilj på <strong>kompressionsstyrka</strong>, <strong>attacktid</strong> (<em>Snabb / mjuk</em> vs. <em>Långsam / snärtig</em>) och <strong>dynamikkaraktär</strong> (<em>Punchy · Mjuk · Pumpande</em>) – efter lösningen med överföringskurva och live gain-reduction-mätare.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Hörlurar, hörselskydd &amp; prov</h4>
-        <p>För <strong>Stereobild &amp; panorama</strong> rekommenderas slutna eller öppna <strong>hörlurar</strong> (eller väl placerade studiomonitorer); bandmixövningarna är dessutom kalibrerade så att skillnaderna hörs tydligt även på språng med mobila enheter. En inbyggd -14 dBFS skyddslimiter, nivåutjämning runt 2–4 kHz och mjuka övergångar förhindrar tröttande toppar. Efter ett fel svar hjälper <strong>Varför? (med lösning)</strong>, direkt <strong>Neutralt</strong>-jämförelse samt i stereobilden en mjuk <strong>fokuslyftning</strong> av målinstrumentet. När du känner dig säker kan du testa dig själv i <strong>Kategoriprovet</strong> – hela vägen upp till studiomixproven på <strong>Nivå 5 (EQ &amp; balans)</strong> och <strong>Nivå 6 (Rum &amp; dynamik)</strong>.</p>
-      </div>
-    `,
-    el: `
-      <h3>Οι ασκήσεις</h3>
-      <ul class="article-steps-list">
-        <li><strong>Αναγνώριση συχνοτήτων (ημίτονο):</strong> Άκουσε ένα ισοσταθμισμένο ημίτονο από το Sub-Bass (<code>63 Hz</code>) έως τις συχνότητες Air (<code>12 kHz</code>) σε <strong>5 ζώνες</strong>, <strong>8 ζώνες οκτάβας</strong> ή <strong>12 ζώνες</strong> και αντιστοίχισέ το. Με το <strong>«Αναφ.: 1 kHz»</strong> επαναβαθμονομείς το αυτί σου όποτε θέλεις.</li>
-        <li><strong>Ενίσχυση EQ σε ροζ θόρυβο:</strong> Στην <strong>ελεύθερη εξάσκηση</strong>, ο συνεχής ροζ θόρυβος ξεκινά αμέσως με την ενεργή ενίσχυση EQ (Επίπεδο 1: Πλατύ EQ <code>+10 dB / Q 1,6</code>, Επίπεδο 2: EQ οκτάβας <code>+8,5 dB / Q 2,6</code>, Επίπεδο 3: Χειρουργικό <code>+7 dB / Q 4,2</code>). Μέσα από την πάνω κάρτα <strong>Ουδέτερο</strong> ή το κουμπί <strong>«Άκου ουδέτερο»</strong> γυρίζεις ανά πάσα στιγμή σε ουδέτερο θόρυβο. Στη λειτουργία <strong>Μόνο ακρόαση</strong>, η εφαρμογή παίζει πρώτα σύντομα <em>ουδέτερο θόρυβο</em>, έπειτα για περισσότερο την <em>ενίσχυση EQ</em> και μετά από μικρή παύση σκέψης δείχνει αυτόματα τη ζώνη.</li>
-        <li><strong>Στερεοφωνική εικόνα &amp; πανόραμα:</strong> Άκουσε σύντομες πολυκάναλες ενορχηστρώσεις μπάντας (π.χ. <em>Soul-Funk, Ακουστική Pop, Jazz Bossa, Chamber Pop</em>) και εντόπισε το ζητούμενο όργανο ανάμεσα σε Αριστερά και Δεξιά: το <strong>Επίπεδο 1</strong> ζητά <strong>5 ζώνες</strong> (<code>L 100 %</code> έως <code>R 100 %</code>), το <strong>Επίπεδο 2</strong> λεπταίνει σε <strong>7 αποχρώσεις</strong>, το <strong>Επίπεδο 3</strong> δίνει <strong>συνεχές ρυθμιστικό</strong> (ανοχή <code>±15 %</code>) και το <strong>Επίπεδο 4</strong> σού ζητά να τοποθετήσεις <strong>3 όργανα ταυτόχρονα</strong> στη σκηνή. Η <strong>συνεχής επανάληψη (Loop)</strong> είναι αυτόματα ενεργή· με τη <strong>«Δοκιμή L / R»</strong> ελέγχεις τις πλευρές των ακουστικών σου, ενώ μετά τη λύση η <strong>ημικυκλική σκηνή</strong> και τα <strong>«Πλήρης μίξη» / «Σόλο»</strong> δείχνουν όλη τη μίξη.</li>
-        <li><strong>EQ στη μίξη μπάντας (Boost &amp; Cut):</strong> Άκουσε παραμετρικές επεμβάσεις EQ απευθείας στο σύνολο της μπάντας ή σε ένα μεμονωμένο κανάλι – από <strong>5 βασικές ζώνες (+Boost)</strong> έως <strong>Boost &amp; Cut</strong>, <strong>7 ζώνες</strong> και <strong>Μεμονωμένο κανάλι στη μίξη</strong> (με ζωντανό διακόπτη A/B απέναντι στο <strong>Ουδέτερο</strong> και σύγκριση Σόλο μετά τη λύση).</li>
-        <li><strong>Ισορροπία έντασης:</strong> Εκτίμησε αποκλίσεις στάθμης ενός οργάνου σε <strong>5 ή 7 ζώνες dB</strong> ή οδήγησε στα <strong>Επίπεδα 3 και 4</strong> ένα ή δύο όργανα με <strong>ζωντανά ρυθμιστικά</strong> ακριβώς στην ισορροπημένη μίξη αναφοράς (ανοχή <code>±1,5 dB</code>).</li>
-        <li><strong>Βάθος αντήχησης &amp; χώρος:</strong> Ξεχώρισε την τρίτη διάσταση στη μίξη – πόσο κοντά ή βαθιά στέκεται ένα όργανο στον χώρο (<strong>3 ή 4 επίπεδα βάθους</strong>), διάκρινε <strong>μεγέθη χώρου</strong> (<em>Στεγνός · Μικρός χώρος · Πλάκα · Μεγάλη αίθουσα</em>) και στο <strong>Επίπεδο 4</strong> τοποθέτησε <strong>3 όργανα</strong> από μπροστά προς τα πίσω.</li>
-        <li><strong>Συμπίεση &amp; δυναμική:</strong> Εξάσκησε τη δυναμική ακρόαση χωρίς τρικ έντασης (με αυτόματη αντιστάθμιση στάθμης): εντόπισε στη <strong>σύγκριση A/B</strong> τη συμπιεσμένη μίξη, ξεχώρισε <strong>ποσότητα συμπίεσης</strong>, <strong>χρόνο attack</strong> (<em>Γρήγορο / μαλακό</em> vs. <em>Αργό / κοφτό</em>) και <strong>χαρακτήρα δυναμικής</strong> (<em>Punchy · Ομαλό · Pumping</em>) – μετά τη λύση με καμπύλη απόκρισης και ζωντανό μετρητή μείωσης κέρδους (GR).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Ακουστικά, προστασία ακοής &amp; εξέταση</h4>
-        <p>Για τη <strong>Στερεοφωνική εικόνα &amp; πανόραμα</strong> συνιστώνται κλειστά ή ανοιχτά <strong>ακουστικά</strong> (ή ισορροπημένα μόνιτορ στούντιο)· οι ασκήσεις μίξης μπάντας είναι επιπλέον βαθμονομημένες έτσι που οι διαφορές να ακούγονται καθαρά και σε κινητές συσκευές. Ένας ενσωματωμένος περιοριστής ασφαλείας στα -14 dBFS, αντιστάθμιση ισοακουστότητας γύρω στα 2–4 kHz και ομαλά σβησίματα προλαμβάνουν την κόπωση. Μετά από λάθη βοηθούν το <strong>Γιατί; (με λύση)</strong>, η ζωντανή σύγκριση <strong>Ουδέτερο</strong> καθώς και στη στερεοφωνική εικόνα μια διακριτική <strong>ενίσχυση εστίασης</strong> στο ζητούμενο όργανο. Όταν νιώσεις έτοιμος, δοκίμασε τις δυνάμεις σου στην <strong>Εξέταση κατηγορίας</strong> – μέχρι και τις εξετάσεις μίξης στούντιο στο <strong>Επίπεδο 5 (EQ &amp; Ισορροπία)</strong> και στο <strong>Επίπεδο 6 (Χώρος &amp; Δυναμική)</strong>.</p>
-      </div>
-    `,
-    fi: `
-      <h3>Harjoitukset</h3>
-      <ul class="article-steps-list">
-        <li><strong>Taajuuksien tunnistus (siniääni):</strong> Kuulet tasaiseksi säädetyn siniäänen syvästä bassosta (<code>63 Hz</code>) ilmavaan diskanttiin (<code>12 kHz</code>): <strong>5 pääkaistaa</strong>, <strong>8 oktaavikaistaa</strong> tai <strong>12 kaistaa</strong>. Napauta <strong>”Vert.: 1 kHz”</strong> milloin tahansa, kun haluat kalibroida korvasi uudelleen.</li>
-        <li><strong>EQ-korostus vaaleanpunaisessa kohinassa:</strong> <strong>Vapaassa harjoittelussa</strong> kohina alkaa heti niin, että <strong>EQ-korostus on päällä</strong> (taso 1: leveä EQ <code>+10 dB / Q 1,6</code>, taso 2: oktaavi-EQ <code>+8,5 dB / Q 2,6</code>, taso 3: kirurginen <code>+7 dB / Q 4,2</code>). Voit milloin tahansa vaihtaa pehmeästi korostetun ja käsittelemättömän äänen välillä ylemmästä <strong>Neutraali</strong>-kortista tai painikkeesta <strong>”Kuuntele neutraali”</strong>. <strong>Vain kuuntelu -tilassa</strong> sovellus soittaa ensin neutraalia kohinaa, vaihtaa sitten pidempään <em>EQ-korostukseen</em> ja näyttää lopuksi kaistan itsestään.</li>
-        <li><strong>Äänikuva ja panorointi:</strong> Kuuntele lyhyitä moniraitaisia bändigrooveja (<em>Soul-Funk, Acoustic Pop, Jazz Bossa, Chamber Pop</em>) ja paikanna haettu soitin vasemmalta oikealle: <strong>tasolla 1</strong> on <strong>5 vyöhykettä</strong> (<code>V 100 %</code>–<code>O 100 %</code>), <strong>tasolla 2</strong> <strong>7 tarkempaa paikkaa</strong>, <strong>tasolla 3</strong> <strong>portaaton panorointiliukusäädin</strong> (sallittu ero <code>±15 %</code>), ja <strong>tasolla 4</strong> sijoitat <strong>3 soitinta yhtä aikaa</strong> näyttämölle. <strong>Jatkuva toisto</strong> kytkeytyy päälle itsestään, <strong>”V/O-testi”</strong> tarkistaa, että kuulokkeet ovat oikein päin, ja ratkaisun jälkeen voit tutkia miksiä <strong>puolikaaren muotoisella näyttämöllä</strong> sekä painikkeilla <strong>”Koko miksi” / ”Soolo”</strong>.</li>
-        <li><strong>EQ bändimiksissä (korostus ja leikkaus):</strong> Tunnista parametrisen EQ:n muutoksia suoraan koko bändin tai yksittäisen raidan soinnista – <strong>5 pääkaistasta (+korostus)</strong> <strong>korostukseen ja leikkaukseen</strong>, <strong>7 kaistaan</strong> ja <strong>yhteen raitaan miksissä</strong> (suora A/B-vaihto <strong>neutraaliin</strong> ja soolovertailu ratkaisun jälkeen).</li>
-        <li><strong>Voimakkuuksien tasapaino:</strong> Arvioi haetun soittimen voimakkuuseroja <strong>5 tai 7 dB-alueella</strong>, tai säädä <strong>tasoilla 3 ja 4</strong> <strong>yhtä tai kahta liukusäädintä</strong>, kunnes raita vastaa tasapainoista vertailumiksiä (sallittu ero <code>±1,5 dB</code>).</li>
-        <li><strong>Kaiun syvyys ja tila:</strong> Kuule miksin kolmas ulottuvuus – kuinka lähellä tai kaukana soitin on (<strong>3 tai 4 syvyystasoa</strong>), erota <strong>huonekoot</strong> (<em>Kuiva · Pieni huone · Levykaiku · Konserttisali</em>) ja sijoita <strong>tasolla 4</strong> <strong>3 soitinta</strong> edestä taakse.</li>
-        <li><strong>Kompressio ja dynamiikka:</strong> Harjoittele dynamiikan kuulemista ilman voimakkuuden harhautuksia (tason automaattinen kompensointi on päällä): löydä kompressoitu miksi <strong>A/B-vertailussa</strong>, erota <strong>kompression määrä</strong>, <strong>attack-aika</strong> (<em>nopea / pehmeä</em> tai <em>hidas / napakka</em>) ja <strong>dynamiikan luonne</strong> (<em>Iskevä · Tasainen · Pumppaava</em>) – ratkaisun jälkeen näet siirtokäyrän ja elävän vaimennusmittarin.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Kuulokkeet, kuulon suojelu ja koe</h4>
-        <p>Käytä <strong>kuulokkeita</strong> (tai tasapainoisia stereokaiuttimia) harjoituksessa <strong>Äänikuva ja panorointi</strong>; bändimiksiharjoitukset on säädetty niin, että erot kuulee myös puhelimen kaiuttimesta ja tavallisista kuulokkeista. Korviasi suojaavat sisäänrakennettu −14 dBFS:n rajoitin, kuulokäyrän mukainen kompensointi noin 2–4 kilohertsin kohdalla ja pehmeät häivytykset. Virheen jälkeen auttavat <strong>Miksi? (ja ratkaisu)</strong>, suora vertailu <strong>neutraaliin</strong> ja äänikuvassa halutessasi haetun soittimen kevyt <strong>korostus</strong>. Kun olosi on varma, testaa itsesi <strong>kategoriakokeessa</strong> – mukana ovat myös studiomiksauksen kokeet <strong>tasolla 5 (EQ ja tasapaino)</strong> ja <strong>tasolla 6 (tila ja dynamiikka)</strong>.</p>
-      </div>
-    `,
-    pt: `
-      <h3>Os exercícios</h3>
-      <ul class="article-steps-list">
-        <li><strong>Reconhecer frequências (tom senoidal):</strong> ouça um tom senoidal com volume equilibrado, do subgrave (<code>63 Hz</code>) ao ar (<code>12 kHz</code>), em <strong>5 faixas principais</strong>, <strong>8 faixas de oitava</strong> ou <strong>12 faixas</strong>. Toque em <strong>“Ref.: 1 kHz”</strong> quando quiser recalibrar o ouvido.</li>
-        <li><strong>Reforço de EQ em ruído rosa:</strong> na <strong>prática livre</strong>, o ruído rosa contínuo começa direto <strong>com o reforço de EQ ativo</strong> (nível 1: EQ largo <code>+10 dB / Q 1,6</code>, nível 2: EQ de oitava <code>+8,5 dB / Q 2,6</code>, nível 3: cirúrgico <code>+7 dB / Q 4,2</code>). Alterne quando quiser entre o som com reforço e o original pelo cartão <strong>Neutro</strong>, no alto, ou pelo botão <strong>“Ouvir neutro”</strong>. No modo <strong>Só ouvir</strong>, o app toca primeiro o ruído neutro, depois passa ao <em>reforço de EQ</em>, por mais tempo, e então revela a faixa automaticamente.</li>
-        <li><strong>Palco sonoro e panorama:</strong> ouça grooves curtos de banda com várias pistas (<em>soul-funk, pop acústico, jazz bossa, pop de câmara</em>) e localize o instrumento pedido entre esquerda e direita: o <strong>nível 1</strong> usa <strong>5 zonas</strong> (<code>L 100%</code> a <code>R 100%</code>), o <strong>nível 2</strong> refina para <strong>7 posições</strong>, o <strong>nível 3</strong> tem um <strong>controle contínuo de pan</strong> (tolerância <code>±15%</code>), e no <strong>nível 4</strong> você posiciona <strong>3 instrumentos de uma vez</strong> no palco. A <strong>repetição</strong> liga sozinha, o <strong>“Teste L / R”</strong> confere os lados do fone e, depois da resposta, o <strong>palco em semicírculo</strong> e <strong>“Mix completa” / “Solo”</strong> permitem examinar a mix.</li>
-        <li><strong>EQ no mix da banda (reforço e corte):</strong> reconheça ajustes de EQ paramétrico na banda inteira ou em uma única pista, de <strong>5 faixas principais (+reforço)</strong> a <strong>reforço e corte</strong>, <strong>7 faixas</strong> e <strong>uma pista dentro da mix</strong> (com comparação A/B ao vivo com <strong>Neutro</strong> e solo depois da resposta).</li>
-        <li><strong>Equilíbrio de volumes:</strong> avalie a diferença de volume de um instrumento em <strong>5 ou 7 zonas de dB</strong> ou, nos <strong>níveis 3 e 4</strong>, mova <strong>um ou dois faders ao vivo</strong> até a pista combinar com a mix de referência equilibrada (tolerância <code>±1,5 dB</code>).</li>
-        <li><strong>Profundidade do reverb e espaço:</strong> ouça a terceira dimensão da mix. Perceba se um instrumento está perto ou longe (<strong>3 ou 4 camadas de profundidade</strong>), distinga <strong>tamanhos de espaço</strong> (<em>seco · sala pequena · plate · sala de concerto</em>) e, no <strong>nível 4</strong>, distribua <strong>3 instrumentos</strong> da frente para o fundo.</li>
-        <li><strong>Compressão e dinâmica:</strong> treine a escuta da dinâmica sem truques de volume (com compensação automática de ganho): encontre a mix comprimida na <strong>comparação A/B</strong>, distinga a <strong>intensidade da compressão</strong>, o <strong>tempo de ataque</strong> (<em>rápido / macio</em> ou <em>lento / estalado</em>) e o <strong>caráter da dinâmica</strong> (<em>punchy · smooth · pumping</em>), com curva de transferência e medidor de redução de ganho ao vivo depois da resposta.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Fones, segurança auditiva &amp; prova</h4>
-        <p>Use <strong>fones</strong> (ou monitores estéreo equilibrados) em <strong>Palco sonoro e panorama</strong>; os exercícios de mix da banda também são calibrados para que as diferenças continuem claras no alto-falante do celular e em fones comuns. Um limiter de segurança em −14 dBFS, a compensação de volume percebido em torno de 2–4 kHz e transições suaves protegem seus ouvidos. Depois de um erro, <strong>Por quê? (com solução)</strong>, a comparação ao vivo com <strong>Neutro</strong> e um leve <strong>destaque de foco</strong> opcional na pista procurada ajudam você a se localizar. Quando tiver confiança, teste-se na <strong>prova de categoria</strong>, incluindo as provas de mix de estúdio no <strong>nível 5 (EQ e equilíbrio)</strong> e no <strong>nível 6 (espaço e dinâmica)</strong>.</p>
-      </div>
-    `,
-    ja: `
-      <h3>練習の種類</h3>
-      <ul class="article-steps-list">
-        <li><strong>周波数の聴き分け（サイン波）：</strong>聞こえる大きさをそろえたサイン波を、サブベース（<code>63 Hz</code>）から空気感の高域（<code>12 kHz</code>）まで、<strong>主な5帯域</strong>、<strong>オクターブごとの8帯域</strong>、<strong>12帯域</strong>で聴き分けます。<strong>「基準：1 kHz」</strong>をタップすると、いつでも耳を整え直せます。</li>
-        <li><strong>ピンクノイズのEQブースト：</strong><strong>自由練習</strong>では、<strong>EQブーストをかけた</strong>ピンクノイズがすぐに流れ続けます（レベル1：広いEQ<code>+10 dB / Q 1.6</code>、レベル2：オクターブEQ<code>+8.5 dB / Q 2.6</code>、レベル3：狭いEQ<code>+7 dB / Q 4.2</code>）。上の<strong>原音</strong>のカードか<strong>「原音を聴く」</strong>ボタンで、強調した音と加工なしの音をいつでもなめらかに切り替えられます。<strong>聴くだけ</strong>では、まず加工なしのノイズ、次に長めの<em>EQブースト</em>が流れ、自動で答えが表示されます。</li>
-        <li><strong>ステレオ音場と定位：</strong>短いバンドのグルーヴ（<em>ソウルファンク、アコースティックポップ、ジャズボサ、室内楽風ポップ</em>）を聴き、問題の楽器の左右の位置を答えます。<strong>レベル1</strong>は<strong>5つの位置</strong>（<code>L 100%</code>〜<code>R 100%</code>）、<strong>レベル2</strong>は<strong>細かい7つの位置</strong>、<strong>レベル3</strong>は<strong>無段階のスライダー</strong>（許容範囲<code>±15%</code>）、<strong>レベル4</strong>では<strong>3つの楽器を同時に</strong>配置します。<strong>ループ</strong>は自動でオンになり、<strong>「L / Rチェック」</strong>でヘッドホンの左右を確かめられます。解いたあとは、<strong>半円形のステージ</strong>と<strong>「ミックス全体」／「ソロ」</strong>でミックスを確かめられます。</li>
-        <li><strong>バンドミックスのEQ（ブースト／カット）：</strong>バンド全体、または1つのトラックにかけたEQを聴き分けます。<strong>主な5帯域（＋ブースト）</strong>から、<strong>ブーストとカット</strong>、<strong>7帯域</strong>、<strong>ミックスの中の1トラック</strong>へ進みます（<strong>原音</strong>とのA/B切り替え、解いたあとのソロ比較つき）。</li>
-        <li><strong>音量バランス：</strong>問題の楽器の音量差を、<strong>5段階か7段階のdB</strong>で答えます。<strong>レベル3・4</strong>では、<strong>1〜2本のフェーダー</strong>を動かして、基準のミックスに合わせます（許容範囲<code>±1.5 dB</code>）。</li>
-        <li><strong>リバーブの奥行きと空間：</strong>ミックスの奥行きを聴き取ります。楽器がどのくらい手前・奥にあるか（<strong>奥行き3〜4段階</strong>）、<strong>空間の広さ</strong>（<em>ドライ · 小部屋 · プレート · コンサートホール</em>）を聴き分け、<strong>レベル4</strong>では<strong>3つの楽器</strong>を手前から奥へ配置します。</li>
-        <li><strong>コンプレッションとダイナミクス：</strong>音量差に惑わされずに、ダイナミクスを聴き取ります（音量は自動でそろえます）。<strong>A/B比較</strong>で圧縮されたミックスを選び、<strong>圧縮の強さ</strong>、<strong>アタックタイム</strong>（<em>速い／やわらか</em>と<em>遅い／歯切れよい</em>）、<strong>ダイナミクスの性格</strong>（<em>パンチ · スムーズ · ポンピング</em>）を聴き分けます。解いたあとは、特性曲線とゲインリダクションのメーターも表示されます。</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>ヘッドホン、耳の保護、テスト</h4>
-        <p><strong>ステレオ音場と定位</strong>では、<strong>ヘッドホン</strong>（または左右のバランスがとれたスピーカー）を使いましょう。バンドミックスの練習は、スマートフォンのスピーカーやふだんのヘッドホンでも違いがわかるように調整してあります。−14 dBFSの安全リミッター、2〜4 kHzあたりの聞こえ方の補正、なめらかなフェードが耳を守ります。間違えたときは、<strong>なぜ？（答えつき）</strong>、<strong>原音</strong>との比較、定位の練習で問題の楽器を少し前に出す<strong>補助</strong>が助けになります。自信がついたら、<strong>分野テスト</strong>に挑戦しましょう。<strong>レベル5（EQとバランス）</strong>と<strong>レベル6（空間とダイナミクス）</strong>には、スタジオミックスのテストもあります。</p>
-      </div>
-    `,
-    ko: `
-      <h3>연습 종류</h3>
-      <ul class="article-steps-list">
-        <li><strong>주파수 알아맞히기 (사인파):</strong> 서브 베이스(<code>63 Hz</code>)부터 에어 고음(<code>12 kHz</code>)까지 크기를 고르게 맞춘 사인파를 듣고 <strong>5개 대역</strong>, <strong>옥타브 8개 대역</strong>, <strong>12개 대역</strong> 가운데 알맞은 곳에 넣어요. <strong>‘기준: 1 kHz’</strong>로 언제든지 귀를 다시 맞출 수 있어요.</li>
-        <li><strong>핑크 노이즈 속 EQ 부스트:</strong> <strong>자유 연습</strong>에서는 문제 대역을 키운 핑크 노이즈가 바로 계속 울려요(레벨 1: 넓은 EQ <code>+10 dB / Q 1.6</code>, 레벨 2: 옥타브 EQ <code>+8.5 dB / Q 2.6</code>, 레벨 3: 정밀 <code>+7 dB / Q 4.2</code>). 위쪽 카드 <strong>원음</strong>이나 <strong>‘원음 듣기’</strong> 버튼으로 언제든지 원래 노이즈로 바꿀 수 있어요. <strong>듣기만</strong>에서는 앱이 먼저 짧게 <em>원래 노이즈</em>를, 그다음 더 길게 <em>EQ 부스트</em>를 들려주고, 잠깐 생각할 틈을 준 뒤 대역을 자동으로 보여 줘요.</li>
-        <li><strong>스테레오 이미지와 패닝:</strong> 짧은 멀티트랙 밴드 편곡(예: <em>소울 펑크, 어쿠스틱 팝, 재즈 보사, 체임버 팝</em>)을 듣고 찾는 악기가 왼쪽과 오른쪽 사이 어디에 있는지 알아맞혀요. <strong>레벨 1</strong>은 <strong>5개 구역</strong>(<code>L 100%</code>~<code>R 100%</code>), <strong>레벨 2</strong>는 더 섬세한 <strong>7단계</strong>, <strong>레벨 3</strong>은 <strong>연속 조절기</strong>(허용 오차 <code>±15%</code>), <strong>레벨 4</strong>는 <strong>악기 3개를 동시에</strong> 무대에 놓아요. <strong>반복 재생</strong>은 자동으로 켜져 있어요. <strong>‘L / R 테스트’</strong>로 헤드폰의 좌우를 확인하고, 푼 다음에는 <strong>반원 무대</strong>와 <strong>‘전체 믹스’ / ‘솔로’</strong>로 믹스 전체를 볼 수 있어요.</li>
-        <li><strong>밴드 믹스 속 EQ (부스트 &amp; 컷):</strong> 밴드 전체나 트랙 하나에 건 파라메트릭 EQ를 들어요. <strong>주요 5개 대역(+부스트)</strong>에서 <strong>부스트 &amp; 컷</strong>, <strong>7개 대역</strong>을 거쳐 <strong>믹스 속 트랙 하나</strong>까지 있어요(<strong>원음</strong>과 바로 바꾸는 A/B 전환, 푼 다음 솔로 비교).</li>
-        <li><strong>음량 밸런스:</strong> 악기 하나의 크기가 얼마나 다른지 <strong>5개나 7개 dB 구역</strong>에서 짐작해요. <strong>레벨 3과 4</strong>에서는 <strong>실시간 페이더</strong>로 악기 한두 개를 균형 잡힌 기준에 정확히 맞춰요(허용 오차 <code>±1.5 dB</code>).</li>
-        <li><strong>리버브 깊이와 공간:</strong> 믹스의 세 번째 차원을 들어요. 악기가 공간에서 얼마나 가깝거나 깊은지(<strong>깊이 3단계나 4단계</strong>), <strong>공간의 크기</strong>(<em>드라이 · 작은 방 · 플레이트 · 큰 홀</em>)를 구별하고, <strong>레벨 4</strong>에서는 <strong>악기 3개</strong>를 앞에서 뒤로 공간에 놓아요.</li>
-        <li><strong>컴프레션과 다이내믹:</strong> 크기에 속지 않고 다이내믹을 듣는 연습이에요(크기를 자동으로 맞춰요). <strong>A/B 비교</strong>로 컴프레션이 걸린 믹스를 알아맞히고, <strong>컴프레션 세기</strong>, <strong>어택 시간</strong>(<em>빠름 / 부드럽게</em>와 <em>느림 / 또렷하게</em>), <strong>다이내믹의 성격</strong>(<em>펀치 · 부드러움 · 펌핑</em>)을 구별해요. 풀고 나면 특성 곡선과 실시간 게인 리덕션 미터가 나와요.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>헤드폰, 청력 보호 &amp; 테스트</h4>
-        <p><strong>스테레오 이미지와 패닝</strong>에는 밀폐형이나 개방형 <strong>헤드폰</strong>(또는 잘 배치한 스튜디오 모니터)이 좋아요. 밴드 믹스 연습은 밖에서 휴대폰으로도 또렷하게 들리도록 맞춰 두었어요. −14 dBFS 보호 리미터, 2–4 kHz 부근의 크기 보정, 부드러운 전환이 귀를 지치게 하는 피크를 막아 줘요. 틀린 다음에는 <strong>왜 그럴까요? (정답 포함)</strong>, 바로 하는 <strong>원음 비교</strong>, 스테레오 이미지에서는 찾는 악기를 살짝 키우는 <strong>또렷하게</strong>가 도와줘요. 자신이 생기면 <strong>분야별 테스트</strong>에 도전하세요. 스튜디오 믹스 테스트 <strong>레벨 5 (EQ와 밸런스)</strong>와 <strong>레벨 6 (공간과 다이내믹)</strong>까지 있어요.</p>
-      </div>
-    `,
-    hu: `
-      <h3>A gyakorlatok</h3>
-      <ul class="article-steps-list">
-        <li><strong>Frekvenciák felismerése (szinusz):</strong> hallgass meg egy kiegyenlített szinuszhangot a szubbasszus (<code>63 Hz</code>) és a levegős magasak (<code>12 kHz</code>) között <strong>5 sávban</strong>, <strong>8 oktávsávban</strong> vagy <strong>12 sávban</strong>, és rendeld a helyére. A <strong>„Ref.: 1 kHz”</strong> gombbal bármikor újrakalibrálhatod a füledet.</li>
-        <li><strong>EQ-kiemelés rózsazajban:</strong> <strong>szabad gyakorlásban</strong> a rózsazaj azonnal, folyamatosan indul a kiemelt cél-EQ-val (1. szint: széles EQ, <code>+10 dB / Q 1,6</code>, 2. szint: oktáv-EQ, <code>+8,5 dB / Q 2,6</code>, 3. szint: sebészi, <code>+7 dB / Q 4,2</code>). A felső <strong>Semleges</strong> kártyával vagy a <strong>„Semleges meghallgatása”</strong> gombbal bármikor semleges zajra válthatsz. <strong>Csak hallgatás</strong> módban az alkalmazás előbb röviden <em>semleges zajt</em>, aztán hosszabban az <em>EQ-kiemelést</em> játssza, és rövid gondolkodási idő után magától megmutatja a sávot.</li>
-        <li><strong>Sztereókép és panoráma:</strong> hallgass rövid, többsávos zenekari hangszereléseket (pl. <em>soul-funk, akusztikus pop, jazz-bossa, kamarapop</em>), és keresd meg a kérdezett hangszert bal és jobb között: az <strong>1. szint</strong> <strong>5 zónát</strong> kérdez (<code>L 100%</code>-tól <code>R 100%</code>-ig), a <strong>2. szint</strong> <strong>7 árnyalatra</strong> finomít, a <strong>3. szint</strong> <strong>fokozatmentes szabályzót</strong> használ (<code>±15%</code> tűréssel), a <strong>4. szinten</strong> pedig <strong>3 hangszert egyszerre</strong> helyezel el a színpadon. Az <strong>ismétlés (loop)</strong> magától bekapcsol; a <strong>„L / R próba”</strong> gombbal ellenőrzöd a fejhallgatód oldalait, a megoldás után pedig a <strong>félkör alakú színpad</strong>, valamint a <strong>„Teljes keverék” / „Szóló”</strong> gomb mutatja az egész keveréket.</li>
-        <li><strong>EQ az együttes keverékében (kiemelés és vágás):</strong> hallgass parametrikus EQ-beavatkozásokat közvetlenül az egész együttesen vagy egyetlen sávon – az <strong>5 fő sávtól (+ kiemelés)</strong> a <strong>kiemelésen és vágáson</strong> meg a <strong>7 sávon</strong> át az <strong>egyetlen sávig a keverékben</strong> (élő A/B váltóval a <strong>Semlegeshez</strong> képest és szóló összehasonlítással a megoldás után).</li>
-        <li><strong>Hangerőegyensúly:</strong> becsüld meg egy hangszer jelszintjének eltérését <strong>5 vagy 7 dB-zónában</strong>, vagy a <strong>3. és 4. szinten</strong> egy, illetve két hangszert húzz <strong>élő faderekkel</strong> pontosan a kiegyensúlyozott referenciára (<code>±1,5 dB</code> tűréssel).</li>
-        <li><strong>Zengésmélység és tér:</strong> ismerd fel a keverék harmadik dimenzióját – mennyire közel vagy mélyen áll egy hangszer a térben (<strong>3 vagy 4 mélységi réteg</strong>), különböztesd meg a <strong>termek méretét</strong> (<em>száraz · kis terem · lemez · nagyterem</em>), és a <strong>4. szinten</strong> rendezz el <strong>3 hangszert</strong> elölről hátrafelé a térben.</li>
-        <li><strong>Kompresszió és dinamika:</strong> gyakorold a dinamika meghallását hangossági trükk nélkül (önműködő hangosságkiegyenlítéssel): ismerd fel <strong>A/B összehasonlításban</strong> a kompresszált keveréket, különböztesd meg a <strong>kompresszió erősségét</strong>, az <strong>attack-időt</strong> (<em>gyors / lágy</em> vagy <em>lassú / ütős</em>) és a <strong>dinamikai jelleget</strong> (<em>ütős · lágy · pumpáló</em>) – a megoldás után jelleggörbével és élő gain reduction mérővel.</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Fejhallgató, hallásvédelem és vizsga</h4>
-        <p>A <strong>Sztereókép és panoráma</strong> gyakorlathoz zárt vagy nyitott <strong>fejhallgatót</strong> ajánlunk (vagy gondosan beállított stúdiómonitort); az együttes keverékével dolgozó gyakorlatok úgy vannak kalibrálva, hogy útközben, mobileszközön is jól hallhatók maradjanak. Egy −14 dBFS-es védőlimiter, a 2–4 kHz körüli hangosságkiegyenlítés és a lágy átúsztatások megakadályozzák a fárasztó csúcsokat. Sikertelen próbálkozás után segít a <strong>Miért? (megoldással)</strong>, a közvetlen <strong>összehasonlítás a semlegessel</strong>, a sztereóképnél pedig a keresett hangszer finom <strong>kiemelése</strong>. Ha biztos vagy a dolgodban, tedd próbára magad a <strong>kategóriavizsgában</strong> – egészen a stúdiókeverési vizsgákig: <strong>5. szint (EQ és egyensúly)</strong> és <strong>6. szint (tér és dinamika)</strong>.</p>
-      </div>
-    `
-  })
+  neutral: text({
+    "de": "Neutral",
+    "en": "Neutral",
+    "fr": "Neutre",
+    "es": "Neutro",
+    "it": "Neutro",
+    "nl": "Neutraal",
+    "da": "Neutral",
+    "no": "Nøytral",
+    "pl": "Neutralny",
+    "tr": "Nötr",
+    "uk": "Нейтральний",
+    "ur": "غیر جانبدار",
+    "ar": "محايد",
+    "sv": "Neutralt",
+    "el": "Ουδέτερο",
+    "fi": "Neutraali",
+    "pt": "Neutro",
+    "ja": "原音",
+    "cs": "Neutrálně",
+    "ko": "원음",
+    "hu": "Semleges"
+  }),
+  withEffect: text({
+    "de": "Mit Effekt",
+    "en": "With effect",
+    "fr": "Avec effet",
+    "es": "Con efecto",
+    "it": "Con effetto",
+    "nl": "Met effect",
+    "da": "Med effekt",
+    "no": "Med effekt",
+    "pl": "Z efektem",
+    "tr": "Efektli",
+    "uk": "З ефектом",
+    "ur": "ایفیکٹ کے ساتھ",
+    "ar": "مع مؤثر",
+    "sv": "Med effekt",
+    "el": "Με εφέ",
+    "fi": "Efektin kanssa",
+    "pt": "Com efeito",
+    "ja": "エフェクトあり",
+    "cs": "S efektem",
+    "ko": "이펙트 적용",
+    "hu": "Effekttel"
+  }),
+  note: text({
+    "de": "Mit Kopfhörern hörst du Seiten und Raum am besten. Stell sie nicht zu laut.",
+    "en": "Headphones make sides and space easiest to hear. Keep the volume moderate.",
+    "fr": "C’est au casque que tu entends le mieux les côtés et l’espace. Garde un volume modéré.",
+    "es": "Con auriculares oyes mejor los lados y el espacio. No los pongas demasiado fuerte.",
+    "it": "Con le cuffie senti meglio i lati e lo spazio. Non tenerle troppo alte.",
+    "nl": "Met een koptelefoon hoor je links, rechts en ruimte het best. Zet hem niet te hard.",
+    "da": "Med hovedtelefoner hører du sider og rum bedst. Skru ikke for højt op.",
+    "no": "Med hodetelefoner hører du sider og rom best. Ikke skru for høyt opp.",
+    "pl": "W słuchawkach najlepiej słychać strony i przestrzeń. Nie ustawiaj ich za głośno.",
+    "tr": "Kulaklıkla yönleri ve mekânı en iyi duyarsın. Sesi fazla açma.",
+    "uk": "У навушниках найкраще чути сторони й простір. Не вмикай їх надто гучно.",
+    "ur": "ہیڈفون سے آپ سمتیں اور جگہ سب سے اچھی سنتے ہیں۔ آواز بہت تیز نہ رکھیں۔",
+    "ar": "بالسماعات تسمع الجانبين والمكان بأفضل شكل. لا ترفع الصوت كثيراً.",
+    "sv": "Med hörlurar hör du sidor och rum bäst. Skruva inte upp för högt.",
+    "el": "Με ακουστικά ακούς καλύτερα τις πλευρές και τον χώρο. Μην τα βάζεις πολύ δυνατά.",
+    "fi": "Kuulokkeilla kuulet suunnat ja tilan parhaiten. Älä säädä niitä liian kovalle.",
+    "pt": "Com fones, você ouve melhor os lados e o espaço. Não deixe o volume alto demais.",
+    "ja": "ヘッドホンだと左右や空間がよく分かります。音量は控えめに。",
+    "cs": "Se sluchátky nejlíp slyšíš strany a prostor. Nedávej je moc nahlas.",
+    "ko": "헤드폰을 쓰면 좌우와 공간이 가장 잘 들려요. 소리는 너무 크지 않게 해 주세요.",
+    "hu": "Fejhallgatóval hallod legjobban az oldalakat és a teret. Ne állítsd túl hangosra."
+  }),
+  quiz: {
+    eq: {
+      name: text({
+        "de": "EQ",
+        "en": "EQ",
+        "fr": "EQ",
+        "es": "EQ",
+        "it": "EQ",
+        "nl": "EQ",
+        "da": "EQ",
+        "no": "EQ",
+        "pl": "EQ",
+        "tr": "EQ",
+        "uk": "EQ",
+        "ur": "EQ",
+        "ar": "EQ",
+        "sv": "EQ",
+        "el": "EQ",
+        "fi": "EQ",
+        "pt": "EQ",
+        "ja": "EQ",
+        "cs": "EQ",
+        "ko": "EQ",
+        "hu": "EQ"
+      }),
+      ask: text({
+        "de": "Erst spielt die Band neutral, dann ist ein Bereich lauter. Welcher?",
+        "en": "The band plays neutral first, then one range gets louder. Which one?",
+        "fr": "Le groupe joue d’abord neutre, puis une zone devient plus forte. Laquelle ?",
+        "es": "Primero la banda suena neutra, luego una zona suena más fuerte. ¿Cuál?",
+        "it": "Prima la band suona neutra, poi una zona diventa più forte. Quale?",
+        "nl": "Eerst speelt de band neutraal, dan is één gebied luider. Welk?",
+        "da": "Først spiller bandet neutralt, så er ét område kraftigere. Hvilket?",
+        "no": "Først spiller bandet nøytralt, så er ett område sterkere. Hvilket?",
+        "pl": "Najpierw zespół gra neutralnie, potem jedno pasmo jest głośniejsze. Które?",
+        "tr": "Önce grup nötr çalar, sonra bir bölge daha güçlü olur. Hangisi?",
+        "uk": "Спершу гурт звучить нейтрально, потім одна смуга гучніша. Яка?",
+        "ur": "پہلے بینڈ غیر جانبدار بجتا ہے، پھر ایک حصہ اونچا ہوتا ہے۔ کون سا؟",
+        "ar": "تعزف الفرقة أولاً بشكل محايد، ثم يعلو نطاق واحد. أي نطاق؟",
+        "sv": "Först spelar bandet neutralt, sedan är ett område starkare. Vilket?",
+        "el": "Πρώτα η μπάντα παίζει ουδέτερα, μετά μία περιοχή δυναμώνει. Ποια;",
+        "fi": "Ensin bändi soittaa neutraalisti, sitten yksi alue on voimakkaampi. Mikä?",
+        "pt": "Primeiro a banda soa neutra, depois uma faixa fica mais forte. Qual?",
+        "ja": "まずバンドが原音で鳴り、次に1つの帯域が大きくなります。どこ？",
+        "cs": "Nejdřív hraje kapela neutrálně, pak je jedno pásmo hlasitější. Které?",
+        "ko": "먼저 밴드가 원음으로 나오고, 그다음 한 대역이 커져요. 어디인가요?",
+        "hu": "Először semlegesen szól a zenekar, aztán egy tartomány hangosabb. Melyik?"
+      }),
+      solved: text({
+        "de": "Richtig. Um 2 kHz liegt der Biss der Gitarre, sie tritt jetzt hervor.",
+        "en": "Right. The guitar's bite sits around 2 kHz, so it now stands out.",
+        "fr": "Exact. Le mordant de la guitare se trouve vers 2 kHz, elle ressort maintenant.",
+        "es": "Correcto. El mordiente de la guitarra está hacia 2 kHz, por eso ahora destaca.",
+        "it": "Giusto. Il mordente della chitarra sta intorno a 2 kHz, ora risalta.",
+        "nl": "Juist. Rond 2 kHz zit de scherpte van de gitaar, die komt nu naar voren.",
+        "da": "Rigtigt. Omkring 2 kHz ligger guitarens bid, og nu træder den frem.",
+        "no": "Riktig. Rundt 2 kHz ligger bittet i gitaren, og nå trer den fram.",
+        "pl": "Dobrze. W okolicy 2 kHz leży pazur gitary, teraz wychodzi naprzód.",
+        "tr": "Doğru. Gitarın keskinliği 2 kHz dolayındadır, şimdi öne çıkıyor.",
+        "uk": "Правильно. Близько 2 кГц лежить гострота гітари, тепер вона виступає вперед.",
+        "ur": "درست۔ گٹار کی تیزی ⁦2 kHz⁩ کے آس پاس ہے، اب وہ نمایاں ہے۔",
+        "ar": "صحيح. حدّة الجيتار حول ⁦2 kHz⁩، وهي الآن بارزة.",
+        "sv": "Rätt. Runt 2 kHz ligger gitarrens bett, och nu träder den fram.",
+        "el": "Σωστά. Γύρω στα 2 kHz είναι η αιχμή της κιθάρας, που τώρα ξεχωρίζει.",
+        "fi": "Oikein. Kitaran terävyys on noin 2 kHz:n kohdalla, ja nyt se nousee esiin.",
+        "pt": "Certo. A mordida da guitarra fica em torno de 2 kHz, e agora ela se destaca.",
+        "ja": "正解。ギターのエッジは2 kHzあたりにあり、前に出てきました。",
+        "cs": "Správně. Kolem 2 kHz je průraznost kytary, která teď vystupuje.",
+        "ko": "정답이에요. 기타의 날카로움은 2 kHz 부근에 있어서 이제 앞으로 나와요.",
+        "hu": "Helyes. A gitár harapása 2 kHz körül van, most előtérbe kerül."
+      })
+    },
+    pan: {
+      name: text({
+        "de": "Panorama",
+        "en": "Panorama",
+        "fr": "Panorama",
+        "es": "Panorama",
+        "it": "Panorama",
+        "nl": "Panorama",
+        "da": "Panorama",
+        "no": "Panorama",
+        "pl": "Panorama",
+        "tr": "Panorama",
+        "uk": "Панорама",
+        "ur": "پینوراما",
+        "ar": "البانوراما",
+        "sv": "Panorama",
+        "el": "Πανόραμα",
+        "fi": "Panorointi",
+        "pt": "Panorama",
+        "ja": "定位",
+        "cs": "Panorama",
+        "ko": "패닝",
+        "hu": "Panoráma"
+      }),
+      ask: text({
+        "de": "Wo steht die Gitarre zwischen links und rechts?",
+        "en": "Where is the guitar between left and right?",
+        "fr": "Où se trouve la guitare entre la gauche et la droite ?",
+        "es": "¿Dónde está la guitarra entre izquierda y derecha?",
+        "it": "Dove si trova la chitarra tra sinistra e destra?",
+        "nl": "Waar staat de gitaar tussen links en rechts?",
+        "da": "Hvor står guitaren mellem venstre og højre?",
+        "no": "Hvor står gitaren mellom venstre og høyre?",
+        "pl": "Gdzie między lewą a prawą stroną jest gitara?",
+        "tr": "Gitar sol ile sağ arasında nerede?",
+        "uk": "Де між лівим і правим боком стоїть гітара?",
+        "ur": "بائیں اور دائیں کے درمیان گٹار کہاں ہے؟",
+        "ar": "أين يقع الجيتار بين اليسار واليمين؟",
+        "sv": "Var står gitarren mellan vänster och höger?",
+        "el": "Πού βρίσκεται η κιθάρα ανάμεσα σε αριστερά και δεξιά;",
+        "fi": "Missä kitara on vasemman ja oikean välillä?",
+        "pt": "Onde está a guitarra entre a esquerda e a direita?",
+        "ja": "ギターは左右のどのあたり？",
+        "cs": "Kde mezi levou a pravou stranou je kytara?",
+        "ko": "기타는 왼쪽과 오른쪽 사이 어디에 있나요?",
+        "hu": "Hol van a gitár bal és jobb között?"
+      }),
+      solved: text({
+        "de": "Richtig, halb rechts. Links ist sie noch zu hören, aber leiser.",
+        "en": "Right, half right. You still hear it on the left, only quieter.",
+        "fr": "Exact, à mi-chemin à droite. À gauche, on l’entend encore, mais moins fort.",
+        "es": "Correcto, a media derecha. A la izquierda aún se oye, pero más bajo.",
+        "it": "Giusto, a metà destra. A sinistra si sente ancora, ma più piano.",
+        "nl": "Juist, half rechts. Links hoor je haar nog, maar zachter.",
+        "da": "Rigtigt, halvt til højre. Den høres stadig til venstre, men svagere.",
+        "no": "Riktig, halvt til høyre. Den høres fortsatt til venstre, men svakere.",
+        "pl": "Dobrze, w połowie w prawo. Z lewej nadal ją słychać, ale ciszej.",
+        "tr": "Doğru, yarı sağda. Solda hâlâ duyuluyor, ama daha hafif.",
+        "uk": "Правильно, наполовину праворуч. Ліворуч її ще чути, але тихіше.",
+        "ur": "درست، آدھا دائیں۔ بائیں طرف بھی سنائی دیتا ہے، مگر دھیما۔",
+        "ar": "صحيح، نصف يمين. ما زال مسموعاً في اليسار، لكن أخف.",
+        "sv": "Rätt, halvvägs till höger. Den hörs fortfarande till vänster, men svagare.",
+        "el": "Σωστά, μισό δεξιά. Αριστερά ακούγεται ακόμη, αλλά πιο σιγά.",
+        "fi": "Oikein, puoliksi oikealla. Vasemmalta se kuuluu yhä, mutta hiljempaa.",
+        "pt": "Certo, meio à direita. À esquerda ela ainda se ouve, mas mais fraca.",
+        "ja": "正解、やや右。左からも聞こえますが、小さくなります。",
+        "cs": "Správně, napůl vpravo. Vlevo je pořád slyšet, ale tišeji.",
+        "ko": "정답, 오른쪽 중간. 왼쪽에서도 들리지만 더 작아요.",
+        "hu": "Helyes, félig jobbra. Balról még hallatszik, de halkabban."
+      })
+    },
+    depth: {
+      name: text({
+        "de": "Hall",
+        "en": "Reverb",
+        "fr": "Réverbération",
+        "es": "Reverb",
+        "it": "Riverbero",
+        "nl": "Galm",
+        "da": "Rumklang",
+        "no": "Romklang",
+        "pl": "Pogłos",
+        "tr": "Yankı",
+        "uk": "Реверберація",
+        "ur": "ریورب",
+        "ar": "الصدى",
+        "sv": "Reverb",
+        "el": "Αντήχηση",
+        "fi": "Kaiku",
+        "pt": "Reverb",
+        "ja": "リバーブ",
+        "cs": "Dozvuk",
+        "ko": "리버브",
+        "hu": "Zengés"
+      }),
+      ask: text({
+        "de": "Wie weit weg klingt das Klavier?",
+        "en": "How far away does the piano sound?",
+        "fr": "À quelle distance semble être le piano ?",
+        "es": "¿A qué distancia suena el piano?",
+        "it": "Quanto sembra lontano il pianoforte?",
+        "nl": "Hoe ver weg klinkt de piano?",
+        "da": "Hvor langt væk lyder klaveret?",
+        "no": "Hvor langt unna låter pianoet?",
+        "pl": "Jak daleko brzmi fortepian?",
+        "tr": "Piyano ne kadar uzaktan geliyor?",
+        "uk": "Як далеко звучить фортепіано?",
+        "ur": "پیانو کتنی دور لگتا ہے؟",
+        "ar": "كم يبدو البيانو بعيداً؟",
+        "sv": "Hur långt bort låter pianot?",
+        "el": "Πόσο μακριά ακούγεται το πιάνο;",
+        "fi": "Kuinka kaukaa piano kuulostaa soivan?",
+        "pt": "A que distância o piano soa?",
+        "ja": "ピアノはどれくらい遠い？",
+        "cs": "Jak daleko zní klavír?",
+        "ko": "피아노가 얼마나 멀리 들리나요?",
+        "hu": "Milyen messziről szól a zongora?"
+      }),
+      solved: text({
+        "de": "Richtig, hinten. Viel Hall und wenig direkter Klang schaffen Abstand.",
+        "en": "Right, far back. Lots of reverb and little direct sound create distance.",
+        "fr": "Exact, au fond. Beaucoup de réverbération et peu de son direct créent de la distance.",
+        "es": "Correcto, al fondo. Mucha reverb y poco sonido directo crean distancia.",
+        "it": "Giusto, in fondo. Molto riverbero e poco suono diretto creano distanza.",
+        "nl": "Juist, achteraan. Veel galm en weinig directe klank geven afstand.",
+        "da": "Rigtigt, bagerst. Meget rumklang og lidt direkte lyd skaber afstand.",
+        "no": "Riktig, bakerst. Mye romklang og lite direkte lyd gir avstand.",
+        "pl": "Dobrze, z tyłu. Dużo pogłosu i mało dźwięku bezpośredniego dają dystans.",
+        "tr": "Doğru, arkada. Çok yankı ve az doğrudan ses uzaklık yaratır.",
+        "uk": "Правильно, позаду. Багато реверберації й мало прямого звуку створюють відстань.",
+        "ur": "درست، پیچھے۔ زیادہ ریورب اور کم براہِ راست آواز فاصلہ پیدا کرتے ہیں۔",
+        "ar": "صحيح، في الخلف. كثير من الصدى وقليل من الصوت المباشر يصنعان البعد.",
+        "sv": "Rätt, längst bak. Mycket reverb och lite direktljud skapar avstånd.",
+        "el": "Σωστά, πίσω. Πολλή αντήχηση και λίγος απευθείας ήχος δίνουν απόσταση.",
+        "fi": "Oikein, takaa. Paljon kaikua ja vähän suoraa ääntä luo etäisyyttä.",
+        "pt": "Certo, atrás. Muito reverb e pouco som direto criam distância.",
+        "ja": "正解、奥。リバーブが多く直接音が少ないと、遠く感じます。",
+        "cs": "Správně, vzadu. Hodně dozvuku a málo přímého zvuku vytváří odstup.",
+        "ko": "정답, 뒤쪽. 리버브가 많고 직접음이 적으면 멀게 들려요.",
+        "hu": "Helyes, hátulról. A sok zengés és a kevés közvetlen hang távolságot teremt."
+      })
+    },
+    comp: {
+      name: text({
+        "de": "Kompression",
+        "en": "Compression",
+        "fr": "Compression",
+        "es": "Compresión",
+        "it": "Compressione",
+        "nl": "Compressie",
+        "da": "Kompression",
+        "no": "Kompresjon",
+        "pl": "Kompresja",
+        "tr": "Kompresyon",
+        "uk": "Компресія",
+        "ur": "کمپریشن",
+        "ar": "الضغط",
+        "sv": "Kompression",
+        "el": "Συμπίεση",
+        "fi": "Kompressio",
+        "pt": "Compressão",
+        "ja": "コンプレッション",
+        "cs": "Komprese",
+        "ko": "컴프레션",
+        "hu": "Kompresszió"
+      }),
+      ask: text({
+        "de": "Der zweite Mix läuft durch einen Kompressor. Wie stark greift er ein?",
+        "en": "The second mix runs through a compressor. How hard does it work?",
+        "fr": "Le deuxième mix passe par un compresseur. Agit-il beaucoup ?",
+        "es": "La segunda mezcla pasa por un compresor. ¿Con cuánta fuerza actúa?",
+        "it": "Il secondo mix passa per un compressore. Quanto interviene?",
+        "nl": "De tweede mix gaat door een compressor. Hoe sterk grijpt die in?",
+        "da": "Det andet mix går gennem en kompressor. Hvor kraftigt griber den ind?",
+        "no": "Den andre miksen går gjennom en kompressor. Hvor kraftig griper den inn?",
+        "pl": "Drugi miks przechodzi przez kompresor. Jak mocno on działa?",
+        "tr": "İkinci miks bir kompresörden geçiyor. Ne kadar güçlü etki ediyor?",
+        "uk": "Другий мікс проходить через компресор. Наскільки сильно він діє?",
+        "ur": "دوسرا مکس کمپریسر سے گزرتا ہے۔ اس کا اثر کتنا زیادہ ہے؟",
+        "ar": "يمر المزيج الثاني عبر ضاغط. ما قوة تأثيره؟",
+        "sv": "Den andra mixen går genom en kompressor. Hur kraftigt griper den in?",
+        "el": "Η δεύτερη μίξη περνά από συμπιεστή. Πόσο δυνατά επεμβαίνει;",
+        "fi": "Toinen miksaus kulkee kompressorin läpi. Kuinka voimakkaasti se vaikuttaa?",
+        "pt": "A segunda mixagem passa por um compressor. Com que força ele age?",
+        "ja": "2つ目のミックスはコンプレッサーを通っています。かかり具合は？",
+        "cs": "Druhý mix jde přes kompresor. Jak silně zasahuje?",
+        "ko": "둘째 믹스는 컴프레서를 거쳐요. 얼마나 강하게 걸렸나요?",
+        "hu": "A második keverés kompresszoron megy át. Milyen erősen avatkozik be?"
+      }),
+      solved: text({
+        "de": "Richtig, stark. Laute Schläge sind gebremst, leise Stellen rücken nach vorn.",
+        "en": "Right, heavily. Loud hits are held back and quiet parts come forward.",
+        "fr": "Exact, fortement. Les coups forts sont retenus et les passages doux ressortent.",
+        "es": "Correcto, mucha. Los golpes fuertes se frenan y lo suave sale hacia delante.",
+        "it": "Giusto, molto. I colpi forti sono frenati, le parti piano vengono avanti.",
+        "nl": "Juist, sterk. Luide slagen zijn afgeremd, zachte delen komen naar voren.",
+        "da": "Rigtigt, kraftigt. Høje slag er dæmpet, og svage steder rykker frem.",
+        "no": "Riktig, kraftig. Sterke slag er dempet, og svake partier rykker fram.",
+        "pl": "Dobrze, mocno. Głośne uderzenia są przyhamowane, a ciche miejsca wychodzą naprzód.",
+        "tr": "Doğru, güçlü. Gür vuruşlar frenlenir, hafif yerler öne çıkar.",
+        "uk": "Правильно, сильно. Гучні удари пригальмовані, а тихі місця виходять уперед.",
+        "ur": "درست، زیادہ۔ تیز ضربیں دب جاتی ہیں اور دھیمے حصے آگے آتے ہیں۔",
+        "ar": "صحيح، قوي. الضربات العالية مكبوحة، والمواضع الخافتة تتقدم.",
+        "sv": "Rätt, kraftigt. Starka slag är bromsade och svaga partier kommer fram.",
+        "el": "Σωστά, δυνατά. Τα δυνατά χτυπήματα φρενάρουν και τα σιγανά σημεία βγαίνουν μπροστά.",
+        "fi": "Oikein, voimakkaasti. Kovat iskut on hillitty, ja hiljaiset kohdat nousevat esiin.",
+        "pt": "Certo, muita. As batidas fortes são freadas, as partes fracas vêm para a frente.",
+        "ja": "正解、強め。大きな音が抑えられ、小さな音が前に出ます。",
+        "cs": "Správně, silně. Hlasité údery jsou zbrzděné, tichá místa vystupují dopředu.",
+        "ko": "정답, 강하게. 큰 소리는 눌리고 작은 소리는 앞으로 나와요.",
+        "hu": "Helyes, erősen. A hangos ütések visszafogottak, a halk részek előrébb jönnek."
+      })
+    }
+  },
+  exercise: text({
+    "de": "Übung",
+    "en": "Exercise",
+    "fr": "Exercice",
+    "es": "Ejercicio",
+    "it": "Esercizio",
+    "nl": "Oefening",
+    "da": "Øvelse",
+    "no": "Øvelse",
+    "pl": "Ćwiczenie",
+    "tr": "Alıştırma",
+    "uk": "Вправа",
+    "ur": "مشق",
+    "ar": "تمرين",
+    "sv": "Övning",
+    "el": "Άσκηση",
+    "fi": "Harjoitus",
+    "pt": "Exercício",
+    "ja": "練習",
+    "cs": "Cvičení",
+    "ko": "연습",
+    "hu": "Gyakorlat"
+  }),
+  exercises: {
+    "prod-tone": text({
+      "de": "Sinus",
+      "en": "Sine",
+      "fr": "Sinus",
+      "es": "Seno",
+      "it": "Sinusoide",
+      "nl": "Sinus",
+      "da": "Sinus",
+      "no": "Sinus",
+      "pl": "Sinus",
+      "tr": "Sinüs",
+      "uk": "Синус",
+      "ur": "سائن",
+      "ar": "موجة جيبية",
+      "sv": "Sinus",
+      "el": "Ημίτονο",
+      "fi": "Siniääni",
+      "pt": "Senoide",
+      "ja": "サイン波",
+      "cs": "Sinus",
+      "ko": "사인파",
+      "hu": "Szinusz"
+    }),
+    "prod-eq-noise": text({
+      "de": "Pink Noise",
+      "en": "Pink noise",
+      "fr": "Bruit rose",
+      "es": "Ruido rosa",
+      "it": "Rumore rosa",
+      "nl": "Roze ruis",
+      "da": "Rosa støj",
+      "no": "Rosa støy",
+      "pl": "Szum różowy",
+      "tr": "Pembe gürültü",
+      "uk": "Рожевий шум",
+      "ur": "پنک نوائز",
+      "ar": "الضجيج الوردي",
+      "sv": "Rosa brus",
+      "el": "Ροζ θόρυβος",
+      "fi": "Vaaleanpunainen kohina",
+      "pt": "Ruído rosa",
+      "ja": "ピンクノイズ",
+      "cs": "Růžový šum",
+      "ko": "핑크 노이즈",
+      "hu": "Rózsazaj"
+    }),
+    "prod-soundstage": text({
+      "de": "Panorama",
+      "en": "Panorama",
+      "fr": "Panorama",
+      "es": "Panorama",
+      "it": "Panorama",
+      "nl": "Panorama",
+      "da": "Panorama",
+      "no": "Panorama",
+      "pl": "Panorama",
+      "tr": "Panorama",
+      "uk": "Панорама",
+      "ur": "پینوراما",
+      "ar": "البانوراما",
+      "sv": "Panorama",
+      "el": "Πανόραμα",
+      "fi": "Panorointi",
+      "pt": "Panorama",
+      "ja": "定位",
+      "cs": "Panorama",
+      "ko": "패닝",
+      "hu": "Panoráma"
+    }),
+    "prod-eq-mix": text({
+      "de": "EQ",
+      "en": "EQ",
+      "fr": "EQ",
+      "es": "EQ",
+      "it": "EQ",
+      "nl": "EQ",
+      "da": "EQ",
+      "no": "EQ",
+      "pl": "EQ",
+      "tr": "EQ",
+      "uk": "EQ",
+      "ur": "EQ",
+      "ar": "EQ",
+      "sv": "EQ",
+      "el": "EQ",
+      "fi": "EQ",
+      "pt": "EQ",
+      "ja": "EQ",
+      "cs": "EQ",
+      "ko": "EQ",
+      "hu": "EQ"
+    }),
+    "prod-balance": text({
+      "de": "Balance",
+      "en": "Balance",
+      "fr": "Équilibre",
+      "es": "Equilibrio",
+      "it": "Bilanciamento",
+      "nl": "Balans",
+      "da": "Balance",
+      "no": "Balanse",
+      "pl": "Balans",
+      "tr": "Denge",
+      "uk": "Баланс",
+      "ur": "توازن",
+      "ar": "التوازن",
+      "sv": "Balans",
+      "el": "Ισορροπία",
+      "fi": "Tasapaino",
+      "pt": "Equilíbrio",
+      "ja": "バランス",
+      "cs": "Vyvážení",
+      "ko": "밸런스",
+      "hu": "Egyensúly"
+    }),
+    "prod-reverb": text({
+      "de": "Hall",
+      "en": "Reverb",
+      "fr": "Réverbération",
+      "es": "Reverb",
+      "it": "Riverbero",
+      "nl": "Galm",
+      "da": "Rumklang",
+      "no": "Romklang",
+      "pl": "Pogłos",
+      "tr": "Yankı",
+      "uk": "Реверберація",
+      "ur": "ریورب",
+      "ar": "الصدى",
+      "sv": "Reverb",
+      "el": "Αντήχηση",
+      "fi": "Kaiku",
+      "pt": "Reverb",
+      "ja": "リバーブ",
+      "cs": "Dozvuk",
+      "ko": "리버브",
+      "hu": "Zengés"
+    }),
+    "prod-comp": text({
+      "de": "Kompression",
+      "en": "Compression",
+      "fr": "Compression",
+      "es": "Compresión",
+      "it": "Compressione",
+      "nl": "Compressie",
+      "da": "Kompression",
+      "no": "Kompresjon",
+      "pl": "Kompresja",
+      "tr": "Kompresyon",
+      "uk": "Компресія",
+      "ur": "کمپریشن",
+      "ar": "الضغط",
+      "sv": "Kompression",
+      "el": "Συμπίεση",
+      "fi": "Kompressio",
+      "pt": "Compressão",
+      "ja": "コンプレッション",
+      "cs": "Komprese",
+      "ko": "컴프레션",
+      "hu": "Kompresszió"
+    })
+  },
+  levels: {
+    "prod-tone": [
+      text({
+        "de": "Fünf reine Töne vom Bass bis in die Höhen.",
+        "en": "Five pure tones from bass to treble.",
+        "fr": "Cinq sons purs, des basses aux aigus.",
+        "es": "Cinco tonos puros, de los graves a los agudos.",
+        "it": "Cinque suoni puri, dai bassi agli acuti.",
+        "nl": "Vijf zuivere tonen van laag tot hoog.",
+        "da": "Fem rene toner fra bas til diskant.",
+        "no": "Fem rene toner fra bass til diskant.",
+        "pl": "Pięć czystych tonów, od basu po wysokie.",
+        "tr": "Bastan tize beş saf ses.",
+        "uk": "П’ять чистих тонів, від басів до високих.",
+        "ur": "باس سے اونچے سُروں تک پانچ خالص سُر۔",
+        "ar": "خمس نغمات نقية من الباص إلى الحادّ.",
+        "sv": "Fem rena toner från bas till diskant.",
+        "el": "Πέντε καθαροί τόνοι, από τα μπάσα ως τα πρίμα.",
+        "fi": "Viisi puhdasta ääntä bassosta diskanttiin.",
+        "pt": "Cinco sons puros, dos graves aos agudos.",
+        "ja": "低音から高音まで、5つの純音。",
+        "cs": "Pět čistých tónů od basů po výšky.",
+        "ko": "저음부터 고음까지 순음 다섯 개.",
+        "hu": "Öt tiszta hang a basszustól a magasakig."
+      }),
+      text({
+        "de": "Neu: Die Töne liegen jetzt je eine Oktave auseinander.",
+        "en": "New: the tones are now one octave apart.",
+        "fr": "Nouveau : les sons sont maintenant espacés d’une octave.",
+        "es": "Nuevo: ahora hay una octava entre tono y tono.",
+        "it": "Novità: ora tra un suono e l’altro c’è un’ottava.",
+        "nl": "Nieuw: de tonen liggen nu telkens een octaaf uit elkaar.",
+        "da": "Nyt: Der er nu en oktav mellem tonerne.",
+        "no": "Nytt: Nå er det en oktav mellom tonene.",
+        "pl": "Nowość: tony dzieli teraz po oktawie.",
+        "tr": "Yeni: sesler arasında artık birer oktav var.",
+        "uk": "Нове: тепер між тонами по октаві.",
+        "ur": "نیا: اب سُروں کے درمیان ایک ایک آکٹیو ہے۔",
+        "ar": "جديد: تفصل بين النغمات الآن أوكتاف.",
+        "sv": "Nytt: nu är det en oktav mellan tonerna.",
+        "el": "Νέο: οι τόνοι απέχουν τώρα μία οκτάβα.",
+        "fi": "Uutta: äänten väli on nyt oktaavi.",
+        "pt": "Novo: agora há uma oitava entre um som e outro.",
+        "ja": "新要素：音の間隔が1オクターブずつになります。",
+        "cs": "Nově: tóny jsou teď od sebe vždy oktávu.",
+        "ko": "새로워요: 음 사이가 한 옥타브씩이에요.",
+        "hu": "Új: a hangok között most egy-egy oktáv van."
+      }),
+      text({
+        "de": "Neu: engere Abstände und ganz oben 12 kHz.",
+        "en": "New: closer spacing, with 12 kHz at the top.",
+        "fr": "Nouveau : des écarts plus serrés, et 12 kHz tout en haut.",
+        "es": "Nuevo: distancias más cortas y, arriba del todo, 12 kHz.",
+        "it": "Novità: distanze più strette e in cima 12 kHz.",
+        "nl": "Nieuw: kleinere afstanden en helemaal bovenin 12 kHz.",
+        "da": "Nyt: mindre afstande og øverst 12 kHz.",
+        "no": "Nytt: mindre avstander og 12 kHz helt øverst.",
+        "pl": "Nowość: mniejsze odstępy, a na samej górze 12 kHz.",
+        "tr": "Yeni: daha küçük uzaklıklar ve en tepede 12 kHz.",
+        "uk": "Нове: менші відстані, а на самому верху 12 кГц.",
+        "ur": "نیا: کم فاصلے اور سب سے اوپر ⁦12 kHz⁩۔",
+        "ar": "جديد: مسافات أضيق، وفي الأعلى ⁦12 kHz⁩.",
+        "sv": "Nytt: mindre avstånd och 12 kHz högst upp.",
+        "el": "Νέο: μικρότερες αποστάσεις και στην κορυφή 12 kHz.",
+        "fi": "Uutta: pienempiä välejä ja ylimpänä 12 kHz.",
+        "pt": "Novo: distâncias menores e, no topo, 12 kHz.",
+        "ja": "新要素：間隔がせまくなり、いちばん上は12 kHz。",
+        "cs": "Nově: menší odstupy a úplně nahoře 12 kHz.",
+        "ko": "새로워요: 간격이 좁아지고 맨 위는 12 kHz예요.",
+        "hu": "Új: kisebb távolságok, és legfelül 12 kHz."
+      })
+    ],
+    "prod-eq-noise": [
+      text({
+        "de": "Rauschen enthält alle Tonhöhen. Ein breiter Bereich wird {db} lauter.",
+        "en": "Noise contains every pitch. One wide range gets {db} louder.",
+        "fr": "Le bruit contient toutes les hauteurs. Une zone large devient plus forte de {db}.",
+        "es": "El ruido contiene todas las alturas. Una zona ancha suena {db} más fuerte.",
+        "it": "Il rumore contiene tutte le altezze. Una zona ampia diventa più forte di {db}.",
+        "nl": "Ruis bevat alle toonhoogten. Een breed gebied wordt {db} luider.",
+        "da": "Støj indeholder alle tonehøjder. Et bredt område bliver {db} kraftigere.",
+        "no": "Støy inneholder alle tonehøyder. Et bredt område blir {db} sterkere.",
+        "pl": "Szum zawiera wszystkie wysokości. Szerokie pasmo jest głośniejsze o {db}.",
+        "tr": "Gürültü bütün ses yüksekliklerini içerir. Geniş bir bölge {db} güçlenir.",
+        "uk": "Шум містить усі висоти. Широка смуга стає гучнішою на {db}.",
+        "ur": "نوائز میں تمام اونچائیاں ہوتی ہیں۔ ایک چوڑا حصہ ⁦{db}⁩ اونچا ہوتا ہے۔",
+        "ar": "يحتوي الضجيج على كل الطبقات. يعلو نطاق واسع بمقدار ⁦{db}⁩.",
+        "sv": "Brus innehåller alla tonhöjder. Ett brett område blir {db} starkare.",
+        "el": "Ο θόρυβος περιέχει όλα τα ύψη. Μια φαρδιά περιοχή δυναμώνει κατά {db}.",
+        "fi": "Kohinassa on kaikki korkeudet. Leveä alue voimistuu {db}.",
+        "pt": "O ruído contém todas as alturas. Uma faixa larga fica {db} mais forte.",
+        "ja": "ノイズにはすべての高さの音が含まれます。広い帯域が{db}大きくなります。",
+        "cs": "Šum obsahuje všechny výšky. Široké pásmo je hlasitější o {db}.",
+        "ko": "노이즈에는 모든 음높이가 들어 있어요. 넓은 대역이 {db} 커져요.",
+        "hu": "A zajban minden magasság benne van. Egy széles tartomány ennyivel hangosabb: {db}."
+      }),
+      text({
+        "de": "Neu: 63 Hz und 8 kHz. Der Bereich ist schmaler, nur noch {db}.",
+        "en": "New: 63 Hz and 8 kHz. The range is narrower, only {db} now.",
+        "fr": "Nouveau : 63 Hz et 8 kHz. La zone est plus étroite, seulement {db}.",
+        "es": "Nuevo: 63 Hz y 8 kHz. La zona es más estrecha, solo {db}.",
+        "it": "Novità: 63 Hz e 8 kHz. La zona è più stretta, solo {db}.",
+        "nl": "Nieuw: 63 Hz en 8 kHz. Het gebied is smaller, nog maar {db}.",
+        "da": "Nyt: 63 Hz og 8 kHz. Området er smallere, kun {db}.",
+        "no": "Nytt: 63 Hz og 8 kHz. Området er smalere, bare {db}.",
+        "pl": "Nowość: 63 Hz i 8 kHz. Pasmo jest węższe, już tylko {db}.",
+        "tr": "Yeni: 63 Hz ve 8 kHz. Bölge daha dar, artık yalnızca {db}.",
+        "uk": "Нове: 63 Гц і 8 кГц. Смуга вужча, вже лише {db}.",
+        "ur": "نیا: ⁦63 Hz⁩ اور ⁦8 kHz⁩۔ حصہ تنگ ہے، اب صرف ⁦{db}⁩۔",
+        "ar": "جديد: ⁦63 Hz⁩ و⁦8 kHz⁩. النطاق أضيق، ⁦{db}⁩ فقط.",
+        "sv": "Nytt: 63 Hz och 8 kHz. Området är smalare, bara {db}.",
+        "el": "Νέο: 63 Hz και 8 kHz. Η περιοχή είναι στενότερη, μόνο {db}.",
+        "fi": "Uutta: 63 Hz ja 8 kHz. Alue on kapeampi, enää {db}.",
+        "pt": "Novo: 63 Hz e 8 kHz. A faixa é mais estreita, só {db}.",
+        "ja": "新要素：63 Hzと8 kHz。帯域がせまくなり、変化は{db}だけ。",
+        "cs": "Nově: 63 Hz a 8 kHz. Pásmo je užší, už jen {db}.",
+        "ko": "새로워요: 63 Hz와 8 kHz. 대역이 좁아지고 변화는 {db}뿐이에요.",
+        "hu": "Új: 63 Hz és 8 kHz. A tartomány szűkebb, már csak {db}."
+      }),
+      text({
+        "de": "Noch schmaler, {db}. Dazu kommen Bereiche zwischen den Oktaven.",
+        "en": "Narrower still, {db}. Ranges between the octaves join in.",
+        "fr": "Encore plus étroit, {db}. Des zones entre les octaves s’ajoutent.",
+        "es": "Más estrecha todavía, {db}. Se suman zonas entre las octavas.",
+        "it": "Ancora più stretta, {db}. Si aggiungono zone tra le ottave.",
+        "nl": "Nog smaller, {db}. Er komen gebieden tussen de octaven bij.",
+        "da": "Endnu smallere, {db}. Der kommer områder mellem oktaverne til.",
+        "no": "Enda smalere, {db}. Det kommer til områder mellom oktavene.",
+        "pl": "Jeszcze węższe, {db}. Dochodzą pasma między oktawami.",
+        "tr": "Daha da dar, {db}. Oktavların arasındaki bölgeler eklenir.",
+        "uk": "Ще вужча, {db}. Додаються смуги між октавами.",
+        "ur": "اور بھی تنگ، ⁦{db}⁩۔ آکٹیو کے درمیان کے حصے بھی شامل ہیں۔",
+        "ar": "أضيق أكثر، ⁦{db}⁩. وتنضم نطاقات بين الأوكتافات.",
+        "sv": "Ännu smalare, {db}. Områden mellan oktaverna tillkommer.",
+        "el": "Ακόμη στενότερη, {db}. Προστίθενται περιοχές ανάμεσα στις οκτάβες.",
+        "fi": "Vielä kapeampi, {db}. Mukaan tulee alueita oktaavien välistä.",
+        "pt": "Ainda mais estreita, {db}. Entram faixas entre as oitavas.",
+        "ja": "さらにせまく、{db}。オクターブの間の帯域も加わります。",
+        "cs": "Ještě užší, {db}. Přibývají pásma mezi oktávami.",
+        "ko": "더 좁게, {db}. 옥타브 사이의 대역도 나와요.",
+        "hu": "Még szűkebb, {db}. Az oktávok közötti tartományok is bekerülnek."
+      })
+    ],
+    "prod-eq-mix": [
+      text({
+        "de": "Ein Bereich im ganzen Mix ist {db} lauter.",
+        "en": "One range in the whole mix is {db} louder.",
+        "fr": "Une zone de tout le mix est plus forte de {db}.",
+        "es": "Una zona de toda la mezcla suena {db} más fuerte.",
+        "it": "Una zona di tutto il mix è più forte di {db}.",
+        "nl": "Eén gebied in de hele mix is {db} luider.",
+        "da": "Ét område i hele mixet er {db} kraftigere.",
+        "no": "Ett område i hele miksen er {db} sterkere.",
+        "pl": "Jedno pasmo w całym miksie jest głośniejsze o {db}.",
+        "tr": "Tüm mikste bir bölge {db} daha güçlü.",
+        "uk": "Одна смуга в усьому міксі гучніша на {db}.",
+        "ur": "پورے مکس میں ایک حصہ ⁦{db}⁩ اونچا ہے۔",
+        "ar": "نطاق واحد في المزيج كله أعلى بمقدار ⁦{db}⁩.",
+        "sv": "Ett område i hela mixen är {db} starkare.",
+        "el": "Μία περιοχή σε όλη τη μίξη είναι {db} πιο δυνατή.",
+        "fi": "Yksi alue koko miksauksessa on {db} voimakkaampi.",
+        "pt": "Uma faixa da mixagem inteira está {db} mais forte.",
+        "ja": "ミックス全体の中で、1つの帯域が{db}大きくなります。",
+        "cs": "Jedno pásmo v celém mixu je hlasitější o {db}.",
+        "ko": "믹스 전체에서 한 대역이 {db} 커져요.",
+        "hu": "Az egész keverésben egy tartomány ennyivel hangosabb: {db}."
+      }),
+      text({
+        "de": "Neu: Der Bereich kann auch leiser sein. Hör den Unterschied bei 1 kHz.",
+        "en": "New: the range can also be quieter. Hear the difference at 1 kHz.",
+        "fr": "Nouveau : la zone peut aussi être moins forte. Écoute la différence à 1 kHz.",
+        "es": "Nuevo: la zona también puede sonar más floja. Escucha la diferencia en 1 kHz.",
+        "it": "Novità: la zona può anche essere più debole. Senti la differenza a 1 kHz.",
+        "nl": "Nieuw: het gebied kan ook zachter zijn. Hoor het verschil bij 1 kHz.",
+        "da": "Nyt: Området kan også være svagere. Hør forskellen ved 1 kHz.",
+        "no": "Nytt: Området kan også være svakere. Hør forskjellen ved 1 kHz.",
+        "pl": "Nowość: pasmo może być też cichsze. Posłuchaj różnicy przy 1 kHz.",
+        "tr": "Yeni: bölge daha zayıf da olabilir. Farkı 1 kHz’de duy.",
+        "uk": "Нове: смуга може бути й тихішою. Почуй різницю на 1 кГц.",
+        "ur": "نیا: حصہ دھیما بھی ہو سکتا ہے۔ ⁦1 kHz⁩ پر فرق سنیں۔",
+        "ar": "جديد: قد يكون النطاق أخفت أيضاً. اسمع الفرق عند ⁦1 kHz⁩.",
+        "sv": "Nytt: området kan också vara svagare. Hör skillnaden vid 1 kHz.",
+        "el": "Νέο: η περιοχή μπορεί να είναι και πιο σιγανή. Άκου τη διαφορά στο 1 kHz.",
+        "fi": "Uutta: alue voi olla myös hiljaisempi. Kuule ero 1 kHz:n kohdalla.",
+        "pt": "Novo: a faixa também pode estar mais fraca. Ouça a diferença em 1 kHz.",
+        "ja": "新要素：帯域が小さくなることもあります。1 kHzで違いを聴いてみましょう。",
+        "cs": "Nově: pásmo může být i tišší. Poslechni si rozdíl na 1 kHz.",
+        "ko": "새로워요: 대역이 작아질 수도 있어요. 1 kHz에서 차이를 들어 보세요.",
+        "hu": "Új: a tartomány halkabb is lehet. Hallgasd meg a különbséget 1 kHz-nél."
+      }),
+      text({
+        "de": "Neu: 500 Hz und 8 kHz. Die Änderungen sind kleiner.",
+        "en": "New: 500 Hz and 8 kHz. The changes are smaller.",
+        "fr": "Nouveau : 500 Hz et 8 kHz. Les changements sont plus petits.",
+        "es": "Nuevo: 500 Hz y 8 kHz. Los cambios son más pequeños.",
+        "it": "Novità: 500 Hz e 8 kHz. I cambiamenti sono più piccoli.",
+        "nl": "Nieuw: 500 Hz en 8 kHz. De veranderingen zijn kleiner.",
+        "da": "Nyt: 500 Hz og 8 kHz. Ændringerne er mindre.",
+        "no": "Nytt: 500 Hz og 8 kHz. Endringene er mindre.",
+        "pl": "Nowość: 500 Hz i 8 kHz. Zmiany są mniejsze.",
+        "tr": "Yeni: 500 Hz ve 8 kHz. Değişiklikler daha küçük.",
+        "uk": "Нове: 500 Гц і 8 кГц. Зміни менші.",
+        "ur": "نیا: ⁦500 Hz⁩ اور ⁦8 kHz⁩۔ تبدیلیاں چھوٹی ہیں۔",
+        "ar": "جديد: ⁦500 Hz⁩ و⁦8 kHz⁩. التغييرات أصغر.",
+        "sv": "Nytt: 500 Hz och 8 kHz. Ändringarna är mindre.",
+        "el": "Νέο: 500 Hz και 8 kHz. Οι αλλαγές είναι μικρότερες.",
+        "fi": "Uutta: 500 Hz ja 8 kHz. Muutokset ovat pienempiä.",
+        "pt": "Novo: 500 Hz e 8 kHz. As mudanças são menores.",
+        "ja": "新要素：500 Hzと8 kHz。変化が小さくなります。",
+        "cs": "Nově: 500 Hz a 8 kHz. Změny jsou menší.",
+        "ko": "새로워요: 500 Hz와 8 kHz. 변화가 더 작아요.",
+        "hu": "Új: 500 Hz és 8 kHz. A változások kisebbek."
+      }),
+      text({
+        "de": "Nur ein Instrument ist verändert, hier: {instrument}.",
+        "en": "Only one instrument is changed, here: {instrument}.",
+        "fr": "Un seul instrument est modifié, ici : {instrument}.",
+        "es": "Solo cambia un instrumento, aquí: {instrument}.",
+        "it": "Cambia un solo strumento, qui: {instrument}.",
+        "nl": "Maar één instrument is veranderd, hier: {instrument}.",
+        "da": "Kun ét instrument er ændret, her: {instrument}.",
+        "no": "Bare ett instrument er endret, her: {instrument}.",
+        "pl": "Zmieniony jest tylko jeden instrument, tutaj: {instrument}.",
+        "tr": "Yalnızca bir çalgı değişir, burada: {instrument}.",
+        "uk": "Змінено лише один інструмент, тут: {instrument}.",
+        "ur": "صرف ایک ساز بدلا ہے، یہاں: {instrument}۔",
+        "ar": "آلة واحدة فقط تغيّرت، هنا: {instrument}.",
+        "sv": "Bara ett instrument är ändrat, här: {instrument}.",
+        "el": "Αλλάζει μόνο ένα όργανο, εδώ: {instrument}.",
+        "fi": "Vain yhtä soitinta on muutettu, tässä: {instrument}.",
+        "pt": "Só um instrumento muda, aqui: {instrument}.",
+        "ja": "変わるのは1つの楽器だけ。ここでは：{instrument}。",
+        "cs": "Změněný je jen jeden nástroj, tady: {instrument}.",
+        "ko": "악기 하나만 달라져요. 여기서는: {instrument}.",
+        "hu": "Csak egy hangszer változott, itt: {instrument}."
+      })
+    ],
+    "prod-soundstage": [
+      text({
+        "de": "Fünf Plätze von ganz links bis ganz rechts, C ist die Mitte.",
+        "en": "Five places from hard left to hard right, C is the center.",
+        "fr": "Cinq places de tout à gauche à tout à droite, C est le centre.",
+        "es": "Cinco lugares, de la izquierda del todo a la derecha del todo, C es el centro.",
+        "it": "Cinque posti, da tutto a sinistra a tutto a destra, C è il centro.",
+        "nl": "Vijf plaatsen van helemaal links tot helemaal rechts, C is het midden.",
+        "da": "Fem pladser fra helt til venstre til helt til højre, C er midten.",
+        "no": "Fem plasser fra helt til venstre til helt til høyre, C er midten.",
+        "pl": "Pięć miejsc od skrajnie lewego do skrajnie prawego, C to środek.",
+        "tr": "En soldan en sağa beş yer, C ortadır.",
+        "uk": "П’ять місць від крайнього лівого до крайнього правого, C — це центр.",
+        "ur": "بالکل بائیں سے بالکل دائیں تک پانچ جگہیں، C درمیان ہے۔",
+        "ar": "خمسة مواضع من أقصى اليسار إلى أقصى اليمين، C هو الوسط.",
+        "sv": "Fem platser från längst till vänster till längst till höger, C är mitten.",
+        "el": "Πέντε θέσεις από τέρμα αριστερά ως τέρμα δεξιά, C είναι το κέντρο.",
+        "fi": "Viisi paikkaa aivan vasemmalta aivan oikealle, C on keskellä.",
+        "pt": "Cinco lugares, do extremo esquerdo ao extremo direito, C é o centro.",
+        "ja": "左端から右端まで5か所。Cが中央です。",
+        "cs": "Pět míst od úplně vlevo po úplně vpravo, C je střed.",
+        "ko": "맨 왼쪽부터 맨 오른쪽까지 다섯 자리, C는 가운데예요.",
+        "hu": "Öt hely teljesen balról teljesen jobbra, C a közép."
+      }),
+      text({
+        "de": "Neu: feinere Plätze zwischen Mitte und Rand.",
+        "en": "New: finer places between center and edge.",
+        "fr": "Nouveau : des places plus fines entre le centre et le bord.",
+        "es": "Nuevo: lugares más finos entre el centro y el borde.",
+        "it": "Novità: posti più fini tra centro e bordo.",
+        "nl": "Nieuw: fijnere plaatsen tussen midden en rand.",
+        "da": "Nyt: finere pladser mellem midte og kant.",
+        "no": "Nytt: finere plasser mellom midt og kant.",
+        "pl": "Nowość: gęstsze miejsca między środkiem a brzegiem.",
+        "tr": "Yeni: orta ile kenar arasında daha ince yerler.",
+        "uk": "Нове: дрібніші місця між центром і краєм.",
+        "ur": "نیا: درمیان اور کنارے کے بیچ باریک جگہیں۔",
+        "ar": "جديد: مواضع أدق بين الوسط والطرف.",
+        "sv": "Nytt: finare platser mellan mitt och kant.",
+        "el": "Νέο: πιο λεπτές θέσεις ανάμεσα σε κέντρο και άκρη.",
+        "fi": "Uutta: tarkempia paikkoja keskikohdan ja reunan välillä.",
+        "pt": "Novo: lugares mais finos entre o centro e a borda.",
+        "ja": "新要素：中央と端の間が細かくなります。",
+        "cs": "Nově: jemnější místa mezi středem a krajem.",
+        "ko": "새로워요: 가운데와 끝 사이가 더 촘촘해요.",
+        "hu": "Új: finomabb helyek a közép és a szél között."
+      }),
+      text({
+        "de": "Du stellst die Seite stufenlos ein. Bis {percent} % daneben zählt noch.",
+        "en": "You set the side freely. Up to {percent}% off still counts.",
+        "fr": "Tu règles le côté librement. Un écart de {percent} % compte encore.",
+        "es": "Ajustas el lado libremente. Hasta {percent} % de error todavía cuenta.",
+        "it": "Regoli il lato liberamente. Fino al {percent} % di scarto vale ancora.",
+        "nl": "Je stelt de kant traploos in. Tot {percent} % ernaast telt nog.",
+        "da": "Du indstiller siden trinløst. Op til {percent} % ved siden af tæller stadig.",
+        "no": "Du stiller siden trinnløst. Inntil {percent} % bom teller fortsatt.",
+        "pl": "Stronę ustawiasz płynnie. Odchyłka do {percent} % jeszcze się liczy.",
+        "tr": "Yönü kesintisiz ayarlarsın. En fazla %{percent} sapma yine de sayılır.",
+        "uk": "Бік налаштовується плавно. Похибка до {percent} % ще зараховується.",
+        "ur": "آپ سمت آزادانہ طے کرتے ہیں۔ {percent} % تک کا فرق پھر بھی شمار ہوتا ہے۔",
+        "ar": "تضبط الجانب بحرية. ما زال الانحراف حتى {percent} % محتسباً.",
+        "sv": "Du ställer in sidan steglöst. Upp till {percent} % fel räknas fortfarande.",
+        "el": "Ρυθμίζεις την πλευρά ελεύθερα. Ως {percent} % απόκλιση μετράει ακόμη.",
+        "fi": "Säädät suunnan portaattomasti. Enintään {percent} %:n ero hyväksytään vielä.",
+        "pt": "Você ajusta o lado livremente. Até {percent}% de erro ainda conta.",
+        "ja": "左右の位置を自由に調整します。ずれが{percent}%以内なら正解です。",
+        "cs": "Stranu nastavuješ plynule. Odchylka do {percent} % se ještě počítá.",
+        "ko": "좌우 위치를 자유롭게 조절해요. 오차 {percent}%까지는 정답이에요.",
+        "hu": "Az oldalt fokozatmentesen állítod. Legfeljebb {percent}% eltérés még számít."
+      }),
+      text({
+        "de": "Drei Instrumente zugleich an ihren Platz stellen.",
+        "en": "Put three instruments in their places at once.",
+        "fr": "Mettre trois instruments à leur place en même temps.",
+        "es": "Poner tres instrumentos a la vez en su lugar.",
+        "it": "Mettere tre strumenti insieme al loro posto.",
+        "nl": "Drie instrumenten tegelijk op hun plaats zetten.",
+        "da": "Stil tre instrumenter på plads på samme tid.",
+        "no": "Sett tre instrumenter på plass samtidig.",
+        "pl": "Ustaw trzy instrumenty naraz na ich miejscach.",
+        "tr": "Üç çalgıyı aynı anda yerine koy.",
+        "uk": "Поставити три інструменти одразу на свої місця.",
+        "ur": "تین ساز ایک ساتھ اپنی جگہ رکھنا۔",
+        "ar": "وضع ثلاث آلات معاً في أماكنها.",
+        "sv": "Ställ tre instrument på plats samtidigt.",
+        "el": "Βάλε τρία όργανα μαζί στη θέση τους.",
+        "fi": "Aseta kolme soitinta yhtä aikaa paikoilleen.",
+        "pt": "Colocar três instrumentos no lugar ao mesmo tempo.",
+        "ja": "3つの楽器を同時に正しい位置へ置きます。",
+        "cs": "Umístit tři nástroje najednou.",
+        "ko": "악기 세 개를 한꺼번에 제자리에 놓아요.",
+        "hu": "Három hangszer egyszerre a helyére kerül."
+      })
+    ],
+    "prod-balance": [
+      text({
+        "de": "Ist das Instrument lauter oder leiser als in der Referenz?",
+        "en": "Is the instrument louder or quieter than in the reference?",
+        "fr": "L’instrument est-il plus fort ou moins fort que dans la référence ?",
+        "es": "¿El instrumento suena más fuerte o más flojo que en la referencia?",
+        "it": "Lo strumento è più forte o più debole che nel riferimento?",
+        "nl": "Is het instrument luider of zachter dan in de referentie?",
+        "da": "Er instrumentet kraftigere eller svagere end i referencen?",
+        "no": "Er instrumentet sterkere eller svakere enn i referansen?",
+        "pl": "Czy instrument jest głośniejszy, czy cichszy niż w referencji?",
+        "tr": "Çalgı referanstakinden daha mı güçlü, daha mı zayıf?",
+        "uk": "Інструмент гучніший чи тихіший, ніж у референсі?",
+        "ur": "ساز حوالے سے اونچا ہے یا دھیما؟",
+        "ar": "هل الآلة أعلى أم أخفت مما في المرجع؟",
+        "sv": "Är instrumentet starkare eller svagare än i referensen?",
+        "el": "Είναι το όργανο πιο δυνατό ή πιο σιγανό από την αναφορά;",
+        "fi": "Onko soitin voimakkaampi vai hiljaisempi kuin referenssissä?",
+        "pt": "O instrumento está mais forte ou mais fraco que na referência?",
+        "ja": "楽器は基準より大きい？小さい？",
+        "cs": "Je nástroj hlasitější, nebo tišší než v referenci?",
+        "ko": "악기가 기준보다 큰가요, 작은가요?",
+        "hu": "A hangszer hangosabb vagy halkabb, mint a referenciában?"
+      }),
+      text({
+        "de": "Neu: Unterschiede von nur {limit}.",
+        "en": "New: differences of just {limit}.",
+        "fr": "Nouveau : des différences de seulement {limit}.",
+        "es": "Nuevo: diferencias de solo {limit}.",
+        "it": "Novità: differenze di soli {limit}.",
+        "nl": "Nieuw: verschillen van maar {limit}.",
+        "da": "Nyt: forskelle på kun {limit}.",
+        "no": "Nytt: forskjeller på bare {limit}.",
+        "pl": "Nowość: różnice zaledwie {limit}.",
+        "tr": "Yeni: yalnızca {limit} fark.",
+        "uk": "Нове: різниця лише {limit}.",
+        "ur": "نیا: صرف ⁦{limit}⁩ کا فرق۔",
+        "ar": "جديد: فروق لا تتجاوز ⁦{limit}⁩.",
+        "sv": "Nytt: skillnader på bara {limit}.",
+        "el": "Νέο: διαφορές μόλις {limit}.",
+        "fi": "Uutta: erot ovat vain {limit}.",
+        "pt": "Novo: diferenças de só {limit}.",
+        "ja": "新要素：差は{limit}だけ。",
+        "cs": "Nově: rozdíly jen {limit}.",
+        "ko": "새로워요: 차이가 {limit}뿐이에요.",
+        "hu": "Új: a különbség mindössze {limit}."
+      }),
+      text({
+        "de": "Du ziehst den Fader, bis der Mix wie die Referenz klingt. Bis {limit} daneben zählt noch.",
+        "en": "You move the fader until the mix sounds like the reference. Up to {limit} off still counts.",
+        "fr": "Tu déplaces le fader jusqu’à ce que le mix sonne comme la référence. Un écart de {limit} compte encore.",
+        "es": "Mueves el fader hasta que la mezcla suena como la referencia. Hasta {limit} de error todavía cuenta.",
+        "it": "Sposti il fader finché il mix suona come il riferimento. Fino a {limit} di scarto vale ancora.",
+        "nl": "Je schuift de fader tot de mix als de referentie klinkt. Tot {limit} ernaast telt nog.",
+        "da": "Du trækker faderen, til mixet lyder som referencen. Op til {limit} ved siden af tæller stadig.",
+        "no": "Du drar faderen til miksen låter som referansen. Inntil {limit} bom teller fortsatt.",
+        "pl": "Przesuwasz suwak, aż miks zabrzmi jak referencja. Odchyłka do {limit} jeszcze się liczy.",
+        "tr": "Miks referans gibi duyulana kadar fader’ı çekersin. En fazla {limit} sapma yine de sayılır.",
+        "uk": "Ти рухаєш фейдер, доки мікс не зазвучить як референс. Похибка до {limit} ще зараховується.",
+        "ur": "آپ فیڈر ہلاتے ہیں جب تک مکس حوالے جیسا نہ لگے۔ ⁦{limit}⁩ تک کا فرق پھر بھی شمار ہوتا ہے۔",
+        "ar": "تحرّك الفيدر حتى يبدو المزيج مثل المرجع. ما زال الانحراف حتى ⁦{limit}⁩ محتسباً.",
+        "sv": "Du drar i reglaget tills mixen låter som referensen. Upp till {limit} fel räknas fortfarande.",
+        "el": "Μετακινείς το fader ώσπου η μίξη να ηχεί σαν την αναφορά. Ως {limit} απόκλιση μετράει ακόμη.",
+        "fi": "Siirrät liukusäädintä, kunnes miksaus kuulostaa referenssiltä. Ero, joka on enintään {limit}, hyväksytään vielä.",
+        "pt": "Você move o fader até a mixagem soar como a referência. Até {limit} de erro ainda conta.",
+        "ja": "ミックスが基準と同じに聞こえるまでフェーダーを動かします。ずれが{limit}以内なら正解です。",
+        "cs": "Posouváš fader, dokud mix nezní jako reference. Odchylka do {limit} se ještě počítá.",
+        "ko": "믹스가 기준처럼 들릴 때까지 페이더를 움직여요. 오차 {limit}까지는 정답이에요.",
+        "hu": "Addig húzod a fadert, amíg a keverés úgy szól, mint a referencia. Legfeljebb {limit} eltérés még számít."
+      }),
+      text({
+        "de": "Zwei Instrumente zugleich, jedes mit eigenem Fader.",
+        "en": "Two instruments at once, each with its own fader.",
+        "fr": "Deux instruments à la fois, chacun avec son fader.",
+        "es": "Dos instrumentos a la vez, cada uno con su fader.",
+        "it": "Due strumenti insieme, ognuno con il suo fader.",
+        "nl": "Twee instrumenten tegelijk, elk met een eigen fader.",
+        "da": "To instrumenter på samme tid, hver med sin egen fader.",
+        "no": "To instrumenter samtidig, hvert med sin egen fader.",
+        "pl": "Dwa instrumenty naraz, każdy z własnym suwakiem.",
+        "tr": "Aynı anda iki çalgı, her birinin kendi fader’ı var.",
+        "uk": "Два інструменти одразу, кожен із власним фейдером.",
+        "ur": "دو ساز ایک ساتھ، ہر ایک کا اپنا فیڈر۔",
+        "ar": "آلتان معاً، لكل منهما فيدر خاص.",
+        "sv": "Två instrument samtidigt, vart och ett med eget reglage.",
+        "el": "Δύο όργανα μαζί, το καθένα με δικό του fader.",
+        "fi": "Kaksi soitinta yhtä aikaa, kummallakin oma liukusäädin.",
+        "pt": "Dois instrumentos ao mesmo tempo, cada um com seu fader.",
+        "ja": "2つの楽器を同時に。それぞれにフェーダーがあります。",
+        "cs": "Dva nástroje najednou, každý s vlastním faderem.",
+        "ko": "악기 두 개를 한꺼번에. 악기마다 페이더가 있어요.",
+        "hu": "Két hangszer egyszerre, mindegyik saját faderrel."
+      })
+    ],
+    "prod-reverb": [
+      text({
+        "de": "Je mehr Hall und je weniger direkter Klang, desto weiter weg.",
+        "en": "The more reverb and the less direct sound, the farther away.",
+        "fr": "Plus il y a de réverbération et moins il y a de son direct, plus c’est loin.",
+        "es": "Cuanta más reverb y menos sonido directo, más lejos.",
+        "it": "Più riverbero e meno suono diretto, più lontano.",
+        "nl": "Hoe meer galm en hoe minder directe klank, hoe verder weg.",
+        "da": "Jo mere rumklang og jo mindre direkte lyd, desto længere væk.",
+        "no": "Jo mer romklang og jo mindre direkte lyd, desto lenger unna.",
+        "pl": "Im więcej pogłosu i mniej dźwięku bezpośredniego, tym dalej.",
+        "tr": "Yankı ne kadar çok, doğrudan ses ne kadar azsa, o kadar uzak.",
+        "uk": "Що більше реверберації та менше прямого звуку, то далі.",
+        "ur": "جتنا زیادہ ریورب اور جتنی کم براہِ راست آواز، اتنا دور۔",
+        "ar": "كلما زاد الصدى وقلّ الصوت المباشر، زاد البعد.",
+        "sv": "Ju mer reverb och ju mindre direktljud, desto längre bort.",
+        "el": "Όσο περισσότερη αντήχηση και λιγότερος απευθείας ήχος, τόσο πιο μακριά.",
+        "fi": "Mitä enemmän kaikua ja mitä vähemmän suoraa ääntä, sitä kauempana.",
+        "pt": "Quanto mais reverb e menos som direto, mais longe.",
+        "ja": "リバーブが多く直接音が少ないほど、遠くなります。",
+        "cs": "Čím víc dozvuku a čím míň přímého zvuku, tím dál.",
+        "ko": "리버브가 많고 직접음이 적을수록 더 멀어요.",
+        "hu": "Minél több a zengés és minél kevesebb a közvetlen hang, annál messzebb van."
+      }),
+      text({
+        "de": "Jetzt vier Abstände statt drei.",
+        "en": "Now four distances instead of three.",
+        "fr": "Maintenant quatre distances au lieu de trois.",
+        "es": "Ahora cuatro distancias en lugar de tres.",
+        "it": "Ora quattro distanze invece di tre.",
+        "nl": "Nu vier afstanden in plaats van drie.",
+        "da": "Nu fire afstande i stedet for tre.",
+        "no": "Nå fire avstander i stedet for tre.",
+        "pl": "Teraz cztery odległości zamiast trzech.",
+        "tr": "Artık üç yerine dört uzaklık var.",
+        "uk": "Тепер чотири відстані замість трьох.",
+        "ur": "اب تین کی جگہ چار فاصلے۔",
+        "ar": "الآن أربع مسافات بدلاً من ثلاث.",
+        "sv": "Nu fyra avstånd i stället för tre.",
+        "el": "Τώρα τέσσερις αποστάσεις αντί για τρεις.",
+        "fi": "Nyt neljä etäisyyttä kolmen sijasta.",
+        "pt": "Agora quatro distâncias em vez de três.",
+        "ja": "距離が3段階から4段階になります。",
+        "cs": "Teď čtyři vzdálenosti místo tří.",
+        "ko": "거리가 세 단계에서 네 단계로 늘어요.",
+        "hu": "Most három helyett négy távolság."
+      }),
+      text({
+        "de": "Hier zählt der Raum: Wie lange klingt der Hall nach?",
+        "en": "Here it is about the room: how long does the reverb last?",
+        "fr": "Ici, c’est la pièce qui compte : combien de temps dure la réverbération ?",
+        "es": "Aquí cuenta la sala: ¿cuánto tiempo dura la reverb?",
+        "it": "Qui conta l’ambiente: quanto dura il riverbero?",
+        "nl": "Hier telt de ruimte: hoe lang klinkt de galm na?",
+        "da": "Her tæller rummet: Hvor længe klinger det efter?",
+        "no": "Her teller rommet: Hvor lenge klinger det etter?",
+        "pl": "Tu liczy się pomieszczenie: jak długo wybrzmiewa pogłos?",
+        "tr": "Burada mekân önemli: yankı ne kadar sürüyor?",
+        "uk": "Тут важливий простір: як довго триває реверберація?",
+        "ur": "یہاں کمرہ اہم ہے: ریورب کتنی دیر رہتا ہے؟",
+        "ar": "هنا يهم المكان: كم يدوم الصدى؟",
+        "sv": "Här räknas rummet: hur länge klingar reverbet?",
+        "el": "Εδώ μετράει ο χώρος: πόση ώρα σβήνει η αντήχηση;",
+        "fi": "Tässä ratkaisee tila: kuinka kauan kaiku soi?",
+        "pt": "Aqui conta a sala: por quanto tempo o reverb soa?",
+        "ja": "ここでは部屋が決め手。響きはどれくらい残る？",
+        "cs": "Tady jde o prostor: jak dlouho dozvuk doznívá?",
+        "ko": "여기서는 공간이 중요해요. 잔향이 얼마나 오래가나요?",
+        "hu": "Itt a tér számít: meddig szól a zengés?"
+      }),
+      text({
+        "de": "Drei Instrumente nach Entfernung ordnen.",
+        "en": "Sort three instruments by distance.",
+        "fr": "Classer trois instruments selon la distance.",
+        "es": "Ordenar tres instrumentos por distancia.",
+        "it": "Ordinare tre strumenti per distanza.",
+        "nl": "Drie instrumenten op afstand ordenen.",
+        "da": "Stil tre instrumenter op efter afstand.",
+        "no": "Sorter tre instrumenter etter avstand.",
+        "pl": "Uporządkuj trzy instrumenty według odległości.",
+        "tr": "Üç çalgıyı uzaklığa göre sırala.",
+        "uk": "Упорядкувати три інструменти за відстанню.",
+        "ur": "تین ساز فاصلے کے لحاظ سے ترتیب دینا۔",
+        "ar": "ترتيب ثلاث آلات حسب البعد.",
+        "sv": "Ordna tre instrument efter avstånd.",
+        "el": "Βάλε τρία όργανα στη σειρά ανάλογα με την απόσταση.",
+        "fi": "Järjestä kolme soitinta etäisyyden mukaan.",
+        "pt": "Ordenar três instrumentos pela distância.",
+        "ja": "3つの楽器を距離の順に並べます。",
+        "cs": "Seřadit tři nástroje podle vzdálenosti.",
+        "ko": "악기 세 개를 거리 순서로 놓아요.",
+        "hu": "Három hangszer sorba állítása távolság szerint."
+      })
+    ],
+    "prod-comp": [
+      text({
+        "de": "Zwei gleich laute Mixe, einer ist komprimiert. Hier ist es B.",
+        "en": "Two equally loud mixes, one of them compressed. Here it is B.",
+        "fr": "Deux mix aussi forts l’un que l’autre, l’un est compressé. Ici, c’est B.",
+        "es": "Dos mezclas igual de fuertes, una está comprimida. Aquí es B.",
+        "it": "Due mix ugualmente forti, uno è compresso. Qui è B.",
+        "nl": "Twee even luide mixen, één is gecomprimeerd. Hier is dat B.",
+        "da": "To lige kraftige mix, det ene er komprimeret. Her er det B.",
+        "no": "To like sterke mikser, den ene er komprimert. Her er det B.",
+        "pl": "Dwa równie głośne miksy, jeden jest skompresowany. Tutaj to B.",
+        "tr": "Aynı güçte iki miks, biri sıkıştırılmış. Burada B.",
+        "uk": "Два однаково гучні мікси, один стиснутий. Тут це B.",
+        "ur": "دو برابر اونچے مکس، ایک کمپریس کیا ہوا ہے۔ یہاں وہ B ہے۔",
+        "ar": "مزيجان بالعلو نفسه، أحدهما مضغوط. هنا هو B.",
+        "sv": "Två lika starka mixar, den ena är komprimerad. Här är det B.",
+        "el": "Δύο εξίσου δυνατές μίξεις, η μία συμπιεσμένη. Εδώ είναι η B.",
+        "fi": "Kaksi yhtä voimakasta miksausta, toinen on kompressoitu. Tässä se on B.",
+        "pt": "Duas mixagens com o mesmo volume, uma está comprimida. Aqui é a B.",
+        "ja": "同じ音量の2つのミックス。一方だけ圧縮されています。ここではBです。",
+        "cs": "Dva stejně hlasité mixy, jeden je komprimovaný. Tady je to B.",
+        "ko": "크기가 같은 두 믹스 가운데 하나만 압축됐어요. 여기서는 B예요.",
+        "hu": "Két egyformán hangos keverés, az egyik kompresszált. Itt ez a B."
+      }),
+      text({
+        "de": "Wie stark greift der Kompressor ein?",
+        "en": "How hard does the compressor work?",
+        "fr": "Le compresseur agit-il beaucoup ?",
+        "es": "¿Con cuánta fuerza actúa el compresor?",
+        "it": "Quanto interviene il compressore?",
+        "nl": "Hoe sterk grijpt de compressor in?",
+        "da": "Hvor kraftigt griber kompressoren ind?",
+        "no": "Hvor kraftig griper kompressoren inn?",
+        "pl": "Jak mocno działa kompresor?",
+        "tr": "Kompresör ne kadar güçlü etki ediyor?",
+        "uk": "Наскільки сильно діє компресор?",
+        "ur": "کمپریسر کا اثر کتنا زیادہ ہے؟",
+        "ar": "ما قوة تأثير الضاغط؟",
+        "sv": "Hur kraftigt griper kompressorn in?",
+        "el": "Πόσο δυνατά επεμβαίνει ο συμπιεστής;",
+        "fi": "Kuinka voimakkaasti kompressori vaikuttaa?",
+        "pt": "Com que força o compressor age?",
+        "ja": "コンプレッサーのかかり具合は？",
+        "cs": "Jak silně kompresor zasahuje?",
+        "ko": "컴프레서가 얼마나 강하게 걸렸나요?",
+        "hu": "Milyen erősen avatkozik be a kompresszor?"
+      }),
+      text({
+        "de": "Attack: Greift er schnell zu, klingt der Anschlag weich. Langsam lässt er ihn knackig.",
+        "en": "Attack: a fast one softens the hit. A slow one keeps it snappy.",
+        "fr": "Attaque : rapide, elle adoucit la frappe. Lente, elle la laisse claquer.",
+        "es": "Ataque: si es rápido, el golpe suena suave. Si es lento, conserva la pegada.",
+        "it": "Attacco: se è veloce, il colpo suona morbido. Se è lento, resta incisivo.",
+        "nl": "Attack: grijpt hij snel in, dan klinkt de aanslag zacht. Langzaam blijft die pittig.",
+        "da": "Attack: Griber den hurtigt ind, lyder anslaget blødt. Langsomt forbliver det skarpt.",
+        "no": "Attack: Griper den raskt inn, låter anslaget mykt. Langsomt forblir det skarpt.",
+        "pl": "Atak: gdy jest szybki, uderzenie brzmi miękko. Gdy wolny, pozostaje wyraziste.",
+        "tr": "Atak: hızlıysa vuruş yumuşak duyulur. Yavaşsa belirgin kalır.",
+        "uk": "Атака: якщо вона швидка, удар звучить м’яко. Якщо повільна, він лишається виразним.",
+        "ur": "اٹیک: تیز ہو تو ضرب نرم لگتی ہے۔ سست ہو تو ضرب واضح رہتی ہے۔",
+        "ar": "الهجوم: إذا كان سريعاً بدت الضربة لينة. وإذا كان بطيئاً بقيت حادّة.",
+        "sv": "Attack: griper den in snabbt låter anslaget mjukt. Långsamt förblir det distinkt.",
+        "el": "Attack: αν είναι γρήγορο, το χτύπημα ηχεί μαλακά. Αν είναι αργό, μένει κοφτό.",
+        "fi": "Attack: jos se tarttuu nopeasti, aluke soi pehmeänä. Hitaana se pysyy napakkana.",
+        "pt": "Ataque: se for rápido, a batida soa suave. Se for lento, ela continua marcante.",
+        "ja": "アタック：速いと音の頭が柔らかく、遅いと歯切れよく残ります。",
+        "cs": "Attack: když zabere rychle, úder zní měkce. Když pomalu, zůstane výrazný.",
+        "ko": "어택: 빠르면 소리의 앞부분이 부드러워져요. 느리면 또렷하게 남아요.",
+        "hu": "Attack: ha gyorsan fog, az ütés lágyan szól. Ha lassan, feszes marad."
+      }),
+      text({
+        "de": "Drei Charaktere: mit Anschlag, geglättet oder hörbar pumpend.",
+        "en": "Three characters: punchy hits, smoothed out or audibly pumping.",
+        "fr": "Trois caractères : percutant, lissé ou avec un pompage audible.",
+        "es": "Tres caracteres: con pegada, suavizado o con bombeo audible.",
+        "it": "Tre caratteri: incisivo, levigato o con un pompaggio udibile.",
+        "nl": "Drie karakters: met aanslag, gladgestreken of hoorbaar pompend.",
+        "da": "Tre karakterer: med anslag, udglattet eller hørbart pumpende.",
+        "no": "Tre karakterer: med anslag, utjevnet eller hørbart pumpende.",
+        "pl": "Trzy charaktery: z atakiem, wygładzony lub słyszalnie pompujący.",
+        "tr": "Üç karakter: vuruşlu, yumuşatılmış veya duyulur biçimde pompalayan.",
+        "uk": "Три характери: з ударом, згладжений або з помітним пампінгом.",
+        "ur": "تین انداز: ضرب کے ساتھ، ہموار یا سنائی دینے والی پمپنگ۔",
+        "ar": "ثلاثة طباع: بضربة واضحة، أو مصقول، أو بنبض مسموع.",
+        "sv": "Tre karaktärer: med anslag, utjämnat eller hörbart pumpande.",
+        "el": "Τρεις χαρακτήρες: με ατάκα, εξομαλυμένος ή με αισθητό πάμπινγκ.",
+        "fi": "Kolme luonnetta: aluke tallella, tasoitettu tai kuuluvasti pumppaava.",
+        "pt": "Três caráteres: com ataque, suavizado ou com bombeamento audível.",
+        "ja": "3つの性格：アタックが残る、なめらか、揺れが聞こえる。",
+        "cs": "Tři charaktery: s úderem, vyhlazený, nebo slyšitelně pumpující.",
+        "ko": "세 가지 성격: 타격감이 있거나, 매끄럽거나, 출렁임이 들려요.",
+        "hu": "Három karakter: ütéssel, kisimítva vagy hallhatóan pumpálva."
+      })
+    ]
+  },
+  more: {
+    "prod-tone": text({
+      "de": "Einen reinen Ton seiner Frequenz zuordnen.",
+      "en": "Match a pure tone to its frequency.",
+      "fr": "Associer un son pur à sa fréquence.",
+      "es": "Asignar un tono puro a su frecuencia.",
+      "it": "Abbinare un suono puro alla sua frequenza.",
+      "nl": "Een zuivere toon aan zijn frequentie koppelen.",
+      "da": "Find frekvensen til en ren tone.",
+      "no": "Finn frekvensen til en ren tone.",
+      "pl": "Dopasuj czysty ton do jego częstotliwości.",
+      "tr": "Saf bir sesi frekansıyla eşleştir.",
+      "uk": "Визначити частоту чистого тону.",
+      "ur": "خالص سُر کو اس کی فریکوئنسی سے ملانا۔",
+      "ar": "ربط نغمة نقية بترددها.",
+      "sv": "Para ihop en ren ton med dess frekvens.",
+      "el": "Ταίριαξε έναν καθαρό τόνο με τη συχνότητά του.",
+      "fi": "Yhdistä puhdas ääni sen taajuuteen.",
+      "pt": "Ligar um som puro à sua frequência.",
+      "ja": "純音の周波数を答えます。",
+      "cs": "Přiřadit čistému tónu jeho frekvenci.",
+      "ko": "순음의 주파수를 알아맞혀요.",
+      "hu": "Egy tiszta hang párosítása a frekvenciájával."
+    }),
+    "prod-eq-noise": text({
+      "de": "Im Rauschen den angehobenen Bereich finden.",
+      "en": "Find the boosted range in noise.",
+      "fr": "Trouver la zone amplifiée dans le bruit.",
+      "es": "Encontrar en el ruido la zona realzada.",
+      "it": "Trovare nel rumore la zona esaltata.",
+      "nl": "In ruis het versterkte gebied vinden.",
+      "da": "Find det forstærkede område i støjen.",
+      "no": "Finn det hevede området i støyen.",
+      "pl": "Znajdź w szumie podbite pasmo.",
+      "tr": "Gürültüde güçlendirilmiş bölgeyi bul.",
+      "uk": "Знайти в шумі підсилену смугу.",
+      "ur": "نوائز میں بڑھایا گیا حصہ ڈھونڈنا۔",
+      "ar": "العثور على النطاق المعزَّز في الضجيج.",
+      "sv": "Hitta det höjda området i bruset.",
+      "el": "Βρες την ενισχυμένη περιοχή μέσα στον θόρυβο.",
+      "fi": "Löydä kohinasta korostettu alue.",
+      "pt": "Encontrar no ruído a faixa reforçada.",
+      "ja": "ノイズの中で持ち上がった帯域を見つけます。",
+      "cs": "Najít v šumu zesílené pásmo.",
+      "ko": "노이즈에서 커진 대역을 찾아요.",
+      "hu": "A kiemelt tartomány megtalálása a zajban."
+    }),
+    "prod-balance": text({
+      "de": "Hören, wie viel lauter oder leiser ein Instrument ist.",
+      "en": "Hear how much louder or quieter an instrument is.",
+      "fr": "Entendre de combien un instrument est plus fort ou moins fort.",
+      "es": "Oír cuánto más fuerte o más flojo suena un instrumento.",
+      "it": "Sentire quanto uno strumento è più forte o più debole.",
+      "nl": "Horen hoeveel luider of zachter een instrument is.",
+      "da": "Hør, hvor meget kraftigere eller svagere et instrument er.",
+      "no": "Hør hvor mye sterkere eller svakere et instrument er.",
+      "pl": "Usłysz, o ile głośniejszy lub cichszy jest instrument.",
+      "tr": "Bir çalgının ne kadar güçlü veya zayıf olduğunu duy.",
+      "uk": "Почути, наскільки інструмент гучніший або тихіший.",
+      "ur": "سننا کہ ساز کتنا اونچا یا دھیما ہے۔",
+      "ar": "سماع مقدار علوّ آلة أو خفوتها.",
+      "sv": "Hör hur mycket starkare eller svagare ett instrument är.",
+      "el": "Άκου πόσο πιο δυνατό ή σιγανό είναι ένα όργανο.",
+      "fi": "Kuule, kuinka paljon voimakkaampi tai hiljaisempi soitin on.",
+      "pt": "Ouvir quanto um instrumento está mais forte ou mais fraco.",
+      "ja": "楽器がどれくらい大きいか、小さいかを聴き取ります。",
+      "cs": "Slyšet, o kolik je nástroj hlasitější nebo tišší.",
+      "ko": "악기가 얼마나 크거나 작은지 들어요.",
+      "hu": "Meghallani, mennyivel hangosabb vagy halkabb egy hangszer."
+    })
+  }
 });
