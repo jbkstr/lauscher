@@ -18,6 +18,7 @@
 
 ## Gerade in Arbeit
 
+- **Security-Header für `lauscher.app`** (Gemini, Zweig `security_headers_cloudflare`): `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `HSTS` (1 Jahr + `includeSubDomains; preload`), `COOP: same-origin` (mit Ausnahme auf `/index.html` für `js/web-move.js`) und HTTP-CSP inkl. `frame-ancestors 'none'` in `.github/cloudflare/_headers` + Wächter-Tests ergänzt. Bereit für PR/Merge nach Freigabe.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

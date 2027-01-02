@@ -447,6 +447,13 @@ module.exports = (t) => {
     assert.match(headers, /^\/android\/\*\.part\*\n\s+X-Robots-Tag:\s*noindex$/m, "apk.part noindex");
     assert.match(headers, /^\/css\/fonts\/\*\n\s+Cache-Control:\s*public, max-age=31536000, immutable$/m, "Font-Caching");
     assert.match(headers, /^\/knowledge-pages\/\*\.css\n\s+Cache-Control:\s*public, max-age=31536000, immutable$/m, "Knowledge-CSS-Caching");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+X-Frame-Options:\s*DENY$/m, "X-Frame-Options");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+X-Content-Type-Options:\s*nosniff$/m, "X-Content-Type-Options");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+Referrer-Policy:\s*strict-origin-when-cross-origin$/m, "Referrer-Policy");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains;\s*preload$/m, "HSTS");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+Cross-Origin-Opener-Policy:\s*same-origin$/m, "COOP");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+Content-Security-Policy:[^\n]*\bframe-ancestors 'none'$/m, "HTTP-CSP mit frame-ancestors");
+    assert.match(headers, /^\/index\.html\n\s+!\s*Cross-Origin-Opener-Policy$/m, "COOP-Ausnahme für /index.html (web-move.js)");
     assert.match(read(".github/cloudflare/apk-download.js"), /"X-Robots-Tag":\s*"noindex"/, "APK noindex");
     assert.match(read(".github/cloudflare/device-sync.js"), /"X-Robots-Tag":\s*"noindex"/, "Sync noindex");
     assert.match(read(".github/workflows/deploy.yml"), /cp [^\n]*_headers _site\//);
