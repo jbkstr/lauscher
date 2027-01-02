@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 02.01.2027 | Claude 1 | Einführung, „Was möchtest du lernen?“: Noten sitzen mittig zwischen den Kopfhörern und in der Lupe. In den Apps mit dem nächsten Release. | folgt |
+| 02.01.2027 | Claude 1 | Einführung, „Was möchtest du lernen?“: Noten sitzen mittig zwischen den Kopfhörern und in der Lupe. In den Apps mit dem nächsten Release. | [322](https://github.com/jbkstr/lauscher/pull/322) |
 | 02.01.2027 | Gemini | PageSpeed-Mobile-Optimierung (Welle 1–4): Reflow-Fixes, Erststart-Aufschub mit 6,5-s-Offline-Fallback, 3 kritische CSS + on-demand Theme-CSS, WebP-Splash-Posen, `defer` + 13 weitere Lazy-Skripte, verlustfreie Font-Subsets (~107 KiB Erststart) + 1-Jahr-Cache, Deploy-Minifizierung in `_site/`. App-Änderungen mit dem nächsten Release. | [320](https://github.com/jbkstr/lauscher/pull/320) |
 | 02.01.2027 | Claude 1 | „Feedback geben“ in „Über Lauscher“ und in den Einstellungen: bereitet für Fehler, Idee oder Sonstiges eine E-Mail an feedback@lauscher.app vor, mit sichtbarer Infozeile (Version, Gerät, Browser, Sprache), in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [319](https://github.com/jbkstr/lauscher/pull/319) |
 | 02.01.2027 | Claude 1 | Griffbrett: Beim Abspielen einer Tonleiter bleiben nur die gespielten Töne farbig, alle anderen treten zurück. In den Apps mit dem nächsten Release. | [318](https://github.com/jbkstr/lauscher/pull/318) |
