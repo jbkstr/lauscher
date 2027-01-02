@@ -155,12 +155,23 @@ module.exports = (t) => {
     const languages = [...require("vm").runInContext("Object.keys(APP_LANGUAGES)", sb)].filter(lang => lang !== "de").sort();
     for (const shortcut of manifest.shortcuts) {
       assert.deepEqual(Object.keys(shortcut.name_localized).sort(), languages, shortcut.name);
+      assert.ok(syncIos.includes(`"${shortcut.name_localized.en}"`), `iOS-Titel ist der englische Name: ${shortcut.name_localized.en}`);
       assert.ok(fs.existsSync(path.join(ROOT, shortcut.icons[0].src)), shortcut.icons[0].src);
       const key = path.basename(shortcut.icons[0].src, ".png").replace("shortcut-", "");
       for (const [lang, name] of [["de", shortcut.name], ...Object.entries(shortcut.name_localized)]) {
         const xml = read(`scripts/android/res/values-${lang}/shortcut_strings.xml`);
         assert.ok(xml.includes(`name="lauscher_shortcut_${key}">${name.replace(/'/g, "\\'")}<`), `${lang}: ${name}`);
       }
+    }
+  });
+
+  t.test("iOS-Berechtigungstexte: jede Abfrage in allen Sprachen", { tier: "fast" }, () => {
+    const texts = JSON.parse(read("scripts/ios/permission-texts.json"));
+    const languages = [...require("vm").runInContext("Object.keys(APP_LANGUAGES)", sb)].sort();
+    assert.deepEqual(Object.keys(texts).sort(), ["NSBluetoothAlwaysUsageDescription", "NSCameraUsageDescription", "NSMicrophoneUsageDescription"]);
+    for (const [key, entries] of Object.entries(texts)) {
+      assert.deepEqual(Object.keys(entries).sort(), languages, key);
+      for (const [lang, text] of Object.entries(entries)) assert.ok(text.trim().length > 20, `${key} ${lang}`);
     }
   });
 

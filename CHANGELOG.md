@@ -15,7 +15,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - The screen now stays on while the metronome, rhythm wheel, drone or warm-up is running, for up to an hour. In the apps this no longer depends on the browser engine.
-- iOS app: the launch screen uses Lauscher’s own background color in light and dark mode, and permission prompts appear in German or English.
+- iOS app: the launch screen uses Lauscher’s own background color in light and dark mode, and permission prompts appear in your language (all 21).
 - `lauscher.app` sends a `Permissions-Policy` header that blocks device features Lauscher does not use.
 - “Rhythm Tap-Back”: after a round with mistakes on levels 1 and 2, word cues such as “Drum” and “Cof-fee” appear above the notes and stay there for your next try, so you can say them as you tap (German and English for now).
 

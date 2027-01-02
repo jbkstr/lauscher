@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 02.01.2027 | Claude 2 | Web, Android und iOS angeglichen: Schnellzugriffe am App-Symbol, Bildschirm bleibt bei Metronom, Rhythmus-Rad, Bordun, Einsingen und Stimmgerät an, Vibration im Browser auf Android, `Permissions-Policy`. iOS-App: kein Geräte-Backup, Rohmikrofon fürs Stimmgerät, Startbild, Berechtigungstexte. In den Apps mit dem nächsten Release. | offen |
+| 02.01.2027 | Claude 2 | Web, Android und iOS angeglichen: Schnellzugriffe am App-Symbol, Bildschirm bleibt bei Metronom, Rhythmus-Rad, Bordun, Einsingen und Stimmgerät an, Vibration im Browser auf Android, `Permissions-Policy`. iOS-App: kein Geräte-Backup, Rohmikrofon fürs Stimmgerät, Startbild, Berechtigungstexte in allen Sprachen. In den Apps mit dem nächsten Release. | [333](https://github.com/jbkstr/lauscher/pull/333) |
 | 02.01.2027 | Claude 1 | Wissen „Modi & Tonleitern“ und „Akkorde“: Die gespielte Stufe behält ihre Farbe für Dur, Moll oder vermindert und bekommt einen Ring (`.is-degrees` in `css/knowledge-figures.css`). In den Apps mit dem nächsten Release. | [332](https://github.com/jbkstr/lauscher/pull/332) |
 | 02.01.2027 | Gemini | Weniger Arbeitsspeicher auf iPhone und iPad (N-07): ungenutzte Instrumente und Studio-Hall werden entladen und bei Bedarf neu geladen, Klänge nach dem Stoppen ganz abgebaut, kein großes Maskottchen im Datensparmodus. Die Apps warten beim Start nicht mehr auf alle Übungen, „Wissen“ lädt parallel. In den Apps mit dem nächsten Release. | [330](https://github.com/jbkstr/lauscher/pull/330) |
 | 02.01.2027 | Claude 1 | Fehlerpaket: Mikrofonstart auf dem iPhone, abgeschnittene Töne in Hörproben, Klänge nach kurzem Offline, Geräte-Abgleich (Änderungen während eines Abgleichs, überall beenden), mehrere offene Tabs (Update, Zurücksetzen), Seite mit allen 75 Notenzeichen, Sitemap-Datum und Schriftlizenzen. In den Apps mit dem nächsten Release. | [331](https://github.com/jbkstr/lauscher/pull/331) |
@@ -18,7 +18,6 @@
 
 ## Gerade in Arbeit
 
-- **Plattformen angleichen** (Claude 2, Zweig `claude/project-thread-dbdhny`): fertig, der Pull Request wartet auf ein Ja. Die Teile für iOS sind noch nicht in Xcode gebaut.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

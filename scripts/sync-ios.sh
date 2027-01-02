@@ -286,8 +286,8 @@ fi
 # Texte hier auf Englisch: Sie gelten für alle Sprachen ohne eigene InfoPlist.strings (weiter unten).
 INFO_PLIST="$TARGET_DIR/ios/App/App/Info.plist"
 if [ -f "$INFO_PLIST" ]; then
-  python3 - "$INFO_PLIST" <<'PYEOF'
-import plistlib, sys
+  python3 - "$INFO_PLIST" "$REPO_ROOT" <<'PYEOF'
+import json, plistlib, sys
 from pathlib import Path
 
 plist_path = Path(sys.argv[1])
@@ -297,9 +297,7 @@ with plist_path.open("rb") as f:
 changed = False
 updates = {
     "UIViewControllerBasedStatusBarAppearance": True,
-    "NSMicrophoneUsageDescription": "Lauscher uses the microphone only on your device, for the tuner and singing exercises. Nothing is recorded or sent.",
-    "NSCameraUsageDescription": "Lauscher uses the camera only to read the QR code for syncing your devices. The images stay on your device and are not saved.",
-    "NSBluetoothAlwaysUsageDescription": "Lauscher uses Bluetooth only on your device, to connect wireless Bluetooth MIDI instruments (keyboards and digital pianos). No data is sent.",
+    **{key: texts["en"] for key, texts in json.loads(Path(sys.argv[2], "scripts/ios/permission-texts.json").read_text(encoding="utf-8")).items()},
     "UISupportedInterfaceOrientations": [
         "UIInterfaceOrientationPortrait",
         "UIInterfaceOrientationLandscapeLeft",
@@ -412,29 +410,29 @@ if new != current:
     print("  → Startbild in Lauschers Grundfarbe gesetzt (hell und dunkel)")
 PYEOF
 
-# Berechtigungstexte und Schnellzugriffe je Sprache. Die Schlüssel der Schnellzugriffe sind die englischen Titel aus Info.plist,
-# ihre Übersetzungen stehen wörtlich so in i18n/static.js.
-python3 - "$TARGET_DIR/ios/App" <<'PYEOF'
-import re, shutil, subprocess, sys
+# Berechtigungstexte (scripts/ios/permission-texts.json) und Schnellzugriffe (manifest.webmanifest) je Sprache.
+# Die Schlüssel der Schnellzugriffe sind die englischen Titel aus Info.plist.
+python3 - "$TARGET_DIR/ios/App" "$REPO_ROOT" <<'PYEOF'
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 
 app_dir = Path(sys.argv[1])
+repo = Path(sys.argv[2])
 pbx_path = app_dir / "App.xcodeproj/project.pbxproj"
 if not pbx_path.is_file():
     sys.exit(0)
 
-STRINGS = {
-    "de": {
-        "NSMicrophoneUsageDescription": "Lauscher nutzt das Mikrofon ausschließlich lokal auf dem Gerät für das Stimmgerät und Mitsing-Übungen. Es wird nichts aufgenommen oder übertragen.",
-        "NSCameraUsageDescription": "Lauscher nutzt die Kamera nur, um den QR-Code für den Abgleich deiner Geräte zu lesen. Die Bilder bleiben auf dem Gerät und werden nicht gespeichert.",
-        "NSBluetoothAlwaysUsageDescription": "Lauscher nutzt Bluetooth ausschließlich lokal auf dem Gerät, um kabellose Bluetooth-MIDI-Instrumente (Keyboards und Digitalpianos) zu verbinden. Es werden keine Daten übertragen.",
-        "Daily round": "Tagesrunde",
-        "Tuner": "Stimmgerät",
-        "Metronome": "Metronom",
-    },
-    # Englisch steht schon in Info.plist. Die Datei braucht es trotzdem, damit iOS Englisch als Sprache der App kennt
-    "en": {"Daily round": "Daily round", "Tuner": "Tuner", "Metronome": "Metronome"},
-}
+permissions = json.loads((repo / "scripts/ios/permission-texts.json").read_text(encoding="utf-8"))
+shortcuts = json.loads((repo / "manifest.webmanifest").read_text(encoding="utf-8"))["shortcuts"]
+IOS_LANGUAGES = {"no": "nb"}   # iOS kennt Norwegisch nur als Bokmål
+
+STRINGS = {}
+for lang in permissions["NSCameraUsageDescription"]:
+    entries = {key: texts[lang] for key, texts in permissions.items()}
+    for shortcut in shortcuts:
+        names = shortcut["name_localized"]
+        entries[names["en"]] = names.get(lang, shortcut["name"])
+    STRINGS[IOS_LANGUAGES.get(lang, lang)] = entries
 
 def quoted(text):
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
@@ -446,8 +444,9 @@ for lang, entries in STRINGS.items():
     (folder / "InfoPlist.strings").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 s = pbx_path.read_text(encoding="utf-8")
-if "InfoPlist.strings" in s:
-    sys.exit(0)
+# Frühere Einträge zuerst herausnehmen, damit neue Sprachen dazukommen
+clean = re.sub(r"\t\t4C4155534348455200030001 /\* InfoPlist\.strings \*/ = \{\n.*?\n\t\t\};\n", "", s, flags=re.S)
+clean = re.sub(r"[^\n]*4C41555343484552000300[0-9A-F]{2} [^\n]*\n", "", clean)
 
 def insert(text, pattern, addition, before=False):
     match = re.search(pattern, text, flags=re.S)
@@ -458,7 +457,7 @@ def insert(text, pattern, addition, before=False):
 
 GROUP_ID, BUILD_ID = "4C4155534348455200030001", "4C4155534348455200030002"
 refs = {lang: f"4C41555343484552000300{16 + i:02X}" for i, lang in enumerate(STRINGS)}
-new = insert(s, r"/\* End PBXBuildFile section \*/", f"\t\t{BUILD_ID} /* InfoPlist.strings in Resources */ = {{isa = PBXBuildFile; fileRef = {GROUP_ID} /* InfoPlist.strings */; }};\n", before=True)
+new = insert(clean, r"/\* End PBXBuildFile section \*/", f"\t\t{BUILD_ID} /* InfoPlist.strings in Resources */ = {{isa = PBXBuildFile; fileRef = {GROUP_ID} /* InfoPlist.strings */; }};\n", before=True)
 new = insert(new, r"/\* End PBXFileReference section \*/", "".join(
     f'\t\t{ref} /* {lang} */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = {lang}; path = {lang}.lproj/InfoPlist.strings; sourceTree = "<group>"; }};\n'
     for lang, ref in refs.items()), before=True)
@@ -472,6 +471,9 @@ if not regions:
 known = re.findall(r'[\w-]+', regions.group(1))
 missing = "".join(f"\t\t\t\t{lang},\n" for lang in STRINGS if lang not in known)
 new = insert(new, r"knownRegions = \(\n", missing)
+# Nur die Reihenfolge wäre anders: nichts zu tun
+if sorted(new.splitlines()) == sorted(s.splitlines()):
+    sys.exit(0)
 
 pbx_path.write_text(new, encoding="utf-8")
 if shutil.which("plutil"):
@@ -479,7 +481,7 @@ if shutil.which("plutil"):
     if res.returncode != 0:
         pbx_path.write_text(s, encoding="utf-8")
         sys.exit(f"Fehler: project.pbxproj nach InfoPlist.strings-Eintrag ungültig: {res.stderr or res.stdout}")
-print("  → InfoPlist.strings (Deutsch, Englisch) in project.pbxproj eingetragen")
+print(f"  → InfoPlist.strings ({len(STRINGS)} Sprachen) in project.pbxproj eingetragen")
 PYEOF
 
 # Native Audio-Kategorie: Ohne navigator.audioSession (WebKit erst ab iOS 17, Mindestziel ist iOS 15)

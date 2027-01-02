@@ -29,7 +29,7 @@ Was heute nicht überall läuft. Neue Lücken hier eintragen, geschlossene strei
 ## Projekte & Sync
 
 - Die nativen Apps sind **separate Capacitor-Projekte außerhalb des Repos** (`~/Documents/lauscher-android`, `~/Documents/lauscher-ios`, App-ID `de.jbkstr.lauscher`). Befüllt werden sie per [scripts/sync-android.sh](../../scripts/sync-android.sh) (auf dem Haupt-Mac auch per Doppelklick auf das nur lokale `Start-Android-Studio.command`) und [scripts/sync-ios.sh](../../scripts/sync-ios.sh): Syntax-Check, Bundle-Build, Kopie der Web-Dateien nach `www/`, `npx cap sync android` / `ios`, IDE öffnen (mit `--no-open` nicht).
-- iOS: Capacitor 8 mit Swift Package Manager, `ios.contentInset: "never"`, `ios.scrollEnabled: false`, `Info.plist` inkl. `UIViewControllerBasedStatusBarAppearance = YES`. Berechtigungstexte stehen dort auf Englisch, die deutschen in `de.lproj/InfoPlist.strings` (beide aus `sync-ios.sh`, weitere Sprachen in `STRINGS` ergänzen). Läuft auch direkt auf Apple-Silicon-Macs („Designed for iPad“).
+- iOS: Capacitor 8 mit Swift Package Manager, `ios.contentInset: "never"`, `ios.scrollEnabled: false`, `Info.plist` inkl. `UIViewControllerBasedStatusBarAppearance = YES`. Berechtigungstexte in allen Sprachen in [permission-texts.json](../../scripts/ios/permission-texts.json), `sync-ios.sh` schreibt daraus `Info.plist` (Englisch) und je Sprache `InfoPlist.strings` (Norwegisch als `nb`). Läuft auch direkt auf Apple-Silicon-Macs („Designed for iPad“).
 - **iOS-Audio & Stummschalter:** Mindestziel ist iOS 15 (Capacitor 8), `navigator.audioSession` gibt es im WKWebView aber erst ab iOS 17 – ohne sie folgt Web Audio dem Stummschalter. `sync-ios.sh` setzt deshalb in `AppDelegate.swift` beim Start `AVAudioSession.setCategory(.playback)` (Marker `LAUSCHER_AUDIO_SESSION v2` … `_END`; bei Änderungen an der Vorlage hochzählen, der alte Block wird ersetzt). Ab iOS 17 setzt audio.js die Kategorie zusätzlich per `setWebAudioSessionType` (`play-and-record` fürs Mikrofon).
 - **Swift-Dateien:** `sync-ios.sh` kopiert alle `scripts/ios/*.swift` und trägt sie in `project.pbxproj` ein. Neue Dateien brauchen dort eigene Kennungen (`IDS`), neue Plugins zusätzlich `registerPluginInstance` in `LauscherBridgeViewController` (`MidiInputPlugin.swift`).
 - **Kein Geräte-Backup:** Android per `allowBackup="false"`, iOS per `LauscherBackupExclusion` (`LauscherAppSupport.swift`, markiert `Documents/` und `Library/WebKit`). Ein neues iPhone bekommt den Fortschritt also nur über „Geräte abgleichen“ oder „Profil sichern“. Wer das ändert, passt auch `legal.js` an.
@@ -54,7 +54,7 @@ Was heute nicht überall läuft. Neue Lücken hier eintragen, geschlossene strei
 
 ## Schnellzugriffe am App-Symbol
 
-Tagesrunde, Stimmgerät und Metronom, überall als `#go=`-Ziel (`GO_TARGET_RE` in js/onboarding.js): `shortcuts` in `manifest.webmanifest`, [lauscher_shortcuts.xml](../../scripts/android/res/xml/lauscher_shortcuts.xml) und `UIApplicationShortcutItems` in `sync-ios.sh`. Ein Test hält die drei Listen gleich. Namen auf Android und im Manifest in allen Sprachen, auf iOS bisher Deutsch und Englisch. Symbole: `design/shortcuts/*.svg`.
+Tagesrunde, Stimmgerät und Metronom, überall als `#go=`-Ziel (`GO_TARGET_RE` in js/onboarding.js): `shortcuts` in `manifest.webmanifest`, [lauscher_shortcuts.xml](../../scripts/android/res/xml/lauscher_shortcuts.xml) und `UIApplicationShortcutItems` in `sync-ios.sh`. Ein Test hält die drei Listen gleich. Namen in allen Sprachen, iOS bekommt sie beim Sync aus dem Manifest. Symbole: `design/shortcuts/*.svg`.
 
 ## Brücke & Plugins
 
