@@ -113,7 +113,7 @@ function buildGuideStageSVG({ zones = [], marks = [], zone = null }) {
     }).join("") +
     marks.map(({ id, pan, text, role, step, radius = 64 }) => {
       const { x, y } = at(pan, radius);
-      return buildGuidePill({ id, step, x, y, w: text.length * 7.6 + 20, h: 26, text, role });
+      return buildGuidePill({ id, step, x, y, w: getGuideTextWidth(text) * 1.1 + 20, h: 26, text, role });
     }).join("") +
     `<circle class="kf-head" cx="${cx - 11}" cy="${cy}" r="3.5"/><circle class="kf-head" cx="${cx + 11}" cy="${cy}" r="3.5"/><circle class="kf-head" cx="${cx}" cy="${cy}" r="10"/>`);
 }
@@ -180,7 +180,9 @@ function buildGuideCompSVG(items) {
   const mid = 52;
   const curves = items.map(({ key }) => key ? getGuideCompCurve(key) : [0]);
   const scale = 44 / Math.max(...curves.flat());
-  return wrapFigureSVG(items.some(({ sub }) => sub) ? 142 : 126, items.map(({ key, text, sub = "", isOn }, i) => {
+  // „~6 dB · dicht“ in zwei Zeilen, damit es in jeder Sprache unter das eigene Bild passt
+  const rows = Math.max(...items.map(({ sub }) => sub ? sub.split(" · ").length : 0));
+  return wrapFigureSVG(126 + rows * 16, items.map(({ key, text, sub = "", isOn }, i) => {
     const x = i * w + 3;
     const block = `<rect class="kf-block" x="${kfNum(x)}" y="2" width="${kfNum(w - 6)}" height="100" rx="12"/>`;
     let wave = kfText(x + w / 2 - 3, mid + 9, "?", "kf-symbol");
@@ -189,7 +191,7 @@ function buildGuideCompSVG(items) {
       const side = sign => buildFigureCurvePath(t => curve[Math.min(curve.length - 1, Math.floor((sign > 0 ? t : 1 - t) * curve.length))], { x: sign > 0 ? x + 7 : x + w - 13, width: sign * (w - 20), y: v => mid - sign * v * scale, steps: 200 });
       wave = `<path class="kf-level is-${isOn ? "overtone" : "fundamental"}" d="${side(1)}${side(-1).replace("M", "L")}Z"/>`;
     }
-    return `<g data-kf-step="${i}">${block}${wave}</g>` + kfText(x + w / 2 - 3, 120, text, "kf-row-title is-centered") + kfText(x + w / 2 - 3, 136, sub);
+    return `<g data-kf-step="${i}">${block}${wave}</g>` + kfText(x + w / 2 - 3, 120, text, "kf-row-title is-centered") + sub.split(" · ").map((line, row) => kfText(x + w / 2 - 3, 136 + row * 15, line)).join("");
   }).join(""));
 }
 
@@ -198,7 +200,7 @@ function buildGuideCompSVG(items) {
 registerGuideQuiz("guide-mix-quiz", {
   tasks: () => Object.entries(GUIDE_MIX_TASKS).map(([value, { right }]) => ({ value, label: getGuideMixCopy().quiz[value].name, right })),
   answers: task => {
-    if (task === "eq") return STUDIO_EQ_MIX_LEVELS[1].choices.map(value => ({ value, label: getLocalizedProdFreq(value).symbol, sub: getLocalizedProdFreq(value).short }));
+    if (task === "eq") return STUDIO_EQ_MIX_LEVELS[1].choices.map(value => ({ value, label: getLocalizedProdFreq(value).symbol, ltr: true, sub: getLocalizedProdFreq(value).short }));
     if (task === "pan") return SOUNDSTAGE_ZONES_5.map(({ key, short }) => ({ value: key, label: short, name: getSoundstageZoneSubLabel(key, 1) }));
     if (task === "depth") return STUDIO_REVERB_DEPTH_3.map(({ key }) => ({ value: key, label: getProdReverbOptionShort(key, 1), sub: getProdReverbOptionSub(key, 1) }));
     return STUDIO_COMP_LEVEL_CHOICES[2].map(value => ({ value, label: getProdCompChoiceShort(value), sub: getProdCompChoiceSub(value) }));
@@ -278,7 +280,7 @@ const GUIDE_MIX_EXERCISES = Object.freeze({
     levels: () => Object.keys(PROD_TONE_LEVELS).length,
     stage: level => {
       const tiles = getGuideMixBands(PROD_TONE_LEVELS, level).map(({ key, isNew }) => ({ symbol: getLocalizedProdFreq(key).symbol, sub: getLocalizedProdFreq(key).short, isNew }));
-      return buildGuideTilesSVG(tiles, tiles.length % 4 ? tiles.length : 4);
+      return buildGuideTilesSVG(tiles, tiles.length % 4 ? 3 : 4);
     },
     play: (level, mark) => {
       const tones = getGuideMixBands(PROD_TONE_LEVELS, level).map(({ key, isNew }, step) => ({ key, isNew, step })).filter(({ isNew }) => isNew);

@@ -112,7 +112,7 @@ registerKnowledgeFigure("guide-tab-levels", {
   },
   caption: ({ level }) => {
     const copy = getLocalizedCategoryHelpGuide("tablature").levels;
-    return `<strong>${escapeHtml(tabReadLevelLabel(Number(level)))}.</strong> ${level === "4" && getTabInstrument() === "bass" ? copy.bass4 : copy.texts[level - 1]}`;
+    return buildGuideLead(tabReadLevelLabel(Number(level)), level === "4" && getTabInstrument() === "bass" ? copy.bass4 : copy.texts[level - 1]);
   },
   actions: () => [{ id: "play", label: tr("▶ Anhören", "▶ Listen") }],
   // Stufe 1 alle leeren Saiten, sonst die Töne der A-Saite

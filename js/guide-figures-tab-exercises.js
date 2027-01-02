@@ -31,7 +31,7 @@ function buildGuideTabWordsSVG(words, count) {
 }
 
 function getGuideTabLevel(guideKey, label, level) {
-  return `<strong>${escapeHtml(label(Number(level)))}.</strong> ${getLocalizedCategoryHelpGuide(guideKey).levels[level - 1]}`;
+  return buildGuideLead(label(Number(level)), getLocalizedCategoryHelpGuide(guideKey).levels[level - 1]);
 }
 
 function getGuideLevelControl(mode) {
@@ -281,7 +281,7 @@ registerKnowledgeFigure("guide-tab-sign-levels", {
   caption: figState => {
     if (figState.level === "3") return getGuideTabEarSigns(figState.group).map(({ name, clue }) => `<strong>${escapeHtml(name)}:</strong> ${escapeHtml(clue)}`).join("<br>");
     const { name, meaning } = TAB_SYMBOL_CATALOG[figState[`sign${figState.level}`]];
-    return `<strong>${escapeHtml(name())}.</strong> ${escapeHtml(meaning())}.`;
+    return buildGuideLead(name(), escapeHtml(meaning()) + getGuideStop());
   },
   // Auf- und Abschlag, Klammer und Tapping bleiben stumm wie in der Übung (TAB_SYMBOL_BPM)
   actions: figState => figState.level === "3" || TAB_SYMBOL_BPM[figState[`sign${figState.level}`]] ? getGuideListenAction() : [],

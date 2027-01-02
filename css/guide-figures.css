@@ -34,7 +34,7 @@
 }
 
 /* Vier Kacheln nebeneinander oder zwei mal zwei, nie drei und eine. Ganze Wörter wie „Plagalschluss“ stehen zu zweit */
-@media (max-width: 359px) {
+@media (max-width: 385px) {
   .k-figure-group.is-answers:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -43,6 +43,13 @@
 .is-answers:has(> :nth-child(5):last-child) > .k-figure-option { padding-inline: 0; font-size: 0.8rem; }
 @media (max-width: 359px) {
   .k-figure-group.is-answers:has(> :nth-child(5):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Stehen Wörter unter den Zahlen, sind fünf in einer Reihe auf dem Handy zu schmal: drei oben, zwei mittig darunter */
+@media (max-width: 430px) {
+  .k-figure-group.is-answers:has(> :nth-child(5):last-child small) { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .is-answers:has(> :nth-child(5):last-child small) > .k-figure-option { grid-column: span 2; }
+  .is-answers:has(> :nth-child(5):last-child small) > :nth-child(4) { grid-column: 2 / span 2; }
 }
 
 .k-figure-group.is-answers.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -94,6 +101,7 @@
 .kf-svg .kf-symbol.is-bar { font-size: 19px; }
 .kf-svg .kf-symbol.is-small { font-size: 16px; }
 .kf-svg .kf-symbol.is-tiny { font-size: 13px; }
+.kf-svg .kf-line-text.is-tiny { font-size: 10px; }
 
 /* Auf dem gefüllten Salbei der neuen Akkorde */
 .kf-symbol.is-on,

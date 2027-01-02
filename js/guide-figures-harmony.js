@@ -31,7 +31,7 @@ function buildGuideIntervalSVG(task, solved) {
   // Über der Fläche etwas mehr Abstand, damit der Ton nicht auf dem Band sitzt
   const targetY = startY - dir * (task === "pad" ? 32 + semitones * 4 : semitones * 7.2);
   const x1 = { together: 165, pad: 165 }[task] ?? 84;
-  const x2 = { together: 165, pad: 200 }[task] ?? 246;
+  const x2 = { together: 165, pad: 150 }[task] ?? 246;
   const isStacked = x1 === x2;
   const line = isStacked || task === "pad"
     ? `<path class="kf-ghost" d="M${x2} ${startY - dir * 19}V${GUIDE_ROUND(targetY + dir * 19)}"/>`
@@ -144,7 +144,7 @@ function buildGuideSymbolSVG(key) {
   const cells = Array.from({ length: 12 }, (_, i) =>
     `<rect class="kf-block${i < semitones ? " is-on" : ""}" x="${GUIDE_ROUND(i * cellW + 2)}" y="88" width="${GUIDE_ROUND(cellW - 4)}" height="18" rx="5"/>`).join("");
   return `<svg class="kf-svg" viewBox="0 0 ${KFIG_WIDTH} 126" aria-hidden="true" focusable="false">${tiles}${cells}` +
-    `<text class="kf-line-text" x="${GUIDE_ROUND(semitones * cellW / 2)}" y="122">${escapeHtml(formatFigureSemitoneText(semitones))}</text></svg>`;
+    `<text class="kf-line-text" x="${clampGuideTextX(formatFigureSemitoneText(semitones), semitones * cellW / 2)}" y="122">${escapeHtml(formatFigureSemitoneText(semitones))}</text></svg>`;
 }
 
 registerKnowledgeFigure("guide-interval-symbols", {

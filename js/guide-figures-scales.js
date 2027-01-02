@@ -158,7 +158,8 @@ registerGuideQuiz("guide-mode-quiz", {
     return Object.entries(GUIDE_MODE_TASKS).map(([value, { right }]) => ({ value, label: copy[value].name, right }));
   },
   answers: task => GUIDE_MODE_TASKS[task].levels()[1].choices.map(value => {
-    return { value, label: getGuideModeName(value), sub: getLocalizedModeDef(value).short };
+    // Die Tonformel in der Klammer läuft auch auf Arabisch und Urdu von links nach rechts
+    return { value, label: getGuideModeName(value), sub: getLocalizedModeDef(value).short.replace(/\(([^)]*)\)/, "(\u2066$1\u2069)") };
   }),
   copy: () => getLocalizedCategoryHelpGuide("modes").quiz,
   stage: ({ task, solved }) => {

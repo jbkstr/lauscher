@@ -29,7 +29,7 @@ function buildGuideBreathSVG(phases) {
     const to = levelAfter[cue];
     const curve = `C${mid} ${from} ${mid} ${to} ${end} ${to}`;
     const html = `<g class="guide-breath" data-kf-step="${i}"><path class="guide-breath-area" d="M${x} ${empty + 8}V${from}${curve}V${empty + 8}Z"/><path class="guide-breath-line" d="M${x} ${from}${curve}"/></g>` +
-      `<text class="kf-degree" x="${mid}" y="101">${escapeHtml(tr(de, en))}</text>` +
+      `<text class="kf-degree" x="${clampGuideTextX(tr(de, en), mid)}" y="101">${escapeHtml(tr(de, en))}</text>` +
       `<text class="kf-line-text" x="${mid}" y="118">${escapeHtml(formatGuideSeconds(sec))}</text>`;
     from = to;
     return html;

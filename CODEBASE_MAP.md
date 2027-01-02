@@ -102,9 +102,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 
 - `L1–158` GRAFIKEN IM WISSEN: ZEITRASTER, STIMME UND REGISTER
 
-## `css/guide-figures.css` (277 Zeilen)
+## `css/guide-figures.css` (285 Zeilen)
 
-- `L1–277` ANLEITUNGEN „SO FUNKTIONIERT’S“ (js/guide-figures.js, #viewCategoryHelp)
+- `L1–285` ANLEITUNGEN „SO FUNKTIONIERT’S“ (js/guide-figures.js, #viewCategoryHelp)
 
 ## `css/color-vision.css` (674 Zeilen)
 
@@ -197,16 +197,16 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/knowledge-figures-physics.js`** (327 Z.): `getLocalizedPhysicsReferenceCopy` (L29), `buildPhysicsAirSVG` (L36), `formatPhysicsLength` (L57), `getPhysicsWaveShape` (L99), `buildPhysicsSpectrumSVG` (L109), `getPhysicsOvertones` (L184), `buildPhysicsStringSVG` (L188)
 - **`js/knowledge-figures-intonation.js`** (325 Z.): `shiftIntonationHz` (L24), `getIntonationOffsetCents` (L26), `splitFigureButtonLabel` (L31), `playIntonationCueAt` (L36), `playKnowledgeIntonationDemo` (L45), `buildIntonationOffsetsSVG` (L146), `buildIntonationPartialsSVG` (L206)
 - **`js/knowledge-figures-production.js`** (768 Z.): `buildProductionMapSVG` (L47), `buildProductionChannelsSVG` (L141), `playProductionChannels` (L195), `playProductionPhaseDemo` (L256), `buildProductionSpeaker` (L278), `buildProductionHead` (L283), `buildProductionTriangleSVG` (L288)
-- **`js/guide-figures.js`** (257 Z.): `registerGuideLayout` (L81), `renderGuideBodyHTML` (L85), `renderGuideListHTML` (L96), `renderGuideButtonsHTML` (L104), `buildGuidePill` (L129), `buildGuideBarsSVG` (L137), `buildGuideTilesSVG` (L163)
+- **`js/guide-figures.js`** (288 Z.): `registerGuideLayout` (L81), `renderGuideBodyHTML` (L85), `renderGuideListHTML` (L96), `renderGuideButtonsHTML` (L104), `buildGuidePill` (L129), `buildGuideBarsSVG` (L137), `buildGuideLead` (L165)
 - **`js/guide-figures-harmony.js`** (317 Z.): `getGuideIntervalNames` (L17), `buildGuideIntervalSVG` (L25), `playGuideInterval` (L50), `getGuideIntervalTones` (L94), `buildGuideSymbolSVG` (L131), `getGuideCadenceBars` (L204), `getGuideDegreeValues` (L212)
 - **`js/guide-figures-chords.js`** (158 Z.): `GUIDE_CHORD_ROOT` (L5), `getGuideChordTones` (L15), `getGuideInversion` (L22), `buildGuideChordSVG` (L27), `getGuideChordTypes` (L74), `getGuideInversionColumns` (L80), `buildGuideStacksSVG` (L92)
-- **`js/guide-figures-scales.js`** (234 Z.): `getGuideSolfegeStep` (L14), `getGuideSolfegeLevel` (L59), `getGuideModeName` (L123), `getGuideModeTones` (L128), `getGuideModeVampSymbols` (L137), `getGuideModeSteps` (L142), `getGuideModeLevel` (L187)
+- **`js/guide-figures-scales.js`** (235 Z.): `getGuideSolfegeStep` (L14), `getGuideSolfegeLevel` (L59), `getGuideModeName` (L123), `getGuideModeTones` (L128), `getGuideModeVampSymbols` (L137), `getGuideModeSteps` (L142), `getGuideModeLevel` (L188)
 - **`js/guide-figures-rhythm.js`** (462 Z.): `buildGuideMelodySVG` (L14), `getGuideMelodyNote` (L41), `getGuideMelodyChange` (L57), `getGuideMelodyPhrase` (L65), `buildGuideCellsSVG` (L197), `buildGuideGrooveSVG` (L221), `buildGuideTimingSVG` (L324)
 - **`js/guide-figures-warmup.js`** (197 Z.): `getGuideWarmupPhaseName` (L15), `buildGuideBreathSVG` (L20), `formatGuideSeconds` (L39), `buildGuideSirenSVG` (L44), `buildGuideContourSVG` (L56), `playGuideWarmupPhase` (L95), `getGuideWarmupRange` (L137)
 - **`js/guide-figures-tablature.js`** (129 Z.): `GUIDE_TAB_TASKS` (L7), `GUIDE_TAB_NOTES` (L11), `getGuideTabNames` (L13), `getGuideTabNoteName` (L17), `buildGuideNeckSVG` (L29), `getGuideTabBeats` (L55), `getGuideTabDots` (L91)
 - **`js/guide-figures-tab-exercises.js`** (584 Z.): `buildGuideTabSVG` (L9), `getGuideTabX` (L22), `buildGuideTabWordsSVG` (L28), `buildGuideTabContourSVG` (L86), `buildGuideTabSignSVG` (L191), `buildGuideCoverSVG` (L197), `buildGuideTabSignTilesSVG` (L245)
 - **`js/guide-figures-notation.js`** (156 Z.): `GUIDE_NOTATION_TASKS` (L6), `GUIDE_NOTATION_PATH` (L12), `getGuideStaffNote` (L17), `getGuideNotationNotes` (L24), `getGuideNotationChordSymbol` (L42), `getGuideNotationLevelNotes` (L100), `getGuideNotationLists` (L135)
-- **`js/guide-figures-production.js`** (420 Z.): `playGuideMixes` (L35), `playGuideMixPair` (L55), `playGuideRooms` (L66), `buildGuideMixBlock` (L75), `buildGuideEqSVG` (L82), `buildGuideStageSVG` (L99), `buildGuideDepthSVG` (L122)
+- **`js/guide-figures-production.js`** (422 Z.): `playGuideMixes` (L35), `playGuideMixPair` (L55), `playGuideRooms` (L66), `buildGuideMixBlock` (L75), `buildGuideEqSVG` (L82), `buildGuideStageSVG` (L99), `buildGuideDepthSVG` (L122)
 - **`js/knowledge-ui.js`** (1609 Z.): `buildKnowledgeSearchSnippet` (L221), `initKnowledgeSearch` (L507), `renderKnowledgeHub` (L532), `renderKnowledgeRefIntervals` (L626), `renderKnowledgeRefChords` (L633), `renderKnowledgeRefCadences` (L683), `renderKnowledgeRefPhysics` (L690)
 - **`js/rhythm-wheel.js`** (870 Z.): `getRhythmWheelCurrentLang` (L209), `getRhythmWheelDefaultLabelMode` (L214), `buildRhythmWheelNotationSvg` (L255), `renderRhythmWheelSvg` (L394), `renderRhythmWheelInfoStrip` (L511), `startRhythmWheel` (L684), `stopRhythmWheel` (L719)
 - **`js/categories-progress.js`** (1330 Z.): `renderNodeRefreshHint` (L586), `closeCategoryProgressResetPopover` (L1002), `renderCategoryProgressResetDropdown` (L1022), `closeCategoryProgressResetDropdown` (L1047), `renderCategoryProgressResetPopover` (L1078), `syncCategoryProgressResetButton` (L1117), `openCategoryProgressResetPopover` (L1144)

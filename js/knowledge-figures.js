@@ -71,7 +71,7 @@ function renderKnowledgeFigureControls(def, figState, part = "controls") {
         const isOn = String(figState[group.key]) === String(opt.value);
         return `<button type="button" class="k-figure-option${opt.cls ? ` ${opt.cls}` : ""}${isOn ? " active" : ""}" aria-pressed="${isOn}"` +
           ` data-kf-key="${group.key}" data-kf-value="${escapeHtml(String(opt.value))}"${opt.name ? ` aria-label="${escapeHtml(opt.name)}"` : ""}>` +
-          `${opt.icon || ""}<span${opt.ltr ? ' dir="ltr"' : ""}>${escapeHtml(opt.label)}</span>${opt.sub ? `<small dir="ltr">${escapeHtml(opt.sub)}</small>` : ""}</button>`;
+          `${opt.icon || ""}<span${opt.ltr ? ' dir="ltr"' : ""}>${escapeHtml(opt.label)}</span>${opt.sub ? `<small dir="auto">${escapeHtml(opt.sub)}</small>` : ""}</button>`;
       }).join("")}
     </div>
   `).join("");

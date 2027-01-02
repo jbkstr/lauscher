@@ -10,6 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | Alle 16 Anleitungen „So funktioniert’s“ neu: viel weniger Text, dafür Probe-Aufgaben und Grafiken zum Antippen und Anhören, in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [PRNUM](https://github.com/jbkstr/lauscher/pull/PRNUM) |
 | 01.01.2027 | Claude 2 | Startseite beim ersten Besuch schneller: 45 Übungs-Skripte laden erst danach, frühe Tipps werden nachgeholt, der Lauschebär erscheint früher, nichts verrutscht mehr. In den Apps mit dem nächsten Release. | [313](https://github.com/jbkstr/lauscher/pull/313) |
 | 01.01.2027 | Claude 1 | Alle 34 Wissensartikel haben eigene Seiten auf Deutsch und Englisch (`lauscher.app/wissen`, `/knowledge`), erzeugt aus den Texten der App. Hörbeispiele und die passende Übung öffnen sich von dort in Lauscher. Die Apps öffnen solche Links ab dem nächsten Release. | [312](https://github.com/jbkstr/lauscher/pull/312) |
 | 01.01.2027 | Claude 1 | Jede Sprache hat eine eigene Adresse (`lauscher.app/en`, `/fr` …) mit Titel, Beschreibung und Link-Vorschau in dieser Sprache. Geteilte Links nutzen sie, die Sitemap entsteht bei jeder Veröffentlichung neu. Android-Apps bis 0.74.0 öffnen diese Links zuerst im Browser, ab dem nächsten Release in der App. | [311](https://github.com/jbkstr/lauscher/pull/311) |
@@ -17,7 +18,6 @@
 
 ## Gerade in Arbeit
 
-- **Anleitungen „So funktioniert’s“** (Claude 1, Zweig `claude/project-thread-olkan6`): weniger Text, dafür Probe-Aufgaben und Grafiken. Stil freigegeben. Fertig auf DE+EN: Intervalle, Kadenzen, Akkorde, Modi, Solfège, Melodie, Rhythmus, Singen, Notation, alle Tabulatur-Übungen, Produktion (alle 16). Offen: 19 Sprachen und der PR. Regeln: `--topic knowledge-figures#anleitungen`.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

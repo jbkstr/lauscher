@@ -156,6 +156,36 @@ function placeGuideGlyph(svg, x, y) {
   return svg.replace("<svg ", `<svg x="${GUIDE_ROUND(x - w / 2)}" y="${GUIDE_ROUND(y - h / 2)}" `);
 }
 
+/** Satzschluss der Sprache: „。“ auf Japanisch, „۔“ auf Urdu */
+function getGuideStop() {
+  return { ja: "。", ur: "۔" }[getAppLanguage()] || ".";
+}
+
+/** „Hammer-on. Der zweite Ton …“: fetter Name vor dem Text. text ist fertiges HTML */
+function buildGuideLead(name, text) {
+  return `<strong>${escapeHtml(name)}${getGuideStop()}</strong>${getAppLanguage() === "ja" ? "" : " "}${text}`;
+}
+
+/** Geschätzte Breite in Zeichnungseinheiten. Japanische und koreanische Zeichen sind fast doppelt so breit */
+function getGuideTextWidth(text) {
+  return [...text].reduce((sum, char) => sum + (char >= "\u3000" ? 11.5 : 6.9), 0);
+}
+
+/** Beschriftung in höchstens zwei Zeilen, getrennt an der Lücke (Leerzeichen oder Bindestrich), die am gleichmäßigsten teilt */
+function splitGuideLabel(text, width) {
+  const cuts = [...text.matchAll(/[ -]/g)].map(({ index }) => index + 1);
+  if (getGuideTextWidth(text) <= width || !cuts.length) return [text];
+  const widest = cut => Math.max(getGuideTextWidth(text.slice(0, cut).trimEnd()), getGuideTextWidth(text.slice(cut)));
+  const best = cuts.reduce((a, b) => widest(b) < widest(a) ? b : a);
+  return [text.slice(0, best).trimEnd(), text.slice(best)];
+}
+
+/** x so nah wie möglich an der gewünschten Mitte, ohne dass der Text über den Rand ragt */
+function clampGuideTextX(text, x) {
+  const half = getGuideTextWidth(text) / 2;
+  return GUIDE_ROUND(Math.min(KFIG_WIDTH - half, Math.max(half, x)));
+}
+
 /**
  * Auswahl einer Stufe als Kacheln, neue gefüllt.
  *   tiles: [{ symbol, sub, isNew, glyph }], columns = Kacheln je Reihe, glyph = Notenbild (SVG) statt symbol
@@ -168,10 +198,11 @@ function buildGuideTilesSVG(tiles, columns = 4) {
     const mid = GUIDE_ROUND(x + boxW / 2 - 3);
     const on = isNew ? " is-on" : "";
     // Lange Namen wie „Mixolydisch“ kleiner statt über den Rand
-    const size = symbol?.length > boxW / 11 ? "is-tiny" : "is-small";
+    const lines = splitGuideLabel(sub, boxW - 14);
+    const size = symbol && getGuideTextWidth(symbol) > boxW * 0.62 ? "is-tiny" : "is-small";
     return `<g data-kf-step="${i}"><rect class="kf-block${on}" x="${x}" y="${y}" width="${GUIDE_ROUND(boxW - 6)}" height="50" rx="12"/>` +
-      (glyph ? `<g class="guide-glyph${on}">${placeGuideGlyph(glyph, mid, y + 18)}</g>` : `<text class="kf-symbol ${size}${on}" x="${mid}" y="${y + 24}">${escapeHtml(symbol)}</text>`) +
-      `<text class="kf-line-text${on}" x="${mid}" y="${y + 41}">${escapeHtml(sub)}</text></g>`;
+      (glyph ? `<g class="guide-glyph${on}">${placeGuideGlyph(glyph, mid, y + (lines.length > 1 ? 13 : 18))}</g>` : `<text class="kf-symbol ${size}${on}" x="${mid}" y="${y + (lines.length > 1 ? 20 : 24)}">${escapeHtml(symbol)}</text>`) +
+      lines.map((line, row) => `<text class="kf-line-text${getGuideTextWidth(line) > boxW ? " is-tiny" : ""}${on}" x="${mid}" y="${y + (lines.length > 1 ? 33 + row * 12 : 41)}">${escapeHtml(line)}</text>`).join("") + "</g>";
   }).join("")}</svg>`;
 }
 

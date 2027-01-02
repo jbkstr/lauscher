@@ -246,7 +246,7 @@
       },
       "tone": "sinä (Du-Form), rauhallinen, selkeä ja kannustava",
       "avoid": ["te", "teidän", "teitä", "teille", "teillä", "*tte"],
-      "allow": ["\\ble\\W+te\\b", "\\bte\\W+(do|n)\\b", "\\bti/te\\b", "\\bte on kokosävelaskel", "\"te\":", "\"syllable\":\"te\"", "<strong>te</strong>"],
+      "allow": ["\\{te\\}", "\\ble\\W+te\\b", "\\bte\\W+(do|n)\\b", "\\bti/te\\b", "\\bte on kokosävelaskel", "\"te\":", "\"syllable\":\"te\"", "<strong>te</strong>"],
       "brand": "Lauscher / Lauschebär",
       "notes": "Klang: sävel, Notenbild: nuotti. Intervalle suuri/pieni/puhdas, Tongeschlecht duuri/molli. Akkordgrundton: pohjasävel, Grundton von Tonleiter, Modus und Bordun: perussävel. Niveau für Schwierigkeit: taso, Tonleiterstufe: aste. Anführungszeichen ”…”, Gedankenstrich mit Leerzeichen, geschütztes Leerzeichen vor % und Einheiten, Dezimalkomma. Intervallkürzel national p/s (pieni/suuri), P für puhdas. Platzhalter {key} (C-duuri, a-molli) darf Endungen tragen: {key}ssa, {key}n, {key}sta. Zweiteilige Namen wie {interval} (suuri terssi) nie beugen, sondern mit Doppelpunkt anschließen. Nach Zahlen steht der Partitiv (2 säveltä), nur nach 1 der Nominativ (1 sävel). Eigenname gebeugt: Lauscherin, Lauscherissa, Lauschebärin."
     },

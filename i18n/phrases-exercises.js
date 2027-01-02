@@ -41645,7 +41645,7 @@ registerColocatedPhrases({
     ar: "النغمة الثانية بطرق الوتر بإصبع على الرقبة",
     nl: "Tweede noot door een vinger op de snaar te slaan",
     sv: "Den andra tonen kommer av att ett greppfinger slår ner på strängen",
-    da: "Du får den anden tone ved at slå en finger ned på strengen på gribebrættet.",
+    da: "Du får den anden tone ved at slå en finger ned på strengen på gribebrættet",
     no: "Andre tone kommer ved at en gripefinger slår ned på strengen",
     el: "Η δεύτερη νότα έρχεται από ένα δάχτυλο που χτυπά τη χορδή",
     fi: "Toinen sävel syntyy, kun otekäden sormi iskee kieleen",
