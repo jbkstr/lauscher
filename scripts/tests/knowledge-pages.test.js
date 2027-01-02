@@ -26,7 +26,15 @@ module.exports = (t) => {
         assert.ok(hub.includes(`href="/${address}"`), `${folder}: ${address} fehlt in der Übersicht`);
       }
     }
-    assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/pages.json"), "utf8"))).sort(), [...articles].map(a => a.id).sort());
+    const pagesJson = JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/pages.json"), "utf8"));
+    const allIds = new Set([...articles].map(a => a.id));
+    assert.deepEqual(Object.keys(pagesJson).sort(), [...allIds].sort());
+    for (const [id, entry] of Object.entries(pagesJson)) {
+      assert.ok(Array.isArray(entry.related) && entry.related.length >= 3, `${id}: related fehlt (< 3)`);
+      for (const rel of entry.related) {
+        assert.ok(rel !== id && allIds.has(rel), `${id}: ungültiger related-Verweis ${rel}`);
+      }
+    }
   });
 
   t.test("Wissensseiten: alle Links, Metadaten, Längen, externes CSS und Artikel-JSON-LD sind gültig", { tier: "fast" }, () => {
