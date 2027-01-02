@@ -10,7 +10,7 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 02.01.2027 | Claude 1 | Fehlerpaket: Mikrofonstart auf dem iPhone, abgeschnittene Töne in Hörproben, Klänge nach kurzem Offline, Geräte-Abgleich (Änderungen während eines Abgleichs, überall beenden), mehrere offene Tabs (Update, Zurücksetzen), Seite mit allen 75 Notenzeichen, Sitemap-Datum und Schriftlizenzen. In den Apps mit dem nächsten Release. | folgt |
+| 02.01.2027 | Claude 1 | Fehlerpaket: Mikrofonstart auf dem iPhone, abgeschnittene Töne in Hörproben, Klänge nach kurzem Offline, Geräte-Abgleich (Änderungen während eines Abgleichs, überall beenden), mehrere offene Tabs (Update, Zurücksetzen), Seite mit allen 75 Notenzeichen, Sitemap-Datum und Schriftlizenzen. In den Apps mit dem nächsten Release. | [331](https://github.com/jbkstr/lauscher/pull/331) |
 | 02.01.2027 | Claude 1 | „Rhythmus nachklopfen“: Nach einem Fehler stehen auf Stufe 1 und 2 Merkwörter („Brot“, „Ap-fel“) über den Noten, auf Deutsch und Englisch (`RHYTHM_CUE_WORDS`). Der Pfeil in „Akkord-Arpeggio (Aufwärts ↗)“ steht nie mehr allein in einer Zeile. In den Apps mit dem nächsten Release. | [329](https://github.com/jbkstr/lauscher/pull/329) |
 | 02.01.2027 | Claude 1 | Tagesrunde: Ohne Lernpfad bleibt „Neuer Impuls“ bei derselben Stufe, bis dort 20 Aufgaben gelöst sind (`profile.dailyRoundNewLevel`, auch im Geräte-Abgleich). In den Apps mit dem nächsten Release. | [328](https://github.com/jbkstr/lauscher/pull/328) |
 | 02.01.2027 | Gemini | Pull-to-Refresh (Touch + Mausrad/Trackpad mit Momentum-Schutz) in allen Übersichts-Ansichten mit ruhiger Glas-Kapsel-Animation, gekoppelt an Geräte-Abgleich (Hintergrund-Takt auf 10 Min. gesenkt), sofortige PWA-Update-Installation und Android-APK-Versionscheck (`apk.json` + Download-Hinweis), in allen 21 Sprachen. App-Änderungen mit dem nächsten Release. | [326](https://github.com/jbkstr/lauscher/pull/326) |
@@ -18,7 +18,6 @@
 
 ## Gerade in Arbeit
 
-- **Fehlerpaket** (Claude 1, Zweig `claude/project-thread-f6axz2`): fertig und geprüft, der Pull Request wartet auf das Ja.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
