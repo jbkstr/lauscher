@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.74.1-beta (Build 94) – 2027-01-02
 
 **Added**
 - All 34 knowledge articles now have dedicated static pages across all 21 languages (`/wissen/…` and `/<lang>/knowledge/…`) with RTL support, script-specific fonts, curated cross-links and practice CTAs for every article.
