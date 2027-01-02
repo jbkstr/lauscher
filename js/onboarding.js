@@ -541,8 +541,8 @@ function goToWelcomeStep(targetIdx, options = {}) {
     });
     // Jeder Schritt beginnt oben, auch wenn man im vorigen nach unten gescrollt hat
     const overlay = document.getElementById("welcomeOnboarding");
-    if (overlay) overlay.scrollTop = 0;
-    if (isWelcomeOnboardingOpen()) focusWelcomeStep(nextStepId);
+    if (overlay && (nextIdx > 0 || prevIdx !== nextIdx)) overlay.scrollTop = 0;
+    if (!options.skipFocus && isWelcomeOnboardingOpen()) focusWelcomeStep(nextStepId);
     if (nextStepId === "welcomeStepGreet") startWelcomeGreeting();
   };
 
@@ -679,6 +679,8 @@ function launchWelcomeHomework() {
   document.documentElement.removeAttribute("data-first-run");
   document.getElementById("welcomeOnboarding")?.classList.add("hidden");
   setWelcomeOnboardingBackgroundInert(false);
+  if (typeof triggerDeferredFirstRunDownloads === "function") triggerDeferredFirstRunDownloads();
+  if (typeof ensureInitialHomeRendered === "function") ensureInitialHomeRendered();
   applyHomeworkConfigAndLaunch(hw);
 }
 
@@ -745,6 +747,8 @@ function completeWelcomeOnboarding({ restored = false } = {}) {
   if (typeof document !== "undefined" && document.documentElement?.removeAttribute) {
     document.documentElement.removeAttribute("data-first-run");
   }
+  if (typeof triggerDeferredFirstRunDownloads === "function") triggerDeferredFirstRunDownloads();
+  if (typeof ensureInitialHomeRendered === "function") ensureInitialHomeRendered();
   if (state.currentView !== "home") {
     switchView("home", { animate: false, skipHistoryPush: true });
   }
@@ -789,6 +793,7 @@ function selectWelcomeLanguage(lang, clickedBtn) {
   if (clickedBtn?.classList) clickedBtn.classList.add("is-selected");
   state.settings.onboardingDone = false;
   setLanguagePreference(lang);
+  if (typeof triggerDeferredFirstRunDownloads === "function") triggerDeferredFirstRunDownloads();
   renderWelcomeProfileStep();
   renderWelcomeFocusStep();
   goToWelcomeStep(1);
@@ -866,17 +871,27 @@ function openFirstRunOnboarding() {
   const earlyLanguageBtn = bindWelcomeLanguageList();
   syncWelcomeIntroAndLinks();
   applyThemeAndAppearance();
-  renderWelcomeProfileStep();
-  renderWelcomeFocusStep();
-  goToWelcomeStep(startStep, { immediate: true });
+  if (startStep > 0) {
+    renderWelcomeProfileStep();
+    renderWelcomeFocusStep();
+  } else {
+    document.getElementById("welcomeFocusWrap")?.classList.add("hidden");
+    document.getElementById("welcomePathWrap")?.classList.add("hidden");
+  }
+  goToWelcomeStep(startStep, { immediate: true, skipFocus: true });
 
   overlay.classList.remove("hidden", "welcome-out");
   setWelcomeOnboardingBackgroundInert(true);
   // Wer die Liste schon per Tastatur bedient, behält seinen Platz
-  if (!document.activeElement?.closest?.("#welcomeLangList")) focusWelcomeStep(getActiveWelcomeWizardSteps()[startStep]);
+  if (!document.activeElement?.closest?.("#welcomeLangList")) {
+    focusWelcomeStep(getActiveWelcomeWizardSteps()[startStep]);
+  }
   if (earlyLanguageBtn?.dataset?.welcomeLang && startStep === 0) selectWelcomeLanguage(earlyLanguageBtn.dataset.welcomeLang, earlyLanguageBtn);
   // Ohne Sprachwahl gibt es keinen späteren Schritt, der einen Abgleich-Link aufnimmt
-  if (startStep > 0) openPendingDeviceSync();
+  if (startStep > 0) {
+    if (typeof triggerDeferredFirstRunDownloads === "function") triggerDeferredFirstRunDownloads();
+    openPendingDeviceSync();
+  }
   return true;
 }
 
@@ -886,7 +901,7 @@ function isWelcomeLanguageStepOpen() {
 }
 
 function applyRestoredNativeAppState() {
-  if (isHearingComparisonActive()) setModalVisibility(null);
+  if (typeof isHearingComparisonActive === "function" && isHearingComparisonActive()) setModalVisibility(null);
   const restoredVisual = loadVisualPrefs();
   state.settings.appearance = restoredVisual.appearance;
   state.settings.theme = restoredVisual.theme;
@@ -1015,6 +1030,8 @@ function skipOnboardingForGoTarget() {
   document.documentElement.removeAttribute("data-first-run");
   document.getElementById("welcomeOnboarding")?.classList.add("hidden");
   setWelcomeOnboardingBackgroundInert(false);
+  if (typeof triggerDeferredFirstRunDownloads === "function") triggerDeferredFirstRunDownloads();
+  if (typeof ensureInitialHomeRendered === "function") ensureInitialHomeRendered();
   state.settings.onboardingDone = false;
   setLanguagePreference(state.settings.language);
 }
@@ -1064,6 +1081,8 @@ function initStartupSplash() {
     if (typeof document !== "undefined" && document.documentElement?.removeAttribute) {
       document.documentElement.removeAttribute("data-first-run");
     }
+    if (typeof triggerDeferredFirstRunDownloads === "function") triggerDeferredFirstRunDownloads();
+    if (typeof ensureInitialHomeRendered === "function") ensureInitialHomeRendered();
 
     // Hausaufgaben-Link (#hw=… / #mix=…) oder wiederhergestellte Prüfung überspringen den Splash
     if (typeof hasPendingHomeworkFromUrl === "function" && hasPendingHomeworkFromUrl()) {

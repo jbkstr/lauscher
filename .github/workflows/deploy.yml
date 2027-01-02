@@ -126,6 +126,9 @@ jobs:
           node scripts/build-knowledge-pages.js --site _site
           node scripts/build-content-pages.js --site _site
           python3 scripts/build-language-pages.py --site _site
+          # HTML & CSS nur im Deploy-Artefakt minifizieren (Repo bleibt unminifiziert); sw.js danach mit exakten _site/-Hashes neu bauen
+          python3 scripts/minify-site.py --site _site
+          python3 scripts/build-sw.py --root _site
           cp -R _apk/android _site/android
           # Damit Android geteilte Links an die installierte App geben darf (js/shared-links.js)
           mkdir -p _site/.well-known

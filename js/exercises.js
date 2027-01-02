@@ -1773,8 +1773,8 @@ function renderExerciseAnswerSection(ex, flags) {
   if (typeof renderStageIntervalVisual === "function") {
     renderStageIntervalVisual(ex, { mode: "anchor" });
   }
-  syncSingMatchStage(ex);
-  syncSingMatchUI(ex);
+  if (typeof syncSingMatchStage === "function") syncSingMatchStage(ex);
+  if (typeof syncSingMatchUI === "function") syncSingMatchUI(ex);
   if (typeof renderMidiPlayPad === "function") renderMidiPlayPad(ex);
   if (typeof syncMidiDirChip === "function") syncMidiDirChip();
   if (typeof syncMidiStatusChips === "function") syncMidiStatusChips();

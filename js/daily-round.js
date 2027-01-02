@@ -915,7 +915,7 @@ function renderDailyRoundMascot(mood) {
 
 function showDailyRoundPane(pane) {
   document.getElementById("encorePane")?.classList.toggle("hidden", pane !== "encore");
-  if (pane !== "encore") stopMusicalEncore();
+  if (pane !== "encore" && typeof stopMusicalEncore === "function") stopMusicalEncore();
   document.getElementById("endingQuizPane")?.classList.toggle("hidden", pane !== "ending");
   // Mit dem Angebot zum Selbsthören braucht die Zugabe den Platz des Maskottchens
   document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-encore-quiz",
@@ -1128,8 +1128,12 @@ function initDailyRound() {
   for (const key of ["lauschebaer_closing_music_v1", "lauschebaer_listening_pause_v1"]) {
     try { localStorage.removeItem(key); } catch (_) {}
   }
-  initMusicalEncore();
-  initEndingQuiz();
+  const initRoundExtras = () => {
+    if (typeof initMusicalEncore === "function") initMusicalEncore();
+    if (typeof initEndingQuiz === "function") initEndingQuiz();
+  };
+  if (typeof whenExerciseScriptsReady === "function") whenExerciseScriptsReady(initRoundExtras);
+  else initRoundExtras();
   initListeningPause();
   document.getElementById("homeDailyRoundBtn")?.addEventListener("click", () => openDailyRoundStart());
   document.querySelectorAll("[data-daily-round-length]").forEach(btn => {

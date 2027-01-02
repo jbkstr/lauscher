@@ -144,6 +144,10 @@ for font_dir in "$REPO_ROOT"/css/fonts/*/; do
   fi
 done
 mkdir -p "$WWW_DIR/icons" "$WWW_DIR/css/icons"
+if [ -d "$REPO_ROOT/samples/splash" ]; then
+  mkdir -p "$WWW_DIR/samples/splash"
+  cp "$REPO_ROOT"/samples/splash/*.webp "$WWW_DIR/samples/splash/"
+fi
 cp "$REPO_ROOT/css/icons/app-icon.jpg" "$WWW_DIR/css/icons/"
 if ls "$REPO_ROOT"/icons/*.png >/dev/null 2>&1; then
   cp "$REPO_ROOT"/icons/*.png "$WWW_DIR/icons/"

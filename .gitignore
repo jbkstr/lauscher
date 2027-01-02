@@ -13,7 +13,8 @@ samples/*
 !samples/mascot-metal-bundle.js
 !samples/mascot-hd-bundle.js
 !samples/mascot-metal-hd-bundle.js
-!samples/mascot-splash-bundle.js
+!samples/splash/
+!samples/splash/*.webp
 
 # Mobile-Bundle enthält alle Samples inline → nur lokal bauen (scripts/build-mobile-bundle.py)
 lauscher-mobile.html

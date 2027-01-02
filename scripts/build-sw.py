@@ -23,8 +23,8 @@ from pathlib import Path
 
 STYLESHEET_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>')
 SCRIPT_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
-# Kleine Maskottchen-Posen: laden erst nach dem Start, gehören offline aber zur App-Hülle
-PRECACHED_LAZY_SCRIPTS = {"samples/mascot-bundle.js"}
+# Kleine Maskottchen-Posen & EN-Fallback: laden erst nach dem Start, gehören offline aber zur App-Hülle
+PRECACHED_LAZY_SCRIPTS = {"samples/mascot-start-bundle.js", "samples/mascot-bundle.js", "i18n/dist/lang-en.js"}
 # Kern-Schriftschnitte, die im <head> nicht mehr alle vorgeladen werden, offline aber sofort bereitliegen sollen
 PRECACHED_FONTS = {
     "css/fonts/LauscherSans/LauscherSans-Medium.woff2",
@@ -130,6 +130,14 @@ def collect_app_assets(root: Path) -> list[str]:
             if rel not in rels:
                 rels.append(rel)
 
+    splash_dir = root / "samples/splash"
+    if splash_dir.is_dir():
+        for splash_file in sorted(splash_dir.iterdir()):
+            if splash_file.is_file() and splash_file.suffix.lower() == ".webp":
+                rel = splash_file.relative_to(root).as_posix()
+                if rel not in rels:
+                    rels.append(rel)
+
     for icons_dir in (root / "icons", root / "css/icons"):
         if not icons_dir.is_dir():
             continue
@@ -167,7 +175,8 @@ def split_sw_assets(root: Path, rels: list[str]) -> tuple[list[str], list[str]]:
     runtime_rels: list[str] = []
     for rel in rels:
         is_lazy_font = rel.startswith("css/fonts/") and rel.endswith((".woff2", ".ttf")) and rel not in preloaded_fonts
-        if rel in lazy_scripts or is_lazy_font:
+        is_lazy_splash = rel.startswith("samples/splash/metal-")
+        if rel in lazy_scripts or is_lazy_font or is_lazy_splash:
             runtime_rels.append(rel)
         else:
             core_rels.append(rel)

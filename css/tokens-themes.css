@@ -13,6 +13,7 @@
   font-weight: 100 499;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -20,6 +21,7 @@
   font-weight: 500 649;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -27,6 +29,7 @@
   font-weight: 650 749;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -34,6 +37,7 @@
   font-weight: 750 1000;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -41,6 +45,7 @@
   font-weight: 100 499;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -48,6 +53,7 @@
   font-weight: 500 649;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -55,6 +61,7 @@
   font-weight: 650 749;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713;
 }
 @font-face {
   font-family: "Lauscher Sans";
@@ -62,6 +69,155 @@
   font-weight: 750 1000;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713;
+}
+
+/* Erweiterte lateinische Zeichen & Symbole (PL, CS, HU, TR u. a.) – lädt nur bei Bedarf */
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Regular-ext.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Medium-ext.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-SemiBold-ext.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Bold-ext.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Italic-ext.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-MediumItalic-ext.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-SemiBoldItalic-ext.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-BoldItalic-ext.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F;
+}
+
+/* Kyrillisch (Ukrainisch) – lädt nur bei kyrillischem Text; CyrName-Dateien decken die Sprachliste schlank ab */
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Regular-cyrillic.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Medium-cyrillic.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-SemiBold-cyrillic.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Bold-cyrillic.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Italic-cyrillic.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-MediumItalic-cyrillic.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-SemiBoldItalic-cyrillic.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-BoldItalic-cyrillic.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-CyrName-Regular.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+041C, U+041F, U+0423, U+0430, U+0432, U+0435-0436, U+0438-043B, U+043D-043E, U+0440-0443, U+0445, U+0448, U+044C, U+044F, U+0456-0457;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-CyrName-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+041C, U+041F, U+0423, U+0430, U+0432, U+0435-0436, U+0438-043B, U+043D-043E, U+0440-0443, U+0445, U+0448, U+044C, U+044F, U+0456-0457;
 }
 
 /* Griechische Buchstaben für Lauscher Sans (aus Commissioner, SIL OFL 1.1, fonts/LauscherSansGreek/OFL.txt, gebaut mit
@@ -131,6 +287,22 @@
   font-style: italic;
   font-display: swap;
   unicode-range: U+0370-0393, U+0395-03FF;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek-Name.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0386, U+0395, U+03AC, U+03AF, U+03B3, U+03B5, U+03B7, U+03B9-03BB, U+03BD, U+03BF-03C1, U+03C3-03C5;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSansGreek/LauscherSansGreek-Name.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0386, U+0395, U+03AC, U+03AF, U+03B3, U+03B5, U+03B7, U+03B9-03BB, U+03BD, U+03BF-03C1, U+03C3-03C5;
 }
 
 /* Japanische Zeichen für Lauscher Sans (aus Zen Maru Gothic, SIL OFL 1.1, fonts/LauscherSansJP/OFL.txt, gebaut mit

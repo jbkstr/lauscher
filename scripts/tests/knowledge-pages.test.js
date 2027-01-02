@@ -152,11 +152,15 @@ module.exports = (t) => {
       assert.equal(open(bad), false, String(bad));
     }
     sb.markSharedLinksReady();
-    assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/en#go=tool/metronome"), true, "auch in den Apps");
-    state.exam = { active: true };
-    sb.showAppToast = () => {};
-    opened.length = 0;
-    assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/#go=tool/tuner"), false);
-    assert.deepEqual(opened, []);
+    try {
+      assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/en#go=tool/metronome"), true, "auch in den Apps");
+      state.exam = { active: true };
+      sb.showAppToast = () => {};
+      opened.length = 0;
+      assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/#go=tool/tuner"), false);
+      assert.deepEqual(opened, []);
+    } finally {
+      t.vm.runInContext("_sharedLinksReady = false;", sb);
+    }
   });
 };

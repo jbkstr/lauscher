@@ -48,30 +48,27 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v3.png">
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64-v3.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v3.png">
-  <!-- Vor den Schriften: Der Lauschebär ist das größte Bild der ersten Ansicht, sonst wartet er auf 400 KB Schrift -->
-  <link rel="preload" href="samples/mascot-splash-bundle.js" as="script">
-  <link rel="preload" href="js/mascot-fx.js" as="script">
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens-themes.css">
   <link rel="stylesheet" href="css/base-nav-views.css">
-  <link rel="stylesheet" href="css/exercise-stage.css">
+  <link rel="stylesheet" href="css/exercise-stage.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/modals-onboarding.css">
-  <link rel="stylesheet" href="css/rhythm-home-exams.css">
-  <link rel="stylesheet" href="css/tools-exercise-layout.css">
-  <link rel="stylesheet" href="css/tutorials-notation-themes.css">
-  <link rel="stylesheet" href="css/input-landscape-tools.css">
-  <link rel="stylesheet" href="css/account-categories-hubs.css">
+  <link rel="stylesheet" href="css/rhythm-home-exams.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/tools-exercise-layout.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/tutorials-notation-themes.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/input-landscape-tools.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/account-categories-hubs.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/tablature.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/knowledge-figures.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/knowledge-figures-notation.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/knowledge-figures-timeline.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/guide-figures.css" media="print" data-lazy-css>
-  <link rel="stylesheet" href="css/color-vision.css">
-  <link rel="stylesheet" href="css/tutti-frutti.css">
-  <link rel="stylesheet" href="css/exercise-fit-touch.css">
-  <link rel="stylesheet" href="css/forced-colors.css">
+  <link rel="stylesheet" href="css/color-vision.css" media="print" data-theme-css="cvd">
+  <link rel="stylesheet" href="css/tutti-frutti.css" media="print" data-theme-css="tuttifrutti">
+  <link rel="stylesheet" href="css/exercise-fit-touch.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/forced-colors.css" media="(forced-colors: active)">
   <script>
     (function () {
       try {
@@ -159,6 +156,13 @@
         }
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.setAttribute("data-appearance", effective);
+        if (theme.indexOf("cvd-") === 0) {
+          var cvdCss = document.querySelector('link[data-theme-css="cvd"]');
+          if (cvdCss) cvdCss.media = "all";
+        } else if (theme === "tuttifrutti") {
+          var tfCss = document.querySelector('link[data-theme-css="tuttifrutti"]');
+          if (tfCss) tfCss.media = "all";
+        }
         if (window.Capacitor && ((typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) || window.Capacitor.isNative)) {
           document.documentElement.setAttribute("data-native-app", "1");
         }
@@ -612,32 +616,37 @@
     </div>
   </div>
 
-  <!-- Startbildschirm-Posen (~190 KB, 576 px) laden vor den großen Maskottchen-Bundles, aber erst nach dem Assistenten,
-       damit die Sprachliste beim ersten Besuch nicht auf sie wartet.
-       Fehlt die Datei, setzt hydrateMascotStaticSlots (js/themes-mascot.js) eine kleine Pose ein. -->
-  <script src="samples/mascot-splash-bundle.js"></script>
-  <!-- Gezeichnete Effekte am Lauschebär (Notenfaden, Tuschebögen, Frage-Haken, Resonanz); früh, weil der Startbildschirm sie braucht -->
-  <script src="js/mascot-fx.js"></script>
+  <!-- Startbildschirm-Posen (4 einzelne 576-px-WebPs unter samples/splash/, ~33 KB je Bild statt 196-KB-JS-Bundle).
+       Es lädt nur genau die eine gewählte Pose mit hoher Priorität, ohne den Parser zu blockieren.
+       Im Mobile-Bundle ersetzt scripts/build-mobile-bundle.py die WebP-Pfade durch data:-URIs. -->
   <script>
+    var LAUSCHER_MASCOT_SPLASH = {
+      standard: [
+        { src: "samples/splash/standard-01.webp", wave: [84, 13] },
+        { src: "samples/splash/standard-02.webp", wave: [87, 14] }
+      ],
+      metal: [
+        { src: "samples/splash/metal-01.webp", wave: [87, 14] },
+        { src: "samples/splash/metal-02.webp", wave: [87, 22] }
+      ]
+    };
     (function () {
       // Beim ersten Start gehört die Pose auf die erste Seite des Assistenten, sonst auf den Startbildschirm
       var firstRun = document.documentElement.hasAttribute("data-first-run");
       var host = firstRun ? document.getElementById("welcomeLangMascot") : document.querySelector("#startupSplash .splash-mascot");
-      if (!host || typeof LAUSCHER_MASCOT_SPLASH === "undefined" || !LAUSCHER_MASCOT_SPLASH) return;
+      if (!host) return;
       var isMetal = document.documentElement.getAttribute("data-theme") === "metal";
-      var pool = (isMetal && LAUSCHER_MASCOT_SPLASH.metal && LAUSCHER_MASCOT_SPLASH.metal.length > 0)
-        ? LAUSCHER_MASCOT_SPLASH.metal
-        : LAUSCHER_MASCOT_SPLASH.standard;
+      var pool = isMetal ? LAUSCHER_MASCOT_SPLASH.metal : LAUSCHER_MASCOT_SPLASH.standard;
       if (!pool || pool.length === 0) return;
       var poseIndex = Math.floor(Math.random() * pool.length);
       var pose = pool[poseIndex];
       if (!pose || !pose.src) return;
-      host.innerHTML = '<img class="splash-mascot-img" src="' + pose.src + '" alt="" draggable="false">';
+      host.innerHTML = '<img class="splash-mascot-img" src="' + pose.src + '" width="576" height="576" fetchpriority="high" decoding="async" alt="" draggable="false">';
       if (firstRun) host.setAttribute("data-pose", String(poseIndex)); // getSplashMascotPose übernimmt dieselbe Pose
-      // Notenfaden ins Ohr (js/mascot-fx.js); wave = Punkt neben dem lauschenden Ohr
-      if (typeof renderSplashMascotFx === "function") renderSplashMascotFx(host, pose.wave);
     })();
   </script>
+  <!-- Gezeichnete Effekte am Lauschebär (Notenfaden, Tuschebögen, Frage-Haken, Resonanz); lädt mit defer nach -->
+  <script defer src="js/mascot-fx.js"></script>
 
   <div class="app-shell has-bottom-bar">
     <!-- Erster Tabstopp, nur bei Tastaturfokus sichtbar (js/a11y-focus.js) -->
@@ -5699,9 +5708,9 @@
     </svg>
   </div>
 
-  <!-- Zum Start genügt eine kleine Maskottchen-Pose je Stimmung (~150 KB). Die übrigen (~870 KB) holt loadMascotBundle
-       (js/themes-mascot.js) nach dem Klavier, damit weder die Einführung noch der erste Ton auf sie warten. -->
-  <script src="samples/mascot-start-bundle.js"></script>
+  <!-- Zum Start genügt eine kleine Maskottchen-Pose je Stimmung (~150 KB). Lädt beim Normalstart während des Splash,
+       beim Erststart nach der Sprachwahl (loadMascotStartBundle). Die übrigen (~870 KB) holt loadMascotBundle danach. -->
+  <script type="text/plain" data-lazy-mascot="start" data-lazy-src="samples/mascot-start-bundle.js"></script>
   <script type="text/plain" data-lazy-mascot="small" data-lazy-src="samples/mascot-bundle.js"></script>
   <!-- Instrument-Samples (~12 MB) blockieren den Start nicht: audio.js lädt Welle 1 erst nach dem ersten Paint
        und inaktive Stems auf iOS/Low-RAM nur noch bei Bedarf. Build-, Sync-, SW- und Prüfskripte finden sie über
@@ -5713,19 +5722,19 @@
   <script type="text/plain" data-lazy-sample="brass" data-lazy-src="samples/brass-bundle.js"></script>
   <script type="text/plain" data-lazy-sample="bass" data-lazy-src="samples/bass-bundle.js"></script>
   <script type="text/plain" data-lazy-sample="voice" data-lazy-src="samples/voice-bundle.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/session-registry.js"></script>
-  <script src="js/phrasing.js"></script>
-  <script src="js/audio-voices.js"></script>
-  <script src="audio.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/session-registry.js"></script>
+  <script defer src="js/phrasing.js"></script>
+  <script defer src="js/audio-voices.js"></script>
+  <script defer src="audio.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/audio-demos.js"></script>
-  <script src="js/audio-studio.js"></script>
-  <script src="i18n.js"></script>
-  <script src="i18n/dist/lang-de.js"></script>
-  <script src="i18n/dist/lang-en.js"></script>
-  <!-- i18n-Sprachen außer DE/EN werden nur bei Bedarf geladen (ensureI18nLanguageLoaded in i18n.js).
+  <script defer src="js/audio-studio.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="i18n/dist/lang-de.js"></script>
+  <!-- i18n-Sprachen außer DE (inkl. EN als Fallback für Drittsprachen) laden nur bei Bedarf (ensureI18nLanguageLoaded in i18n.js).
        Ko-lokalisierte Quellen liegen in i18n/*.js (neu erzeugen: python3 scripts/build-i18n.py).
        Build-, Sync-, SW- und Prüfskripte finden die Dateien über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
+  <script type="text/plain" data-lazy-i18n="en" data-lazy-src="i18n/dist/lang-en.js"></script>
   <script type="text/plain" data-lazy-i18n="fr" data-lazy-src="i18n/dist/lang-fr.js"></script>
   <script type="text/plain" data-lazy-i18n="es" data-lazy-src="i18n/dist/lang-es.js"></script>
   <script type="text/plain" data-lazy-i18n="hu" data-lazy-src="i18n/dist/lang-hu.js"></script>
@@ -5745,7 +5754,7 @@
   <script type="text/plain" data-lazy-i18n="pt" data-lazy-src="i18n/dist/lang-pt.js"></script>
   <script type="text/plain" data-lazy-i18n="ja" data-lazy-src="i18n/dist/lang-ja.js"></script>
   <script type="text/plain" data-lazy-i18n="ko" data-lazy-src="i18n/dist/lang-ko.js"></script>
-  <script src="knowledge.js"></script>
+  <script defer src="knowledge.js"></script>
   <!-- Alle Wissens-Sprachen (inkl. DE/EN) laden erst nach dem Start im Hintergrund bzw. beim Öffnen von
        Wissen/Hilfe (ensureKnowledgeLanguageLoaded in knowledge.js). So lädt ein DE-Nutzer kein EN-Wissen und der
        Kaltstart bleibt schlank. Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src; das Mobile-Bundle bettet sie ein. -->
@@ -5770,35 +5779,35 @@
   <script type="text/plain" data-lazy-lang="cs" data-lazy-src="knowledge/dist/knowledge-cs.js"></script>
   <script type="text/plain" data-lazy-lang="ko" data-lazy-src="knowledge/dist/knowledge-ko.js"></script>
   <script type="text/plain" data-lazy-lang="hu" data-lazy-src="knowledge/dist/knowledge-hu.js"></script>
-  <script src="version.js"></script>
+  <script defer src="version.js"></script>
   <!-- Rechtstexte (~107 KB) erst beim Öffnen von „Über Lauscher“ / Rechtliches nachladen (ensureLegalScriptLoaded) -->
   <script type="text/plain" data-lazy-module="legal" data-lazy-src="legal.js"></script>
   <!-- Kurze Änderungsübersicht für „Was ist neu?“ im Über-Fenster (ensureWhatsNewScriptLoaded) -->
   <script type="text/plain" data-lazy-module="whats-new" data-lazy-src="js/whats-new.js"></script>
-  <script src="js/music-utils.js"></script>
-  <script src="js/themes-mascot.js"></script>
-  <script src="js/hearing-comparison-plan.js"></script>
-  <script src="js/hearing-comparison-storage.js"></script>
-  <script src="js/catalogs.js"></script>
-  <script src="js/profile-schema.js"></script>
-  <script src="js/instrument-mix.js"></script>
-  <script src="js/achievements.js"></script>
-  <script src="js/practice-stats.js"></script>
-  <script src="js/profile-merge.js"></script>
-  <script src="js/tuner-dsp.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/notation.js"></script>
-  <script src="js/notation-theory.js"></script>
-  <script src="js/modulation.js"></script>
-  <script src="js/phrase-listening.js"></script>
-  <script src="js/interval-help.js"></script>
-  <script src="js/tempo-display.js"></script>
-  <script src="js/notation-terms.js"></script>
-  <script src="js/navigation.js"></script>
-  <script src="js/lazy-modules.js"></script>
-  <script src="js/about-window.js"></script>
-  <script src="js/home-staff.js"></script>
-  <script src="js/a11y-focus.js"></script>
+  <script defer src="js/music-utils.js"></script>
+  <script defer src="js/themes-mascot.js"></script>
+  <script defer src="js/hearing-comparison-plan.js"></script>
+  <script defer src="js/hearing-comparison-storage.js"></script>
+  <script defer src="js/catalogs.js"></script>
+  <script defer src="js/profile-schema.js"></script>
+  <script defer src="js/instrument-mix.js"></script>
+  <script defer src="js/achievements.js"></script>
+  <script defer src="js/practice-stats.js"></script>
+  <script defer src="js/profile-merge.js"></script>
+  <script defer src="js/tuner-dsp.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/notation.js"></script>
+  <script defer src="js/notation-theory.js"></script>
+  <script defer src="js/modulation.js"></script>
+  <script defer src="js/phrase-listening.js"></script>
+  <script defer src="js/interval-help.js"></script>
+  <script defer src="js/tempo-display.js"></script>
+  <script defer src="js/notation-terms.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/lazy-modules.js"></script>
+  <script defer src="js/about-window.js"></script>
+  <script defer src="js/home-staff.js"></script>
+  <script defer src="js/a11y-focus.js"></script>
   <script type="text/plain" data-lazy-module="knowledge-demos" data-lazy-src="js/knowledge-demos.js"></script>
   <script type="text/plain" data-lazy-module="knowledge-figures" data-lazy-src="js/knowledge-figures.js"></script>
   <script type="text/plain" data-lazy-module="knowledge-figures-chords" data-lazy-src="js/knowledge-figures-chords.js"></script>
@@ -5830,46 +5839,46 @@
   <script type="text/plain" data-lazy-module="guide-figures-production" data-lazy-src="js/guide-figures-production.js"></script>
   <script type="text/plain" data-lazy-module="knowledge-ui" data-lazy-src="js/knowledge-ui.js"></script>
   <script type="text/plain" data-lazy-module="rhythm-wheel" data-lazy-src="js/rhythm-wheel.js"></script>
-  <script src="js/categories-progress.js"></script>
-  <script src="js/categories-notation.js"></script>
-  <script src="js/categories-intervals.js"></script>
-  <script src="js/categories.js"></script>
-  <script src="js/categories-quickmix.js"></script>
-  <script src="js/generators.js"></script>
-  <script src="js/review-memory.js"></script>
-  <script src="js/root-choice.js"></script>
-  <script src="js/notation-generators.js"></script>
-  <script src="js/notation-intervals.js"></script>
-  <script src="js/entry-editor.js"></script>
+  <script defer src="js/categories-progress.js"></script>
+  <script defer src="js/categories-notation.js"></script>
+  <script defer src="js/categories-intervals.js"></script>
+  <script defer src="js/categories.js"></script>
+  <script defer src="js/categories-quickmix.js"></script>
+  <script defer src="js/generators.js"></script>
+  <script defer src="js/review-memory.js"></script>
+  <script defer src="js/root-choice.js"></script>
+  <script defer src="js/notation-generators.js"></script>
+  <script defer src="js/notation-intervals.js"></script>
+  <script defer src="js/entry-editor.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-entry.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-chord-entry.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-scale-entry.js"></script>
-  <script src="js/first-steps.js"></script>
-  <script src="js/exercises.js"></script>
+  <script defer src="js/first-steps.js"></script>
+  <script defer src="js/exercises.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/melody-staff.js"></script>
-  <script src="js/sing-along.js"></script>
-  <script src="js/glass-controls.js"></script>
-  <script src="js/exercise-stage.js"></script>
-  <script src="js/exercise-notation.js"></script>
-  <script src="js/playback.js"></script>
-  <script src="js/tap-latency.js"></script>
-  <script src="js/rhythm-tap.js"></script>
-  <script src="js/listen-only.js"></script>
-  <script src="js/musical-moments.js"></script>
+  <script defer src="js/sing-along.js"></script>
+  <script defer src="js/glass-controls.js"></script>
+  <script defer src="js/exercise-stage.js"></script>
+  <script defer src="js/exercise-notation.js"></script>
+  <script defer src="js/playback.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tap-latency.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/rhythm-tap.js"></script>
+  <script defer src="js/listen-only.js"></script>
+  <script defer src="js/musical-moments.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-moments-harmony.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-moments-melody.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-moments-rhythm.js"></script>
-  <script src="js/stage-moments.js"></script>
+  <script defer src="js/stage-moments.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-moments-mastery.js"></script>
   <script type="text/plain" data-lazy-module="inner-hearing" data-lazy-src="js/inner-hearing.js"></script>
   <script type="text/plain" data-lazy-module="interval-lesson" data-lazy-src="js/interval-lesson.js"></script>
   <script type="text/plain" data-lazy-module="tutorial-recipes" data-lazy-src="js/tutorial-recipes.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-melody-entry.js"></script>
-  <script src="js/notation-rhythm-entry.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-rhythm-entry.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-melody-dictation.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/voice-dictation.js"></script>
-  <script src="js/jazz-harmony.js"></script>
-  <script src="js/jazz-voicings.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/jazz-harmony.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/jazz-voicings.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/jazz-progressions.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/melody-chords.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/voice-listening.js"></script>
@@ -5884,17 +5893,17 @@
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-input.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-place.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tab-dictation.js"></script>
-  <script src="js/tutorial.js"></script>
-  <script src="js/profile-dropdowns.js"></script>
-  <script src="js/profile.js"></script>
+  <script defer src="js/tutorial.js"></script>
+  <script defer src="js/profile-dropdowns.js"></script>
+  <script defer src="js/profile.js"></script>
   <script type="text/plain" data-lazy-module="custom-theme-editor" data-lazy-src="js/custom-theme-editor.js"></script>
-  <script src="js/profile-backup.js"></script>
-  <script src="app.js"></script>
+  <script defer src="js/profile-backup.js"></script>
+  <script defer src="app.js"></script>
   <script type="text/plain" data-lazy-module="warmup" data-lazy-src="js/warmup.js"></script>
   <script type="text/plain" data-lazy-module="metronome" data-lazy-src="js/metronome.js"></script>
   <script type="text/plain" data-lazy-module="tuner" data-lazy-src="js/tuner.js"></script>
-  <script src="js/pitch-capture.js"></script>
-  <script src="js/sing-match.js"></script>
+  <script defer src="js/pitch-capture.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/sing-match.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/sing-melody.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/aural.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/sing-voice.js"></script>
@@ -5905,59 +5914,59 @@
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/studio-balance.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/studio-reverb.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/studio-comp.js"></script>
-  <script src="js/midi.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/midi.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/midi-play.js"></script>
-  <script src="js/haptics.js"></script>
+  <script defer src="js/haptics.js"></script>
   <script type="text/plain" data-lazy-module="freeplay" data-lazy-src="js/freeplay.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/tablature.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/fretboard.js"></script>
   <script type="text/plain" data-lazy-module="nashville" data-lazy-src="js/nashville.js"></script>
   <script type="text/plain" data-lazy-module="capo" data-lazy-src="js/capo.js"></script>
   <script type="text/plain" data-lazy-module="drone" data-lazy-src="js/drone.js"></script>
-  <script src="js/intonation.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/intonation.js"></script>
   <script type="text/plain" data-lazy-module="transpose" data-lazy-src="js/transpose.js"></script>
   <script type="text/plain" data-lazy-module="piano-guide" data-lazy-src="js/piano-guide.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/piano-comping.js"></script>
-  <script src="js/welcome-first-sound.js"></script>
+  <script defer src="js/welcome-first-sound.js"></script>
   <!-- Hörbeispiele für „Hörst du den Unterschied?“, laden erst in der Einführung (goToWelcomeStep) -->
   <script type="text/plain" data-lazy-module="welcome-blocks" data-lazy-src="js/welcome-blocks.js"></script>
-  <script src="js/onboarding.js"></script>
+  <script defer src="js/onboarding.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/exam-setup.js"></script>
-  <script src="js/exam.js"></script>
+  <script defer src="js/exam.js"></script>
   <script type="text/plain" data-lazy-module="exam-review" data-lazy-src="js/exam-review.js"></script>
-  <script src="js/hearing-comparison.js"></script>
-  <script src="js/practice-insights.js"></script>
-  <script src="js/listening-aid.js"></script>
-  <script src="js/major-minor-break.js"></script>
-  <script src="js/answer-selection.js"></script>
-  <script src="js/musical-encore.js"></script>
-  <script src="js/ending-quiz.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/hearing-comparison.js"></script>
+  <script defer src="js/practice-insights.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/listening-aid.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/major-minor-break.js"></script>
+  <script defer src="js/answer-selection.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/musical-encore.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/ending-quiz.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/closing-music-score.js"></script>
-  <script src="js/closing-music-performance.js"></script>
+  <script defer src="js/closing-music-performance.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/closing-music.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/listening-pause-score.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/listening-pause-performance.js"></script>
-  <script src="js/screen-wake.js"></script>
-  <script src="js/listening-pause.js"></script>
-  <script src="js/welcome-music.js"></script>
-  <script src="js/daily-round.js"></script>
-  <script src="js/practice-mix.js"></script>
-  <script src="js/learning-paths.js"></script>
-  <script src="js/path-check.js"></script>
+  <script defer src="js/screen-wake.js"></script>
+  <script defer src="js/listening-pause.js"></script>
+  <script defer src="js/welcome-music.js"></script>
+  <script defer src="js/daily-round.js"></script>
+  <script defer src="js/practice-mix.js"></script>
+  <script defer src="js/learning-paths.js"></script>
+  <script defer src="js/path-check.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/path-marks.js"></script>
-  <script src="js/reminders.js"></script>
-  <script src="js/home-return.js"></script>
-  <script src="js/android-widgets.js"></script>
-  <script src="js/homework.js"></script>
-  <script src="js/lesson-card.js"></script>
-  <script src="js/web-move.js"></script>
-  <script src="js/app-install.js"></script>
-  <script src="js/explorer.js"></script>
-  <script src="js/sync-merge.js"></script>
-  <script src="js/device-sync.js"></script>
-  <script src="js/settings-share.js"></script>
-  <script src="js/shared-links.js"></script>
-  <script src="js/knowledge-bridge.js"></script>
+  <script defer src="js/reminders.js"></script>
+  <script defer src="js/home-return.js"></script>
+  <script defer src="js/android-widgets.js"></script>
+  <script defer src="js/homework.js"></script>
+  <script defer src="js/lesson-card.js"></script>
+  <script defer src="js/web-move.js"></script>
+  <script defer src="js/app-install.js"></script>
+  <script defer src="js/explorer.js"></script>
+  <script defer src="js/sync-merge.js"></script>
+  <script defer src="js/device-sync.js"></script>
+  <script defer src="js/settings-share.js"></script>
+  <script defer src="js/shared-links.js"></script>
+  <script defer src="js/knowledge-bridge.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/why-sound.js"></script>
 
 </body>

@@ -567,10 +567,20 @@ function holdClickForExerciseScripts(event) {
   });
 }
 
-function activateLazyStylesheets() {
+function activateLazyStylesheets(force = false) {
   if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+  const deferUntilLoaded = !force && Boolean(document.documentElement?.hasAttribute?.("data-first-run"));
   document.querySelectorAll('link[rel="stylesheet"][data-lazy-css]').forEach((link) => {
-    if (link.media !== "all") link.media = "all";
+    if (link.media === "all") return;
+    if (!deferUntilLoaded || link.sheet) {
+      link.media = "all";
+      return;
+    }
+    if (!link._lazyCssBound) {
+      link._lazyCssBound = true;
+      link.addEventListener("load", () => { link.media = "all"; }, { once: true });
+      link.addEventListener("error", () => { link.media = "all"; }, { once: true });
+    }
   });
 }
 

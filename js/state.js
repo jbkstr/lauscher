@@ -1006,6 +1006,13 @@ function applyThemeAndAppearance() {
   if (typeof document !== "undefined" && document.documentElement) {
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.setAttribute("data-appearance", effective);
+    if (theme.startsWith("cvd-")) {
+      const cvdLink = document.querySelector?.('link[rel="stylesheet"][data-theme-css="cvd"]');
+      if (cvdLink && cvdLink.media !== "all") cvdLink.media = "all";
+    } else if (theme === "tuttifrutti") {
+      const tfLink = document.querySelector?.('link[rel="stylesheet"][data-theme-css="tuttifrutti"]');
+      if (tfLink && tfLink.media !== "all") tfLink.media = "all";
+    }
   }
   if (theme === "metal" && typeof loadMascotMetalBundle === "function") {
     loadMascotMetalBundle();

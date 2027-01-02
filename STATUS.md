@@ -18,6 +18,7 @@
 
 ## Gerade in Arbeit
 
+- **PageSpeed-Mobile-Optimierung (Welle 1–4)** (Gemini, Zweig `pagespeed_insights_mobile_audit`): Fertig umgesetzt und geprüft (Reflow-Fixes, Erststart-Aufschub mit 6,5-s-Offline-Fallback, 3 kritische CSS + on-demand Theme-CSS, WebP-Splash-Posen, `defer` + 13 weitere Lazy-Skripte, verlustfreie Font-Subsets ~107 KiB Erststart + 1-Jahr-Cache, Deploy-Minifizierung in `_site/`). Bereit für PR/Merge nach Freigabe; App-Änderungen landen mit dem nächsten Release.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

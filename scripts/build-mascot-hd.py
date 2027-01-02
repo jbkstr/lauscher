@@ -41,7 +41,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "samples" / "mascot-hd-bundle.js"
 METAL_HD_OUT = ROOT / "samples" / "mascot-metal-hd-bundle.js"
-SPLASH_OUT = ROOT / "samples" / "mascot-splash-bundle.js"
+SPLASH_DIR = ROOT / "samples" / "splash"
 HD_SIZE = 384          # Kantenlänge: reicht für ~128 CSS-px auf 3×-Displays
 WEBP_QUALITY = 86
 MATCH_MAX = 16.0       # mittlere Abweichung (0–255) bis zu der ein Original als Treffer gilt
@@ -613,7 +613,7 @@ def main():
         label = f"{name} ← {e['file'].name}"
         if name in SPLASH_POSES:
             big = render_hd(im, e["fill"], pose_image(e["uri"]), SPLASH_SIZE, SPLASH_WEBP_QUALITY, name)
-            splash[e["pool"]].append((label, "data:image/webp;base64," + base64.b64encode(big).decode("ascii"), SPLASH_POSES[name]["wave"]))
+            splash[e["pool"]].append((label, big, SPLASH_POSES[name]["wave"]))
         out[e["pool"]][e["mood"]].append((label, "data:image/webp;base64," + base64.b64encode(webp).decode("ascii")))
 
     def js_map(name, data):
@@ -665,31 +665,16 @@ def write_splash_bundle(splash):
     if missing:
         sys.exit("Fehler: Splash-Posen ohne Original: " + ", ".join(missing))
 
-    def js_list(items):
-        lines = []
-        for i, (label, uri, wave) in enumerate(items):
-            lines.append(f"    // {label}")
-            lines.append(f'    {{ src: "{uri}", wave: [{wave[0]}, {wave[1]}] }}' + ("," if i < len(items) - 1 else ""))
-        return "\n".join(lines)
-
-    count = sum(len(v) for v in splash.values())
-    js = "\n".join([
-        f"// Lauscher • Startbildschirm-Maskottchen ({count} lauschende Posen, {SPLASH_SIZE} px WebP, transparent).",
-        "// Erzeugt von scripts/build-mascot-hd.py (SPLASH_POSES) – nicht von Hand bearbeiten.",
-        "// Lädt früh als normales Skript; das Inline-Skript nach #startupSplash in index.html wählt je Look eine Pose.",
-        "// wave: Mitte der Schallwellen neben dem Ohr in Prozent des Bildes (x, y).",
-        "const LAUSCHER_MASCOT_SPLASH = {",
-        "  standard: [",
-        js_list(splash["std"]),
-        "  ],",
-        "  metal: [",
-        js_list(splash["metal"]),
-        "  ]",
-        "};",
-        "",
-    ])
-    SPLASH_OUT.write_text(js, encoding="utf-8")
-    print(f"✓ {SPLASH_OUT.relative_to(ROOT)} erzeugt: {count} Posen, Datei {SPLASH_OUT.stat().st_size / 1024:.0f} KB.")
+    SPLASH_DIR.mkdir(parents=True, exist_ok=True)
+    total_bytes = 0
+    count = 0
+    for pool, prefix in (("std", "standard"), ("metal", "metal")):
+        for idx, (_label, raw_webp, _wave) in enumerate(splash[pool], start=1):
+            out_file = SPLASH_DIR / f"{prefix}-{idx:02d}.webp"
+            out_file.write_bytes(raw_webp)
+            total_bytes += len(raw_webp)
+            count += 1
+    print(f"✓ {SPLASH_DIR.relative_to(ROOT)}/ erzeugt: {count} Posen, zusammen {total_bytes / 1024:.0f} KB.")
 
 
 if __name__ == "__main__":
