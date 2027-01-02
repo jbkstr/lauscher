@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.1-beta` (Build 94), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.75.0-beta` (Build 95), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | Tagesrunde: Ohne Lernpfad bleibt „Neuer Impuls“ bei derselben Stufe, bis dort 20 Aufgaben gelöst sind (`profile.dailyRoundNewLevel`, auch im Geräte-Abgleich). In den Apps mit dem nächsten Release. | [328](https://github.com/jbkstr/lauscher/pull/328) |
 | 02.01.2027 | Gemini | Pull-to-Refresh (Touch + Mausrad/Trackpad mit Momentum-Schutz) in allen Übersichts-Ansichten mit ruhiger Glas-Kapsel-Animation, gekoppelt an Geräte-Abgleich (Hintergrund-Takt auf 10 Min. gesenkt), sofortige PWA-Update-Installation und Android-APK-Versionscheck (`apk.json` + Download-Hinweis), in allen 21 Sprachen. App-Änderungen mit dem nächsten Release. | [326](https://github.com/jbkstr/lauscher/pull/326) |
 | 02.01.2027 | Claude 1 | „Geräte abgleichen“: „QR-Code scannen“ mit der Kamera direkt in Lauscher (auch im Onboarding, jsQR lädt erst beim Scannen), in allen 21 Sprachen. Fenster öffnen wieder auch direkt nach dem Start (`js/closing-music.js` lädt sofort). In den Apps mit dem nächsten Release, dort vorher Native-Sync (Kamera-Berechtigung). | [325](https://github.com/jbkstr/lauscher/pull/325) |
 | 02.01.2027 | Gemini | SEO-Feinschliff: Startseiten-Links zu `/nachschlagewerk`, `/werkzeuge`, `/ueben` (DE/EN), alle 34 abgeschnittenen `…`-Titel behoben (Wächter auf 0), Schlagwerk-Referenz vollständig statisch gerendert (~777/868 Wörter), `/llms.txt` & IndexNow-Ping nach Deploy. App-Änderungen mit dem nächsten Release. | [324](https://github.com/jbkstr/lauscher/pull/324) |
 | 02.01.2027 | Gemini | Security-Header auf `lauscher.app` ergänzt (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `HSTS` 1 Jahr + `includeSubDomains; preload`, `COOP: same-origin` mit Ausnahme auf `/index.html` für `js/web-move.js`, HTTP-CSP inkl. `frame-ancestors 'none'`) + Wächter-Tests. Nur Web-Deploy. | [323](https://github.com/jbkstr/lauscher/pull/323) |
-| 02.01.2027 | Claude 1 | Einführung, „Was möchtest du lernen?“: Noten sitzen mittig zwischen den Kopfhörern und in der Lupe. In den Apps mit dem nächsten Release. | [322](https://github.com/jbkstr/lauscher/pull/322) |
 
 ## Gerade in Arbeit
 

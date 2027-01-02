@@ -6,7 +6,8 @@
  *                      js/categories.js); der Teil hat dann genug Aufgaben für den Auffrisch-Check
  *   2. Feinschliff   – stärkstes Verwechslungs-Paar mit Vergleichs-Drill (js/practice-insights.js),
  *                      sonst die Übung mit den höchsten Schwächen-Gewichten bzw. die schwächste Stufe
- *   3. Neuer Impuls  – nächste nicht sichere Stufe aus den Schwerpunkt-Kategorien, bevorzugt länger nicht geübt
+ *   3. Neuer Impuls  – nächste nicht sichere Stufe aus den Schwerpunkt-Kategorien, bevorzugt länger nicht geübt.
+ *                      Ohne Lernpfad bleibt sie dran, bis dort 20 Aufgaben gelöst sind (profile.dailyRoundNewLevel)
  *   4. Ausklang      – wenige Aufgaben aus einer sicheren Stufe, damit die Runde leicht endet. Sie kommen vom
  *                      Aufwärmen, die Runde wird nicht länger
  * Gezählt wird nach Aufgaben (gelöst oder übersprungen), nicht nach Zeit. Während der Runde ist
@@ -29,6 +30,8 @@ const DAILY_ROUND_REFRESH_COOLDOWN_DAYS = 2;              // mindestens 2 Tage A
 const DAILY_ROUND_WARMUP_MIN_RECENT = 5;
 const DAILY_ROUND_WARMUP_MIN_RATE = 0.8;
 const DAILY_ROUND_WEAK_SCOPE_MIN = 1.5;
+const DAILY_ROUND_STAY_ENABLED = true;
+const DAILY_ROUND_STAY_TASKS = 20;                        // so viele gelöste Aufgaben lang bleibt das Neue dasselbe
 const DAILY_ROUND_CLOSING_ENABLED = true;
 const DAILY_ROUND_CLOSING_TASKS = { 6: 1, 12: 2, 21: 3 };
 
@@ -194,9 +197,29 @@ function getActiveLearningPathDailyCandidates() {
 }
 
 // ---------- Blöcke wählen ----------
-/** Feinschliff: Verwechslung (mit Drill) → Schwächen-Gewichte → schwächste zuletzt geübte Stufe */
-function pickDailyRoundPolishTarget(entries, preferred = null) {
-  const accept = target => target && (!preferred || preferred.has(target.nodeKey));
+/** Das Neue der letzten Runden, solange dort noch keine 20 Aufgaben gelöst sind und es weiter der nächste Schritt ist */
+function getDailyRoundStayTarget() {
+  const parsed = DAILY_ROUND_STAY_ENABLED ? parseDailyRoundNodeKey(state?.profile?.dailyRoundNewLevel) : null;
+  if (!parsed || !getDailyRoundCategoryQueue().includes(getCategoryForMode(parsed.mode))) return null;
+  const target = makeDailyRoundTarget(parsed.mode, parsed.level);
+  return getPracticeNodeStats(target.nodeKey)?.solved < DAILY_ROUND_STAY_TASKS
+    && getDailyRoundNextLevel(parsed.mode) === parsed.level ? target : null;
+}
+
+/** Gelöstes Neues merken. Wer den ganzen Teil überspringt, bekommt in der nächsten Runde etwas anderes. */
+function noteDailyRoundNewLevel(r, solved) {
+  const block = r.plan.blocks[r.blockIdx];
+  if (block.kind !== "impulse" || !state.profile) return;
+  if (solved) r.newLevelSolved = true;
+  const next = r.newLevelSolved ? block.nodeKey : "";
+  if (state.profile.dailyRoundNewLevel === next) return;
+  state.profile.dailyRoundNewLevel = next;
+  scheduleReviewWeightsSave();
+}
+
+/** Feinschliff: Verwechslung (mit Drill) → Schwächen-Gewichte → schwächste zuletzt geübte Stufe. stay kommt schon als Neues dran. */
+function pickDailyRoundPolishTarget(entries, preferred = null, stay = null) {
+  const accept = target => target && target.nodeKey !== stay?.nodeKey && (!preferred || preferred.has(target.nodeKey));
   // a) Stärkstes Verwechslungs-Paar
   const spots = typeof getTrickySpots === "function"
     ? getTrickySpots(preferred ? Infinity : 6, 1).filter(s => isDailyRoundModeAllowed(getFocusScopeConfig(s.scope)?.mode))
@@ -234,7 +257,7 @@ function pickDailyRoundPolishTarget(entries, preferred = null) {
   // c) Zuletzt geübte, noch nicht sichere Stufe mit der niedrigsten Trefferquote (letzte 14 Tage)
   const today = getDailyRoundToday();
   const weak = entries
-    .filter(e => (!preferred || preferred.has(e.nodeKey)) && isDailyRoundModeAllowed(e.mode) && !e.stats.mastered && e.stats.recentTotal >= 3 && today - e.stats.lastDay <= 14)
+    .filter(e => accept(e) && isDailyRoundModeAllowed(e.mode) && !e.stats.mastered && e.stats.recentTotal >= 3 && today - e.stats.lastDay <= 14)
     .sort((a, b) => (a.stats.recentFirstTry / a.stats.recentTotal) - (b.stats.recentFirstTry / b.stats.recentTotal)
       || b.stats.lastDay - a.stats.lastDay)[0];
   return weak ? makeDailyRoundTarget(weak.mode, weak.level) : null;
@@ -301,10 +324,13 @@ function isDailyRoundLevelGoingWell(stats) {
     && stats.recentFirstTry / stats.recentTotal >= DAILY_ROUND_WARMUP_MIN_RATE;
 }
 
-/** Aufwärmen: kürzlich geübte Stufe mit guter Trefferquote → aktueller Übungsstand → Einstieg der Schwerpunkte */
-function pickDailyRoundWarmupTarget(entries, exclude, avoidDuplicate = false) {
+/**
+ * Aufwärmen: kürzlich geübte Stufe mit guter Trefferquote → aktueller Übungsstand → Einstieg der Schwerpunkte.
+ * stay kommt schon als Neues dran. Dann lieber kein Aufwärmen als daneben noch ein ungeübter Einstieg.
+ */
+function pickDailyRoundWarmupTarget(entries, exclude, avoidDuplicate = false, stay = null) {
   const good = entries
-    .filter(e => isDailyRoundModeAllowed(e.mode) && e.nodeKey !== exclude?.nodeKey && isDailyRoundLevelGoingWell(e.stats))
+    .filter(e => isDailyRoundModeAllowed(e.mode) && e.nodeKey !== exclude?.nodeKey && e.nodeKey !== stay?.nodeKey && isDailyRoundLevelGoingWell(e.stats))
     .sort((a, b) => b.stats.lastDay - a.stats.lastDay
       || (b.stats.recentFirstTry / b.stats.recentTotal) - (a.stats.recentFirstTry / a.stats.recentTotal));
   // Lieber eine andere Übung als der Feinschliff
@@ -315,8 +341,9 @@ function pickDailyRoundWarmupTarget(entries, exclude, avoidDuplicate = false) {
   if (isDailyRoundModeAllowed(curMode)) {
     const level = getDailyRoundCurrentLevel(curMode);
     const target = level != null ? makeDailyRoundTarget(curMode, level) : null;
-    if (target && (!avoidDuplicate || target.nodeKey !== exclude?.nodeKey)) return target;
+    if (target && target.nodeKey !== stay?.nodeKey && (!avoidDuplicate || target.nodeKey !== exclude?.nodeKey)) return target;
   }
+  if (stay) return null;
   const cats = getDailyRoundCategoryQueue();
   for (const cat of cats) {
     const modes = (DAILY_ROUND_CATEGORY_MODES[cat] || []).filter(isDailyRoundModeAllowed);
@@ -392,19 +419,22 @@ function buildDailyRoundPlan(length = getDailyRoundLength()) {
   const total = DAILY_ROUND_LENGTHS.includes(length) ? length : DAILY_ROUND_DEFAULT_LENGTH;
   const entries = getDailyRoundStatsEntries();
   const path = getActiveLearningPathDailyCandidates();
-  const polish = (path && pickDailyRoundPolishTarget(entries, path.reached)) || pickDailyRoundPolishTarget(entries);
+  const stay = path ? null : getDailyRoundStayTarget();
+  const polish = (path && pickDailyRoundPolishTarget(entries, path.reached)) || pickDailyRoundPolishTarget(entries, null, stay);
   const rawRefresh = pickDailyRoundRefreshTarget(path?.reached);
   const hasNewOption = Boolean(
-    path?.open.some(target => target.nodeKey !== polish?.nodeKey)
+    stay
+    || path?.open.some(target => target.nodeKey !== polish?.nodeKey)
     || pickDailyRoundImpulseTarget(entries, new Set([polish?.mode].filter(Boolean)))
   );
   const refresh = rawRefresh && (!isDailyRoundRefreshOnCooldown() || !hasNewOption) ? rawRefresh : null;
   // Ist eine sichere Stufe wieder fällig (und nicht im Cooldown), ersetzt „Auffrischen“ das Aufwärmen
   const opener = refresh
     ? ["refresh", refresh]
-    : ["warmup", pickDailyRoundWarmupTarget(entries, polish, Boolean(path))];
+    : ["warmup", pickDailyRoundWarmupTarget(entries, polish, Boolean(path), stay)];
   const used = new Set([opener[1]?.mode, polish?.mode].filter(Boolean));
   const impulse = path?.open.find(target => target.nodeKey !== opener[1]?.nodeKey && target.nodeKey !== polish?.nodeKey)
+    || stay
     || pickDailyRoundImpulseTarget(entries, used);
 
   const blocks = [];
@@ -678,6 +708,7 @@ function countDailyRoundTask(ex, { solved }) {
     bs.done += 1;
     if (firstTry) bs.firstTry += 1;
   }
+  noteDailyRoundNewLevel(r, solved);
   if (ex.reviewScope && ex.reviewKey != null) {
     // Gleiche Klänge auf verschiedenen Stufen nicht zusammenzählen.
     const id = r.blockIdx + "|" + ex.reviewScope + "|" + ex.reviewKey;

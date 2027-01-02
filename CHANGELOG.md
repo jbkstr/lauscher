@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Changed**
+- Daily round: without a learning path, “Something new” now stays with the same new level until you have solved 20 tasks there, instead of usually moving on the next day. If you skip that whole part, the next round picks a different new level. With a learning path, nothing changes.
+
 ## 0.75.0-beta (Build 95) – 2027-01-02
 
 **Added**

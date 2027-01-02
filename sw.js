@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.75.0-beta-b95-88186d1556dd";
+const CACHE_NAME = "lauscher-0.75.0-beta-b95-7d1a8dff68e4";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -249,11 +249,11 @@ const PRECACHE_KEYS = {
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=7e12931a263f",
-  "./js/profile-schema.js": "./js/profile-schema.js?h=51bb5e0f24f8",
+  "./js/profile-schema.js": "./js/profile-schema.js?h=8cdf558bc564",
   "./js/instrument-mix.js": "./js/instrument-mix.js?h=f161d764b482",
   "./js/achievements.js": "./js/achievements.js?h=a50f480c5050",
   "./js/practice-stats.js": "./js/practice-stats.js?h=17e5c75be672",
-  "./js/profile-merge.js": "./js/profile-merge.js?h=2b13420e963d",
+  "./js/profile-merge.js": "./js/profile-merge.js?h=b67766e2b640",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=b4fc4e88f17a",
   "./js/state.js": "./js/state.js?h=f2635fdbffb0",
   "./js/notation.js": "./js/notation.js?h=db517b60134f",
@@ -362,7 +362,7 @@ const PRECACHE_KEYS = {
   "./js/screen-wake.js": "./js/screen-wake.js?h=9175f47991a1",
   "./js/listening-pause.js": "./js/listening-pause.js?h=9a7978c2e060",
   "./js/welcome-music.js": "./js/welcome-music.js?h=64b97874e11e",
-  "./js/daily-round.js": "./js/daily-round.js?h=ad98beb5720b",
+  "./js/daily-round.js": "./js/daily-round.js?h=00fafa76b84a",
   "./js/practice-mix.js": "./js/practice-mix.js?h=178e50981f59",
   "./js/learning-paths.js": "./js/learning-paths.js?h=c702e23673d9",
   "./js/path-check.js": "./js/path-check.js?h=fcda5eff852e",
@@ -375,7 +375,7 @@ const PRECACHE_KEYS = {
   "./js/web-move.js": "./js/web-move.js?h=ba6006210a6b",
   "./js/app-install.js": "./js/app-install.js?h=7eff52bdd01a",
   "./js/explorer.js": "./js/explorer.js?h=d3cbf5734850",
-  "./js/sync-merge.js": "./js/sync-merge.js?h=194449bf0a93",
+  "./js/sync-merge.js": "./js/sync-merge.js?h=681ad9d426d9",
   "./js/device-sync.js": "./js/device-sync.js?h=ae24817d4058",
   "./js/pull-refresh.js": "./js/pull-refresh.js?h=a59e021c7b34",
   "./js/settings-share.js": "./js/settings-share.js?h=5e92fb262de1",
@@ -451,7 +451,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-cs.js": "./knowledge/dist/knowledge-cs.js?h=e7e3b6cb81d2",
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=8bfa3c54d862",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=c57d4ab617bf",
-  "./legal.js": "./legal.js?h=2cdbab7c33c2",
+  "./legal.js": "./legal.js?h=bdfda7578015",
   "./js/whats-new.js": "./js/whats-new.js?h=a77eb0c12737&v=2",
   "./js/knowledge-demos.js": "./js/knowledge-demos.js?h=dda3f55f0063&v=2",
   "./js/knowledge-figures.js": "./js/knowledge-figures.js?h=b9d903b32d75&v=2",
