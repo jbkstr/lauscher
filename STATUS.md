@@ -4,7 +4,7 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
@@ -15,10 +15,10 @@
 | 01.01.2027 | Claude 2 | Startseite beim ersten Besuch schneller: 45 Übungs-Skripte laden erst danach, frühe Tipps werden nachgeholt, der Lauschebär erscheint früher, nichts verrutscht mehr. In den Apps mit dem nächsten Release. | [313](https://github.com/jbkstr/lauscher/pull/313) |
 | 01.01.2027 | Claude 1 | Alle 34 Wissensartikel haben eigene Seiten auf Deutsch und Englisch (`lauscher.app/wissen`, `/knowledge`), erzeugt aus den Texten der App. Hörbeispiele und die passende Übung öffnen sich von dort in Lauscher. Die Apps öffnen solche Links ab dem nächsten Release. | [312](https://github.com/jbkstr/lauscher/pull/312) |
 | 01.01.2027 | Claude 1 | Jede Sprache hat eine eigene Adresse (`lauscher.app/en`, `/fr` …) mit Titel, Beschreibung und Link-Vorschau in dieser Sprache. Geteilte Links nutzen sie, die Sitemap entsteht bei jeder Veröffentlichung neu. Android-Apps bis 0.74.0 öffnen diese Links zuerst im Browser, ab dem nächsten Release in der App. | [311](https://github.com/jbkstr/lauscher/pull/311) |
-| 01.01.2027 | Claude 1 | Besser zu finden und zu teilen: Titel mit „Gehörbildung“, Beschreibung für Suchmaschinen, Sitemap und Vorschaubild für geteilte Links. | [310](https://github.com/jbkstr/lauscher/pull/310) |
 
 ## Gerade in Arbeit
 
+- **SEO-Ausbau P1–P13** (Gemini, Zweig `seo_improvements_audit`): Alle 13 Punkte umgesetzt (einsprachiges Deploy-HTML, Sprach-Links statt Buttons, `<h1>`/`<title>`, statische Android-Galerie & Release-Daten, JSON-LD, vollständige Sitemap, statische Rechtstexte DE+EN, externes gecachtes Knowledge-CSS, kuratierte Querverweise, weiteres Lazy-Loading, alle 34 Wissensartikel in 21 Sprachen, 27 Nachschlagewerk-/Glossar-Seiten, 10 Werkzeug- & 8 Übungs-/Prüfungsseiten). Fertig geprüft, wartet auf PR/Merge-Freigabe.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
@@ -66,7 +66,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 ## Fahrplan und Ideen
 
-- **Gefunden werden & Zeigen:** Nachschlagewerk als eigene Seiten, sobald die Artikel in der Suche ankommen; Roh-Screenshot-Bibliothek 3.2 (`scripts/capture-screenshots.py`, 40 Motive + Galerie), offen sind kurze Showcase-Videos mit echtem App-Ton.
+- **Gefunden werden & Zeigen:** Roh-Screenshot-Bibliothek 3.2 (`scripts/capture-screenshots.py`, 40 Motive + Galerie), offen sind kurze Showcase-Videos mit echtem App-Ton.
 - **Apps gleichziehen** (`--topic native-apps#unterschiede-zwischen-den-plattformen`): Widgets für iOS, Vibration im Browser auf Android. MIDI in der iPhone- und iPad-App mit Instrument prüfen (Tester gesucht). Store-Grafiken sind zurückgestellt.
 - **Größere Ideen:** Studio-Mix-Lernpfad, eigenes Instrument per Mikrofon als Antwort.
 
