@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.75.0-beta (Build 95) – 2027-01-02
 
 **Added**
 - Pull-to-refresh across all overview screens (Home, Category, Learning Paths, Tools overview, Knowledge overview and Account), supporting both touch and desktop mouse wheel / trackpad with momentum protection and a slow, polished glass-capsule animation. Pulling down syncs connected devices right away and checks for updates: the web app installs new versions directly and keeps your overview screen, while the Android app checks `lauscher.app/android` for a newer APK and offers a download link.
