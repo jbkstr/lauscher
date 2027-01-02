@@ -1553,7 +1553,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
 
       const tag = document.createElement("span");
       tag.className = "bar-tag";
-      tag.textContent = tf("Schlag {n}", "Beat {n}", { n: idx + 1 });
+      updateRhythmTapBeatTag(tag, ex, idx);
 
       const mainText = document.createElement("div");
       mainText.className = "bar-roman";
@@ -1773,8 +1773,8 @@ function renderExerciseAnswerSection(ex, flags) {
   if (typeof renderStageIntervalVisual === "function") {
     renderStageIntervalVisual(ex, { mode: "anchor" });
   }
-  syncSingMatchStage(ex);
-  syncSingMatchUI(ex);
+  if (typeof syncSingMatchStage === "function") syncSingMatchStage(ex);
+  if (typeof syncSingMatchUI === "function") syncSingMatchUI(ex);
   if (typeof renderMidiPlayPad === "function") renderMidiPlayPad(ex);
   if (typeof syncMidiDirChip === "function") syncMidiDirChip();
   if (typeof syncMidiStatusChips === "function") syncMidiStatusChips();

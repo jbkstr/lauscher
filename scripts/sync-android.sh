@@ -138,6 +138,10 @@ for font_dir in "$REPO_ROOT"/css/fonts/*/; do
   fi
 done
 mkdir -p "$WWW_DIR/icons" "$WWW_DIR/css/icons"
+if [ -d "$REPO_ROOT/samples/splash" ]; then
+  mkdir -p "$WWW_DIR/samples/splash"
+  cp "$REPO_ROOT"/samples/splash/*.webp "$WWW_DIR/samples/splash/"
+fi
 cp "$REPO_ROOT/css/icons/app-icon.jpg" "$WWW_DIR/css/icons/"
 if ls "$REPO_ROOT"/icons/*.png >/dev/null 2>&1; then
   cp "$REPO_ROOT"/icons/*.png "$WWW_DIR/icons/"
@@ -266,7 +270,7 @@ fi
 # sobald die WebView getUserMedia nutzt – dafür muss sie im Manifest stehen.
 MANIFEST="$TARGET_DIR/android/app/src/main/AndroidManifest.xml"
 if [ -f "$MANIFEST" ]; then
-  for perm in RECORD_AUDIO MODIFY_AUDIO_SETTINGS POST_NOTIFICATIONS; do
+  for perm in CAMERA RECORD_AUDIO MODIFY_AUDIO_SETTINGS POST_NOTIFICATIONS; do
     if ! grep -q "android.permission.$perm" "$MANIFEST"; then
       python3 - "$MANIFEST" "$perm" <<'PYEOF'
 import sys
@@ -279,6 +283,20 @@ PYEOF
       echo "  → Berechtigung $perm im AndroidManifest ergänzt"
     fi
   done
+
+  # Kamera nur für „QR-Code scannen“ (js/qr-scanner.js). Geräte ohne Kamera dürfen die App trotzdem installieren.
+  if ! grep -q "android.hardware.camera" "$MANIFEST"; then
+    python3 - "$MANIFEST" <<'PYEOF'
+import sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+lines = "".join(f'    <uses-feature android:name="{name}" android:required="false" />\n'
+                for name in ("android.hardware.camera", "android.hardware.camera.autofocus"))
+s = s.replace("</manifest>", lines + "</manifest>", 1)
+open(path, "w", encoding="utf-8").write(s)
+PYEOF
+    echo "  → Kamera im AndroidManifest als freiwillig eingetragen"
+  fi
 
   # Für Android <= 10 (API 29): Schreiben lokaler Sicherungen in Dokumente/Lauscher/
   if ! grep -q "android.permission.WRITE_EXTERNAL_STORAGE" "$MANIFEST"; then

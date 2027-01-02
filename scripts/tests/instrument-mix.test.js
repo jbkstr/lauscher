@@ -186,10 +186,13 @@ module.exports = (t) => {
       assert.deepEqual([next(), next(), next(), next()].sort(), ["guitar", "guitar", "piano", "piano"]);
       assert.deepEqual(asked, ["guitar", "strings"]);
       // Kommt eine Aufnahme nicht an, blockiert sie die übrigen nicht
-      sb.loadNextRotationStem(Date.now() + 20000);
-      sb.loadNextRotationStem(Date.now() + 60000);
-      sb.loadNextRotationStem(Date.now() + 120000);
+      sb.loadNextRotationStem(ctx.clock.now() + 20000);
+      sb.loadNextRotationStem(ctx.clock.now() + 60000);
+      sb.loadNextRotationStem(ctx.clock.now() + 120000);
       assert.deepEqual(asked, ["guitar", "strings", "brass", "voice"]);
+      // … und bekommt später einen neuen Versuch, z. B. nach kurzem Offline
+      sb.loadNextRotationStem(ctx.clock.now() + 200000);
+      assert.deepEqual(asked.slice(4), ["strings"]);
     });
   });
 
@@ -219,6 +222,23 @@ module.exports = (t) => {
     assert.deepEqual(plain(engine.guitar), { fallback: "guitar" });
     assert.equal("guitar" in sb.window.EARLAB_SAMPLE_PACKS, false);
     assert.deepEqual(disconnected.sort(), ["demoGain:guitar", "demoRev:guitar"]);
+
+    // Was Raumklang, Studio-Mix, Hörpause oder Schlussmusik gerade braucht, bleibt zusammen geladen, bis etwas anderes dran ist
+    const band = ["guitar", "strings", "brass", "bass"];
+    const mixEngine = getLex("new AudioEngine()");
+    mixEngine.stemLevels = { piano: 0.9 };
+    mixEngine.prefetchStem = stem => {
+      mixEngine.sampledStems[stem] = true;
+      mixEngine.markStemUsed(stem);
+      mixEngine.evictUnusedSampledStems({ protectedStems: [stem], force: true });
+    };
+    mixEngine.sampledStems.piano = true;
+    mixEngine.sampledStems.voice = true;
+    mixEngine.prefetchClosingMusic(["piano", ...band, "perc"], []);
+    assert.equal(mixEngine.isClosingMusicReady(["piano", ...band]), true, "alle Instrumente des Stücks sind zugleich bereit");
+    assert.equal(mixEngine.sampledStems.voice, false, "ungenutzte weichen");
+    mixEngine.prefetchSoundstageStems(["piano", "voice"]);
+    assert.deepEqual(band.filter(stem => mixEngine.sampledStems[stem]), ["bass"], "danach gilt wieder die Obergrenze");
 
     // Laufende Stimmen schützen einen Stem vor Entladung
     engine.brass.activeVoices = [{}];

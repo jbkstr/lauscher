@@ -108,11 +108,12 @@ const INSTRUMENT_ROTATION_MODES = Object.freeze([
   "cadence", "cadence-minor", "modulation", "cadence-endings", "cadence-endings-minor"
 ]);
 const INSTRUMENT_ROTATION_LOAD_WAIT_MS = 15000;
+const INSTRUMENT_ROTATION_RETRY_MS = 180000; // z. B. nach kurzem Offline
 
 let instrumentRotationBag = [];
 let lastInstrumentRotationStem = null;
 let instrumentRotationLoad = null; // { stem, at }: Aufnahmen laden nacheinander
-const instrumentRotationRequested = new Set();
+const instrumentRotationRequested = new Map(); // Instrument → Zeitpunkt der letzten Anforderung
 const instrumentRotationEvicted = new Set();
 
 /** Merkt einen auf iOS/Low-RAM entladenen Stem für einen späteren Durchlauf (N-07). */
@@ -213,9 +214,10 @@ function loadNextRotationStem(now = Date.now()) {
     stem = [...instrumentRotationEvicted].find(key => !ready(key)) || null;
     if (stem) instrumentRotationEvicted.delete(stem);
   }
+  stem ||= INSTRUMENT_ROTATION_STEMS.find(key => !ready(key) && now - instrumentRotationRequested.get(key) >= INSTRUMENT_ROTATION_RETRY_MS);
   instrumentRotationLoad = stem ? { stem, at: now } : null;
   if (!stem) return;
-  instrumentRotationRequested.add(stem);
+  instrumentRotationRequested.set(stem, now);
   audioEngine.prefetchStem(stem);
 }
 

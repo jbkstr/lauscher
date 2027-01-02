@@ -515,7 +515,7 @@ function setModalVisibility(modalName) {
     leaveListeningPause();
     return;
   }
-  if (modalName !== "hearingComparison") discardHearingComparison();
+  if (modalName !== "hearingComparison" && typeof discardHearingComparison === "function") discardHearingComparison();
   if (modalName !== "dailyRound" && typeof stopMusicalEncore === "function") stopMusicalEncore();
   if (modalName !== "dailyRound") {
     cancelRoundClosing();
@@ -595,8 +595,8 @@ function setModalVisibility(modalName) {
   const leavingInnerHearing = _modalA11yOpenName === "innerHearing" && modalName !== "innerHearing";
   syncModalAccessibility(modalName);
   if (leavingPathDayEnd) resumeAfterPathDayEnd();
-  if (leavingListeningAid) leaveListeningAid();
-  if (leavingMajorMinorBreak) leaveMajorMinorBreak();
+  if (leavingListeningAid && typeof leaveListeningAid === "function") leaveListeningAid();
+  if (leavingMajorMinorBreak && typeof leaveMajorMinorBreak === "function") leaveMajorMinorBreak();
   if (leavingInnerHearing) leaveInnerHearing();
   if (leavingThemeUnlock && !modalName) repeatLearningPathNextHint();
   if (!modalName) scheduleAppInstallPrompt();
@@ -961,7 +961,7 @@ function applyHistorySnapshot(snapshot) {
     }
 
     // Vorwärts im Browserverlauf darf einen verworfenen Durchgang nicht wieder öffnen.
-    const expiredComparison = snapshot.modal === "hearingComparison" && !isHearingComparisonActive();
+    const expiredComparison = snapshot.modal === "hearingComparison" && !(typeof isHearingComparisonActive === "function" && isHearingComparisonActive());
     const expiredDayEnd = snapshot.modal === "pathDayEnd" && !state.pathDayEnd;
     const expiredCard = snapshot.modal === "lessonCard" && !loadLessonCard();
     const expiredAid = (snapshot.modal === "listeningAid" && !state.listeningAid)
@@ -1975,8 +1975,9 @@ function getDefaultExerciseBpm(mode = state?.settings?.mode) {
 
 function switchView(targetView, options = {}) {
   const prevView = state.currentView;
+  if (prevView !== targetView && typeof resetPullToRefresh === "function") resetPullToRefresh();
   const viewLoadGen = ++_lazyViewLoadGen;
-  if (prevView !== targetView && isHearingComparisonActive()) setModalVisibility(null);
+  if (prevView !== targetView && typeof isHearingComparisonActive === "function" && isHearingComparisonActive()) setModalVisibility(null);
   // Aktive Übezeit (js/practice-insights.js): Übe-Phase beim Verlassen einer Übe-Ansicht abschließen
   if (prevView !== targetView && typeof endPracticeTimePhase === "function") {
     endPracticeTimePhase();

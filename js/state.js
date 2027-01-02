@@ -635,7 +635,7 @@ class AppState {
         "interval-chords": tr("Gleichzeitiger Klang", "Simultaneous")
       };
       const lvl = this.settings.chordDifficulty || 1;
-      const chordTypeLabel = includeCategory ? getLocalizedMixModeLabel(this.settings.mode) : chordTypeLabels[this.settings.mode];
+      const chordTypeLabel = includeCategory ? getLocalizedMixModeLabel(this.settings.mode) : chordTypeLabels[this.settings.mode].replace(/ (?=[↗↘])/, "\u00a0");
       if (isExerciseEntryLevel(this.settings.mode, lvl)) return `${chordTypeLabel} • ${getLevelDisplayForMix(this.settings.mode, lvl)}`;
       return `${chordTypeLabel} • ${formatLevelName(lvl)} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
     }
@@ -1006,6 +1006,13 @@ function applyThemeAndAppearance() {
   if (typeof document !== "undefined" && document.documentElement) {
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.setAttribute("data-appearance", effective);
+    if (theme.startsWith("cvd-")) {
+      const cvdLink = document.querySelector?.('link[rel="stylesheet"][data-theme-css="cvd"]');
+      if (cvdLink && cvdLink.media !== "all") cvdLink.media = "all";
+    } else if (theme === "tuttifrutti") {
+      const tfLink = document.querySelector?.('link[rel="stylesheet"][data-theme-css="tuttifrutti"]');
+      if (tfLink && tfLink.media !== "all") tfLink.media = "all";
+    }
   }
   if (theme === "metal" && typeof loadMascotMetalBundle === "function") {
     loadMascotMetalBundle();

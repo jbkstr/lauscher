@@ -17,6 +17,7 @@ try {
 const PWA_UPDATE_TOAST_ENABLED = true;
 const PWA_UPDATE_TOAST_KEY = "lauscher_pwa_updated_v1";
 const PWA_UPDATE_RELOAD_GUARD_KEY = "lauscher_pwa_reload_at_v1";
+const PWA_UPDATE_RETURN_VIEW_KEY = "lauscher_pwa_return_view_v1";
 const PWA_UPDATE_RELOAD_GUARD_MS = 10000;
 const PWA_UPDATE_CHECK_COOLDOWN_MS = 5 * 60 * 1000;
 
@@ -29,21 +30,24 @@ const _pwaUpdateState = {
   listenersBound: false
 };
 
-function canApplyPwaUpdateNow() {
+function canApplyPwaUpdateNow({ allowOverviewViews = false } = {}) {
   if (typeof hasActiveRegisteredSession === "function" && hasActiveRegisteredSession({ forPwaUpdate: true })) {
     return false;
   }
   if (typeof _openMixMenuId !== "undefined" && _openMixMenuId) return false;
   if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey) return false;
   if (typeof state !== "undefined" && state) {
-    if (state.currentView && state.currentView !== "home") return false;
+    const viewAllowed = allowOverviewViews && typeof isPullToRefreshView === "function"
+      ? isPullToRefreshView(state.currentView)
+      : state.currentView === "home";
+    if (state.currentView && !viewAllowed) return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
   }
   if (typeof document !== "undefined") {
     const onboarding = document.getElementById("welcomeOnboarding");
     if (onboarding && !onboarding.classList.contains("hidden")) return false;
     const toast = document.getElementById("appToast");
-    if (toast && toast.classList.contains("is-visible") && toast.classList.contains("has-action")) return false;
+    if (!allowOverviewViews && toast && toast.classList.contains("is-visible") && toast.classList.contains("has-action")) return false;
     if (typeof document.querySelector === "function" && document.querySelector(".modal-backdrop:not(.modal-hidden)")) {
       return false;
     }
@@ -57,6 +61,152 @@ function canApplyPwaUpdateNow() {
     }
   } catch (_) {}
   return true;
+}
+
+/**
+ * Wartet auf den Abschluss einer laufenden Service-Worker-Installation (mit Timeout).
+ * Nie währenddessen reg.update() rufen (Safari-Warteschlange).
+ */
+function waitForServiceWorkerInstall(worker, timeoutMs = 15000) {
+  if (!worker) return Promise.resolve("none");
+  if (worker.state === "installed" || worker.state === "activated" || worker.state === "redundant") {
+    return Promise.resolve(worker.state);
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (outcome) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      worker.removeEventListener?.("statechange", onStateChange);
+      resolve(outcome);
+    };
+    const onStateChange = () => {
+      if (worker.state === "installed" || worker.state === "activated" || worker.state === "redundant") {
+        finish(worker.state);
+      }
+    };
+    const timer = setTimeout(() => finish("timeout"), timeoutMs);
+    worker.addEventListener?.("statechange", onStateChange);
+  });
+}
+
+/**
+ * Prüft aktiv auf eine neue Web-App-Version (für Pull-to-Refresh).
+ * Beachtet die Safari-Regel: läuft bereits eine Installation, wartet sie diese ab statt reg.update() zu rufen.
+ */
+async function checkForPwaUpdateNow({ onStateChange = null, timeoutMs = 15000 } = {}) {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return { status: "unsupported" };
+  try {
+    if (window.Capacitor?.isNativePlatform?.()) return { status: "unsupported" };
+  } catch (_) {}
+  const reg = _pwaUpdateState.registration
+    || await navigator.serviceWorker.getRegistration?.().catch(() => null);
+  if (!reg) return { status: "unsupported" };
+  _pwaUpdateState.registration = reg;
+
+  if (reg.waiting && navigator.serviceWorker.controller) {
+    _pwaUpdateState.pendingWorker = reg.waiting;
+    return { status: "ready", worker: reg.waiting };
+  }
+
+  const awaitInstalling = async (installing) => {
+    if (!installing) return { status: "current" };
+    if (typeof onStateChange === "function") onStateChange("downloading");
+    const outcome = await waitForServiceWorkerInstall(installing, timeoutMs);
+    const readyWorker = reg.waiting || (outcome === "installed" ? installing : null);
+    if (readyWorker && navigator.serviceWorker.controller) {
+      _pwaUpdateState.pendingWorker = readyWorker;
+      return { status: "ready", worker: readyWorker };
+    }
+    if (outcome === "timeout") return { status: "timeout" };
+    return { status: "current" };
+  };
+
+  if (reg.installing) {
+    return awaitInstalling(reg.installing);
+  }
+  if (!reg.active) return { status: "current" };
+
+  _pwaUpdateState.lastCheckAt = Date.now();
+  try {
+    await reg.update();
+  } catch (_) {
+    return { status: "offline" };
+  }
+
+  if (reg.waiting && navigator.serviceWorker.controller) {
+    _pwaUpdateState.pendingWorker = reg.waiting;
+    return { status: "ready", worker: reg.waiting };
+  }
+  if (reg.installing) {
+    return awaitInstalling(reg.installing);
+  }
+  return { status: "current" };
+}
+
+/**
+ * Übernimmt eine neue Web-App-Version nach bewusstem Pull-to-Refresh sofort und lädt sauber neu.
+ */
+function activateManualPwaUpdate(worker = null, { returnTarget = null } = {}) {
+  const waiting = worker || _pwaUpdateState.registration?.waiting || _pwaUpdateState.pendingWorker || null;
+  if (!waiting) return false;
+  if (typeof navigator === "undefined" || !navigator.serviceWorker?.controller) return false;
+  if (!canApplyPwaUpdateNow({ allowOverviewViews: true })) return false;
+  _pwaUpdateState.pendingWorker = null;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.setItem(PWA_UPDATE_RELOAD_GUARD_KEY, String(Date.now()));
+      if (PWA_UPDATE_TOAST_ENABLED) sessionStorage.setItem(PWA_UPDATE_TOAST_KEY, "1");
+      if (returnTarget && returnTarget.view && returnTarget.view !== "home") {
+        sessionStorage.setItem(PWA_UPDATE_RETURN_VIEW_KEY, JSON.stringify(returnTarget));
+      } else {
+        sessionStorage.removeItem(PWA_UPDATE_RETURN_VIEW_KEY);
+      }
+    }
+  } catch (_) {}
+  try {
+    waiting.postMessage({ type: "SKIP_WAITING" });
+    setTimeout(() => {
+      if (!_pwaUpdateState.reloadInFlight && waiting.state === "activated") {
+        _pwaUpdateState.reloadInFlight = true;
+        window.location.reload();
+      }
+    }, 1800);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/** Öffnet nach einem manuellen Update-Reload wieder die zuvor gezeigte Übersichts-Ansicht. */
+function restorePwaUpdateReturnView() {
+  let raw = null;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      raw = sessionStorage.getItem(PWA_UPDATE_RETURN_VIEW_KEY);
+      if (raw) sessionStorage.removeItem(PWA_UPDATE_RETURN_VIEW_KEY);
+    }
+  } catch (_) {}
+  if (!raw) return false;
+  if (typeof document !== "undefined" && document.documentElement?.hasAttribute?.("data-first-run")) return false;
+  if (typeof getOpenModalName === "function" && getOpenModalName() !== null) return false;
+  let saved = null;
+  try { saved = JSON.parse(raw); } catch (_) { return false; }
+  if (!saved || typeof saved.view !== "string") return false;
+  if (["space", "tools", "knowledge", "paths"].includes(saved.view)) {
+    switchView(saved.view, { skipHistory: true });
+    return true;
+  }
+  if (saved.view === "category" && saved.category && typeof CATEGORY_CATALOG !== "undefined" && CATEGORY_CATALOG[saved.category] && typeof openCategoryPage === "function") {
+    openCategoryPage(saved.category, { sectionId: saved.sectionId || null, skipHistoryPush: true });
+    return true;
+  }
+  if (saved.view === "path-detail" && saved.pathId && typeof openLearningPathDetail === "function") {
+    openLearningPathDetail(saved.pathId);
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -228,6 +378,11 @@ function initPwaServiceWorker() {
     _pwaUpdateState.listenersBound = true;
     _pwaUpdateState.hadControllerAtBoot = Boolean(navigator.serviceWorker.controller);
 
+    // Eine wartende Fassung fragt verdeckte Fenster, bevor sie alle neu lädt (SKIP_WAITING mit onlyIfHidden, build-sw.py)
+    navigator.serviceWorker.addEventListener("message", (event) => {
+      if (event.data?.type === "CAN_RELOAD") event.ports?.[0]?.postMessage(canApplyPwaUpdateNow());
+    });
+
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (!_pwaUpdateState.hadControllerAtBoot || _pwaUpdateState.reloadInFlight) return;
       _pwaUpdateState.reloadInFlight = true;
@@ -279,7 +434,7 @@ function initPwaServiceWorker() {
     checkForUpdate(reg);
   };
   // Beim allerersten Besuch lädt der Service Worker die ganze App noch einmal. Das Klavier geht vor, sonst teilen sich
-  // beide das Netz und der erste Ton käme vom Ersatzklang.
+  // beide das Netz und der erste Ton käme vom Ersatzklang. Auf Schritt 1 der Einführung (Sprachwahl) wartet beides auf die Wahl.
   const registerAfterPiano = () => {
     if (navigator.serviceWorker.controller) {
       register().catch(() => {});
@@ -290,10 +445,20 @@ function initPwaServiceWorker() {
       new Promise(resolve => setTimeout(resolve, SAMPLE_WAIT_MAX_MS))
     ]).then(register, register).catch(() => {});
   };
-  if (document.readyState === "complete") {
+  const scheduleRegister = () => {
+    const waitForFirstRun = typeof document !== "undefined"
+      && document.documentElement?.hasAttribute?.("data-first-run")
+      && !(typeof _deferredFirstRunDownloadsStarted !== "undefined" && _deferredFirstRunDownloadsStarted);
+    if (waitForFirstRun) {
+      _pwaUpdateState.deferredRegister = registerAfterPiano;
+      return;
+    }
     registerAfterPiano();
+  };
+  if (document.readyState === "complete") {
+    scheduleRegister();
   } else {
-    window.addEventListener("load", registerAfterPiano, { once: true });
+    window.addEventListener("load", scheduleRegister, { once: true });
   }
 }
 
@@ -368,10 +533,17 @@ function armAudioUnlockListeners() {
  * Reagiert auf AudioContext-Zustandswechsel ("interrupted" / "suspended"), z. B. durch Siri,
  * Wecker, CallKit-Anrufbanner oder Bluetooth-Wechsel bei sichtbarer Seite. Bei "interrupted"
  * werden laufende Dauer- und Mikrofon-Sitzungen sauber gestoppt, damit die UI nicht „aktiv aber
- * stumm/taub“ hängen bleibt.
+ * stumm/taub“ hängen bleibt. Ausnahme: Startet gerade das Mikrofon, kommt die Unterbrechung auf iOS vom Wechsel der
+ * AudioSession. Der Start weckt den Context dann selbst wieder und meldet einen Fehler, wenn das nicht gelingt.
  */
+function isMicrophoneStarting() {
+  return (typeof _tuner !== "undefined" && Boolean(_tuner.starting))
+    || (typeof isPitchCaptureStarting === "function" && isPitchCaptureStarting());
+}
+
 function handleAudioSessionInterrupted(ctxState) {
   if (ctxState === "interrupted") {
+    if (isMicrophoneStarting()) return;
     if (typeof stopAllAudioSessionsForBackground === "function") {
       stopAllAudioSessionsForBackground({ reason: "interrupted" });
     } else if (typeof stopRegisteredAudioSessions === "function") {
@@ -382,6 +554,22 @@ function handleAudioSessionInterrupted(ctxState) {
     if (typeof stopMusicalEncore === "function") stopMusicalEncore();
   }
   if (document.visibilityState === "visible") armAudioUnlockListeners();
+}
+
+let _initialHomeAndExerciseReady = false;
+function ensureInitialHomeRendered() {
+  if (_initialHomeAndExerciseReady) return;
+  _initialHomeAndExerciseReady = true;
+  renderHomeProfileGreeting();
+  renderProfileAccountView();
+  populateMixCreatorControls();
+
+  state.updateQuickStartLabel();
+  if (typeof renderKnowledgeHub === "function" && (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded())) {
+    renderKnowledgeHub();
+  }
+  // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
+  runWithoutProfilePersist(() => generateExercise());
 }
 
 /** Erste Ansicht: gemerkten Übungsstand übernehmen, Sprache und Texte setzen, Start-Aufgabe vorbereiten. */
@@ -416,16 +604,12 @@ function showFirstView() {
   syncLanguageControls(state.settings.language);
   // Kopfzeilen-Titel steht statisch in index.html – beim Start passend zur Ansicht & Sprache setzen.
   state.updateHeaderSubtext();
-  renderHomeProfileGreeting();
-  renderProfileAccountView();
-  populateMixCreatorControls();
-
-  state.updateQuickStartLabel();
-  if (typeof renderKnowledgeHub === "function" && (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded())) {
-    renderKnowledgeHub();
+  // Solange die Sprachwahl der Einführung die gesamte App überdeckt, Home/Profil/Start-Aufgabe erst danach rendern.
+  const deferBehindOnboarding = typeof document !== "undefined" && Boolean(document.documentElement?.hasAttribute?.("data-first-run"));
+  if (!deferBehindOnboarding) {
+    if (typeof loadMascotStartBundle === "function") loadMascotStartBundle();
+    ensureInitialHomeRendered();
   }
-  // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
-  runWithoutProfilePersist(() => generateExercise());
 }
 
 // Globale Aktivitätserfassung für die Hintergrund-Pausen-Erinnerung
@@ -1112,6 +1296,15 @@ function initAboutControls() {
   document.getElementById("aboutWhatsNewBackBtn")?.addEventListener("click", () => {
     closeAboutWhatsNew();
   });
+  document.getElementById("aboutFeedbackBackBtn")?.addEventListener("click", () => {
+    closeAboutFeedback();
+  });
+  document.querySelectorAll("[data-feedback-kind]").forEach(btn => {
+    btn.addEventListener("click", () => openMailto(buildFeedbackMailUrl(btn.dataset.feedbackKind)));
+  });
+  document.getElementById("aboutFeedbackCopyBtn")?.addEventListener("click", () => {
+    copyFeedbackAddress();
+  });
   document.getElementById("aboutCopyContactBtn")?.addEventListener("click", () => {
     copyContactAddressToClipboard();
   });
@@ -1582,6 +1775,63 @@ function initHistoryNavigation() {
   });
 }
 
+let _deferredFirstRunDownloadsStarted = false;
+let _deferredFirstRunFallbackTimer = null;
+let _deferredAudioPreloadFn = null;
+let _deferredMascotDownloadFn = null;
+let _deferredExerciseScriptsFn = null;
+
+// Nach dem Laden der Sprachwahl starten Offline-Vorladung und Service Worker spätestens nach dieser
+// Ruhepause automatisch – spät genug, um den Erststart nicht zu bremsen, aber früh genug, damit
+// die Seite auch ohne Klick (z. B. iPhone-Flugmodus-Test) bald vollständig offline bereit ist.
+const FIRST_RUN_IDLE_PRELOAD_DELAY_MS = 6500;
+
+function isFirstRunLanguageGateActive() {
+  if (typeof isWelcomeLanguageStepOpen === "function" && isWelcomeLanguageStepOpen()) return true;
+  return typeof document !== "undefined" && Boolean(document.documentElement?.hasAttribute?.("data-first-run"));
+}
+
+function scheduleFirstRunIdleFallback() {
+  if (_deferredFirstRunDownloadsStarted || _deferredFirstRunFallbackTimer) return;
+  const arm = () => {
+    if (_deferredFirstRunDownloadsStarted || _deferredFirstRunFallbackTimer) return;
+    _deferredFirstRunFallbackTimer = setTimeout(() => {
+      _deferredFirstRunFallbackTimer = null;
+      triggerDeferredFirstRunDownloads();
+    }, FIRST_RUN_IDLE_PRELOAD_DELAY_MS);
+  };
+  if (document.readyState === "complete") {
+    arm();
+  } else {
+    window.addEventListener("load", arm, { once: true });
+  }
+}
+
+/** Startet zurückgestellte Erststart-Downloads (Klavier, Übungs-Skripte, Maskottchen, Service Worker) nach der Sprachwahl. */
+function triggerDeferredFirstRunDownloads() {
+  if (_deferredFirstRunFallbackTimer) {
+    clearTimeout(_deferredFirstRunFallbackTimer);
+    _deferredFirstRunFallbackTimer = null;
+  }
+  if (_deferredFirstRunDownloadsStarted) return;
+  _deferredFirstRunDownloadsStarted = true;
+  if (typeof activateLazyStylesheets === "function") activateLazyStylesheets(true);
+  if (typeof loadMascotStartBundle === "function") loadMascotStartBundle();
+  if (typeof preloadPianoSampleBundle === "function") preloadPianoSampleBundle();
+  const audioFn = _deferredAudioPreloadFn;
+  _deferredAudioPreloadFn = null;
+  if (typeof audioFn === "function") audioFn();
+  const exFn = _deferredExerciseScriptsFn;
+  _deferredExerciseScriptsFn = null;
+  if (typeof exFn === "function") exFn();
+  const mascotFn = _deferredMascotDownloadFn;
+  _deferredMascotDownloadFn = null;
+  if (typeof mascotFn === "function") mascotFn();
+  const swFn = _pwaUpdateState.deferredRegister;
+  _pwaUpdateState.deferredRegister = null;
+  if (typeof swFn === "function") swFn();
+}
+
 /** Klangeinstellungen übernehmen und den Ton nach dem ersten Bild vorbereiten. */
 function initAudioPreload() {
   if (typeof setWebAudioSessionType === "function") {
@@ -1598,6 +1848,10 @@ function initAudioPreload() {
       Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
     }
   };
+  if (isFirstRunLanguageGateActive()) {
+    _deferredAudioPreloadFn = scheduleAudioPreload;
+    return;
+  }
   if (typeof requestAnimationFrame === "function") {
     requestAnimationFrame(() => setTimeout(scheduleAudioPreload, 0));
   } else {
@@ -1605,13 +1859,11 @@ function initAudioPreload() {
   }
 }
 
-// Nach dem vollständigen Seitenstart (window.load) Wissenspaket der aktiven Sprache sowie die übrigen
-// Maskottchen-Posen gestaffelt nachladen, damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen.
+// Nach dem vollständigen Seitenstart (window.load) die übrigen Maskottchen-Posen gestaffelt nachladen,
+// damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen. Wissenspakete laden on-demand bzw.
+// über den Service Worker (warmPwaRuntimeCache) ohne Hauptthread-Parsing beim Start.
 function initPostLoadDownloads() {
-  const schedulePostLoadEnhancements = () => {
-    setTimeout(() => {
-      requestKnowledgeLanguage(state.settings.language);
-    }, 0);
+  const startMascotChain = () => {
     const startHdMascot = () => {
       if (navigator.connection?.saveData === true) return;
       const runHd = () => {
@@ -1635,6 +1887,13 @@ function initPostLoadDownloads() {
         startMascots();
       }
     }, 900);
+  };
+  const schedulePostLoadEnhancements = () => {
+    if (isFirstRunLanguageGateActive() && !_deferredFirstRunDownloadsStarted) {
+      _deferredMascotDownloadFn = startMascotChain;
+      return;
+    }
+    startMascotChain();
   };
   if (document.readyState === "complete") {
     schedulePostLoadEnhancements();
@@ -1660,7 +1919,7 @@ function initAudioInterruptionHandling() {
       refreshHomeStaff();
     } else if (document.visibilityState === "hidden") {
       clearHomeStaffAnimation();
-      interruptHearingComparison();
+      if (typeof interruptHearingComparison === "function") interruptHearingComparison();
       // Mikrofon der Singübungen überall schließen (der Tuner stoppt in js/tuner.js selbst)
       if (typeof closeSingMatchMicUnattended === "function") closeSingMatchMicUnattended();
       if (typeof onMidiAppBackground === "function") onMidiAppBackground();
@@ -1685,15 +1944,21 @@ function initAudioInterruptionHandling() {
 /** Bereiche mit eigener Datei starten. Reihenfolge beibehalten. */
 function initFeatures() {
   initTabSwipeNavigation();
+  if (typeof initPullToRefresh === "function") initPullToRefresh();
   initCapacitorNativeBridge();
   cleanupSharedProfileBackups();
   initPwaServiceWorker();
+  restorePwaUpdateReturnView();
   if (typeof initAchievementsSystem === "function") {
     initAchievementsSystem();
   }
-  initHearingComparison();
-  initListeningAid();
-  initMajorMinorBreak();
+  whenExerciseScriptsReady(() => {
+    if (typeof initHearingComparison === "function") initHearingComparison();
+    if (typeof initListeningAid === "function") initListeningAid();
+    if (typeof initMajorMinorBreak === "function") initMajorMinorBreak();
+    if (typeof initTapLatencySettings === "function") initTapLatencySettings();
+    if (typeof initMidiModule === "function") initMidiModule();
+  });
   initAnswerSelection();
   initScreenWake();
   if (typeof initPracticeInsights === "function") initPracticeInsights();
@@ -1708,8 +1973,6 @@ function initFeatures() {
   applyThemeAndAppearance();
   if (typeof initAndroidWidgets === "function") initAndroidWidgets();
   syncAutoNextControls();
-  if (typeof initTapLatencySettings === "function") initTapLatencySettings();
-  if (typeof initMidiModule === "function") initMidiModule();
   document.getElementById("midiDirChipBtn")?.addEventListener("click", () => {
     if (typeof cycleMidiIntervalDirection === "function") cycleMidiIntervalDirection();
   });
@@ -1974,6 +2237,21 @@ function startApp() {
   initGlobalKeys();
 }
 
+function scheduleIdleExerciseScriptsLoad() {
+  const run = () => {
+    if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => { loadExerciseScripts(); }, { timeout: 3000 });
+    } else {
+      setTimeout(() => { loadExerciseScripts(); }, 900);
+    }
+  };
+  if (document.readyState === "complete") {
+    run();
+  } else {
+    window.addEventListener("load", run, { once: true });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Gemerkten Übungsstand (Übung, Stufen, Optionen) übernehmen – erst hier sind alle Kataloge geladen
   applyPracticeProgressToSettings();
@@ -1982,5 +2260,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
   startApp();
-  loadExerciseScripts();
+  if (isFirstRunLanguageGateActive() && !_deferredFirstRunDownloadsStarted) {
+    _deferredExerciseScriptsFn = scheduleIdleExerciseScriptsLoad;
+    scheduleFirstRunIdleFallback();
+  } else {
+    scheduleIdleExerciseScriptsLoad();
+  }
 });

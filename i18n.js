@@ -552,11 +552,15 @@ function isI18nLanguageLoaded(lang) {
 }
 
 /**
- * Lädt das kompilierte i18n-Sprachpaket einer Sprache (außer DE/EN) nach, falls es noch nicht
- * geladen ist. Im Mobile-Bundle sind alle Sprachen inline eingebettet (kein Platzhalter vorhanden).
+ * Lädt das kompilierte i18n-Sprachpaket einer Sprache (außer DE) nach, falls es noch nicht
+ * geladen ist. Bei Drittsprachen wird EN bei Bedarf als Fallback mitgeladen.
+ * Im Mobile-Bundle sind alle Sprachen inline eingebettet (kein Platzhalter vorhanden).
  */
 function ensureI18nLanguageLoaded(lang, onLoaded) {
   const code = normalizeAppLanguage(lang);
+  if (code !== "de" && code !== "en" && !isI18nLanguageLoaded("en")) {
+    ensureI18nLanguageLoaded("en");
+  }
   if (isI18nLanguageLoaded(code)) return false;
   if (typeof document === "undefined" || !document.querySelector) return false;
   const placeholder = document.querySelector(`script[data-lazy-i18n="${code}"][data-lazy-src]`);
@@ -923,8 +927,9 @@ function getLocalizedProfileFocus(key) {
 
 function getLocalizedMixModeLabel(mode) {
   const de = MIX_MODE_CATALOG[mode]?.label || mode;
-  if (getAppLanguage() === "de") return de;
-  return getLocalizedTableEntry("mixModes", mode) || de;
+  const label = getAppLanguage() === "de" ? de : getLocalizedTableEntry("mixModes", mode) || de;
+  // „(Aufwärts ↗)“: Der Pfeil rutscht nie allein in die nächste Zeile
+  return label.replace(/ (?=[↗↘])/g, "\u00a0");
 }
 
 function getLocalizedMixTitle(mix) {

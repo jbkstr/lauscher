@@ -35,12 +35,14 @@ DATA_URI_MIME = {
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
     ".svg": "image/svg+xml",
+    ".webp": "image/webp",
 }
 
 PRELOAD_FONT_RE = re.compile(r'^[ \t]*<link rel="preload" href="[^"]+" as="font"[^>]*>[ \t]*\n', re.M)
 PWA_LINK_RE = re.compile(r'^[ \t]*<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>[ \t]*\n', re.M)
-STYLESHEET_RE = re.compile(r'^([ \t]*)<link rel="stylesheet" href="([^"]+)"(?: media="[^"]+")?(?: data-lazy-css)?>[ \t]*$', re.M)
-SCRIPT_RE = re.compile(r'^([ \t]*)<script src="([^"]+)"></script>[ \t]*$', re.M)
+STYLESHEET_RE = re.compile(r'^([ \t]*)<link rel="stylesheet" href="([^"]+)"(?:\s+media="[^"]+")?(?:\s+data-(?:lazy|theme)-css(?:="[^"]*")?)?>[ \t]*$', re.M)
+SCRIPT_RE = re.compile(r'^([ \t]*)<script(?:\s+defer)? src="([^"]+)"></script>[ \t]*$', re.M)
+SPLASH_WEBP_RE = re.compile(r'"(samples/splash/[A-Za-z0-9_-]+\.webp)"')
 # Nachladbare Wissens-Sprachen (<script type="text/plain" data-lazy-src="…">): im Bundle direkt einbetten,
 # denn die Einzeldatei soll ohne Nachladen komplett offline laufen.
 LAZY_SCRIPT_RE = re.compile(r'^([ \t]*)<script type="text/plain"[^>]*\bdata-lazy-src="([^"]+)"[^>]*></script>[ \t]*$', re.M)
@@ -94,9 +96,19 @@ def build(root: Path) -> str:
         inlined.append(src)
         return f"<script>\n{js}\n</script>"
 
+    def inline_splash_webp(m: re.Match) -> str:
+        rel = m.group(1)
+        webp_path = root / rel
+        if not webp_path.is_file():
+            sys.exit(f"Fehler: Splash-Grafik nicht gefunden: {rel}")
+        data = base64.b64encode(webp_path.read_bytes()).decode("ascii")
+        inlined.append(rel)
+        return f'"data:image/webp;base64,{data}"'
+
     html = PRELOAD_FONT_RE.sub("", html)  # Fonts sind im Bundle per data:-URI eingebettet
     html = PWA_LINK_RE.sub("", html)      # Einzeldatei (file://) nutzt kein externes Manifest/Icons
     html = STYLESHEET_RE.sub(inline_style, html)
+    html = SPLASH_WEBP_RE.sub(inline_splash_webp, html)
     html = SCRIPT_RE.sub(inline_script, html)
     html = LAZY_SCRIPT_RE.sub(inline_script, html)
 

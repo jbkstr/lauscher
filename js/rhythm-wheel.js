@@ -26,7 +26,7 @@ const RHYTHM_WHEEL_FIGURES = [
       "Ein ruhiger Schlag – exakt synchron mit dem Grundpuls in der Mitte.",
       "One steady hit – locked directly onto the center pulse."
     ),
-    words: { de: "Brot", en: "Drum" },
+    words: { de: RHYTHM_CUE_WORDS.de.quarter, en: RHYTHM_CUE_WORDS.en.quarter },
     count: {
       de: "1", en: "1", fr: "1", es: "1", it: "1", nl: "1", da: "1", no: "1",
       pl: "1",
@@ -45,7 +45,7 @@ const RHYTHM_WHEEL_FIGURES = [
       "Teilt den Grundschlag in zwei genau gleich lange Hälften (Onbeat + Offbeat).",
       "Splits the beat into two completely even halves (onbeat + offbeat)."
     ),
-    words: { de: "Ap-fel", en: "Cof-fee" },
+    words: { de: RHYTHM_CUE_WORDS.de.eighth2, en: RHYTHM_CUE_WORDS.en.eighth2 },
     count: {
       de: "1 +", en: "1 &", fr: "1 et", es: "1 y", it: "1 e", nl: "1 en", da: "1 og", no: "1 og",
       pl: "1 i",
@@ -64,7 +64,7 @@ const RHYTHM_WHEEL_FIGURES = [
       "Drei gleichmäßige Schläge in der Zeit eines einzelnen Viertelschlags.",
       "Three evenly spaced notes tucked inside a single quarter-note beat."
     ),
-    words: { de: "A-na-nas", en: "El-e-phant" },
+    words: { de: RHYTHM_CUE_WORDS.de.triplet, en: RHYTHM_CUE_WORDS.en.triplet },
     count: {
       de: "1-er-lei", en: "1-trip-let", fr: "1-2-3", es: "1-2-3", it: "1-2-3", nl: "1-tri-ool", da: "1-tri-ol", no: "1-tri-ol",
       pl: "1-2-3",

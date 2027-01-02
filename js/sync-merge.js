@@ -12,7 +12,7 @@
 // Bei Änderungen am Aufbau erhöhen: Ältere Fassungen der App pausieren dann den Abgleich, statt Neues zu verwerfen
 const SYNC_PAYLOAD_VERSION = 1;
 const SYNC_SHARED_FIELDS = Object.freeze(["name", "role", "instruments", "focus", "focuses", "weeklyGoalDays", "dailyRoundLength",
-  "learningPath", "selectedTitleId", "singVoiceRange"]);
+  "dailyRoundNewLevel", "learningPath", "selectedTitleId", "singVoiceRange"]);
 const SYNC_SHARED_MAPS = Object.freeze(["levelStats", "pathChecks", "examRefresh", "hearingComparisons", "reviewWeights",
   "reviewConfusions", "practice"]);
 // Nur Ja oder höchster Wert, deshalb ohne Vergleich mit dem letzten Stand

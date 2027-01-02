@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.75.0-beta` (Build 95), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
-| 02.01.2027 | Gemini | Performance, Startzeit & iOS-RAM (N-07): iOS-LRU-Entladung für ungenutzte Stems & Studio-Hall-IRs, Studio-Node-Cleanup, Save-Data-Schutz für HD-Maskottchen, App-Kaltstart ohne Blockade durch Lazy-Übungen, paralleles Laden in Wissen, nicht-blockierendes Theme-/High-Contrast-CSS & kompaktes Deploy-HTML. In den Apps mit dem nächsten Release. | – |
-| 02.01.2027 | Claude 1 | Griffbrett: Beim Abspielen einer Tonleiter bleiben nur die gespielten Töne farbig, alle anderen treten zurück. In den Apps mit dem nächsten Release. | [318](https://github.com/jbkstr/lauscher/pull/318) |
-| 02.01.2027 | Gemini | Fuzzing-Tests ausgebaut: Stateful-Fuzzing für Profil-Merge und Geräte-Abgleich (3 Geräte, Konflikte, Offline), Mutations-Fuzzing für Links, Web-Move, Sync-Payloads und MIDI, Randwert-Fuzzing für Tuner-DSP und Rhythmus-Tap, Session-/Navigations-Chaos sowie Browser-Monkey (`browser-check.py --monkey`). Aufgedeckte MIDI-Randwerte in `js/midi.js` und `js/midi-play.js` gehärtet (in den Apps mit dem nächsten Release). | [317](https://github.com/jbkstr/lauscher/pull/317) |
-| 02.01.2027 | Gemini | SEO-Ausbau P1–P13: alle 34 Wissensartikel in 21 Sprachen (inkl. RTL & Sprach-Fonts), 96 DE/EN-Seiten für Nachschlagewerk, Werkzeuge & Prüfungs-/Übungsziele, einsprachiges Deploy-HTML, Sprach-Links, statische Android-Galerie/Rechtstexte, vollständiges JSON-LD & Sitemap (866 URLs), externes gecachtes CSS & weiteres Lazy-Loading. App-Änderungen mit dem nächsten Release. | [316](https://github.com/jbkstr/lauscher/pull/316) |
-| 02.01.2027 | Claude 1 | Alle 16 Anleitungen „So funktioniert’s“ neu: viel weniger Text, dafür Probe-Aufgaben und Grafiken zum Antippen und Anhören, in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [315](https://github.com/jbkstr/lauscher/pull/315) |
+| 02.01.2027 | Gemini | Weniger Arbeitsspeicher auf iPhone und iPad (N-07): ungenutzte Instrumente und Studio-Hall werden entladen und bei Bedarf neu geladen, Klänge nach dem Stoppen ganz abgebaut, kein großes Maskottchen im Datensparmodus. Die Apps warten beim Start nicht mehr auf alle Übungen, „Wissen“ lädt parallel. In den Apps mit dem nächsten Release. | [330](https://github.com/jbkstr/lauscher/pull/330) |
+| 02.01.2027 | Claude 1 | Fehlerpaket: Mikrofonstart auf dem iPhone, abgeschnittene Töne in Hörproben, Klänge nach kurzem Offline, Geräte-Abgleich (Änderungen während eines Abgleichs, überall beenden), mehrere offene Tabs (Update, Zurücksetzen), Seite mit allen 75 Notenzeichen, Sitemap-Datum und Schriftlizenzen. In den Apps mit dem nächsten Release. | [331](https://github.com/jbkstr/lauscher/pull/331) |
+| 02.01.2027 | Claude 1 | „Rhythmus nachklopfen“: Nach einem Fehler stehen auf Stufe 1 und 2 Merkwörter („Brot“, „Ap-fel“) über den Noten, auf Deutsch und Englisch (`RHYTHM_CUE_WORDS`). Der Pfeil in „Akkord-Arpeggio (Aufwärts ↗)“ steht nie mehr allein in einer Zeile. In den Apps mit dem nächsten Release. | [329](https://github.com/jbkstr/lauscher/pull/329) |
+| 02.01.2027 | Claude 1 | Tagesrunde: Ohne Lernpfad bleibt „Neuer Impuls“ bei derselben Stufe, bis dort 20 Aufgaben gelöst sind (`profile.dailyRoundNewLevel`, auch im Geräte-Abgleich). In den Apps mit dem nächsten Release. | [328](https://github.com/jbkstr/lauscher/pull/328) |
+| 02.01.2027 | Gemini | Pull-to-Refresh (Touch + Mausrad/Trackpad mit Momentum-Schutz) in allen Übersichts-Ansichten mit ruhiger Glas-Kapsel-Animation, gekoppelt an Geräte-Abgleich (Hintergrund-Takt auf 10 Min. gesenkt), sofortige PWA-Update-Installation und Android-APK-Versionscheck (`apk.json` + Download-Hinweis), in allen 21 Sprachen. App-Änderungen mit dem nächsten Release. | [326](https://github.com/jbkstr/lauscher/pull/326) |
 
 ## Gerade in Arbeit
 
@@ -33,9 +33,9 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher per „Teststand aktualisieren.command“ auffrischen, Ton und Handy im WLAN prüfen. Der kurze Weg läuft direkt auf lauscher.app
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
 - [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07). Dazu Siri oder Wecker bei laufendem Metronom
-- [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
-- [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
-- [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone: Tuner und eine Singübung mehrmals starten, auch gleich nach einem Klang und mit Bluetooth-Kopfhörern. Das Mikrofon geht jedes Mal beim ersten Tipp an
+- [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt. „Rhythmus nachklopfen“ auf Stufe 2 absichtlich falsch klopfen: Merkwörter über den Noten ansehen, Ansage mit VoiceOver und TalkBack anhören
+- [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind. „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Pille „Auswahl“ und „Nur diese beiden üben“ mit VoiceOver und TalkBack durchgehen, dazu „Gerade knifflig“ mit dem Wechsel nach vier Aufgaben (neuer Hinweis wird angesagt, Fokus bleibt auf der Kachel)
 - [ ] iPhone und Android: melodische Intervalle mit frischem Profil anhören (Wechsel nach 5 und 15 Aufgaben, Ankündigung) und das Fenster „Noch knifflig?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“, die Chorstimme und „EQ im Band-Mix“ (Stufe 4) anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
@@ -43,13 +43,17 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen, ebenso die Seite für Lehrkräfte mit ihren drei QR-Codes
 - [ ] iPhone und Android: Kombi-Prüfung Leistungsfach mit „Wie in der echten Prüfung“: ein Diktat ganz anhören (Bildschirm bleibt an), einmal stoppen und weiterhören, mit VoiceOver und TalkBack durchgehen
-- [ ] iPhone und Android: Profil sichern, auf dem anderen Gerät laden und zusammenführen (nichts doppelt). „Geräte abgleichen“ ist zwischen den Geräten und Systemen geprüft, offen sind: QR-Code scannen, auf dem iPhone Code in die App vom Home-Bildschirm einfügen, Blatt mit VoiceOver und TalkBack durchgehen
-- [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft)
+- [ ] iPhone und Android: Profil sichern, auf dem anderen Gerät laden und zusammenführen (nichts doppelt). „Geräte abgleichen“ ist zwischen den Geräten und Systemen geprüft, „QR-Code scannen“ klappt mit echter Kamera auf dem Handy. Offen sind: Scannen vom Home-Bildschirm und in den Apps und nach abgelehnter Freigabe, Pull-to-Refresh (Touch/Trackpad, PWA-Update-Installation, Android-APK-Hinweis) sowie Blatt/Ansagen mit VoiceOver und TalkBack durchgehen
+- [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft). „Feedback geben“ auf beiden antippen: Das E-Mail-Programm öffnet sich mit Betreff, Fragen und Infozeile, auch vom Home-Bildschirm (Empfang und Antwort über feedback@lauscher.app sind geprüft)
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 
 ## Offene Punkte
 
 Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, A13 bis A19 und B1 bis B12. Bewusst nicht geändert: A12, die Kürzel der Intervalle.
+
+**Größere Änderungen**
+
+- [ ] N-07 · Nicht mehr gebrauchte Instrumentenklänge auf dem iPhone aus dem Speicher nehmen, falls der Gerätetest Abstürze zeigt
 
 **Übersetzungen**
 

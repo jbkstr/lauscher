@@ -1,9 +1,17 @@
 /* Aussehen der Wissensseiten (/wissen, /knowledge). scripts/build-knowledge-pages.js setzt es in jede Seite ein.
    Aufbau wie /lehrkraefte. Die Klassen im Artikel stammen aus knowledge/articles, in der App gestaltet sie css/account-categories-hubs.css */
-@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Regular.woff2") format("woff2"); font-weight: 100 499; font-display: swap; }
-@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Medium.woff2") format("woff2"); font-weight: 500 649; font-display: swap; }
-@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-SemiBold.woff2") format("woff2"); font-weight: 650 749; font-display: swap; }
-@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Bold.woff2") format("woff2"); font-weight: 750 1000; font-display: swap; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Regular.woff2") format("woff2"); font-weight: 100 499; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Medium.woff2") format("woff2"); font-weight: 500 649; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-SemiBold.woff2") format("woff2"); font-weight: 650 749; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Bold.woff2") format("woff2"); font-weight: 750 1000; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+010C, U+0119, U+011B, U+0142, U+0152-0153, U+0161, U+0178, U+017C, U+0192, U+0394, U+2000-206F, U+20AC, U+2190-2194, U+2212, U+266D-266F, U+2713; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Regular-ext.woff2") format("woff2"); font-weight: 100 499; font-display: swap; unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Medium-ext.woff2") format("woff2"); font-weight: 500 649; font-display: swap; unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-SemiBold-ext.woff2") format("woff2"); font-weight: 650 749; font-display: swap; unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Bold-ext.woff2") format("woff2"); font-weight: 750 1000; font-display: swap; unicode-range: U+0100-010B, U+010D-0118, U+011A, U+011C-0141, U+0143-0148, U+014A-0151, U+0154-0160, U+0162-0177, U+0179-017B, U+017D-0191, U+0193-024F, U+02B0-036F, U+1D49, U+1E00-1EFF, U+2070-20CF, U+2100-218F, U+2195-21FF, U+2200-2211, U+2213-22FF, U+25A0-25FF, U+2600-266C, U+2670-2712, U+2714-27BF, U+FE0F; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Regular-cyrillic.woff2") format("woff2"); font-weight: 100 499; font-display: swap; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Medium-cyrillic.woff2") format("woff2"); font-weight: 500 649; font-display: swap; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-SemiBold-cyrillic.woff2") format("woff2"); font-weight: 650 749; font-display: swap; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Bold-cyrillic.woff2") format("woff2"); font-weight: 750 1000; font-display: swap; unicode-range: U+0400-04FF; }
 @font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSansGreek/LauscherSansGreek.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; unicode-range: U+0370-0393, U+0395-03FF; }
 @font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2") format("woff2"); font-weight: 100 649; font-display: swap; unicode-range: U+3000-30FF, U+4E00-9FFF; }
 @font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSansJP/LauscherSansJP-Bold.woff2") format("woff2"); font-weight: 650 1000; font-display: swap; unicode-range: U+3000-30FF, U+4E00-9FFF; }
@@ -127,6 +135,18 @@ main { padding-block: 32px 48px; }
 .k-accordion-chevron { flex: none; color: var(--raccoon-dark); font-size: 1.25rem; font-weight: 700; }
 .k-accordion[open] .k-accordion-chevron { transform: rotate(180deg); }
 .k-accordion-body { padding: 4px 20px 20px; }
+
+/* Notenschrift-Zeichen: alle als Karten */
+.nts-intro-cta-row { display: none; }
+.nts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 12px; margin-top: 12px; }
+.nts-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface-white); }
+.nts-card-top { display: flex; align-items: center; gap: 14px; }
+.nts-svg-box { display: grid; place-items: center; flex: none; width: 92px; height: 60px; border-radius: 10px; background: var(--surface-warm); }
+.nts-svg-box svg { display: block; width: 100%; height: 100%; }
+.nts-card-meta-row { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--lilac-strong); font-size: 0.9375rem; font-weight: 700; }
+.nts-card-short { color: var(--raccoon-dark); font-weight: 600; }
+.nts-card-tip { padding-inline-start: 12px; border-inline-start: 3px solid var(--sage-strong); }
+.nts-card-actions { margin-top: auto; }
 
 /* Hörbeispiele: Links in die App, an die Stelle des Beispiels */
 .k-btn-row { display: flex; flex-wrap: wrap; gap: 10px; }

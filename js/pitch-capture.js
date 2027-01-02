@@ -55,6 +55,11 @@ function isPitchCaptureRunning() {
   return _pitchCapture.running;
 }
 
+/** Startet das Mikrofon gerade? Der Wechsel auf "play-and-record" unterbricht den AudioContext auf iOS dann kurz selbst. */
+function isPitchCaptureStarting() {
+  return Boolean(_pitchCapture.startPromise);
+}
+
 function isPitchCaptureBluetooth() {
   return Boolean(_pitchCapture.bluetoothMic);
 }
@@ -64,7 +69,7 @@ function setPitchCaptureListener(fn) {
   _pitchCapture.listener = typeof fn === "function" ? fn : null;
 }
 
-/** Rückruf für unerwartetes Beenden des nativen Rohmikrofon-Captures (z. B. Anruf/System-Unterbrechung). */
+/** Rückruf, wenn die Aufnahme ohne Zutun endet (z. B. Anruf, Bluetooth-Mikrofon weg). */
 function setPitchCaptureStoppedListener(fn) {
   _pitchCapture.onStopped = typeof fn === "function" ? fn : null;
 }
@@ -130,7 +135,8 @@ async function startPitchCaptureInternal() {
     try {
       const info = await nativePlugin.start();
       if (isStartCancelled()) {
-        try { nativePlugin.stop?.()?.catch?.(() => {}); } catch (_) {}
+        // Läuft schon ein neuer Start, gehört die Aufnahme ihm
+        if (!isNativeMicInUse()) try { nativePlugin.stop?.()?.catch?.(() => {}); } catch (_) {}
         return { ok: false, reason: "cancelled" };
       }
       const sr = Number(info?.sampleRate) || 48000;
@@ -233,15 +239,35 @@ async function startPitchCaptureInternal() {
       running: true
     });
     pendingStream = null;
+    // Bluetooth-Mikrofon weg oder vom System beendet. Eigenes track.stop() löst "ended" nicht aus
+    stream.getTracks().forEach(track => track.addEventListener?.("ended", () => {
+      if (_pitchCapture.stream === stream) endPitchCaptureUnexpectedly("track-ended");
+    }, { once: true }));
     _pitchCapture.timerId = setInterval(pitchCaptureTick, PITCH_CAPTURE_CONFIG.hopMs);
     return { ok: true };
   } catch (err) {
     if (pendingStream) {
       try { pendingStream.getTracks().forEach(t => t.stop()); } catch (_) {}
     }
-    if (!_pitchCapture.running && typeof setTunerCaptureSession === "function") setTunerCaptureSession(false);
+    const replaced = isStartCancelled() && isPitchCaptureStarting(); // Ein neuer Start braucht die Aufnahme-Sitzung noch
+    if (!_pitchCapture.running && !replaced && typeof setTunerCaptureSession === "function") setTunerCaptureSession(false);
     if (err?.name === "PitchCaptureCancelled") return { ok: false, reason: "cancelled" };
     return { ok: false, reason: mapPitchCaptureError(err) };
+  }
+}
+
+/** Nutzt gerade eine Übung oder der Tuner das native Rohmikrofon, auch wenn es erst startet? */
+function isNativeMicInUse() {
+  return _pitchCapture.running || isPitchCaptureStarting()
+    || (typeof _tuner !== "undefined" && (_tuner.running || _tuner.starting));
+}
+
+/** Das Mikrofon endete ohne Zutun: schließen und der Übung melden */
+function endPitchCaptureUnexpectedly(reason) {
+  const onStopped = _pitchCapture.onStopped;
+  stopPitchCapture();
+  if (typeof onStopped === "function") {
+    try { onStopped(reason); } catch (err) { console.error(err); }
   }
 }
 
@@ -297,15 +323,14 @@ function pollPitchCaptureNativeFrame() {
   const plugin = getNativeRawAudioTunerPlugin();
   if (!plugin) return;
   _pitchCapture.nativePending = true;
+  // Eine späte Antwort der vorigen Aufnahme darf die neue weder beenden noch freigeben
+  const gen = _pitchCapture.startGen;
   plugin.readBuffer({ lastSeq: _pitchCapture.nativeSeq }).then(frame => {
+    if (gen !== _pitchCapture.startGen) return;
     _pitchCapture.nativePending = false;
     if (!_pitchCapture.running || !_pitchCapture.native) return;
     if (frame && frame.running === false) {
-      const onStopped = _pitchCapture.onStopped;
-      stopPitchCapture();
-      if (typeof onStopped === "function") {
-        try { onStopped("native-stopped"); } catch (err) { console.error(err); }
-      }
+      endPitchCaptureUnexpectedly("native-stopped");
       return;
     }
     if (!frame || frame.unchanged || !frame.pcm16Base64) return;
@@ -318,7 +343,7 @@ function pollPitchCaptureNativeFrame() {
     if (!frame.bandpassApplied) _pitchCapture.filteredBuf = signal;
     analyzePitchCaptureBuffer(signal, sr);
   }).catch(() => {
-    _pitchCapture.nativePending = false;
+    if (gen === _pitchCapture.startGen) _pitchCapture.nativePending = false;
   });
 }
 

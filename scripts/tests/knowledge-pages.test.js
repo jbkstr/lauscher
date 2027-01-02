@@ -77,8 +77,10 @@ module.exports = (t) => {
       assert.ok(html.includes('content="https://lauscher.app/share-preview-knowledge.jpg"'), `${address}: share-preview-knowledge.jpg fehlt`);
       assert.ok(!/G\/H/.test(html) || lang !== "en", `${address}: deutscher Notenname`);
       const title = html.match(/<title>([^<]+)<\/title>/)[1];
+      const visibleTitle = title.replace(/&amp;/g, "&");
       const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
-      assert.ok(title.length <= 60, `${address}: Titel zu lang (${title.length} > 60): ${title}`);
+      assert.ok(visibleTitle.length <= 60, `${address}: Titel zu lang (${visibleTitle.length} > 60): ${visibleTitle}`);
+      assert.ok(!visibleTitle.includes("…"), `${address}: Titel mit Auslassungspunkten abgeschnitten: ${visibleTitle}`);
       assert.ok(desc.length <= 160, `${address}: Beschreibung zu lang (${desc.length} > 160): ${desc}`);
       assert.ok(html.includes(`<meta property="og:type" content="${isHub ? "website" : "article"}">`), `${address}: og:type`);
       const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
@@ -152,11 +154,15 @@ module.exports = (t) => {
       assert.equal(open(bad), false, String(bad));
     }
     sb.markSharedLinksReady();
-    assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/en#go=tool/metronome"), true, "auch in den Apps");
-    state.exam = { active: true };
-    sb.showAppToast = () => {};
-    opened.length = 0;
-    assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/#go=tool/tuner"), false);
-    assert.deepEqual(opened, []);
+    try {
+      assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/en#go=tool/metronome"), true, "auch in den Apps");
+      state.exam = { active: true };
+      sb.showAppToast = () => {};
+      opened.length = 0;
+      assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/#go=tool/tuner"), false);
+      assert.deepEqual(opened, []);
+    } finally {
+      t.vm.runInContext("_sharedLinksReady = false;", sb);
+    }
   });
 };

@@ -4,15 +4,51 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Changed**
+- Daily round: without a learning path, “Something new” now stays with the same new level until you have solved 20 tasks there, instead of usually moving on the next day. If you skip that whole part, the next round picks a different new level. With a learning path, nothing changes.
+
+**Improved**
+- “Rhythm Tap-Back”: after a round with mistakes on levels 1 and 2, word cues such as “Drum” and “Cof-fee” appear above the notes and stay there for your next try, so you can say them as you tap (German and English for now).
+
+**Fixed**
+- On narrow phones, the arrow in names such as “Chord Arpeggio (Ascending ↗)” no longer slips onto a line of its own.
+- iPhone and iPad: starting the microphone for singing exercises or the tuner can no longer cancel itself. If a Bluetooth microphone disconnects, listening now ends properly instead of going on silently. In the Android app, leaving and restarting quickly no longer stops the new recording.
+- Listening examples with several instruments play every note to the end; the second guitar chord in the rhythm section and the second violin in the string quartet used to be cut off. The “Reverb” effect example can be heard even when the room is set to “Dry”.
+- After a short time offline, percussion, the changing instruments and other recordings load again without reloading the app.
+- “Sync devices”: changes made while a sync is running are sent right afterwards, also when you leave the app. “End sync everywhere” no longer shows an error when another tab syncs at the same moment, and a profile that is too large is reported as such instead of as “no connection”.
+- With several tabs open, an update waits while another tab in the background is in the middle of an exercise or exam, and resetting Lauscher in one tab now applies to all of them.
+- lauscher.app: the music symbols page lists all 75 symbols instead of 4, addresses with a trailing slash such as `/lehrkraefte/` open the right page for returning visitors, the sitemap names real change dates, and the licenses of the Japanese and Korean fonts are published with them.
+
+## 0.75.0-beta (Build 95) – 2027-01-02
+
+**Added**
+- Pull-to-refresh across all overview screens (Home, Category, Learning Paths, Tools overview, Knowledge overview and Account), supporting both touch and desktop mouse wheel / trackpad with momentum protection and a slow, polished glass-capsule animation. Pulling down syncs connected devices right away and checks for updates: the web app installs new versions directly and keeps your overview screen, while the Android app checks `lauscher.app/android` for a newer APK and offers a download link.
+- “Sync devices”: “Scan QR code” opens the camera right inside Lauscher and connects the device as soon as it sees the code, also during setup. The image is read on your device and never stored or sent. Entering the code still works. In the Android and iOS apps, the camera is asked for only when you tap the button.
+
+**Changed**
+- “Sync devices”: background polling while the app stays open now runs every ten minutes instead of every five minutes, saving requests while pull-to-refresh lets you sync on demand anytime.
+
+**Improved**
+- SEO polish: linked `/nachschlagewerk`, `/werkzeuge`, `/ueben` (and `/en/reference`, `/en/tools`, `/en/practice`) directly from the start pages; eliminated all 34 truncated `…` page titles across DE, EN and 14 further languages (fixing `&amp;` length counting and adding concise localized search titles in `knowledge-pages/pages.json`); rendered the full drums & percussion reference cards statically on `/nachschlagewerk/schlagwerk-und-percussion` and `/en/reference/drums-and-percussion`; and added generated `/llms.txt` plus automated post-deploy IndexNow pings for Bing, DuckDuckGo, Ecosia and ChatGPT Search.
+- Security headers on `lauscher.app`: added `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security` (1 year, `includeSubDomains`, `preload`), `Cross-Origin-Opener-Policy: same-origin` (exempting `/index.html` so cross-origin progress transfer from the legacy address via `window.opener` keeps working) and an HTTP `Content-Security-Policy` header including `frame-ancestors 'none'`.
+- Setup, “What would you like to learn?”: the notes now sit centred between the headphones and inside the magnifying glass.
+
+**Fixed**
+- Windows such as the settings or your account open and close reliably right after the app starts, even while the exercises are still loading.
+
+## 0.74.1-beta (Build 94) – 2027-01-02
+
 **Added**
 - All 34 knowledge articles now have dedicated static pages across all 21 languages (`/wissen/…` and `/<lang>/knowledge/…`) with RTL support, script-specific fonts, curated cross-links and practice CTAs for every article.
 - Dedicated German and English reference pages (`/nachschlagewerk`, `/en/reference`, 27 guides covering music theory, instruments and the notation symbols glossary), 10 online music tool landing pages (`/werkzeuge`, `/en/tools`) and 8 practice & exam guides (`/ueben`, `/en/practice`), plus full `#go=tool/…`, `#go=category/…` and `#go=ref/…` deep-link support in web and native apps.
 - Static prerendered legal pages in German and English (`/en/imprint`, `/en/privacy`, `/en/terms`, `/en/licenses`) and section-specific 1200×630 share preview images.
 - The 34 knowledge articles now also have their own pages in German and English, at `lauscher.app/wissen` and `lauscher.app/en/knowledge`, so search engines can find them and you can share a single article. Tap a listening example to open the same spot in Lauscher, or go straight to the matching exercise. In the app, the articles stay where they are and still work offline.
 - Dedicated English addresses for all public pages (`/en/android`, `/en/teachers`, `/en/discover`, `/en/knowledge`) with `301` redirects from `/teachers`, `/knowledge`, and trailing-slash URLs, plus a bilingual `404.html` page.
+- “Give Feedback” in “About Lauscher” and in the settings: choose “Bug”, “Idea” or “Something Else”, and your email app opens with a prepared message to `feedback@lauscher.app`. Lauscher shows you which details go along (version, device, browser and language), and you can delete them before sending.
 
 **Improved**
-- Performance, startup & iOS memory (N-07): on iOS and low-RAM devices, idle non-piano instrument samples and cached studio reverb IRs are now evicted via LRU (and reloaded smoothly from local cache on demand), studio track/closing-music audio nodes are fully disconnected on stop, and HD mascot downloads respect Save-Data. Native Android and iOS apps no longer block cold startup on the 47 lazy exercise scripts, Knowledge loads its lazy figure modules in parallel, `forced-colors`/`color-vision`/`tutti-frutti` stylesheets no longer block first paint unless active, and deployed start pages strip HTML comments and indentation (~80 KB smaller uncompressed).
+- Performance, startup & iOS memory (N-07): on iOS and low-RAM devices, idle non-piano instrument samples and cached studio reverb IRs are now evicted via LRU (and reloaded smoothly from local cache on demand), studio track/closing-music audio nodes are fully disconnected on stop, and HD mascot downloads respect Save-Data. Native Android and iOS apps no longer block cold startup on the 47 lazy exercise scripts, and Knowledge loads its lazy figure modules in parallel.
+- Mobile & desktop startup performance (PageSpeed Insights audit, 4 waves): eliminated forced reflows on boot and exercise stage updates; deferred piano/audio/SW/exercise-script preloads on first-run Step 1 until language selection (with an automatic 6.5 s idle fallback for offline readiness); unblocked first paint with 3 critical CSS stylesheets, `media="(forced-colors: active)"`, on-demand theme CSS (`cvd`, `tuttifrutti`), `defer` on all non-lazy scripts, lazy loading for `mascot-start-bundle.js`, `lang-en.js`, and 13 additional exercise scripts; replaced the blocking Base64 splash bundle with four ~33 KiB binary WebP poses with explicit dimensions (still inlined as data URIs in `lauscher-mobile.html`); split `Lauscher Sans` into lossless Latin-Core (~20 KiB), Extended Latin, Cyrillic, and compact language-list subsets plus 1-year `immutable` caching for fonts and icons; and added dependency-free deploy-time HTML & CSS minification (`scripts/minify-site.py`) in `_site/` while preserving `no-transform`.
 - Fretboard tool: while a scale plays, all notes that are not part of the run step back, so you can see at a glance which shape you are hearing. When the scale ends, every note lights up again.
 - SEO & Core Web Vitals: single-language deployed HTML on `/lehrkraefte`, `/android`, `/entdecken` and their `/en/…` counterparts, crawlable `<a href>` language links and `<noscript>` fallback on start pages, sharper `<h1>` and `<title>` tags, static Android gallery & release metadata, complete JSON-LD (`FAQPage`, `HowTo`, `ItemList`, `DefinedTermSet`, `BreadcrumbList`), full `hreflang` + real `<lastmod>` in `sitemap.xml`, external hash-cached stylesheet for knowledge/content pages, font preloads, `/android/*.part*` `noindex`, and further lazy-loaded exercise scripts plus 5 non-blocking stylesheets on first load.
 - “How it works” is now something you try instead of something you read. For intervals, chords, cadences, melody, solfège, rhythm, modes, notation, production and all tablature exercises, a small sample task lets you listen, answer and compare. Pictures show what each level adds, and the buttons look just like they do in the exercise. The singing guide lets you hear the four warmup phases and compare the vocal ranges, and every playing symbol in the tablature guide can be tapped and heard, as far as it makes a sound of its own.

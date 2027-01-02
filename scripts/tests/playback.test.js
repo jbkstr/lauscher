@@ -64,6 +64,41 @@ module.exports = (t) => {
 
   t.suite("playback");
 
+  t.test("Hörproben: aufgeräumt wird erst nach dem Ausklang, auch bei spätem Einsatz", { tier: "fast" }, () => {
+    const engine = getLex("audioEngine");
+    engine.getAudioTime = () => 10;
+    assert.equal(engine.getDemoCleanupMs(10, 1.2), 1200);
+    assert.equal(engine.getDemoCleanupMs(11.5, 1.2), 2700);
+    assert.equal(engine.getDemoCleanupMs(9, 1.2), 1200);
+  });
+
+  t.test("Raum „Trocken“: Nur die Hörprobe „Hall“ öffnet den Hall, andere Klänge bleiben trocken", { tier: "fast" }, () => {
+    const engine = getLex("audioEngine");
+    engine.instrumentReverbMix = { piano: 0, guitar: 0 };
+    engine.activeDroneSession = null;
+    engine.activeDemoNodes = [{ demoSampler: {}, opensReverb: false }];
+    assert.equal(engine.hasAnyActiveReverb(), false);
+    engine.activeDemoNodes.push({ demoSampler: {}, opensReverb: true });
+    assert.equal(engine.hasAnyActiveReverb(), true);
+  });
+
+  t.test("Schlagzeug-Aufnahmen: nach einem Ladefehler versucht es ein späterer Schlag erneut", { tier: "fast" }, async (ctx) => {
+    const engine = getLex("audioEngine");
+    let tries = 0;
+    sb.waitForSamplePackBundle = async () => { tries++; return false; };
+    Object.assign(engine, { isInitialized: true, rawCtx: { state: "running", currentTime: 1 }, percUsingSamples: false, percLoadPromise: null, percRetryAt: 0,
+      triggerNativePercussionSynth() {} });
+    sb.window.EARLAB_SAMPLE_PACKS = {};
+    await engine.loadPercussionSamples();
+    engine.triggerPercussion("kick");
+    assert.equal(tries, 1, "nicht bei jedem Schlag");
+    ctx.clock.advance(getLex("PERCUSSION_RETRY_MS"));
+    engine.triggerPercussion("kick");
+    engine.triggerPercussion("kick");
+    await engine.percLoadPromise;
+    assert.equal(tries, 2);
+  });
+
   t.test("Dreiklänge: Zeit, Dauer und Anschlag verraten die Lösung nicht, nur die Tonhöhe unterscheidet sich", async (ctx) => {
     const { state, timers, spy } = setup(ctx);
     const noteToMidi = getLex("noteToMidi");
@@ -530,6 +565,45 @@ module.exports = (t) => {
     assert.equal(diagnose(all, [0, 1.35, 1.65, 3]).kind, "mixed");
     assert.equal(diagnose(all, [0, 1, 2]).kind, "missing");
     assert.equal(diagnose([0, 1, 2], all).kind, "extra");
+  });
+
+  t.test("Nachklopfen: Nach einem Fehler stehen auf Stufe 1 und 2 die Merkwörter über den Noten", async (ctx) => {
+    const { state } = setup(ctx);
+    const hint = sb.document.getElementById("stageFunctionText");
+    const tags = () => {
+      const ex = state.currentExercise;
+      return ex.tapSlots.map((_, i) => { const tag = t.createStubElement(); sb.updateRhythmTapBeatTag(tag, ex, i); return tag.textContent; });
+    };
+    const fail = async (level, { taps = 1, lang = "de" } = {}) => {
+      state.settings.language = lang;
+      setModeLevel(state, "rhythm-tap", level);
+      const ex = state.currentExercise = sb.buildRhythmTapExercise({
+        level, meterKey: "4/4", pickedKeys: ["quarter", "eighth2", "rest", "quarter"], toleranceMs: 90, blind: level === 4
+      });
+      await sb.playSequence();
+      const session = state.rhythmTapSession;
+      session.phase = "listen";
+      session.expectedEvents.slice(0, taps).forEach(event => sb.handleRhythmTapInput(event.relMs));
+      sb.finishRhythmTapRound();
+      return ex;
+    };
+    for (const level of [1, 2]) {
+      await fail(level);
+      assert.deepEqual(tags(), ["Brot", "Ap-fel", "–", "Brot"]);
+      assert.match(hint.textContent, /^Es fehlen Schläge\. Sprich die Wörter mit\./);
+    }
+    await sb.playSequence();
+    assert.deepEqual(tags(), ["Brot", "Ap-fel", "–", "Brot"], "beim nächsten Versuch zum Mitsprechen");
+    await fail(2, { lang: "en" });
+    assert.deepEqual(tags(), ["Drum", "Cof-fee", "–", "Drum"]);
+    await fail(2, { taps: 0 });
+    assert.equal(tags()[0], "Schlag 1", "ohne einen Schlag bleibt es beim Hinweis zum Mitklopfen");
+    await fail(3);
+    assert.equal(tags()[0], "Schlag 1");
+    await fail(1, { lang: "fr" });
+    assert.equal(tags().includes("Brot"), false, "Sprachen ohne Merkwörter");
+    await fail(2, { taps: 4 });
+    assert.equal(tags()[0], "Schlag 1", "nach einer richtigen Runde");
   });
 
   t.test("Nachklopfen: Nach der Runde startet die Leertaste nicht aus Versehen neu, Abbruch setzt das Feld zurück", async (ctx) => {

@@ -553,7 +553,8 @@ function buildHomeworkPayloadFromMix(mix) {
   const source = Array.isArray(mix.steps) && mix.steps.length > 0 ? mix.steps[0] : mix;
   const localizedTitle = typeof getLocalizedMixTitle === "function" ? getLocalizedMixTitle(mix) : (mix.title || "");
   const defaultModeLabel = typeof getLocalizedMixModeLabel === "function" ? getLocalizedMixModeLabel(source.mode) : "";
-  const title = localizedTitle && localizedTitle !== defaultModeLabel ? localizedTitle : "";
+  // Gespeicherte Titel haben vor dem Pfeil noch ein normales Leerzeichen
+  const title = localizedTitle.replace(/ (?=[↗↘])/g, "\u00a0") !== defaultModeLabel ? localizedTitle : "";
   // Der Umfang des Mix-Schritts gilt nicht automatisch als Hausaufgabe, er wird beim Teilen gewählt
   return sanitizeHomeworkPayload({
     ...source,

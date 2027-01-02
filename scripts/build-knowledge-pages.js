@@ -59,22 +59,22 @@ function describeArticle(text, fullSuffix, shortSuffix) {
   return `${cut}…`;
 }
 
-/** Kürzt zu lange Suchtitel sauber auf ≤ 60 Zeichen inkl. „ • Lauscher“ (auch HTML-escaped). */
+/** Kürzt zu lange Suchtitel sauber auf ≤ 60 sichtbare Zeichen inkl. „ • Lauscher“. */
 function fitSearchTitle(raw, suffix = " • Lauscher") {
   const clean = String(raw || "").trim();
-  if (escape(`${clean}${suffix}`).length <= 60) return `${clean}${suffix}`;
+  if (`${clean}${suffix}`.length <= 60) return `${clean}${suffix}`;
   // Zuerst am Trenner (: / – / — / ?) vor der Grenze kürzen
   for (const sep of [":", " – ", " — ", "?", "؟", "："]) {
     const idx = clean.indexOf(sep);
     if (idx >= 12) {
       const cut = clean.slice(0, idx + (sep === "?" || sep === "؟" ? 1 : 0)).trim();
-      if (escape(`${cut}${suffix}`).length <= 60) return `${cut}${suffix}`;
+      if (`${cut}${suffix}`.length <= 60) return `${cut}${suffix}`;
     }
   }
   let cut = clean;
-  while (escape(`${cut}…${suffix}`).length > 60 && cut.length > 12) {
+  while (`${cut}…${suffix}`.length > 60 && cut.length > 12) {
     const sp = cut.lastIndexOf(" ");
-    cut = sp >= 12 ? cut.slice(0, sp).replace(/[,;:–—-]+$/, "").trim() : cut.slice(0, -1).trim();
+    cut = sp >= 12 ? cut.slice(0, sp).replace(/[,;:–—&+-]+$/, "").trim() : cut.slice(0, -1).trim();
   }
   return `${cut}…${suffix}`;
 }
@@ -124,7 +124,7 @@ function readArticles() {
         const target = app.resolveTrainEarTarget(get("KNOWLEDGE_ARTICLE_TRAIN_CATEGORY")[id]);
         byId.delete(id);
         return {
-          id, title: article.title, subtitle: article.subtitle, slug: page[0], searchTitle: page[1] || article.title,
+          id, title: article.title, subtitle: article.subtitle, slug: page[0], searchTitle: entry.titles?.[lang] || page[1] || article.title,
           customDesc: entry.description?.[lang] || "",
           related: Array.isArray(entry.related) ? entry.related : null,
           published: entry.published, modified: entry.modified,

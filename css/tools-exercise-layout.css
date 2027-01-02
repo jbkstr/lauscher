@@ -1293,7 +1293,8 @@
 /* Rechtstexte, Hilfe & Was ist neu im Über-Fenster: ersetzen Kopf & Link-Liste, solange geöffnet */
 .about-modal-body.is-legal-open > :not(.about-legal-pane),
 .about-modal-body.is-help-open > :not(.about-help-pane),
-.about-modal-body.is-whats-new-open > :not(.about-whats-new-pane) {
+.about-modal-body.is-whats-new-open > :not(.about-whats-new-pane),
+.about-modal-body.is-feedback-open > :not(.about-feedback-pane) {
   display: none !important;
 }
 
@@ -1336,6 +1337,25 @@
   font-weight: 700;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+.about-feedback-note {
+  margin: 0.9rem 0 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+  line-height: 1.45;
+}
+
+.about-feedback-info {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .about-help-intro {
@@ -2106,6 +2126,21 @@
 }
 #viewExercise.fit-2 .bar-tag,
 #viewExercise.fit-3 .bar-tag {
+  display: none;
+}
+/* Merkwörter zum Mitsprechen bleiben auch auf kleinen Handys stehen, dafür weicht dort das Ergebnis unter den Noten.
+   Farbe und Zeitstrahl zeigen es weiter. */
+#viewExercise .bar-card .bar-tag.is-cue-word {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+#viewExercise .bar-card:not(.rhythm-tap-missed) .bar-tag.is-cue-word {
+  color: var(--raccoon-dark);
+}
+#viewExercise:is(.fit-2, .fit-3) .bar-card:has(.is-cue-word) .bar-label {
   display: none;
 }
 #viewExercise.fit-2 .degree-btn {

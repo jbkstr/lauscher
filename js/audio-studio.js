@@ -409,6 +409,8 @@ Object.assign(AudioEngine.prototype, {
 
   prefetchSoundstageStems(stems = ["piano", "guitar", "bass", "strings", "brass", "voice"]) {
     if (typeof this.prefetchStem !== "function") return;
+    // Auf dem iPhone würden sich die Instrumente eines Stücks sonst beim Laden gegenseitig verdrängen (evictUnusedSampledStems)
+    this.groupStems = new Set(Array.isArray(stems) ? stems : []);
     (Array.isArray(stems) ? stems : []).forEach(stemKey => {
       if (SAMPLED_STEM_CONFIG[stemKey]) {
         try { this.prefetchStem(stemKey); } catch (_) {}

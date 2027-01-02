@@ -132,16 +132,18 @@ function initHeadFade() {
   const stage = shell?.querySelector(".views-stage");
   if (!bar || !stage || typeof ResizeObserver !== "function") return;
   let last = 0;
-  const measure = () => {
-    const height = bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).marginBottom) || 0);
+  const measure = (entries) => {
+    const boxH = entries?.[0]?.borderBoxSize?.[0]?.blockSize;
+    const rectH = typeof boxH === "number" ? boxH : bar.getBoundingClientRect().height;
+    if (!rectH) return;
+    const height = rectH + (parseFloat(getComputedStyle(bar).marginBottom) || 0);
     if (!height || Math.abs(height - last) < 0.1) return;
     last = height;
     shell.style.setProperty("--head-h", `${height.toFixed(2)}px`);
     shell.classList.add("has-head-fade");
   };
   new ResizeObserver(measure).observe(bar);
-  window.addEventListener("resize", measure, { passive: true });
-  measure();
+  window.addEventListener("resize", () => measure(), { passive: true });
   // scroll steigt nicht auf, daher in der Capture-Phase
   stage.addEventListener("scroll", (e) => syncHeadFade(e.target), { capture: true, passive: true });
 }

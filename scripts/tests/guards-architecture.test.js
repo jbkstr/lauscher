@@ -17,6 +17,8 @@ const BACKGROUND_STOP_ALLOWLIST = new Map([
   ["stopBreakReminderTicker", "Pausen-Erinnerung ohne Klang"],
   ["stopPracticeMixTicker", "Minuten-Zähler eines Übe-Mixes ohne Klang"],
   ["stopActiveLearningPath", "setzt nur den gewählten Lernpfad zurück (kein Klang)"],
+  ["stopDeviceSyncScan", "QR-Code scannen ohne Klang; js/qr-scanner.js schaltet die Kamera im Hintergrund selbst aus"],
+  ["stopQrScan", "Kamera ohne Klang; endQrScan läuft im Hintergrund über visibilitychange"],
 ]);
 
 // Einträge in Popover-Listen ohne Element in index.html (mit Begründung)
@@ -424,8 +426,8 @@ module.exports = (t) => {
     // Umgeleitete Antworten darf der Service Worker nicht als Seite ausgeben; fehlende Adressen zeigen 404.html mit Status 404
     assert.strictEqual(config.assets.html_handling, "none");
     assert.strictEqual(config.assets.not_found_handling, "404-page");
-    // Server-Code nur für die Android-APK (liest nur eigene Dateien) und den Abgleich (bewahrt nur verschlüsselte Blöcke auf)
-    assert.deepEqual([config.main, config.assets.run_worker_first], ["worker.js", ["/android/*.apk", "/sync/*"]], "Server-Code nur für APK und Abgleich");
+    // Server-Code nur für die Android-APK samt Versionsinfo (liest nur eigene Dateien) und den Abgleich (bewahrt nur verschlüsselte Blöcke auf)
+    assert.deepEqual([config.main, config.assets.run_worker_first], ["worker.js", ["/android/*.apk", "/android/apk.json", "/sync/*"]], "Server-Code nur für APK, apk.json und Abgleich");
     assert.strictEqual(config.observability.enabled, false, "Der Server protokolliert nichts");
     for (const file of [config.main, "apk-download.js", "device-sync.js"]) {
       const worker = fs.readFileSync(path.join(dir, file), "utf8").replace(/^\s*\/\/.*$/gm, "");
@@ -445,8 +447,15 @@ module.exports = (t) => {
     assert.match(headers, /^\/404\.html\n[\s\S]*?^\s+X-Robots-Tag:\s*noindex$/m, "404.html noindex");
     assert.match(headers, /^\/android\/\*\.json\n\s+X-Robots-Tag:\s*noindex$/m, "apk.json noindex");
     assert.match(headers, /^\/android\/\*\.part\*\n\s+X-Robots-Tag:\s*noindex$/m, "apk.part noindex");
-    assert.match(headers, /^\/css\/fonts\/\*\n\s+Cache-Control:\s*public, max-age=604800$/m, "Font-Caching");
+    assert.match(headers, /^\/css\/fonts\/\*\n\s+Cache-Control:\s*public, max-age=31536000, immutable$/m, "Font-Caching");
     assert.match(headers, /^\/knowledge-pages\/\*\.css\n\s+Cache-Control:\s*public, max-age=31536000, immutable$/m, "Knowledge-CSS-Caching");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+X-Frame-Options:\s*DENY$/m, "X-Frame-Options");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+X-Content-Type-Options:\s*nosniff$/m, "X-Content-Type-Options");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+Referrer-Policy:\s*strict-origin-when-cross-origin$/m, "Referrer-Policy");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains;\s*preload$/m, "HSTS");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+Cross-Origin-Opener-Policy:\s*same-origin$/m, "COOP");
+    assert.match(headers, /^\/\*\n[\s\S]*?^\s+Content-Security-Policy:[^\n]*\bframe-ancestors 'none'$/m, "HTTP-CSP mit frame-ancestors");
+    assert.match(headers, /^\/index\.html\n\s+!\s*Cross-Origin-Opener-Policy$/m, "COOP-Ausnahme für /index.html (web-move.js)");
     assert.match(read(".github/cloudflare/apk-download.js"), /"X-Robots-Tag":\s*"noindex"/, "APK noindex");
     assert.match(read(".github/cloudflare/device-sync.js"), /"X-Robots-Tag":\s*"noindex"/, "Sync noindex");
     assert.match(read(".github/workflows/deploy.yml"), /cp [^\n]*_headers _site\//);
@@ -466,9 +475,6 @@ module.exports = (t) => {
       execFileSync("python3", [path.join(ROOT, "scripts/build-language-pages.py"), "--site", site]);
       const out = file => fs.readFileSync(path.join(site, file), "utf8");
       const index = read("index.html");
-      const deployedIndex = out("index.html");
-      assert.ok(index.length - deployedIndex.length >= 50000, `Deploy-index.html sollte ohne Kommentare/Einrückung deutlich kleiner sein (${deployedIndex.length} vs ${index.length})`);
-      assert.ok(!deployedIndex.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").includes("<!--"), "Deploy-index.html enthält noch HTML-Kommentare");
       const startPages = JSON.parse(read("i18n/start-pages.json"));
       const texts = startPages.app;
       const languages = [...require("vm").runInContext("Object.keys(APP_LANGUAGES)", t.sb)].filter(lang => lang !== "de" && t.sb.isLanguageAvailable(lang));
@@ -544,7 +550,9 @@ module.exports = (t) => {
         assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
         assert.equal(value("property", "og:url"), `https://lauscher.app/${page}`, `${file}: og:url`);
         const title = html.match(/<title>([^<]+)</)[1];
-        assert.ok(title.length <= 60, `${file}: Titel > 60 (${title.length}): ${title}`);
+        const visibleTitle = title.replace(/&amp;/g, "&");
+        assert.ok(visibleTitle.length <= 60, `${file}: Titel > 60 (${visibleTitle.length}): ${visibleTitle}`);
+        assert.ok(!visibleTitle.includes("…"), `${file}: Titel abgeschnitten: ${visibleTitle}`);
         assert.equal(value("property", "og:title"), title, `${file}: og:title`);
         assert.ok(value("name", "description"), `${file}: Beschreibung fehlt`);
         assert.equal(value("property", "og:description"), value("name", "description"), `${file}: og:description`);
@@ -593,22 +601,89 @@ module.exports = (t) => {
         assert.ok(!html.includes("Bitte JavaScript aktivieren"), `${file}: DE-Rechtstext nicht vorgerendert`);
         assert.ok(html.includes('hreflang="en"'), `${file}: hreflang fehlt`);
       }
+      for (const href of ["/wissen", "/nachschlagewerk", "/werkzeuge", "/ueben"]) {
+        assert.ok(out("index.html").includes(`href="${href}"`), `index.html: Hub-Link ${href} fehlt`);
+      }
+      for (const href of ["/en/knowledge", "/en/reference", "/en/tools", "/en/practice"]) {
+        assert.ok(out("en.html").includes(`href="${href}"`), `en.html: Hub-Link ${href} fehlt`);
+      }
+      assert.ok(fs.existsSync(path.join(site, "llms.txt")), "llms.txt fehlt in _site");
+      execFileSync("python3", [path.join(ROOT, "scripts/ping-indexnow.py"), "--site", site, "--key-file", path.join(dir, "indexnow.key"), "--dry-run"]);
     } finally {
       fs.rmSync(site, { recursive: true, force: true });
     }
+    const indexnowKey = fs.readFileSync(path.join(dir, "indexnow.key"), "utf8").trim();
+    assert.match(indexnowKey, /^[a-f0-9]{16,64}$/, "indexnow.key ungültig");
     const robotsTxt = fs.readFileSync(path.join(dir, "robots.txt"), "utf8");
     assert.match(robotsTxt, /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
     assert.match(robotsTxt, /^Disallow: \/sync\/$/m);
     assert.match(robotsTxt, /^Disallow: \/android\/\*\.part\*$/m);
     const deploy = read(".github/workflows/deploy.yml");
-    for (const file of ["robots.txt", "share-preview.jpg", "share-preview-teachers.jpg", "share-preview-android.jpg", "share-preview-discover.jpg", "share-preview-knowledge.jpg", "404.html"]) {
+    for (const file of ["robots.txt", "indexnow.key", "share-preview.jpg", "share-preview-teachers.jpg", "share-preview-android.jpg", "share-preview-discover.jpg", "share-preview-knowledge.jpg", "404.html"]) {
       assert.ok(fs.existsSync(path.join(dir, file)), `${file} fehlt in .github/cloudflare/`);
     }
+    assert.ok(deploy.includes("scripts/ping-indexnow.py"), "Deploy ruft IndexNow-Ping nicht auf");
     assert.ok(deploy.includes(".github/cloudflare/share-preview*.jpg"), "share-preview*.jpg geht nicht online");
     assert.ok(deploy.includes("build-knowledge-pages.js --site _site"));
     assert.ok(deploy.includes("build-content-pages.js --site _site"));
     assert.ok(deploy.indexOf("build-content-pages.js --site") < deploy.indexOf("build-language-pages.py --site"), "Die Sitemap entsteht zuletzt");
+    assert.ok(deploy.includes("minify-site.py --site _site"), "Deploy minifiziert HTML/CSS in _site");
+    assert.ok(deploy.indexOf("build-language-pages.py --site") < deploy.indexOf("minify-site.py --site"), "Minifizierung läuft nach dem Sprachseiten-Bau");
+    assert.ok(deploy.indexOf("minify-site.py --site") < deploy.indexOf("build-sw.py --root _site"), "sw.js wird nach der Minifizierung mit den echten _site-Hashes gebaut");
     assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \[[^\]]*"\.\/wissen"[^\]]*"\.\/nachschlagewerk"[^\]]*"\.\/werkzeuge"[^\]]*"\.\/ueben"[^\]]*"\.\/en\/knowledge"[^\]]*"\.\/ar\/knowledge"/, "Der Service Worker zeigt sonst die App statt der Seite");
+  });
+
+  t.test("Deploy-Minifizierung (scripts/minify-site.py) erhält CSS-Semantik, calc(), Strings, <script> und <pre>", { tier: "fast", isolate: false }, () => {
+    const { execFileSync } = require("child_process");
+    const { parseCss } = require("./lib/css.js");
+    const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "lauscher-mini-"));
+    try {
+      const sampleCss = [
+        "/* Kommentar */",
+        ".a :is(.b, .c) > .d {",
+        "  width: calc(100% - var(--gap, 1rem));",
+        '  content: "a : b /* kein Kommentar */";',
+        '  background: url("fonts/test.woff2") format("woff2");',
+        "  margin: 0 auto;",
+        "}",
+        "@media (max-width: 600px) and (min-height: 400px) {",
+        "  .x { color: red; }",
+        "}"
+      ].join("\n");
+      const sampleHtml = [
+        "<!DOCTYPE html>",
+        "<!-- Kommentar -->",
+        "<html><head><style>",
+        sampleCss,
+        "</style></head><body>",
+        "  <div class=\"x\">",
+        "    <span>Hallo</span> <span>Welt</span>",
+        "  </div>",
+        "  <pre>  bleibt   erhalten\n  Zeile 2</pre>",
+        '  <script>var s = "<!-- kein Kommentar -->  ";</script>',
+        "</body></html>"
+      ].join("\n");
+      fs.writeFileSync(path.join(tmp, "test.css"), sampleCss);
+      fs.writeFileSync(path.join(tmp, "test.html"), sampleHtml);
+      execFileSync("python3", [path.join(ROOT, "scripts/minify-site.py"), "--site", tmp]);
+      const cssOut = fs.readFileSync(path.join(tmp, "test.css"), "utf8");
+      const htmlOut = fs.readFileSync(path.join(tmp, "test.html"), "utf8");
+      assert.ok(cssOut.length < sampleCss.length, "CSS geschrumpft");
+      assert.ok(cssOut.includes(".a :is(.b,.c)>.d{"), "Nachfahre-Leerzeichen vor :is() erhalten");
+      assert.ok(cssOut.includes("calc(100% - var(--gap,1rem))"), "calc()-Leerzeichen um - erhalten");
+      assert.ok(cssOut.includes('"a : b /* kein Kommentar */"'), "String-Inhalt erhalten");
+      assert.ok(cssOut.includes('url("fonts/test.woff2") format("woff2")'), "url() + format() erhalten");
+      assert.ok(cssOut.includes("@media (max-width:600px) and (min-height:400px){"), "@media and (...) erhalten");
+      assert.ok(!cssOut.includes("/* Kommentar */"), "CSS-Kommentar entfernt");
+      const countNodes = n => (n.children || []).reduce((a, c) => ({ rules: a.rules + 1 + countNodes(c).rules, decls: a.decls + countNodes(c).decls }), { rules: 0, decls: (n.decls || []).length });
+      assert.deepStrictEqual(countNodes(parseCss(cssOut)), countNodes(parseCss(sampleCss)), "CSS-AST identisch");
+      assert.ok(!htmlOut.includes("<!-- Kommentar -->"), "HTML-Kommentar entfernt");
+      assert.ok(htmlOut.includes("<span>Hallo</span> <span>Welt</span>"), "Inline-Leerzeichen erhalten");
+      assert.ok(htmlOut.includes("<pre>  bleibt   erhalten\n  Zeile 2</pre>"), "<pre> unverändert");
+      assert.ok(htmlOut.includes('<script>var s = "<!-- kein Kommentar -->  ";</script>'), "<script> unverändert");
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
   t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {

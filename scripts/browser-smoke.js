@@ -148,6 +148,7 @@
   function dismissOverlays(w) {
     const d = w.document;
     ["welcomeOnboarding", "startupSplash"].forEach((id) => d.getElementById(id)?.remove());
+    d.documentElement.removeAttribute("data-first-run"); // blendet sonst im leeren Profil die ganze App aus
     const st = w.__lauscherSmokeBridge.state;
     if (st?.profile) {
       st.profile.exerciseTutorials = false;

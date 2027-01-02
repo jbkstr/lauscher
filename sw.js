@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.0-beta-b93-ea08b32fdff1";
+const CACHE_NAME = "lauscher-0.75.0-beta-b95-c0a5ad3d7dd3";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -34,7 +34,6 @@ const PRECACHE_URLS = [
   "./css/tutti-frutti.css",
   "./css/exercise-fit-touch.css",
   "./css/forced-colors.css",
-  "./samples/mascot-splash-bundle.js",
   "./js/mascot-fx.js",
   "./samples/mascot-start-bundle.js",
   "./samples/mascot-bundle.js",
@@ -183,6 +182,7 @@ const PRECACHE_URLS = [
   "./js/explorer.js",
   "./js/sync-merge.js",
   "./js/device-sync.js",
+  "./js/pull-refresh.js",
   "./js/settings-share.js",
   "./js/shared-links.js",
   "./js/knowledge-bridge.js",
@@ -192,6 +192,8 @@ const PRECACHE_URLS = [
   "./css/fonts/LauscherSans/LauscherSans-Medium.woff2",
   "./css/fonts/LauscherSans/LauscherSans-Regular.woff2",
   "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2",
+  "./samples/splash/standard-01.webp",
+  "./samples/splash/standard-02.webp",
   "./icons/apple-touch-icon-v3.png",
   "./icons/favicon-32-v3.png",
   "./icons/favicon-64-v3.png",
@@ -203,21 +205,21 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=5714e4193e42",
+  "./index.html": "./index.html?h=cd0134995397",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=88588356b181",
   "./privacy.html": "./privacy.html?h=7de901cafafc",
   "./terms.html": "./terms.html?h=e39dc3aebea7",
   "./licenses.html": "./licenses.html?h=68431d74234b",
-  "./css/tokens-themes.css": "./css/tokens-themes.css?h=5dc06d573926",
-  "./css/base-nav-views.css": "./css/base-nav-views.css?h=8915d1fe8b74",
+  "./css/tokens-themes.css": "./css/tokens-themes.css?h=1894e4fd6b5d",
+  "./css/base-nav-views.css": "./css/base-nav-views.css?h=271bd90de220",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=51dac80b3f4d",
-  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=ceaf1f57a7f6",
+  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=0e177b71b397",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=3aeb9e2bc599",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=ee2e1a59a6d4",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=6d9e6b8c8052",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=05978444d51a",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=c1ad33b983b4",
-  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=b5704d45e6ff",
+  "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=b5af0957c565",
   "./css/tablature.css": "./css/tablature.css?h=45e3f0d75160",
   "./css/knowledge-figures.css": "./css/knowledge-figures.css?h=855e75da68a8",
   "./css/knowledge-figures-notation.css": "./css/knowledge-figures-notation.css?h=7d1909c49f43",
@@ -225,46 +227,45 @@ const PRECACHE_KEYS = {
   "./css/guide-figures.css": "./css/guide-figures.css?h=4ed377c7d802",
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
-  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=cc8241a6ae37",
-  "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
+  "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=7fe9b639df67",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=157d69042c27",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",
   "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=29ffb54b3224",
-  "./js/icons.js": "./js/icons.js?h=43aab7ab9bf9",
+  "./js/icons.js": "./js/icons.js?h=9f9518fda888",
   "./js/session-registry.js": "./js/session-registry.js?h=84e21c6355f4",
   "./js/phrasing.js": "./js/phrasing.js?h=b29deea6982a",
   "./js/audio-voices.js": "./js/audio-voices.js?h=3e028673fcff",
-  "./audio.js": "./audio.js?h=18ff70a42268",
+  "./audio.js": "./audio.js?h=ab26818b3028",
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
-  "./js/audio-studio.js": "./js/audio-studio.js?h=1e2af8e9c7e0",
-  "./i18n.js": "./i18n.js?h=176349948d0a",
-  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=70ca5e331453",
-  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=fac9886cef54",
+  "./js/audio-studio.js": "./js/audio-studio.js?h=4651ac05d288",
+  "./i18n.js": "./i18n.js?h=3cc3a1006180",
+  "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=61f0351617a2",
+  "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=ec23685e55e4",
   "./knowledge.js": "./knowledge.js?h=f500dbb11258",
-  "./version.js": "./version.js?h=579c46ad0729",
+  "./version.js": "./version.js?h=f40c42f3acf9",
   "./js/music-utils.js": "./js/music-utils.js?h=13cf291401c0",
-  "./js/themes-mascot.js": "./js/themes-mascot.js?h=77bbfad1dd12",
+  "./js/themes-mascot.js": "./js/themes-mascot.js?h=11338838b632",
   "./js/hearing-comparison-plan.js": "./js/hearing-comparison-plan.js?h=dab3b6c11d33",
   "./js/hearing-comparison-storage.js": "./js/hearing-comparison-storage.js?h=56c0d3449c87",
   "./js/catalogs.js": "./js/catalogs.js?h=7e12931a263f",
-  "./js/profile-schema.js": "./js/profile-schema.js?h=51bb5e0f24f8",
-  "./js/instrument-mix.js": "./js/instrument-mix.js?h=25311faa09ae",
+  "./js/profile-schema.js": "./js/profile-schema.js?h=93f33ca697b5",
+  "./js/instrument-mix.js": "./js/instrument-mix.js?h=50807fde3b34",
   "./js/achievements.js": "./js/achievements.js?h=a50f480c5050",
   "./js/practice-stats.js": "./js/practice-stats.js?h=17e5c75be672",
-  "./js/profile-merge.js": "./js/profile-merge.js?h=2b13420e963d",
+  "./js/profile-merge.js": "./js/profile-merge.js?h=b67766e2b640",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=b4fc4e88f17a",
-  "./js/state.js": "./js/state.js?h=d483f4b9f05b",
-  "./js/notation.js": "./js/notation.js?h=db517b60134f",
+  "./js/state.js": "./js/state.js?h=e6b4201ff20a",
+  "./js/notation.js": "./js/notation.js?h=97f892fbc5e8",
   "./js/notation-theory.js": "./js/notation-theory.js?h=ae3a126f2f46",
   "./js/modulation.js": "./js/modulation.js?h=42f5ba651cac",
   "./js/phrase-listening.js": "./js/phrase-listening.js?h=4884c289f5fb",
   "./js/interval-help.js": "./js/interval-help.js?h=32cabd2edbc4",
   "./js/tempo-display.js": "./js/tempo-display.js?h=5b46a5616528",
-  "./js/notation-terms.js": "./js/notation-terms.js?h=39b1f23e4e08",
-  "./js/navigation.js": "./js/navigation.js?h=66e22031afd9",
-  "./js/lazy-modules.js": "./js/lazy-modules.js?h=66237839557d",
-  "./js/about-window.js": "./js/about-window.js?h=9d3a10af935d",
+  "./js/notation-terms.js": "./js/notation-terms.js?h=77c95c1f74b7",
+  "./js/navigation.js": "./js/navigation.js?h=501bd97b008d",
+  "./js/lazy-modules.js": "./js/lazy-modules.js?h=88dda374ec28",
+  "./js/about-window.js": "./js/about-window.js?h=aac83ac11550",
   "./js/home-staff.js": "./js/home-staff.js?h=8e98de927765",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=de9ab8d5676d",
@@ -282,15 +283,15 @@ const PRECACHE_KEYS = {
   "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=4ba2e87ca394",
   "./js/notation-scale-entry.js": "./js/notation-scale-entry.js?h=25dbad323d03",
   "./js/first-steps.js": "./js/first-steps.js?h=8e3a3dece33c",
-  "./js/exercises.js": "./js/exercises.js?h=3021c65d9c48",
+  "./js/exercises.js": "./js/exercises.js?h=9b6f500dc3fd",
   "./js/melody-staff.js": "./js/melody-staff.js?h=5e88d84ca258",
   "./js/sing-along.js": "./js/sing-along.js?h=9122e3e218d9",
-  "./js/glass-controls.js": "./js/glass-controls.js?h=5a7b48ab52c3",
-  "./js/exercise-stage.js": "./js/exercise-stage.js?h=4f202782e857",
+  "./js/glass-controls.js": "./js/glass-controls.js?h=14b412d90362",
+  "./js/exercise-stage.js": "./js/exercise-stage.js?h=1febe2e51a05",
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=7ac83ef60319",
   "./js/playback.js": "./js/playback.js?h=ada2862bf6f2",
   "./js/tap-latency.js": "./js/tap-latency.js?h=02b0bbf8a91b",
-  "./js/rhythm-tap.js": "./js/rhythm-tap.js?h=adbdd49c97e8",
+  "./js/rhythm-tap.js": "./js/rhythm-tap.js?h=86f32b30032d",
   "./js/listen-only.js": "./js/listen-only.js?h=5398c73bb105",
   "./js/musical-moments.js": "./js/musical-moments.js?h=ba61b535c76c",
   "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
@@ -320,11 +321,11 @@ const PRECACHE_KEYS = {
   "./js/tab-dictation.js": "./js/tab-dictation.js?h=2d205a6448ed",
   "./js/tutorial.js": "./js/tutorial.js?h=c7ae28dd795d",
   "./js/profile-dropdowns.js": "./js/profile-dropdowns.js?h=7fc740998a8a",
-  "./js/profile.js": "./js/profile.js?h=4fb463251bd0",
-  "./js/profile-backup.js": "./js/profile-backup.js?h=c9170bb8b9d7",
-  "./app.js": "./app.js?h=4b2510d40275",
-  "./js/pitch-capture.js": "./js/pitch-capture.js?h=9c96a2d8b9e0",
-  "./js/sing-match.js": "./js/sing-match.js?h=3df5d35eb057",
+  "./js/profile.js": "./js/profile.js?h=d5841bd24357",
+  "./js/profile-backup.js": "./js/profile-backup.js?h=c787cae480b1",
+  "./app.js": "./app.js?h=a5d73f18466f",
+  "./js/pitch-capture.js": "./js/pitch-capture.js?h=7f1801dd82bc",
+  "./js/sing-match.js": "./js/sing-match.js?h=6b4820a4e977",
   "./js/sing-melody.js": "./js/sing-melody.js?h=f0c90207d8a8",
   "./js/aural.js": "./js/aural.js?h=7ad1aff4c0d3",
   "./js/sing-voice.js": "./js/sing-voice.js?h=9f3f5131bb9d",
@@ -343,7 +344,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=322f303d8731",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=6a9dede7f194",
+  "./js/onboarding.js": "./js/onboarding.js?h=ae5fbf45b8ff",
   "./js/exam-setup.js": "./js/exam-setup.js?h=1e7c1705cae9",
   "./js/exam.js": "./js/exam.js?h=263f0f963a5b",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -360,8 +361,8 @@ const PRECACHE_KEYS = {
   "./js/listening-pause-performance.js": "./js/listening-pause-performance.js?h=a049d590c88d",
   "./js/screen-wake.js": "./js/screen-wake.js?h=9175f47991a1",
   "./js/listening-pause.js": "./js/listening-pause.js?h=9a7978c2e060",
-  "./js/welcome-music.js": "./js/welcome-music.js?h=db7ec09c4ae4",
-  "./js/daily-round.js": "./js/daily-round.js?h=042bf2b4bf7f",
+  "./js/welcome-music.js": "./js/welcome-music.js?h=64b97874e11e",
+  "./js/daily-round.js": "./js/daily-round.js?h=00fafa76b84a",
   "./js/practice-mix.js": "./js/practice-mix.js?h=178e50981f59",
   "./js/learning-paths.js": "./js/learning-paths.js?h=c702e23673d9",
   "./js/path-check.js": "./js/path-check.js?h=fcda5eff852e",
@@ -369,22 +370,25 @@ const PRECACHE_KEYS = {
   "./js/reminders.js": "./js/reminders.js?h=5184b1259c4e",
   "./js/home-return.js": "./js/home-return.js?h=d5db5f8773c4",
   "./js/android-widgets.js": "./js/android-widgets.js?h=27344e1fa72d",
-  "./js/homework.js": "./js/homework.js?h=732797e9ec5e",
+  "./js/homework.js": "./js/homework.js?h=12d377e878eb",
   "./js/lesson-card.js": "./js/lesson-card.js?h=fb8685415cb8",
   "./js/web-move.js": "./js/web-move.js?h=ba6006210a6b",
   "./js/app-install.js": "./js/app-install.js?h=7eff52bdd01a",
   "./js/explorer.js": "./js/explorer.js?h=d3cbf5734850",
-  "./js/sync-merge.js": "./js/sync-merge.js?h=194449bf0a93",
-  "./js/device-sync.js": "./js/device-sync.js?h=9d57c2a9c36a",
+  "./js/sync-merge.js": "./js/sync-merge.js?h=681ad9d426d9",
+  "./js/device-sync.js": "./js/device-sync.js?h=759827fd97da",
+  "./js/pull-refresh.js": "./js/pull-refresh.js?h=a59e021c7b34",
   "./js/settings-share.js": "./js/settings-share.js?h=5e92fb262de1",
   "./js/shared-links.js": "./js/shared-links.js?h=0bc44cd8fdd3",
   "./js/knowledge-bridge.js": "./js/knowledge-bridge.js?h=93dcc97e462f",
   "./js/why-sound.js": "./js/why-sound.js?h=0e7bd9128ac5",
   "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2": "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2?h=64453dedce3e",
-  "./css/fonts/LauscherSans/LauscherSans-Bold.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold.woff2?h=2c06d943a745",
-  "./css/fonts/LauscherSans/LauscherSans-Medium.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium.woff2?h=62368201a9fb",
-  "./css/fonts/LauscherSans/LauscherSans-Regular.woff2": "./css/fonts/LauscherSans/LauscherSans-Regular.woff2?h=67798f85f1c6",
-  "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2?h=2dc100f15875",
+  "./css/fonts/LauscherSans/LauscherSans-Bold.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold.woff2?h=cd2859d850fb",
+  "./css/fonts/LauscherSans/LauscherSans-Medium.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium.woff2?h=256ae6bbe059",
+  "./css/fonts/LauscherSans/LauscherSans-Regular.woff2": "./css/fonts/LauscherSans/LauscherSans-Regular.woff2?h=cd0dd1b81b6f",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2?h=1376c8e4a869",
+  "./samples/splash/standard-01.webp": "./samples/splash/standard-01.webp?h=6aed7a1c16de",
+  "./samples/splash/standard-02.webp": "./samples/splash/standard-02.webp?h=80b9aa8ae156",
   "./icons/apple-touch-icon-v3.png": "./icons/apple-touch-icon-v3.png?h=edbe1444bef6",
   "./icons/favicon-32-v3.png": "./icons/favicon-32-v3.png?h=445a6fb515f0",
   "./icons/favicon-64-v3.png": "./icons/favicon-64-v3.png?h=da256ecfa1dc",
@@ -407,25 +411,25 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=909c7b1b853c",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=5fd4b58356aa",
-  "./i18n/dist/lang-hu.js": "./i18n/dist/lang-hu.js?h=6c08198c1f90",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=2b1685da41e9",
-  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=3b38ca4a3ddc",
-  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=3e93de9b8e4f",
-  "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=384a33974ec7",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=5ed1555bfdf7",
-  "./i18n/dist/lang-cs.js": "./i18n/dist/lang-cs.js?h=4c410c3f65a9",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=df707feb1350",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=54ac6d1bae00",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=f271a2ed2903",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=5d6112053017",
-  "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=3ff6947f8f32",
-  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=6d2501f114f2",
-  "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=7af61ecb13ea",
-  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=de6f4ddc7b4f",
-  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=1b483e7ceac2",
-  "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=86c84b98f77f",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=21b2686f13c0",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=49250b6436c3",
+  "./i18n/dist/lang-hu.js": "./i18n/dist/lang-hu.js?h=620a77c61ef3",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=e92951866683",
+  "./i18n/dist/lang-nl.js": "./i18n/dist/lang-nl.js?h=45a4bd68beff",
+  "./i18n/dist/lang-da.js": "./i18n/dist/lang-da.js?h=ca5c2c8a4fd5",
+  "./i18n/dist/lang-no.js": "./i18n/dist/lang-no.js?h=8b773f336532",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=3dda689689c9",
+  "./i18n/dist/lang-cs.js": "./i18n/dist/lang-cs.js?h=22456023e690",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=d1d5bbdf202a",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=49f89a97a96b",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=c0940b8e506a",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=8c4375cabf1d",
+  "./i18n/dist/lang-sv.js": "./i18n/dist/lang-sv.js?h=7c125f702de0",
+  "./i18n/dist/lang-el.js": "./i18n/dist/lang-el.js?h=59d7f8f07d95",
+  "./i18n/dist/lang-fi.js": "./i18n/dist/lang-fi.js?h=3ff4e3d7b747",
+  "./i18n/dist/lang-pt.js": "./i18n/dist/lang-pt.js?h=5c7b7e887147",
+  "./i18n/dist/lang-ja.js": "./i18n/dist/lang-ja.js?h=1f6851ea68f4",
+  "./i18n/dist/lang-ko.js": "./i18n/dist/lang-ko.js?h=f7a9aa850c03",
   "./knowledge/dist/knowledge-de.js": "./knowledge/dist/knowledge-de.js?h=b8407f881d8a",
   "./knowledge/dist/knowledge-en.js": "./knowledge/dist/knowledge-en.js?h=a1fb542d8cf1",
   "./knowledge/dist/knowledge-fr.js": "./knowledge/dist/knowledge-fr.js?h=c53e2d9ea65b",
@@ -447,8 +451,8 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge/dist/knowledge-cs.js": "./knowledge/dist/knowledge-cs.js?h=e7e3b6cb81d2",
   "./knowledge/dist/knowledge-ko.js": "./knowledge/dist/knowledge-ko.js?h=8bfa3c54d862",
   "./knowledge/dist/knowledge-hu.js": "./knowledge/dist/knowledge-hu.js?h=c57d4ab617bf",
-  "./legal.js": "./legal.js?h=47f503c59acb",
-  "./js/whats-new.js": "./js/whats-new.js?h=a98f57c80dcc&v=2",
+  "./legal.js": "./legal.js?h=bdfda7578015",
+  "./js/whats-new.js": "./js/whats-new.js?h=a77eb0c12737&v=2",
   "./js/knowledge-demos.js": "./js/knowledge-demos.js?h=dda3f55f0063&v=2",
   "./js/knowledge-figures.js": "./js/knowledge-figures.js?h=b9d903b32d75&v=2",
   "./js/knowledge-figures-chords.js": "./js/knowledge-figures-chords.js?h=8f802705a714&v=2",
@@ -478,28 +482,49 @@ const RUNTIME_CACHE_KEYS = {
   "./js/guide-figures-tab-exercises.js": "./js/guide-figures-tab-exercises.js?h=fddb44209e51&v=2",
   "./js/guide-figures-notation.js": "./js/guide-figures-notation.js?h=ae0dc2f8f6b2&v=2",
   "./js/guide-figures-production.js": "./js/guide-figures-production.js?h=8c202c385270&v=2",
-  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=8a11ddb3eba7&v=2",
-  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=3abf2852084c&v=2",
+  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5dbb8b9704a0&v=2",
+  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=772562b2f1a4&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=1cfceb80300b&v=2",
   "./js/interval-lesson.js": "./js/interval-lesson.js?h=6d1839684044&v=2",
   "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=e94817eaad19&v=2",
   "./js/custom-theme-editor.js": "./js/custom-theme-editor.js?h=24bcc95a020d&v=2",
   "./js/warmup.js": "./js/warmup.js?h=fd5fe76e0005&v=2",
   "./js/metronome.js": "./js/metronome.js?h=15c8ebd89d92&v=2",
-  "./js/tuner.js": "./js/tuner.js?h=92ef0c62b2a2&v=2",
+  "./js/tuner.js": "./js/tuner.js?h=7516ea9138a9&v=2",
   "./js/freeplay.js": "./js/freeplay.js?h=d9f64658c05e&v=2",
   "./js/nashville.js": "./js/nashville.js?h=d0d4b679b38e&v=2",
   "./js/capo.js": "./js/capo.js?h=bac24eda82df&v=2",
   "./js/drone.js": "./js/drone.js?h=b30a016f307a&v=2",
   "./js/transpose.js": "./js/transpose.js?h=0f1f4c477626&v=2",
   "./js/piano-guide.js": "./js/piano-guide.js?h=b6e6468f8f1c&v=2",
-  "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=4765883599e7&v=2",
+  "./js/jsqr.js": "./js/jsqr.js?h=583b6350023b&v=2",
+  "./js/qr-scanner.js": "./js/qr-scanner.js?h=6ef2051ccbb2&v=2",
+  "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=2075f850f0eb&v=2",
   "./js/exam-review.js": "./js/exam-review.js?h=c2eec8ed7a4f&v=2",
-  "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
-  "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
-  "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",
-  "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=a14d16642419",
+  "./css/fonts/LauscherSans/LauscherSans-Bold-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold-cyrillic.woff2?h=b7b7599f9313",
+  "./css/fonts/LauscherSans/LauscherSans-Bold-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold-ext.woff2?h=7c7a058af43e",
+  "./css/fonts/LauscherSans/LauscherSans-BoldItalic-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic-cyrillic.woff2?h=9d508fa6b267",
+  "./css/fonts/LauscherSans/LauscherSans-BoldItalic-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic-ext.woff2?h=f14bd52b836e",
+  "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=9716f00929aa",
+  "./css/fonts/LauscherSans/LauscherSans-CyrName-Bold.woff2": "./css/fonts/LauscherSans/LauscherSans-CyrName-Bold.woff2?h=969a4aa2e81a",
+  "./css/fonts/LauscherSans/LauscherSans-CyrName-Regular.woff2": "./css/fonts/LauscherSans/LauscherSans-CyrName-Regular.woff2?h=62a9a7027d9c",
+  "./css/fonts/LauscherSans/LauscherSans-Italic-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic-cyrillic.woff2?h=bd5e4c464ef8",
+  "./css/fonts/LauscherSans/LauscherSans-Italic-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic-ext.woff2?h=7c176b343d19",
+  "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=e4e44800abe2",
+  "./css/fonts/LauscherSans/LauscherSans-Medium-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium-cyrillic.woff2?h=5ffd9d4c611c",
+  "./css/fonts/LauscherSans/LauscherSans-Medium-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-Medium-ext.woff2?h=ff8a95bdbb66",
+  "./css/fonts/LauscherSans/LauscherSans-MediumItalic-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic-cyrillic.woff2?h=07d6d2efabd1",
+  "./css/fonts/LauscherSans/LauscherSans-MediumItalic-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic-ext.woff2?h=cd9a8416c7f6",
+  "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=f0e306477168",
+  "./css/fonts/LauscherSans/LauscherSans-Regular-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-Regular-cyrillic.woff2?h=96dee3d58e4a",
+  "./css/fonts/LauscherSans/LauscherSans-Regular-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-Regular-ext.woff2?h=ac5fde74fa0e",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBold-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBold-cyrillic.woff2?h=67ba4f43b2b0",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBold-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBold-ext.woff2?h=ee5503256ffa",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic-cyrillic.woff2?h=a941dc39f5fe",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic-ext.woff2?h=cb55c397f2a2",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=70bc6fd9ff15",
   "./css/fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2": "./css/fonts/LauscherSansGreek/LauscherSansGreek-Italic.woff2?h=23a5a0a84754",
+  "./css/fonts/LauscherSansGreek/LauscherSansGreek-Name.woff2": "./css/fonts/LauscherSansGreek/LauscherSansGreek-Name.woff2?h=95f851f51bbb",
   "./css/fonts/LauscherSansGreek/LauscherSansGreek.woff2": "./css/fonts/LauscherSansGreek/LauscherSansGreek.woff2?h=cf1a16a566fd",
   "./css/fonts/LauscherSansJP/LauscherSansJP-Bold.woff2": "./css/fonts/LauscherSansJP/LauscherSansJP-Bold.woff2?h=472621b79d69",
   "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2": "./css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2?h=8222a44746af",
@@ -508,7 +533,9 @@ const RUNTIME_CACHE_KEYS = {
   "./css/fonts/LauscherSansKR/LauscherSansKR-Bold.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Bold.woff2?h=09699a95330a",
   "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Bold.woff2?h=89224493b7df",
   "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Regular.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Name-Regular.woff2?h=65139f0696a7",
-  "./css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2?h=5e47ae7e5aa2"
+  "./css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2": "./css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2?h=5e47ae7e5aa2",
+  "./samples/splash/metal-01.webp": "./samples/splash/metal-01.webp?h=8860fa40c8c2",
+  "./samples/splash/metal-02.webp": "./samples/splash/metal-02.webp?h=a9a3f1f5f31d"
 };
 
 const PRECACHE_KEY_BY_HREF = new Map(
@@ -523,10 +550,14 @@ const RUNTIME_KEY_BY_HREF = new Map(
 );
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
-const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./en/android", "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers", "./entdecken", "./discover.html", "./en/discover", "./en/imprint", "./en/privacy", "./en/terms", "./en/licenses", "./404.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg", "./share-preview-teachers.jpg", "./share-preview-android.jpg", "./share-preview-discover.jpg", "./share-preview-knowledge.jpg"].map((url) => new URL(url, self.location).href));
+const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./en/android", "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers", "./entdecken", "./discover.html", "./en/discover", "./en/imprint", "./en/privacy", "./en/terms", "./en/licenses", "./404.html", "./robots.txt", "./sitemap.xml", "./llms.txt", "./share-preview.jpg", "./share-preview-teachers.jpg", "./share-preview-android.jpg", "./share-preview-discover.jpg", "./share-preview-knowledge.jpg"].map((url) => new URL(url, self.location).href));
 // Wissensartikel als Seiten (/wissen/…, /knowledge/…), ebenso
 const KNOWLEDGE_PAGE_HREFS = ["./wissen", "./knowledge", "./nachschlagewerk", "./en/reference", "./werkzeuge", "./en/tools", "./ueben", "./en/practice", "./en/knowledge", "./fr/knowledge", "./es/knowledge", "./it/knowledge", "./nl/knowledge", "./da/knowledge", "./no/knowledge", "./pl/knowledge", "./cs/knowledge", "./hu/knowledge", "./sv/knowledge", "./tr/knowledge", "./el/knowledge", "./fi/knowledge", "./pt/knowledge", "./ja/knowledge", "./ko/knowledge", "./uk/knowledge", "./ur/knowledge", "./ar/knowledge"].map((url) => new URL(url, self.location).href);
-const isOnlinePage = (href) => ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
+// Mit Schrägstrich am Ende (/lehrkraefte/) leitet erst der Server um, deshalb auch diese Adressen dorthin lassen
+const isOnlinePage = (address) => {
+  const href = address.replace(/\/+$/, "");
+  return ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
+};
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL("./android/", self.location).href;
 
@@ -571,14 +602,38 @@ self.addEventListener("install", (event) => {
   })());
 });
 
+const RELOAD_ANSWER_MS = 1000;
+
+/** Fragt ein Fenster (app.js, CAN_RELOAD). Ohne Antwort ist es eingefroren oder noch auf einer Fassung ohne diese Frage: kein Grund zu warten */
+function canReloadWindow(client) {
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => resolve(true), RELOAD_ANSWER_MS);
+    channel.port1.onmessage = (answer) => {
+      clearTimeout(timer);
+      resolve(answer.data !== false);
+    };
+    client.postMessage({ type: "CAN_RELOAD" }, [channel.port2]);
+  });
+}
+
+async function hasVisibleWindow() {
+  const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  return windows.some((client) => client.visibilityState === "visible");
+}
+
 self.addEventListener("message", (event) => {
   if (!event.data) return;
   if (event.data.type === "SKIP_WAITING") {
     // Mit onlyIfHidden (tryActivatePendingPwaUpdate, app.js) nie aktivieren, solange irgendein Fenster sichtbar ist
     event.waitUntil((async () => {
       if (event.data.onlyIfHidden) {
+        if (await hasVisibleWindow()) return;
         const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-        if (windows.some((client) => client.visibilityState === "visible")) return;
+        // Alle Fenster laden neu: Steckt ein anderes mitten in Übung, Prüfung oder Bearbeitung, wartet die neue Fassung weiter
+        const others = windows.filter((client) => client.id !== event.source?.id);
+        if (!(await Promise.all(others.map(canReloadWindow))).every(Boolean)) return;
+        if (others.length && await hasVisibleWindow()) return;
       }
       await self.skipWaiting();
     })());

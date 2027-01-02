@@ -670,7 +670,7 @@ function commitProfileImport(prepared) {
   }
 
   // Ab hier sind alle Schlüssel sicher gespeichert; Fehler beim Neuzeichnen dürfen sie nicht mehr zurückdrehen
-  if (isHearingComparisonActive()) setModalVisibility(null);
+  if (typeof isHearingComparisonActive === "function" && isHearingComparisonActive()) setModalVisibility(null);
   try {
     if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
     if (hasPractice) applyPracticeProgressToSettings(next.practice);
@@ -1049,11 +1049,19 @@ function handleExternalProfileStorageChange(rawValue) {
   return true;
 }
 
+/** Ein anderer Tab hat Lauscher ganz zurückgesetzt: hier nichts mehr speichern und frisch starten, sonst kämen die alten Daten zurück. */
+function handleExternalAppReset() {
+  suspendProfilePersistUntilReload();
+  state.exam = null;
+  window.location.reload();
+}
+
 function initCrossTabProfileSync() {
   if (_crossTabSyncBound || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
   _crossTabSyncBound = true;
   window.addEventListener("storage", (event) => {
     if (!event || event.key !== PERSONAL_PROFILE_STORAGE_KEY) return;
-    handleExternalProfileStorageChange(event.newValue);
+    if (event.newValue === null) handleExternalAppReset();
+    else handleExternalProfileStorageChange(event.newValue);
   });
 }

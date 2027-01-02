@@ -92,7 +92,14 @@ def publish(apk: dict, data: bytes, site: Path, out: Path) -> None:
         parts.append(f"{apk['file']}.part{len(parts) + 1}")
         (target / parts[-1]).write_bytes(data[start:start + PART_BYTES])
     (target / "apk.json").write_text(
-        json.dumps({"file": apk["file"], "bytes": len(data), "sha256": sha256, "parts": parts}, indent=2) + "\n", encoding="utf-8")
+        json.dumps({
+            "version": apk["version"],
+            "build": apk["build"],
+            "file": apk["file"],
+            "bytes": len(data),
+            "sha256": sha256,
+            "parts": parts,
+        }, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> int:

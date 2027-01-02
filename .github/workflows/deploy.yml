@@ -30,6 +30,9 @@ jobs:
       - name: Quellcode holen
         uses: actions/checkout@v7
         with:
+          # Ganzer Verlauf ohne alte Dateiinhalte: Die Sitemap nennt das echte Änderungsdatum jeder Seite (git log)
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Samples aus privatem Repo holen
@@ -72,8 +75,10 @@ jobs:
           spec.loader.exec_module(mod)
 
           rels = list(mod.collect_assets(root))
-          for extra in ("sw.js", "css/fonts/LauscherSans/OFL.txt", "css/fonts/LauscherSansGreek/OFL.txt", "css/fonts/LauscherDisplay/OFL.txt"):
-              if (root / extra).is_file() and extra not in rels:
+          # Die Schriftlizenz (OFL) muss mit jeder Schrift mitgehen
+          licenses = sorted(p.relative_to(root).as_posix() for p in root.glob("css/fonts/*/OFL.txt"))
+          for extra in ("sw.js", *licenses):
+              if extra not in rels:
                   rels.append(extra)
 
           for rel in rels:
@@ -122,10 +127,15 @@ jobs:
           cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
           # Für Suchmaschinen, Fehlerseite und Vorschau beim Teilen, nur auf lauscher.app
           cp .github/cloudflare/robots.txt .github/cloudflare/share-preview*.jpg .github/cloudflare/404.html _site/
+          INDEXNOW_KEY=$(tr -d '[:space:]' < .github/cloudflare/indexnow.key)
+          cp .github/cloudflare/indexnow.key "_site/${INDEXNOW_KEY}.txt"
           # Wissensartikel (21 Sprachen), Nachschlagewerk/Werkzeuge/Üben (DE+EN), danach Sprach-Startseiten, EN-Unterseiten, Rechtstexte und sitemap.xml
           node scripts/build-knowledge-pages.js --site _site
           node scripts/build-content-pages.js --site _site
           python3 scripts/build-language-pages.py --site _site
+          # HTML & CSS nur im Deploy-Artefakt minifizieren (Repo bleibt unminifiziert); sw.js danach mit exakten _site/-Hashes neu bauen
+          python3 scripts/minify-site.py --site _site
+          python3 scripts/build-sw.py --root _site
           cp -R _apk/android _site/android
           # Damit Android geteilte Links an die installierte App geben darf (js/shared-links.js)
           mkdir -p _site/.well-known
@@ -165,7 +175,9 @@ jobs:
           check() {
             local page source
             # release.js mitprüfen: Nach einem Android-Release ändert sich nur diese Datei
-            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml share-preview.jpg share-preview-teachers.jpg share-preview-android.jpg share-preview-discover.jpg share-preview-knowledge.jpg; do
+            local indexnow_key
+            indexnow_key=$(tr -d '[:space:]' < .github/cloudflare/indexnow.key)
+            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml llms.txt "${indexnow_key}.txt" share-preview.jpg share-preview-teachers.jpg share-preview-android.jpg share-preview-discover.jpg share-preview-knowledge.jpg; do
               curl -fsS --max-time 20 "https://lauscher.app/$page" -o live && cmp -s live "_site/$page" ||
                 { problem="lauscher.app/$page zeigt den neuen Stand nicht."; return 1; }
             done
@@ -206,6 +218,9 @@ jobs:
           done
           echo "::error::$problem"
           exit 1
+
+      - name: Suchmaschinen über IndexNow benachrichtigen
+        run: python3 scripts/ping-indexnow.py --site _site --key-file .github/cloudflare/indexnow.key
 
   github-pages:
     name: Alte Adresse (GitHub Pages)

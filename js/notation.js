@@ -2298,6 +2298,12 @@ const RHYTHM_TAP_LEVELS = {
   4: { label: "Blindflug",         toleranceMs: 80,  meters: ["4/4"],       cells: ["quarter", "rest", "eighth2", "offbeat"],          blind: true  }
 };
 
+// Merkwörter: eine Silbe je Ton (Rhythmus-Rad, „Rhythmus nachklopfen“). Sprachen ohne Eintrag zeigen keine.
+const RHYTHM_CUE_WORDS = Object.freeze({
+  de: Object.freeze({ quarter: "Brot", eighth2: "Ap-fel", triplet: "A-na-nas", sayAlong: "Sprich die Wörter mit." }),
+  en: Object.freeze({ quarter: "Drum", eighth2: "Cof-fee", triplet: "El-e-phant", sayAlong: "Say the words as you tap." })
+});
+
 function rhythmGlyphParts() {
   const head = (cx, cy = 21) =>
     `<ellipse cx="${cx}" cy="${cy}" rx="3.4" ry="2.4" transform="rotate(-18 ${cx} ${cy})" fill="currentColor"/>`;
@@ -2684,6 +2690,20 @@ function getRhythmTapHint({ kind, offBeats }) {
     case "missing": return tr("Es fehlen Schläge.", "Some taps are missing.");
     default: return tr("Du hast zu oft getippt.", "You tapped too many times.");
   }
+}
+
+const RHYTHM_TAP_CUE_MAX_LEVEL = 2; // ab Stufe 3 kommt der Offbeat vor, für den es kein Merkwort gibt
+
+/** Merkwörter der Sprache, sobald eine Runde danebenging (ex.showCueWords). Sie bleiben bis zur nächsten Aufgabe stehen. */
+function getRhythmTapCueWords(ex) {
+  return ex.showCueWords && ex.level <= RHYTHM_TAP_CUE_MAX_LEVEL ? RHYTHM_CUE_WORDS[getAppLanguage()] || null : null;
+}
+
+/** Zeile über den Noten: „Schlag 2“ oder nach einem Fehler das Merkwort */
+function updateRhythmTapBeatTag(tag, ex, idx) {
+  const words = getRhythmTapCueWords(ex);
+  tag.classList.toggle("is-cue-word", Boolean(words));
+  tag.textContent = words ? words[ex.tapSlots[idx].cellKey] || "–" : tf("Schlag {n}", "Beat {n}", { n: idx + 1 });
 }
 
 const PROD_FREQUENCIES = {

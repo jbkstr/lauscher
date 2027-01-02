@@ -132,9 +132,9 @@ module.exports = (t) => {
       for (let i = 0; i < 4; i++) assert.equal(ctx.getMascotAssetUri(mood, { slot: "hero", forceRotate: true }) === seated[mood], true);
     }
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-    assert.ok(html.indexOf('<script src="samples/mascot-start-bundle.js">') < html.indexOf('data-lazy-mascot="small" data-lazy-src="samples/mascot-bundle.js"'),
+    assert.ok(html.indexOf('data-lazy-src="samples/mascot-start-bundle.js"') < html.indexOf('data-lazy-mascot="small" data-lazy-src="samples/mascot-bundle.js"'),
       "Start-Posen müssen vor den übrigen stehen, auch im Mobile-Bundle");
-    assert.ok(!html.includes('<script src="samples/mascot-bundle.js">'), "Die übrigen Posen dürfen den Start nicht aufhalten");
+    assert.ok(!html.includes('<script src="samples/mascot-bundle.js">') && !html.includes('<script defer src="samples/mascot-bundle.js">'), "Die übrigen Posen dürfen den Start nicht aufhalten");
   });
 
   runTest("Bühnenrotation vor und nach HD: Lachen nur bei Freude, nie mit Fragezeichen", () => {

@@ -4,8 +4,9 @@
  * - Kein Konto: Ein zufälliger Code (120 Bit) verbindet die Geräte. Aus ihm entstehen der Schlüssel und der Name der Ablage.
  *   Der Code verlässt das Gerät nur, wenn man ihn selbst weitergibt. Der Server kennt weder Code noch Schlüssel.
  * - Übertragen wird immer der ganze gemeinsame Stand (js/sync-merge.js), gepackt und mit AES-GCM verschlüsselt.
- * - Zeitpunkte: beim Öffnen und Zurückkehren, beim Verlassen, beim Üben höchstens einmal pro Minute und sonst etwa alle
- *   fünf Minuten, solange die App zu sehen ist. „Automatisch abgleichen“ aus: nur noch „Jetzt abgleichen“.
+ * - Zeitpunkte: beim Öffnen und Zurückkehren, beim Verlassen, beim Üben höchstens einmal pro Minute, beim Herunterziehen
+ *   am oberen Rand und sonst etwa alle zehn Minuten, solange die App zu sehen ist. „Automatisch abgleichen“ aus: nur noch
+ *   manuell („Jetzt abgleichen“ oder Herunterziehen).
  * - Fremde Änderungen übernimmt die App nur, wenn gerade nichts läuft und niemand tippt oder scrollt. Bis dahin ruht der Abgleich.
  * - Server-Seite: .github/cloudflare/device-sync.js
  */
@@ -19,23 +20,25 @@ const DEVICE_SYNC_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const DEVICE_SYNC_CODE_LENGTH = 24;
 const DEVICE_SYNC_BLOCK_VERSION = 1;
 const DEVICE_SYNC_MAX_BYTES = 1024 * 1024;
+const DEVICE_SYNC_KEEPALIVE_BYTES = 60 * 1024; // mehr nimmt der Browser beim Verlassen nicht an (64 KB)
 const DEVICE_SYNC_TIMEOUT_MS = 20000;
 const DEVICE_SYNC_CHANGE_DELAY_MS = 60000;
 const DEVICE_SYNC_RETURN_GAP_MS = 30000;
-const DEVICE_SYNC_POLL_MS = 5 * 60000;     // Jede Anfrage zählt beim Gratis-Tarif des Servers: nicht beliebig verkürzen
+const DEVICE_SYNC_POLL_MS = 10 * 60000;    // Jede Anfrage zählt beim Gratis-Tarif des Servers: nicht beliebig verkürzen
 const DEVICE_SYNC_POLL_CHECK_MS = 60000;
 const DEVICE_SYNC_HELD_CHECK_MS = 10000;   // wartet etwas Geholtes, nur hier nachsehen, ohne Anfrage
 const DEVICE_SYNC_CALM_MS = 1500;
 
 let _deviceSyncRun = null;        // laufender Abgleich (Promise)
 let _deviceSyncTimer = null;
+let _deviceSyncMissed = false;    // während eines Abgleichs wurde gespeichert
 let _deviceSyncLastTry = 0;
 let _deviceSyncLastInput = 0;     // letzte Berührung, Taste oder Scrollbewegung
 let _deviceSyncKeys = null;       // { code, channel, key }
 let _deviceSyncRemote = null;     // zuletzt gesehener gemeinsamer Stand: { code, revision, shared }
 let _deviceSyncProblem = "";      // Ergebnis des letzten Versuchs, wenn er nicht geklappt hat
 let _deviceSyncPendingCode = "";  // Code aus einem Link, wartet auf das Ende von Start oder Sprachwahl
-let _deviceSyncPanel = { showCode: false, showEnd: false, fromUrl: false, busy: false };
+let _deviceSyncPanel = { showCode: false, showEnd: false, fromUrl: false, busy: false, scan: false };
 
 // ---------- Code & Speicher ----------
 function isDeviceSyncAvailable() {
@@ -112,7 +115,8 @@ function leaveDeviceSync() {
   _deviceSyncKeys = null;
   _deviceSyncRemote = null;
   _deviceSyncProblem = "";
-  _deviceSyncPanel = { showCode: false, showEnd: false, fromUrl: false, busy: false };
+  stopDeviceSyncScan();
+  _deviceSyncPanel = { showCode: false, showEnd: false, fromUrl: false, busy: false, scan: false };
   try { localStorage.removeItem(DEVICE_SYNC_STORAGE_KEY); } catch (_err) {}
   renderDeviceSync();
   return wasOn;
@@ -186,8 +190,10 @@ async function requestDeviceSync(method, channel, { revision = null, block = nul
       referrerPolicy: "no-referrer",
       signal: abort.signal,
       headers: revision === null ? {} : { "Sync-Revision": String(revision) },
-      ...(block ? { body: block } : {})
+      // keepalive: Auch wenn die App gleich zugeht, kommt der Block noch an
+      ...(block ? { body: block, keepalive: block.length <= DEVICE_SYNC_KEEPALIVE_BYTES } : {})
     });
+    if (response.status === 413) return { status: 413, revision: 0, block: null };
     // Ohne diese Angabe hat nicht die Ablage geantwortet: kein Grund, den Abgleich für beendet zu halten
     if (!response.headers.has("Sync-Revision")) return { status: 0, revision: 0, block: null };
     return {
@@ -315,6 +321,7 @@ async function performDeviceSync(sync, { manual = false, create = false } = {}) 
     const pushed = await requestDeviceSync("PUT", keys.channel, { revision: pulled.revision, block });
     if (pushed.status === 409) continue;
     if (pushed.status === 404) return { result: "ended" };
+    if (pushed.status === 413) return { result: "too-large" };
     if (pushed.status !== 200 && pushed.status !== 201) return { result: "offline" };
     if (!create && readDeviceSyncState()?.code !== sync.code) return { result: "off" };
     // Inzwischen gelöschte Statistik: der höhere Zähler bleibt und geht beim nächsten Mal mit
@@ -326,7 +333,17 @@ async function performDeviceSync(sync, { manual = false, create = false } = {}) 
   return { result: "offline" };
 }
 
-/** Immer nur ein Abgleich, auch über mehrere Tabs hinweg */
+/** Immer nur ein Abgleich oder Beenden, auch über mehrere Tabs hinweg */
+function withDeviceSyncLock(task) {
+  return navigator.locks?.request ? navigator.locks.request("lauscher-device-sync", task) : task();
+}
+
+/** Liegt nach einem Abgleich noch etwas da, das währenddessen gespeichert wurde? Das Übernehmen selbst speichert auch, zählt aber nicht. */
+function hasUnsentDeviceSyncChanges() {
+  const sync = readDeviceSyncState();
+  return Boolean(sync) && sync.mark !== getLocalSyncMark(state.profile, sync.statsEpoch, isPracticeStatsEnabled());
+}
+
 function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
   if (_deviceSyncRun) return _deviceSyncRun.then(done => manual ? runDeviceSync({ manual, sync, create }) : done);
   const start = async () => {
@@ -336,8 +353,9 @@ function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
   };
   clearTimeout(_deviceSyncTimer);
   _deviceSyncTimer = null;
+  _deviceSyncMissed = false;
   _deviceSyncLastTry = Date.now();
-  _deviceSyncRun = (navigator.locks?.request ? navigator.locks.request("lauscher-device-sync", start) : start())
+  _deviceSyncRun = withDeviceSyncLock(start)
     .catch(() => ({ result: "invalid" }))
     .then(done => {
       _deviceSyncRun = null;
@@ -346,7 +364,9 @@ function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
         _deviceSyncProblem = "ended";
         showAppToast(getDeviceSyncProblemText("ended"), "error", 7000);
       }
-      if (done.result === "busy") scheduleDeviceSync();
+      const missed = _deviceSyncMissed && done.result !== "busy" && hasUnsentDeviceSyncChanges();
+      if (missed && done.result === "ok" && document.hidden && isDeviceSyncAuto()) runDeviceSync(); // Im Hintergrund liefe der Timer vielleicht nie ab
+      else if (missed || done.result === "busy") scheduleDeviceSync();
       renderDeviceSync();
       return done;
     });
@@ -356,6 +376,7 @@ function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
 
 /** Nach jedem Speichern aufgerufen (js/profile-schema.js): sammelt Änderungen, statt jede einzeln zu schicken. */
 function scheduleDeviceSync() {
+  if (_deviceSyncRun) _deviceSyncMissed = true; // runDeviceSync sieht danach selbst nach
   if (_deviceSyncTimer || _deviceSyncRun || !isDeviceSyncAuto()) return;
   _deviceSyncTimer = setTimeout(() => {
     _deviceSyncTimer = null;
@@ -402,7 +423,7 @@ async function startDeviceSync() {
   document.getElementById(done.result === "ok" ? "deviceSyncCode" : "deviceSyncStartBtn")?.focus();
 }
 
-async function joinDeviceSync(code) {
+async function joinDeviceSync(code, { retryId = "deviceSyncCodeInput" } = {}) {
   _deviceSyncPanel.busy = true;
   const inWelcome = isWelcomeOnboardingOpen();
   const done = await runDeviceSync({ manual: true, sync: { code, revision: 0, statsEpoch: 0, base: null } });
@@ -412,7 +433,7 @@ async function joinDeviceSync(code) {
     _deviceSyncProblem = ""; // steht gleich beim Eingabefeld
     setDeviceSyncJoinStatus(getDeviceSyncProblemText(done.result));
     renderDeviceSync();
-    document.getElementById("deviceSyncCodeInput")?.focus();
+    document.getElementById(retryId)?.focus();
     return;
   }
   const input = document.getElementById("deviceSyncCodeInput");
@@ -430,6 +451,76 @@ async function joinDeviceSync(code) {
   }
 }
 
+// ---------- QR-Code scannen (js/qr-scanner.js, lädt erst hier) ----------
+/** Nur mit Kamera-Schnittstelle. Steht der Code schon da, weil ein Link ihn mitgebracht hat, gibt es nichts zu scannen. */
+function canScanDeviceSyncCode() {
+  return Boolean(navigator.mediaDevices?.getUserMedia) && !_deviceSyncPanel.fromUrl;
+}
+
+function setDeviceSyncScanStatus(text) {
+  const el = document.getElementById("deviceSyncScanStatus");
+  if (!el || el.textContent === text) return; // kommt bei einem falschen Code mehrmals pro Sekunde
+  el.textContent = text;
+  el.classList.toggle("hidden", !text);
+}
+
+async function startDeviceSyncScan() {
+  if (_deviceSyncPanel.scan) return;
+  const scan = {};
+  _deviceSyncPanel.scan = scan;
+  const isCurrent = () => _deviceSyncPanel.scan === scan;
+  setDeviceSyncJoinStatus("");
+  setDeviceSyncScanStatus("");
+  renderDeviceSync();
+  // Kamerabild ganz zeigen, der Fokus allein rollt nur bis zum Knopf darunter
+  document.getElementById("deviceSyncScanStopBtn")?.focus({ preventScroll: true });
+  document.getElementById("deviceSyncScanBox")?.scrollIntoView({ block: "start" });
+  const loaded = await ensureLazyModuleLoaded("qr-scanner");
+  if (!isCurrent()) return;
+  const result = !loaded ? "failed" : await startQrScan(document.getElementById("deviceSyncVideo"), {
+    onText: text => {
+      const code = readDeviceSyncCode(text);
+      if (!code) {
+        setDeviceSyncScanStatus(getDeviceSyncWrongQrText());
+        return false;
+      }
+      const input = document.getElementById("deviceSyncCodeInput");
+      if (input) input.value = formatDeviceSyncCode(code);
+      stopDeviceSyncScan({ focus: true });
+      joinDeviceSync(code, { retryId: "deviceSyncScanBtn" }); // nicht ins Textfeld, sonst springt die Tastatur auf
+      return true;
+    },
+    onStop: () => stopDeviceSyncScan({ focus: true })
+  });
+  if (result === "ok" || !isCurrent()) return;
+  stopDeviceSyncScan({ focus: true });
+  setDeviceSyncScanStatus(getDeviceSyncScanProblemText(result));
+}
+
+function getDeviceSyncWrongQrText() {
+  return tr("Das ist kein QR-Code zum Abgleichen. Auf dem anderen Gerät findest du ihn unter Konto → „Geräte abgleichen“.", "This is not a sync QR code. You’ll find it on your other device under Account → “Sync devices”.");
+}
+
+function getDeviceSyncScanProblemText(result) {
+  switch (result) {
+    case "denied":
+      return tr("Lauscher darf die Kamera nicht benutzen. Erlaube sie in den Einstellungen deines Geräts oder gib den Code ein.", "Lauscher isn’t allowed to use the camera. Allow it in your device settings or enter the code.");
+    case "no-camera":
+      return tr("Dieses Gerät hat keine Kamera. Gib den Code ein.", "This device has no camera. Enter the code.");
+    default:
+      return tr("Die Kamera lässt sich nicht starten. Gib den Code ein oder versuche es noch einmal.", "The camera can’t be started. Enter the code or try again.");
+  }
+}
+
+function stopDeviceSyncScan({ focus = false } = {}) {
+  if (!_deviceSyncPanel.scan) return;
+  _deviceSyncPanel.scan = false;
+  if (typeof stopQrScan === "function") stopQrScan();
+  setDeviceSyncScanStatus("");
+  renderDeviceSync();
+  if (focus) document.getElementById("deviceSyncScanBtn")?.focus();
+}
+
 function submitDeviceSyncCode() {
   const input = document.getElementById("deviceSyncCodeInput");
   const code = readDeviceSyncCode(input?.value);
@@ -441,6 +532,7 @@ function submitDeviceSyncCode() {
     return;
   }
   setDeviceSyncJoinStatus("");
+  stopDeviceSyncScan();
   requestDeviceSyncPermission(() => joinDeviceSync(code));
 }
 
@@ -449,16 +541,24 @@ async function endDeviceSyncEverywhere() {
   if (!sync || _deviceSyncPanel.busy) return;
   _deviceSyncPanel.busy = true;
   renderDeviceSync();
-  await _deviceSyncRun;
-  const { channel } = await getDeviceSyncKeys(sync.code);
-  const answer = await requestDeviceSync("DELETE", channel);
+  while (_deviceSyncRun) await _deviceSyncRun;
+  // Löschen und Trennen in einem Zug: Ein Abgleich dazwischen (auch aus einem anderen Tab) hielte den Abgleich für fremd beendet
+  _deviceSyncRun = withDeviceSyncLock(async () => {
+    const { channel } = await getDeviceSyncKeys(sync.code);
+    const answer = await requestDeviceSync("DELETE", channel);
+    if (![204, 404].includes(answer.status)) return { result: "offline" };
+    leaveDeviceSync();
+    return { result: "off" };
+  }).catch(() => ({ result: "offline" }));
+  const done = await _deviceSyncRun;
+  _deviceSyncRun = null;
   _deviceSyncPanel.busy = false;
-  if (![204, 404].includes(answer.status)) {
+  if (done.result === "offline") {
     _deviceSyncProblem = "offline";
     renderDeviceSync();
     return;
   }
-  leaveDeviceSync();
+  renderDeviceSync();
   showAppToast(tr("Abgleich beendet. Die Daten auf dem Server sind gelöscht.", "Sync ended. The data on the server has been deleted."), "success", 5000);
   document.getElementById("deviceSyncStartBtn")?.focus();
 }
@@ -496,6 +596,7 @@ function openPendingDeviceSync() {
 }
 
 function openDeviceSyncWithCode(code, { fromUrl = false } = {}) {
+  stopDeviceSyncScan();
   _deviceSyncPanel.fromUrl = fromUrl;
   const input = document.getElementById("deviceSyncCodeInput");
   if (input) input.value = formatDeviceSyncCode(code);
@@ -580,22 +681,27 @@ function renderDeviceSync() {
   document.getElementById("deviceSyncOff")?.classList.toggle("hidden", Boolean(sync));
   document.getElementById("deviceSyncOn")?.classList.toggle("hidden", !sync);
   // aria-disabled statt disabled: Der Fokus bleibt während des Wartens auf dem Knopf
-  ["deviceSyncStartBtn", "deviceSyncJoinBtn", "deviceSyncNowBtn", "deviceSyncEndAllBtn", "deviceSyncEndHereBtn"]
+  ["deviceSyncStartBtn", "deviceSyncScanBtn", "deviceSyncJoinBtn", "deviceSyncNowBtn", "deviceSyncEndAllBtn", "deviceSyncEndHereBtn"]
     .forEach(id => document.getElementById(id)?.setAttribute("aria-disabled", String(working)));
   renderSharedLinkAppHint("deviceSyncAppHint", {
     show: _deviceSyncPanel.fromUrl && !sync,
     hash: `#sync=${document.getElementById("deviceSyncCodeInput")?.value || ""}`
   });
-  // Der QR-Code enthält den Link. Auf iPhone & iPad öffnet die Kamera ihn nie in der App oder vom Home-Bildschirm
-  const opensInSafari = isIOSLikeDevice() && (isRunningInNativeApp() || isStandaloneWebApp());
-  document.getElementById("deviceSyncScanHint")?.classList.toggle("hidden", _deviceSyncPanel.fromUrl || opensInSafari);
-  document.getElementById("deviceSyncScanIosHint")?.classList.toggle("hidden", _deviceSyncPanel.fromUrl || !opensInSafari);
+  const canScan = canScanDeviceSyncCode();
+  const scanning = Boolean(_deviceSyncPanel.scan);
+  const scanBtn = document.getElementById("deviceSyncScanBtn");
+  scanBtn?.classList.toggle("hidden", !canScan || scanning);
+  scanBtn?.setAttribute("aria-expanded", String(scanning));
+  document.getElementById("deviceSyncScanBox")?.classList.toggle("hidden", !scanning);
+  setText("deviceSyncCodeLabel", canScan ? tr("Oder Code eingeben", "Or enter the code") : tr("Code eingeben", "Enter the code"));
+  // Ohne Kamera-Schnittstelle (z. B. im Browser anderer Apps) hilft die Kamera-App: Der QR-Code enthält den Link
+  document.getElementById("deviceSyncScanHint")?.classList.toggle("hidden", canScan || _deviceSyncPanel.fromUrl);
   // Im Willkommens-Assistenten gibt es hier noch keinen Stand: nur verbinden, nicht starten
   const inWelcome = isWelcomeOnboardingOpen();
   document.getElementById("deviceSyncWelcomeHint")?.classList.toggle("hidden", !inWelcome || _deviceSyncPanel.fromUrl);
   document.getElementById("deviceSyncIntro")?.classList.toggle("hidden", inWelcome && !_deviceSyncPanel.fromUrl);
   document.getElementById("deviceSyncCodeInput")?.setAttribute("aria-describedby", `${inWelcome ? "deviceSyncWelcomeHint" : "deviceSyncJoinHint"} deviceSyncJoinStatus`);
-  ["deviceSyncStartCard", "deviceSyncJoinHint"].forEach(id => document.getElementById(id)?.classList.toggle("hidden", inWelcome));
+  ["deviceSyncStartCard", "deviceSyncJoinTitle", "deviceSyncJoinHint"].forEach(id => document.getElementById(id)?.classList.toggle("hidden", inWelcome));
   setText("deviceSyncOffStatus", working ? tr("Gleicht ab …", "Syncing …") : getDeviceSyncProblemText(_deviceSyncProblem));
   if (!sync) return;
 
@@ -616,6 +722,8 @@ function renderDeviceSync() {
 /** Beim Schließen des Blatts: Code wieder verbergen, Eingabe leeren */
 function resetDeviceSyncPanel() {
   if (getOpenModalName() === "explorerPin") return; // kommt gleich zurück
+  stopDeviceSyncScan();
+  setDeviceSyncScanStatus("");
   _deviceSyncPanel = { ..._deviceSyncPanel, showCode: false, showEnd: false, fromUrl: false };
   if (!_deviceSyncRun) _deviceSyncProblem = "";
   const input = document.getElementById("deviceSyncCodeInput");
@@ -642,6 +750,8 @@ function initDeviceSync() {
     renderDeviceSync();
   };
   onClick("deviceSyncStartBtn", () => requestDeviceSyncPermission(startDeviceSync));
+  onClick("deviceSyncScanBtn", () => requestDeviceSyncPermission(startDeviceSyncScan));
+  onClick("deviceSyncScanStopBtn", () => stopDeviceSyncScan({ focus: true }));
   onClick("deviceSyncNowBtn", () => runDeviceSync({ manual: true }));
   onClick("deviceSyncAutoSwitch", () => setDeviceSyncAuto(readDeviceSyncState()?.auto === false));
   onClick("deviceSyncShowCodeBtn", toggle("showCode"));

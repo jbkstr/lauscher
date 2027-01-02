@@ -1848,6 +1848,11 @@ module.exports = (t) => {
     assert.equal(typeof run("getExerciseModeHandler(state.settings.mode, 'generate')"), "function", "Standard-Übung muss sofort da sein");
   });
 
+  t.test("Übungs-Skripte: Fenster öffnen und schließen klappt auch, bevor sie geladen sind", { tier: "fast" }, () => {
+    const { run } = coldApp();
+    ["settings", "about", "accountSheet", "dailyRound", null].forEach((name) => run(`setModalVisibility(${JSON.stringify(name)})`));
+  });
+
   t.test("Übungs-Skripte: Start wartet nur bei Link, laufender Prüfung oder später Übungsart (auch in der nativen App sofort)", { tier: "fast" }, () => {
     const { app, run } = coldApp();
     assert.equal(app.needsExerciseScriptsAtStart(), false);

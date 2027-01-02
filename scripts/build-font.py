@@ -453,6 +453,53 @@ def write_ofl_license(src_dir, out_dir):
         f.write(header + orig_ofl)
 
 
+LATIN_CORE_RANGES = [
+    (0x0020, 0x007E),
+    (0x00A0, 0x00FF),
+    (0x010C, 0x010C), (0x0119, 0x0119), (0x011B, 0x011B), (0x0142, 0x0142),
+    (0x0152, 0x0153), (0x0161, 0x0161), (0x0178, 0x0178), (0x017C, 0x017C), (0x0192, 0x0192),
+    (0x0394, 0x0394),
+    (0x2000, 0x206F), (0x20AC, 0x20AC), (0x2190, 0x2194), (0x2212, 0x2212),
+    (0x25B6, 0x25B6), (0x25CF, 0x25CF), (0x266D, 0x266F), (0x2713, 0x2715),
+]
+CYRILLIC_RANGE = range(0x0400, 0x0500)
+CYR_PICKER_TEXT = "МоваУкраїнськаПрислухайся трохи уважніше."
+
+
+def latin_core_unicodes():
+    cps = set()
+    for lo, hi in LATIN_CORE_RANGES:
+        cps.update(range(lo, hi + 1))
+    return cps
+
+
+def write_woff2_subset(src_path, dst_path, unicodes):
+    opts = subset.Options()
+    opts.flavor = "woff2"
+    opts.layout_features = ["*"]
+    opts.recalc_timestamp = False
+    f = TTFont(src_path)
+    sub = subset.Subsetter(options=opts)
+    sub.populate(unicodes=sorted(unicodes))
+    sub.subset(f)
+    f.save(dst_path)
+
+
+def split_woff2_subsets(src_woff2, out_dir, ps_name):
+    """Teilt eine fertige LauscherSans-WOFF2 in Latin-Core (Standardname), -ext und -cyrillic."""
+    core = latin_core_unicodes()
+    cyr = set(CYRILLIC_RANGE)
+    cmap = set(TTFont(src_woff2).getBestCmap().keys())
+    ext = cmap - core - cyr
+    write_woff2_subset(src_woff2, os.path.join(out_dir, f"{ps_name}.woff2"), core)
+    write_woff2_subset(src_woff2, os.path.join(out_dir, f"{ps_name}-ext.woff2"), ext)
+    write_woff2_subset(src_woff2, os.path.join(out_dir, f"{ps_name}-cyrillic.woff2"), cyr)
+    if ps_name in ("LauscherSans-Regular", "LauscherSans-Bold"):
+        style = ps_name.split("-", 1)[1]
+        picker_cps = {ord(c) for c in CYR_PICKER_TEXT if 0x0400 <= ord(c) <= 0x04FF}
+        write_woff2_subset(src_woff2, os.path.join(out_dir, f"LauscherSans-CyrName-{style}.woff2"), picker_cps)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build Lauscher Sans WOFF2 font family from Andika 7.000")
     parser.add_argument("--src", default="docs/font-lab/andika7", help="Verzeichnis mit Andika-7.000-TTFs")
@@ -493,8 +540,14 @@ def main():
             font.save(os.path.join(ttf_out, f"{ps_name}.ttf"))
 
         font.flavor = "woff2"
+        full_tmp = os.path.join(out_dir, f".{ps_name}-full.woff2")
+        font.save(full_tmp)
+        try:
+            split_woff2_subsets(full_tmp, out_dir, ps_name)
+        finally:
+            if os.path.exists(full_tmp):
+                os.remove(full_tmp)
         out_path = os.path.join(out_dir, f"{ps_name}.woff2")
-        font.save(out_path)
         size = os.path.getsize(out_path)
         total_bytes += size
         print(

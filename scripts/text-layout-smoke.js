@@ -620,6 +620,7 @@
       w.openAboutModal();
       w.openAboutHelp();
     });
+    modal("about-feedback", "modals", "aboutBackdrop", () => w.openAboutModal("feedback"));
     modal("about-whats-new", "modals", "aboutBackdrop", async () => {
       if (typeof w.ensureWhatsNewScriptLoaded === "function") await w.ensureWhatsNewScriptLoaded();
       w.openAboutModal();
@@ -951,6 +952,14 @@
         if (d.getElementById(id)?.getAttribute("aria-expanded") === "false") d.getElementById(id).click();
       });
       w.localStorage.removeItem(key);
+    });
+
+    // „QR-Code scannen“ offen, mit Meldung zum falschen Code. Ohne Kamera, nur die Ansicht
+    modal("device-sync:scan", "account", "accountSheetBackdrop", () => {
+      w.openAccountSheet("sync");
+      d.getElementById("deviceSyncScanBtn").classList.add("hidden");
+      ["deviceSyncScanBox", "deviceSyncScanStatus"].forEach((id) => d.getElementById(id).classList.remove("hidden"));
+      d.getElementById("deviceSyncScanStatus").textContent = w.getDeviceSyncWrongQrText();
     });
 
     modal("homework-share:assignment", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(homework));

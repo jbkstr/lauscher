@@ -84,10 +84,47 @@ function getMascotVariantsForMood(mood = "idle") {
 // diese Slots (inkl. Übungsbühnen-Sticker „stage“ & Einsing-Bühne „warmup“) ziehen ihre Posen
 // aus dem HD-Pool, sobald er geladen ist und die Stimmung dort vorkommt.
 const MASCOT_HD_SLOTS = new Set(["hero", "space", "stage", "warmup", "break", "welcomeGreet", "welcomeFirstSound", "dailyRound", "homework"]);
+let _mascotStartBundleLoad = null;
 let _mascotBundleLoad = null;
 let _mascotHdBundleLoad = null;
 let _mascotMetalBundleLoad = null;
 let _mascotMetalHdBundleLoad = null;
+
+function isMascotStartBundleReady() {
+  return typeof LAUSCHER_MASCOT_DATA_URIS !== "undefined" && Boolean(LAUSCHER_MASCOT_DATA_URIS);
+}
+
+// Lädt die kleinen Start-Posen (1 je Stimmung, ~150 KB). Beim Erststart erst nach der Sprachwahl,
+// beim Normalstart sofort während des Startbildschirms (im Mobile-Bundle bereits eingebettet).
+function loadMascotStartBundle() {
+  if (isMascotStartBundleReady() || isMascotBundleReady()) return Promise.resolve(true);
+  if (_mascotStartBundleLoad) return _mascotStartBundleLoad;
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector('script[data-lazy-mascot="start"][data-lazy-src]')
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  _mascotStartBundleLoad = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = placeholder.getAttribute("data-lazy-src");
+    script.async = true;
+    script.onload = () => {
+      const ok = isMascotStartBundleReady();
+      if (!ok) {
+        _mascotStartBundleLoad = null;
+      } else {
+        refreshAllVisibleMascotsForTheme(true);
+      }
+      resolve(ok);
+    };
+    script.onerror = () => {
+      _mascotStartBundleLoad = null;
+      script.remove?.();
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return _mascotStartBundleLoad;
+}
 
 function isMascotBundleReady() {
   return typeof LAUSCHER_MASCOT_VARIANTS !== "undefined";
@@ -409,8 +446,11 @@ function rotateMascotSlot(elOrId, mood = "idle", options = null) {
   if (changed) {
     el.innerHTML = html;
     if (options?.animate !== false) {
-      el.classList?.remove("mascot-pose-swap");
-      void el.offsetWidth;
+      const hadSwap = Boolean(prevUri && el.classList?.contains?.("mascot-pose-swap"));
+      if (hadSwap) {
+        el.classList.remove("mascot-pose-swap");
+        void el.offsetWidth;
+      }
       el.classList?.add("mascot-pose-swap");
     }
     // Gezeichnete Zeichen: Startseite = Notenfaden ins Ohr, Bühnen-Sticker = Tuschebögen; Frage = Haken
@@ -472,26 +512,40 @@ function renderSplashMascotInto(host) {
     const uri = getMascotAssetUri("listening");
     if (!uri) return false;
     host.classList.add("is-lowres");
-    host.innerHTML = `<img class="splash-mascot-img" src="${uri}" alt="" draggable="false">`;
+    host.innerHTML = `<img class="splash-mascot-img" src="${uri}" width="168" height="168" alt="" draggable="false">`;
     return true;
   }
   // Steht die Pose schon da (Inline-Skript in index.html), bleibt sie: Ein neues Bild würde die Einblendung wiederholen
   const shown = host.querySelector?.("img.splash-mascot-img");
-  if (shown && shown.getAttribute("src") === pose.src) return true;
+  if (shown && shown.getAttribute("src") === pose.src) {
+    if (!host.querySelector?.("svg.mascot-fx") && typeof renderSplashMascotFx === "function") {
+      renderSplashMascotFx(host, pose.wave);
+    }
+    return true;
+  }
   host.classList.remove("is-lowres");
-  host.innerHTML = `<img class="splash-mascot-img" src="${pose.src}" alt="" draggable="false">`;
-  renderSplashMascotFx(host, pose.wave);
+  host.innerHTML = `<img class="splash-mascot-img" src="${pose.src}" width="576" height="576" decoding="async" alt="" draggable="false">`;
+  if (typeof renderSplashMascotFx === "function") renderSplashMascotFx(host, pose.wave);
   return true;
 }
 
 function hydrateMascotStaticSlots() {
-  // index.html setzt die HD-Pose aus samples/mascot-splash-bundle.js schon direkt nach dem Splash ein.
-  // Fehlt sie (Datei nicht geladen), springt hier eine kleine lauschende Pose in reduzierter Größe ein.
-  const splashMascot = document.querySelector("#startupSplash .splash-mascot");
-  const listenUri = splashMascot && !splashMascot.querySelector("img") ? getMascotAssetUri("listening") : "";
-  if (splashMascot && listenUri) {
-    splashMascot.classList.add("is-lowres");
-    splashMascot.innerHTML = `<img class="splash-mascot-img" src="${listenUri}" alt="" draggable="false">`;
+  // index.html setzt die HD-Pose (samples/splash/*.webp) schon direkt nach dem Splash ein;
+  // js/mascot-fx.js lädt mit defer nach, daher wird der Notenfaden hier bei Bedarf ergänzt.
+  const splashHost = document.querySelector("#startupSplash .splash-mascot");
+  const welcomeHost = document.getElementById("welcomeLangMascot");
+  const pose = getSplashMascotPose();
+  [splashHost, welcomeHost].forEach((host) => {
+    if (!host || !host.querySelector?.("img.splash-mascot-img")) return;
+    if (!host.querySelector?.("svg.mascot-fx") && pose?.wave && typeof renderSplashMascotFx === "function") {
+      renderSplashMascotFx(host, pose.wave);
+    }
+  });
+  // Fehlt die Splash-Pose, springt eine kleine lauschende Pose in reduzierter Größe ein.
+  const listenUri = splashHost && !splashHost.querySelector("img") ? getMascotAssetUri("listening") : "";
+  if (splashHost && listenUri) {
+    splashHost.classList.add("is-lowres");
+    splashHost.innerHTML = `<img class="splash-mascot-img" src="${listenUri}" width="168" height="168" alt="" draggable="false">`;
   }
 }
 

@@ -164,6 +164,9 @@ const LAUSCHER_ICON_PATHS = (() => {
     // „Nochmal“: fast geschlossener Kreis mit gefüllter Pfeilspitze (Uhrzeigersinn, wird in RTL nicht gespiegelt)
     "ui-replay": `<path d="M18.4 5.9A8.8 8.8 0 1 0 20.3 14.9"/><path d="M21 3.9V9.3H15.6Z" fill="currentColor" stroke-width="2"/>`,
     "ui-help": `<circle cx="12" cy="12" r="9.5"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-2.92 2.6-2.92 4"/>` + dot(12, 17.2, 1.15),
+    "ui-feedback": `<path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.8V17h-1A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4Z"/><path d="M8 8.7h8M8 12.3h5"/>`,
+    "ui-bug": `<path d="M12 3.6 21.2 19.4H2.8Z"/><path d="M12 9.6v4.4"/>` + dot(12, 16.8, 1.15),
+    "ui-idea": `<path d="M8.6 16.2a6.6 6.6 0 1 1 6.8 0v1.6H8.6Z"/><path d="M10 21h4"/>`,
     "ui-volume": `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`,
     "ui-settings": `<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>`,
     // Auge mit halb gefüllter Iris: Themes für Farbsehschwächen

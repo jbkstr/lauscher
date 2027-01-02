@@ -770,6 +770,7 @@ function createDefaultProfile() {
     // Untere Glas-Kapsel deckend zeigen (Einstellungen → Optik & Farbschema)
     reduceTransparency: false,
     dailyRoundLength: 12,
+    dailyRoundNewLevel: "",
     weeklyGoalDays: 0,
     // Aktiver Lernpfad (js/learning-paths.js); der Fortschritt selbst wird nur abgeleitet
     learningPath: { activeId: "", startedDay: 0 },
@@ -1438,6 +1439,8 @@ function sanitizeUserProfile(raw) {
     reduceTransparency: raw.reduceTransparency === true,
     // Tagesrunde: Kurz 6 / Normal 12 / Lang 21 Aufgaben (gleiche Werte wie DAILY_ROUND_LENGTHS in js/daily-round.js)
     dailyRoundLength: [6, 12, 21].includes(Number(raw.dailyRoundLength)) ? Number(raw.dailyRoundLength) : 12,
+    // Stufe, bei der „Neuer Impuls“ bleibt, z. B. „cadence:1:last“ (js/daily-round.js prüft, ob sie noch passt)
+    dailyRoundNewLevel: typeof raw.dailyRoundNewLevel === "string" && LEVEL_STATS_KEY_RE.test(raw.dailyRoundNewLevel) ? raw.dailyRoundNewLevel : "",
     weeklyGoalDays: sanitizeWeeklyGoalDays(raw.weeklyGoalDays),
     learningPath: sanitizeLearningPathState(raw.learningPath),
     hearingComparisons: sanitizeHearingComparisons(raw.hearingComparisons),
@@ -1664,6 +1667,11 @@ function runWithoutProfilePersist(fn) {
   } finally {
     _profilePersistSuspendDepth -= 1;
   }
+}
+
+/** Bis zum Neuladen der Seite nichts mehr speichern (handleExternalAppReset) */
+function suspendProfilePersistUntilReload() {
+  _profilePersistSuspendDepth += 1;
 }
 
 function buildPersistedUserProfile(profile) {

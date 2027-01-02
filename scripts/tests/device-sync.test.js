@@ -302,8 +302,9 @@ module.exports = (t) => {
 
     await addFromPhone("mix_a");
     let before = requests();
+    assert.equal(getLex("DEVICE_SYNC_POLL_MS"), 10 * 60000, "Hintergrund-Abgleich läuft alle zehn Minuten");
     await poll({ due: false });
-    assert.equal(requests(), before, "erst nach fünf Minuten wieder");
+    assert.equal(requests(), before, "erst nach zehn Minuten wieder");
     for (const view of ["exercise", "warmup"]) {
       d.state.currentView = view;
       await poll();
@@ -330,6 +331,52 @@ module.exports = (t) => {
     await getLex("_deviceSyncRun");
     assert.equal(sb.isDeviceSyncAuto(), true);
     assert.equal(mixTitles(d.state.profile).length, 3);
+  });
+
+  t.test("Was während eines Abgleichs gespeichert wird, geht danach auch mit", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy"]);
+    stub("setTimeout", () => 7); // Kennung eines Timers, der hier nie abläuft
+    await d.start("handy");
+    const changeDuringPut = id => {
+      d.change("handy", addMix(`${id}_1`, `${id} 1`));
+      d.server.beforePut = async () => { addMix(`${id}_2`, `${id} 2`)(d.state.profile); sb.saveUserProfile(d.state.profile); };
+    };
+    changeDuringPut("mix_a");
+    assert.equal((await sb.runDeviceSync()).result, "ok");
+    assert.ok(getLex("_deviceSyncTimer"), "sichtbar: gleich wieder vorgemerkt");
+    assert.equal((await sb.runDeviceSync()).result, "ok");
+    assert.equal(getLex("_deviceSyncTimer"), null, "nichts mehr offen");
+
+    changeDuringPut("mix_b");
+    const before = d.puts();
+    sb.document.hidden = true;
+    await sb.runDeviceSync();
+    await getLex("_deviceSyncRun");
+    sb.document.hidden = false;
+    assert.equal(d.puts(), before + 2, "im Hintergrund sofort, der Timer liefe dort vielleicht nie ab");
+    assert.equal(getLex("_deviceSyncRun"), null);
+  });
+
+  t.test("Überall beenden: ein Abgleich im selben Moment meldet keinen fremden Abbruch", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy"]);
+    const toasts = [];
+    stub("showAppToast", (_text, kind) => { toasts.push(kind); });
+    await d.start("handy");
+    const ending = sb.endDeviceSyncEverywhere();
+    const meanwhile = sb.runDeviceSync();
+    await ending;
+    assert.equal((await meanwhile).result, "off");
+    assert.deepEqual(toasts, ["success"]);
+    assert.equal(sb.readDeviceSyncState(), null);
+    assert.equal(getLex("_deviceSyncRun"), null);
+  });
+
+  t.test("Zu groß für den Server heißt „zu groß“, nicht „offline“", { tier: "fast" }, async (ctx) => {
+    const d = await createDevices(ctx, ["handy"]);
+    await d.start("handy");
+    d.change("handy", addMix("mix_a", "Neu"));
+    sb.fetch = async (url, options) => options.method === "PUT" ? new Response(null, { status: 413 }) : d.server.fetch(url, options);
+    assert.equal((await sb.runDeviceSync()).result, "too-large");
   });
 
   t.test("Gleichzeitiges Schreiben und Ausfälle verlieren nichts", { tier: "fast" }, async (ctx) => {
@@ -475,6 +522,15 @@ module.exports = (t) => {
     assert.equal(await status(url, put("x")), 400);
     assert.equal(await status(url, { method: "PUT", headers: { "Sync-Revision": "0" } }), 400);
     assert.equal(await status(url, put("0", new Uint8Array(1024 * 1024 + 1))), 413);
+    // Ohne Content-Length (Übertragung in Stücken) gelten dieselben Grenzen
+    const chunked = size => server.namespace.get("abcdefghijklmnopqrstuv").fetch(new Request(`https://lauscher.app${url}`, {
+      method: "PUT", headers: { "Sync-Revision": "0" }, duplex: "half",
+      body: new Blob([new Uint8Array(size)]).stream()
+    }));
+    assert.equal((await chunked(1024 * 1024 + 1)).status, 413);
+    assert.equal((await chunked(0)).status, 400);
+    assert.equal((await chunked(3)).status, 201);
+    assert.equal(await status(url, { method: "DELETE" }), 204);
     assert.equal(await status(url, put("0")), 201);
     assert.equal(await status(url, put("0")), 409);
     assert.equal(await status(url, { method: "POST" }), 405);
@@ -670,6 +726,74 @@ module.exports = (t) => {
       const body = method === "PUT" && ctx.rng() < 0.7 ? new Uint8Array(ctx.rng.int(0, 64)) : undefined;
       const res = await server.fetch(pathPart, { method, headers, body });
       assert.ok(res.status >= 200 && res.status < 500, `Worker #${i} (${method} ${pathPart}): HTTP ${res.status}`);
+    }
+  });
+
+  /** QR-Code als Kamerabild: weißer Rand, `scale` Pixel je Feld */
+  function drawQr(text, scale = 4) {
+    const { modules } = sb.generateQrMatrix(text);
+    const size = (modules.length + 8) * scale;
+    const data = new Uint8ClampedArray(size * size * 4).fill(255);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (modules[Math.floor(y / scale) - 4]?.[Math.floor(x / scale) - 4]) data.fill(0, (y * size + x) * 4, (y * size + x) * 4 + 3);
+      }
+    }
+    return { data, size };
+  }
+
+  /** Kamera zum Mitzählen: video zeigt, was `frame` gerade liefert */
+  function stubCamera(ctx, { error = null, frame = null } = {}) {
+    const cam = { running: 0, frame, release: null, timers: [] };
+    const track = () => ({ stop() { cam.running--; }, addEventListener() {} });
+    const open = () => {
+      cam.running++;
+      const tracks = [track()];
+      return { getTracks: () => tracks, getVideoTracks: () => tracks };
+    };
+    cam.video = { videoWidth: 0, videoHeight: 0, srcObject: null, play: async () => {} };
+    stub("navigator", { mediaDevices: { getUserMedia: () => error
+      ? Promise.reject(Object.assign(new Error(error), { name: error }))
+      : new Promise(resolve => { cam.release = () => resolve(open()); if (cam.frame) cam.release(); }) } });
+    stub("setTimeout", fn => cam.timers.push(fn));
+    stub("clearTimeout", () => { cam.timers = []; });
+    stub("readQrFrame", () => cam.frame);
+    return cam;
+  }
+
+  t.test("QR-Code: Der Leser versteht den eigenen QR-Code mit Link, und daraus wird wieder der Code", () => {
+    stub("crypto", globalThis.crypto);
+    const code = sb.createDeviceSyncCode();
+    const { data, size } = drawQr(sb.getDeviceSyncLink(code));
+    const found = getLex("jsQR")(data, size, size, { inversionAttempts: "dontInvert" });
+    assert.strictEqual(sb.readDeviceSyncCode(found?.data || ""), code);
+    assert.strictEqual(sb.readDeviceSyncCode("https://lauscher.app/#hw=abc"), "", "eine Hausaufgabe ist kein Abgleich-Code");
+  });
+
+  t.test("QR-Code: falscher Code sucht weiter, der passende schaltet die Kamera aus", async ctx => {
+    const cam = stubCamera(ctx, { frame: "falsch" });
+    const seen = [];
+    assert.strictEqual(await sb.startQrScan(cam.video, { onText: text => { seen.push(text); return text === "richtig"; } }), "ok");
+    assert.strictEqual(cam.running, 1);
+    cam.frame = "richtig";
+    cam.timers.shift()();
+    assert.deepStrictEqual(seen, ["falsch", "richtig"]);
+    assert.strictEqual(cam.running, 0);
+    assert.strictEqual(cam.video.srcObject, null);
+    assert.strictEqual(cam.timers.length, 0);
+  });
+
+  t.test("QR-Code: Abbrechen während der Nachfrage lässt keine Kamera an, Fehler haben klare Gründe", async ctx => {
+    const cam = stubCamera(ctx);
+    const pending = sb.startQrScan(cam.video, { onText: () => true });
+    sb.stopQrScan();
+    cam.release();
+    assert.strictEqual(await pending, "stopped");
+    assert.strictEqual(cam.running, 0);
+    for (const [error, result] of [["NotAllowedError", "denied"], ["NotFoundError", "no-camera"], ["NotReadableError", "failed"]]) {
+      const broken = stubCamera(ctx, { error });
+      assert.strictEqual(await sb.startQrScan(broken.video, { onText: () => true }), result);
+      assert.ok(sb.getDeviceSyncScanProblemText(result));
     }
   });
 };
