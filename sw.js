@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.75.0-beta-b95-c0a5ad3d7dd3";
+const CACHE_NAME = "lauscher-0.75.0-beta-b95-c1464cedad45";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -221,7 +221,7 @@ const PRECACHE_KEYS = {
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=c1ad33b983b4",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=b5af0957c565",
   "./css/tablature.css": "./css/tablature.css?h=45e3f0d75160",
-  "./css/knowledge-figures.css": "./css/knowledge-figures.css?h=855e75da68a8",
+  "./css/knowledge-figures.css": "./css/knowledge-figures.css?h=70293505110e",
   "./css/knowledge-figures-notation.css": "./css/knowledge-figures-notation.css?h=7d1909c49f43",
   "./css/knowledge-figures-timeline.css": "./css/knowledge-figures-timeline.css?h=60bcab465a68",
   "./css/guide-figures.css": "./css/guide-figures.css?h=4ed377c7d802",
