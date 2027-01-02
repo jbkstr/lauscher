@@ -1249,6 +1249,13 @@
   display: flex !important;
 }
 
+/* Solange Startbildschirm oder Assistent alles verdecken, ist die App darunter unsichtbar statt nur zugedeckt: Was sich beim
+   Einrichten noch verschiebt, zählt sonst als Verrutschen (Googles Messwert CLS). Gemessen und gelayoutet wird sie trotzdem. */
+[data-first-run="1"] .app-shell,
+.startup-splash:not(.splash-out) ~ .app-shell {
+  visibility: hidden;
+}
+
 .welcome-onboarding {
   position: fixed;
   inset: 0;

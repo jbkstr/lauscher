@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - Search console and SEO hygiene: mutual footer links across all public pages, localized intro copy and crawlable site links on the first-run language screen across all 21 language start pages, path-based language routing without `navigator.language` overrides for crawlers, static overview of all six listening comparisons on `/entdecken` and `/en/discover`, enriched `Article`/`WebApplication`/`MobileApplication` structured data, tighter snippet lengths, browser caching for static page assets, and leaner font preloading.
+- Lauscher opens faster in the browser. Lauschebär appears sooner on slow connections, and setup and the home screen are ready earlier on a first visit. Files only needed for exercises load right afterwards. If you tap before they arrive, Lauscher remembers the tap and carries on.
 - Lauscher is easier to find and to share. The page title now says what the app is for, search engines get a description and a sitemap, and links sent in a messenger show a preview picture with Lauschebär.
 - Each language now has its own address, such as `lauscher.app/en` or `lauscher.app/fr`. On a first visit, the app starts in that language, and links you share show a preview in yours. Your own language setting always comes first.
 

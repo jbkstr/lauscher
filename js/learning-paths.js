@@ -2010,7 +2010,7 @@ function refreshLearningPathSurfaces() {
 }
 
 function initLearningPaths() {
-  initPathMarks();
+  whenExerciseScriptsReady(() => initPathMarks());
   document.getElementById("pathDayEndHome")?.addEventListener("click", () => choosePathDayEnd("home"));
   document.getElementById("pathDayEndListen")?.addEventListener("click", () => choosePathDayEnd("listen"));
   document.getElementById("pathDayEndPath")?.addEventListener("click", () => choosePathDayEnd("path-detail"));

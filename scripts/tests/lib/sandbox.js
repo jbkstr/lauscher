@@ -83,7 +83,7 @@ function createStubElement() {
   return el;
 }
 
-function loadAppSandbox({ lazyModules = null } = {}) {
+function loadAppSandbox({ lazyModules = null, exerciseScripts = true } = {}) {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const scriptRe = /<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*><\/script>/g;
   const scripts = [];
@@ -95,6 +95,8 @@ function loadAppSandbox({ lazyModules = null } = {}) {
     // Standardmäßig alle Module laden. Für Kaltstarts nur die angeforderten.
     const lazyKey = match[0].match(/\bdata-lazy-module="([^"]+)"/)?.[1];
     if (lazyModules && lazyKey && !lazyModules.includes(lazyKey)) continue;
+    // Kaltstart: die Übungs-Skripte aus js/lazy-modules.js fehlen noch
+    if (!exerciseScripts && /\bdata-lazy-group="exercises"/.test(match[0])) continue;
     scripts.push(src);
   }
 
