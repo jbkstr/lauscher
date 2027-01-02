@@ -130,7 +130,16 @@ async function toggleSharedLinksInApp() {
   }
 }
 
+/** Schnellzugriff oder Link, während die Web-App schon offen ist: Der Browser ändert dann nur den Teil ab „#“ */
+function handleGoLinkHashChange() {
+  const { hash } = window.location;
+  if (!hash.startsWith("#go=")) return;
+  clearWebMoveHash();
+  whenExerciseScriptsReady(() => openGoLinkFromSystem(hash));
+}
+
 function initSharedLinks() {
+  window.addEventListener?.("hashchange", handleGoLinkHashChange);
   const capApp = getCapacitorNativePlugin("App");
   if (typeof capApp?.addListener !== "function") return;
   // Kommt auf beiden Plattformen auch beim Kaltstart. getLaunchUrl würde denselben Link ein zweites Mal liefern

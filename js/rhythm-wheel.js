@@ -690,6 +690,7 @@ async function startRhythmWheel() {
   _rwState.runToken += 1;
   const token = _rwState.runToken;
   _rwState.running = true;
+  keepScreenAwake("rhythm-wheel", true);
   updateRhythmWheelControlsUI();
   renderRhythmWheelSvg();
 
@@ -720,6 +721,7 @@ function stopRhythmWheel() {
   const wasRunning = _rwState.running || _rwState.intervalId !== null || _rwState.visualTimers.length > 0;
   _rwState.runToken += 1;
   _rwState.running = false;
+  keepScreenAwake("rhythm-wheel", false);
   _rwState.queuedIndex = null;
   if (_rwState.intervalId) {
     clearInterval(_rwState.intervalId);

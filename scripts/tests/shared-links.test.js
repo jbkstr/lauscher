@@ -142,6 +142,61 @@ module.exports = (t) => {
     assert.match(link.target.sha256_cert_fingerprints[0], /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/);
   });
 
+  t.test("Schnellzugriffe: gleiche Ziele in Web-App, Android und iOS, jedes davon bekannt", { tier: "fast" }, () => {
+    const manifest = JSON.parse(read("manifest.webmanifest"));
+    const web = manifest.shortcuts.map(s => s.url.replace("./#go=", ""));
+    assert.deepEqual(web, ["open/round", "tool/tuner", "tool/metronome"]);
+    for (const target of web) assert.ok(sb.parseGoTarget(`#go=${target}`), target);
+    assert.strictEqual(sb.parseGoTarget("#go=open/exam"), null);
+    assert.deepEqual([...read("scripts/android/res/xml/lauscher_shortcuts.xml").matchAll(/lauscher:\/\/open#go=([^"]+)"/g)].map(m => m[1]), web);
+    const syncIos = read("scripts/sync-ios.sh");
+    const block = syncIos.slice(syncIos.indexOf('"UIApplicationShortcutItems"'));
+    assert.deepEqual([...block.slice(0, block.indexOf("PYEOF")).matchAll(/"((?:open|tool)\/[a-z]+)"\)/g)].map(m => m[1]), web);
+    const languages = [...require("vm").runInContext("Object.keys(APP_LANGUAGES)", sb)].filter(lang => lang !== "de").sort();
+    for (const shortcut of manifest.shortcuts) {
+      assert.deepEqual(Object.keys(shortcut.name_localized).sort(), languages, shortcut.name);
+      assert.ok(fs.existsSync(path.join(ROOT, shortcut.icons[0].src)), shortcut.icons[0].src);
+      const key = path.basename(shortcut.icons[0].src, ".png").replace("shortcut-", "");
+      for (const [lang, name] of [["de", shortcut.name], ...Object.entries(shortcut.name_localized)]) {
+        const xml = read(`scripts/android/res/values-${lang}/shortcut_strings.xml`);
+        assert.ok(xml.includes(`name="lauscher_shortcut_${key}">${name.replace(/'/g, "\\'")}<`), `${lang}: ${name}`);
+      }
+    }
+  });
+
+  t.test("Schnellzugriff bei offener Web-App: Der neue Teil ab „#“ öffnet das Ziel, andere Links bleiben unberührt", { tier: "fast" }, () => {
+    const opened = [];
+    sb.whenExerciseScriptsReady = fn => fn();
+    sb.clearWebMoveHash = () => {};
+    sb.openGoLinkFromSystem = hash => opened.push(hash);
+    const original = sb.window.location.hash;
+    try {
+      for (const hash of ["#go=tool/tuner", "#hw=m=interval-melodic", ""]) {
+        sb.window.location.hash = hash;
+        sb.handleGoLinkHashChange();
+      }
+    } finally { sb.window.location.hash = original; }
+    assert.deepEqual(opened, ["#go=tool/tuner"]);
+  });
+
+  t.test("Native Bausteine: Plugins sind registriert, alle Swift-Dateien haben eigene Kennungen", { tier: "fast" }, () => {
+    const syncAndroid = read("scripts/sync-android.sh");
+    assert.ok(syncAndroid.includes("registerPlugin(ScreenWakePlugin.class);") && syncAndroid.includes("android.app.shortcuts"));
+    assert.ok(read("scripts/android/ScreenWakePlugin.java").includes('@CapacitorPlugin(name = "LauscherScreen")'));
+    const syncIos = read("scripts/sync-ios.sh");
+    const ids = [];
+    for (const name of fs.readdirSync(path.join(ROOT, "scripts/ios")).filter(file => file.endsWith(".swift"))) {
+      const entry = syncIos.match(new RegExp(`"${name}": \\("([0-9A-F]{24})", "([0-9A-F]{24})"\\)`));
+      assert.ok(entry, `${name} fehlt in IDS (scripts/sync-ios.sh)`);
+      ids.push(entry[1], entry[2]);
+    }
+    assert.strictEqual(new Set(ids).size, ids.length);
+    const controller = read("scripts/ios/MidiInputPlugin.swift");
+    for (const plugin of ["ScreenWakePlugin", "RawAudioTunerPlugin"]) assert.ok(controller.includes(`${plugin}()`), plugin);
+    assert.ok(read("scripts/ios/ScreenWakePlugin.swift").includes('jsName = "LauscherScreen"'));
+    assert.ok(syncIos.includes("LauscherBackupExclusion.install()"));
+  });
+
   t.test("Fuzzing: fremde Origins, mutierte URLs & Steuerzeichen werden abgewiesen und werfen nie", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     sb.getAppInstallPlatform = () => "android";

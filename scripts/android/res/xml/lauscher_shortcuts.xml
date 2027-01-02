@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Schnellzugriffe beim langen Drücken auf das App-Symbol. Ziele wie in manifest.webmanifest, empfangen in js/shared-links.js -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="round"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_round"
+        android:shortcutShortLabel="@string/lauscher_shortcut_round">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="lauscher://open#go=open/round"
+            android:targetClass="de.jbkstr.lauscher.MainActivity"
+            android:targetPackage="de.jbkstr.lauscher" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tuner"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_tuner"
+        android:shortcutShortLabel="@string/lauscher_shortcut_tuner">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="lauscher://open#go=tool/tuner"
+            android:targetClass="de.jbkstr.lauscher.MainActivity"
+            android:targetPackage="de.jbkstr.lauscher" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="metronome"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_metronome"
+        android:shortcutShortLabel="@string/lauscher_shortcut_metronome">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="lauscher://open#go=tool/metronome"
+            android:targetClass="de.jbkstr.lauscher.MainActivity"
+            android:targetPackage="de.jbkstr.lauscher" />
+    </shortcut>
+</shortcuts>

@@ -1343,7 +1343,7 @@ private final class BluetoothPickerDismissProxy: NSObject, UIAdaptivePresentatio
     }
 }
 
-/// Eigener BridgeViewController zur Registrierung lokaler nativer Plugins (CoreMIDI).
+/// Eigener BridgeViewController zur Registrierung lokaler nativer Plugins (CoreMIDI, Rohmikrofon, Bildschirm anlassen).
 /// Lebt direkt in MidiInputPlugin.swift (statt nur in SceneDelegate.swift), damit auch ältere
 /// lokale iOS-Projekte ohne SceneDelegate.swift (vor Capacitor 8.5, ohne --fresh) sicher starten.
 @objc(LauscherBridgeViewController)
@@ -1351,6 +1351,14 @@ open class LauscherBridgeViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(MidiInputPlugin())
+        bridge?.registerPluginInstance(RawAudioTunerPlugin())
+        bridge?.registerPluginInstance(ScreenWakePlugin())
+        // Gleiche Farbe wie das Startbild, bis die Seite gezeichnet ist (Farbe von scripts/sync-ios.sh angelegt)
+        if let background = UIColor(named: "LauscherBackground") {
+            webView?.backgroundColor = background
+            webView?.scrollView.backgroundColor = background
+        }
+        LauscherShortcuts.bridgeDidLoad()
     }
 }
 #endif

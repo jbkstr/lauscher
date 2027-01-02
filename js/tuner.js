@@ -1,6 +1,6 @@
 // =====================================================
 // CHROMATISCHER TUNER (#viewTuner)
-// Rohmikrofon (Android AudioSource.UNPROCESSED / Web getUserMedia ohne OS-DSP)
+// Rohmikrofon (Android AudioSource.UNPROCESSED / iOS Messmodus / Web getUserMedia ohne OS-DSP)
 // → universeller Bandpass (25 Hz HP / 4,2 kHz LP)
 // → Adaptives Noise-Gate + RMS-Normalisierung + Profil-DSP
 // → Onset-Detektor (Pegel + Spectral Flux) + Transienten-Masking + Decay-Pitch-Lock
@@ -74,7 +74,7 @@ const _tuner = {
   pitchResult: { freq: 0, clarity: 0, rms: 0, windowDb: -120 },
   lowPitchResult: { freq: 0, clarity: 0, rms: 0, windowDb: -120 },
   loopCtx: { prefs: null, inst: null, profile: null, tol: 4, strings: null, flat: false, isSingle: false, targetMidi: null, now: 0 },
-  refUntil: 0, refNodes: null, wakeLock: null, colors: null, gaugeBuilt: false, openDropdown: null
+  refUntil: 0, refNodes: null, colors: null, gaugeBuilt: false, openDropdown: null
 };
 
 function resetTunerMedian() {
@@ -126,7 +126,7 @@ function resetTunerTrackingState(now = performance.now()) {
 
 /**
  * Universeller Bandpass (25 Hz Hochpass + 4,2 kHz Tiefpass, 4. Ordnung Butterworth, −24 dB/Okt.)
- * für Roh-PCM-Puffer (nativer Android-Pfad, falls das Plugin nicht bereits gefiltert hat).
+ * für Roh-PCM-Puffer (nativer Pfad, falls das Plugin nicht bereits gefiltert hat).
  */
 function applyTunerBandpass(input, sampleRate, outBuf) {
   const n = input.length;
@@ -166,7 +166,7 @@ function applyTunerBandpass(input, sampleRate, outBuf) {
 
 /**
  * Schnelle In-Place-Radix-2-FFT (Hann-gefenstert) für Oberton-Analyse (HPS / Residualton),
- * Spectral Flux (Onset-Erkennung) sowie Spektrum-Anzeige im nativen Android-Modus.
+ * Spectral Flux (Onset-Erkennung) sowie Spektrum-Anzeige im nativen Modus der Apps.
  */
 function ensureTunerFftBuffers(n) {
   if (_tuner.fftSizeWork === n && _tuner.fftRe && _tuner.fftIm && _tuner.fftWin && _tuner.fftMag && _tuner.fftBitRev) {
@@ -996,7 +996,7 @@ function drawTunerSpectrum(detectFreq, targetFreq, inTune) {
     g.fillText(mk.label, x, h);
   });
 
-  // Live-Spektrum (WebAudio AnalyserNode oder nativer Android-Rohpuffer, dB)
+  // Live-Spektrum (WebAudio AnalyserNode oder nativer Rohpuffer, dB)
   const hasWebSpec = Boolean(_tuner.analyser && _tuner.ctx && _tuner.freqBuf);
   const hasNativeSpec = Boolean(_tuner.nativeActive && _tuner.freqBuf && _tuner.nativeSampleRate);
   if (_tuner.running && (hasWebSpec || hasNativeSpec)) {
@@ -1397,6 +1397,18 @@ function getNativeRawAudioTunerPlugin() {
   return plugin && typeof plugin.start === "function" && typeof plugin.readBuffer === "function" ? plugin : null;
 }
 
+// iOS-App: Rohmikrofon im Messmodus (scripts/ios/RawAudioTunerPlugin.swift). false = wie im Browser über getUserMedia
+const TUNER_IOS_RAW_MIC_ENABLED = true;
+let tunerIosRawMicFailed = false;
+
+/** Das Rohmikrofon für den nächsten Start, oder null für getUserMedia. */
+function getTunerRawMicPlugin() {
+  const isIOS = typeof isNativeIOSProfileApp === "function" && isNativeIOSProfileApp();
+  // Nach einem Fehlschlag gleich getUserMedia: Nach dem Warten zählt der Tipp für den AudioContext nicht mehr
+  if (isIOS && (!TUNER_IOS_RAW_MIC_ENABLED || tunerIosRawMicFailed)) return null;
+  return getNativeRawAudioTunerPlugin();
+}
+
 function decodePcm16Base64ToFloat32(b64, outBuf) {
   const bin = atob(b64);
   const sampleCount = bin.length >> 1;
@@ -1543,7 +1555,7 @@ async function requestRawTunerMediaStream() {
 
 async function startTunerSession() {
   if (_tuner.running || _tuner.starting) return;
-  const nativePlugin = getNativeRawAudioTunerPlugin();
+  const nativePlugin = getTunerRawMicPlugin();
   const hasMedia = typeof navigator !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia);
   if (!nativePlugin && (!hasMedia || window.isSecureContext === false)) {
     setTunerStatus(tr("Das Mikrofon ist nur über HTTPS oder localhost verfügbar.", "The microphone is only available via HTTPS or localhost."), "warn");
@@ -1559,7 +1571,7 @@ async function startTunerSession() {
   try {
     stopPlayback();
 
-    // 1) Android-App: Rohsignal über AudioSource.UNPROCESSED
+    // 1) Apps: Rohsignal über das native Plugin (Android AudioSource.UNPROCESSED, iOS Messmodus)
     if (nativePlugin) {
       try {
         const info = await nativePlugin.start();
@@ -1593,7 +1605,7 @@ async function startTunerSession() {
         });
         setTunerBluetoothNotice(Boolean(info?.bluetoothMic));
         readTunerColors();
-        requestTunerWakeLock();
+        keepScreenAwake("tuner", true);
         setTunerStatus(tr("Spiel oder sing einen Ton …", "Play or sing a note …"));
         document.getElementById("tunerDisplay")?.classList.remove("is-idle");
         _tuner.rafId = requestAnimationFrame(tunerLoop);
@@ -1607,10 +1619,11 @@ async function startTunerSession() {
           throw permErr;
         }
         if (!hasMedia) throw nativeErr;
+        tunerIosRawMicFailed = !code.includes("CANCELLED");
       }
     }
 
-    // 2) Browser / iOS / WebView: getUserMedia ohne OS-DSP + universeller Bandpass (25 Hz – 4,2 kHz)
+    // 2) Browser oder Rohmikrofon ausgefallen: getUserMedia ohne OS-DSP + universeller Bandpass (25 Hz – 4,2 kHz)
     //    im Haupt-AudioContext der Engine (wie js/pitch-capture.js): ein Context für Wiedergabe und
     //    Aufnahme – iOS erlaubt nur wenige gleichzeitig, und die AudioSession gilt für alle.
     //    Synchron vor dem ersten await entsperren, damit die Nutzer-Geste (iPhone) noch zählt.
@@ -1691,7 +1704,7 @@ async function startTunerSession() {
     }, { once: true }));
     setTunerBluetoothNotice(bluetoothMic);
     readTunerColors();
-    requestTunerWakeLock();
+    keepScreenAwake("tuner", true);
     setTunerStatus(tr("Spiel oder sing einen Ton …", "Play or sing a note …"));
     document.getElementById("tunerDisplay")?.classList.remove("is-idle");
     _tuner.rafId = requestAnimationFrame(tunerLoop);
@@ -1777,7 +1790,7 @@ function stopTunerSession() {
   _tuner.starting = false;
   releaseTunerMicStream();
   stopTunerReference();
-  releaseTunerWakeLock();
+  keepScreenAwake("tuner", false);
   // Der AudioContext gehört der Engine und bleibt offen (nur die Knoten wurden oben getrennt)
   _tuner.ctx = null;
   resetTunerTrackingState(performance.now());
@@ -1793,26 +1806,6 @@ function stopTunerSession() {
   }
   if (document.getElementById("tunerSpectrum")) drawTunerSpectrum(0, null, false);
   drawTunerStrobe(0);
-}
-
-async function requestTunerWakeLock() {
-  try {
-    if (!navigator.wakeLock?.request) return;
-    const lock = await navigator.wakeLock.request("screen");
-    // Tuner inzwischen gestoppt: Sperre sofort wieder freigeben, sonst bleibt der Bildschirm an
-    if (!_tuner.running) {
-      try { lock?.release?.(); } catch (_) {}
-      return;
-    }
-    _tuner.wakeLock = lock;
-  } catch (_) {
-    _tuner.wakeLock = null;
-  }
-}
-
-function releaseTunerWakeLock() {
-  try { _tuner.wakeLock?.release?.(); } catch (_) {}
-  _tuner.wakeLock = null;
 }
 
 // ---------- Messschleife: Noise-Floor, Onsets, Kammfilter, Tiefton-Pfad, Vibrato & Phasen-Tracker ----------

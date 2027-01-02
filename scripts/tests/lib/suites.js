@@ -54,8 +54,8 @@ const SUITES = {
     files: ["js/categories.js", "js/categories-progress.js", "js/categories-intervals.js", "js/categories-quickmix.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js", "js/stage-moments.js"]
   },
   "screen-wake": {
-    title: "Bildschirm anlassen beim Nur-Hören",
-    files: ["js/screen-wake.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/listening-pause.js"]
+    title: "Bildschirm anlassen: Nur hören, Metronom, Bordun, Einsingen, Stimmgerät",
+    files: ["js/screen-wake.js", "js/metronome.js", "js/drone.js", "js/warmup.js", "js/tuner.js", "js/playback.js", "js/tap-latency.js", "js/rhythm-tap.js", "js/listen-only.js", "js/listening-pause.js"]
   },
   "daily-round": {
     title: "Tagesrunde, Hörpausen und Schlussmusik",
@@ -178,9 +178,9 @@ const SUITES = {
     files: ["js/homework.js", "js/lesson-card.js"]
   },
   "shared-links": {
-    title: "Geteilte Links: in der App oder im Browser öffnen, Empfang & Android-Manifest",
+    title: "Geteilte Links & Schnellzugriffe: in der App oder im Browser öffnen, Empfang & native Projekte",
     files: ["js/shared-links.js", "js/homework.js", "js/settings-share.js", "js/device-sync.js", "js/app-install.js", "js/onboarding.js",
-      "scripts/android/SharedLinksPlugin.java", "scripts/sync-android.sh", "scripts/sync-ios.sh", ".github/cloudflare/assetlinks.json"]
+      "manifest.webmanifest", "scripts/android/SharedLinksPlugin.java", "scripts/android/ScreenWakePlugin.java", "scripts/android/res/xml/*", "scripts/ios/*", "scripts/sync-android.sh", "scripts/sync-ios.sh", ".github/cloudflare/assetlinks.json"]
   },
   "web-move": {
     title: "Umzug der Web-App: Fortschritt an die neue Adresse übergeben",

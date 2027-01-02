@@ -450,7 +450,7 @@ const FIREFOX_MANIFEST_STORAGE_KEY = "lauschebaer_firefox_manifest_v1"; // { col
 const FIREFOX_ICON_CHECK_MS = 2000; // so lange wartet auch Firefox auf die Verbindung
 
 /**
- * Inhalt wie manifest.webmanifest, dazu theme_color (fehlt dort wegen Chrome). Der Test „Als App: Manifest für Firefox“ hält beide gleich.
+ * Inhalt wie manifest.webmanifest, dazu theme_color (fehlt dort wegen Chrome), ohne shortcuts (kennt Firefox auf Android nicht). Der Test „Als App: Manifest für Firefox“ hält beide gleich.
  * baseUrl ist der Ordner der App mit Schrägstrich am Ende: Im data:-Manifest gehen keine relativen Adressen.
  */
 function buildThemedManifest(color, baseUrl, iconTag) {

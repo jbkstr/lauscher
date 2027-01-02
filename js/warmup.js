@@ -1825,6 +1825,7 @@ async function startOrResumeWarmup(singleRound = false) {
   const entryToken = w.token;
   w.singleRound = singleRound;
   w.status = "running";
+  keepScreenAwake("warmup", true);
 
   if (!audioEngine.isInitialized) {
     renderWarmupView();
@@ -1851,6 +1852,7 @@ function pauseWarmupSession(options = {}) {
   if (w.status === "running") {
     w.status = "paused";
   }
+  keepScreenAwake("warmup", false);
   resetWarmupCues(w);
   if (state.currentView === "warmup") {
     renderWarmupView();
@@ -1862,6 +1864,7 @@ function finishWarmupSession() {
   stopPlayback();
   const w = state.warmup;
   w.status = "completed";
+  keepScreenAwake("warmup", false);
   resetWarmupCues(w);
   renderWarmupView();
   if (typeof recordAchievementEvent === "function") {

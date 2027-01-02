@@ -3,7 +3,7 @@
 "use strict";
 
 module.exports = (t) => {
-  const { assert, sb } = t;
+  const { assert, sb, getLex } = t;
   const flush = async () => { for (let i = 0; i < 10; i++) await Promise.resolve(); };
 
   t.suite("screen-wake");
@@ -86,6 +86,56 @@ module.exports = (t) => {
         await flush();
         assert.equal(held(), 0);
       }
+    } finally { restore(); }
+  });
+
+  t.test("In der App schaltet das native Plugin, nur bei einem Wechsel und ohne die Sperre des Browsers", async (ctx) => {
+    const { locks, held, restore } = setup(ctx);
+    const calls = [];
+    let plugin = { setKeepAwake: async ({ enabled }) => { calls.push(enabled); } };
+    sb.getCapacitorNativePlugin = name => (name === "LauscherScreen" ? plugin : null);
+    try {
+      sb.initScreenWake();
+      assert.deepEqual(calls, [false], "nach einem Neuladen zurücksetzen");
+      sb.keepScreenAwake("a", true);
+      sb.keepScreenAwake("b", true);
+      sb.keepScreenAwake("a", false);
+      assert.deepEqual(calls, [false, true]);
+      sb.keepScreenAwake("b", false);
+      await flush();
+      assert.deepEqual(calls, [false, true, false]);
+      assert.equal(locks.length, 0);
+      plugin = null;                            // ältere App ohne das Plugin
+      sb.keepScreenAwake("a", true);
+      await flush();
+      assert.equal(held(), 1);
+    } finally { restore(); }
+  });
+
+  t.test("Metronom, Bordun, Einsingen und Stimmgerät halten den Bildschirm an, bis sie enden", async (ctx) => {
+    const { state, restore } = setup(ctx);
+    const owners = getLex("screenWakeOwners");
+    sb.ensureAudioReady = async () => true;
+    try {
+      void sb.startMetronome();
+      assert.ok(owners.has("metronome"));
+      sb.stopMetronome();
+      assert.ok(!owners.has("metronome"));
+
+      state.warmup.status = "running";
+      sb.keepScreenAwake("warmup", true);
+      sb.pauseWarmupSession();
+      assert.ok(!owners.has("warmup"));
+
+      state.currentView = "tuner";
+      sb.getNativeRawAudioTunerPlugin = () => ({
+        start: async () => ({ sampleRate: 48000, bufferSize: 8192 }), readBuffer: async () => ({ unchanged: true }), stop: async () => {}
+      });
+      await sb.startTunerSession();
+      assert.ok(owners.has("tuner"));
+      sb.stopTunerSession();
+      assert.ok(!owners.has("tuner"));
+      assert.equal(owners.size, 0);
     } finally { restore(); }
   });
 

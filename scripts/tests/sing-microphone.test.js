@@ -96,6 +96,29 @@ module.exports = (t) => {
     }
   };
 
+  t.test("iOS-App: Das Rohmikrofon gehört dem Stimmgerät, nach einem Fehlschlag gilt getUserMedia", { tier: "fast" }, async ctx => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    let starts = 0;
+    const mediaDevices = sb.navigator.mediaDevices;
+    sb.navigator.mediaDevices = { getUserMedia: async () => null };
+    const plugin = { start: async () => { starts++; throw Object.assign(new Error("x"), { code: "NO_SIGNAL" }); }, readBuffer: async () => ({}), stop: async () => {} };
+    sb.getNativeRawAudioTunerPlugin = () => plugin;
+    sb.isNativeIOSProfileApp = () => true;
+    sb.requestRawTunerMediaStream = async () => { throw new Error("kein Mikrofon im Test"); };
+    assert.equal(sb.getPitchCaptureNativePlugin(), null);
+    assert.equal(sb.getTunerRawMicPlugin(), plugin);
+    state.currentView = "tuner";
+    await sb.startTunerSession();
+    await sb.startTunerSession();
+    sb.navigator.mediaDevices = mediaDevices;
+    assert.equal(starts, 1, "der zweite Tipp geht gleich an getUserMedia");
+    assert.equal(sb.getTunerRawMicPlugin(), null);
+    sb.isNativeIOSProfileApp = () => false;
+    assert.equal(sb.getTunerRawMicPlugin(), plugin, "Android versucht es jedes Mal");
+    assert.equal(sb.getPitchCaptureNativePlugin(), plugin);
+  });
+
   t.test("Native Aufnahme: Nachzügler der vorigen Sitzung beenden die neue nicht", { tier: "fast" }, async ctx => {
     ctx.useFakeTimers();
     const starts = [];
