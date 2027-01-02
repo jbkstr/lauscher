@@ -1293,7 +1293,8 @@
 /* Rechtstexte, Hilfe & Was ist neu im Über-Fenster: ersetzen Kopf & Link-Liste, solange geöffnet */
 .about-modal-body.is-legal-open > :not(.about-legal-pane),
 .about-modal-body.is-help-open > :not(.about-help-pane),
-.about-modal-body.is-whats-new-open > :not(.about-whats-new-pane) {
+.about-modal-body.is-whats-new-open > :not(.about-whats-new-pane),
+.about-modal-body.is-feedback-open > :not(.about-feedback-pane) {
   display: none !important;
 }
 
@@ -1336,6 +1337,25 @@
   font-weight: 700;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+.about-feedback-note {
+  margin: 0.9rem 0 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+  line-height: 1.45;
+}
+
+.about-feedback-info {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .about-help-intro {

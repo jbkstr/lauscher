@@ -1112,6 +1112,15 @@ function initAboutControls() {
   document.getElementById("aboutWhatsNewBackBtn")?.addEventListener("click", () => {
     closeAboutWhatsNew();
   });
+  document.getElementById("aboutFeedbackBackBtn")?.addEventListener("click", () => {
+    closeAboutFeedback();
+  });
+  document.querySelectorAll("[data-feedback-kind]").forEach(btn => {
+    btn.addEventListener("click", () => openMailto(buildFeedbackMailUrl(btn.dataset.feedbackKind)));
+  });
+  document.getElementById("aboutFeedbackCopyBtn")?.addEventListener("click", () => {
+    copyFeedbackAddress();
+  });
   document.getElementById("aboutCopyContactBtn")?.addEventListener("click", () => {
     copyContactAddressToClipboard();
   });

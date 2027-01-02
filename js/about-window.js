@@ -1,4 +1,4 @@
-// Über-Fenster: Version, Neuigkeiten, Rechtstexte, Kontakt, Teilen und Unterstützen
+// Über-Fenster: Version, Neuigkeiten, Rechtstexte, Kontakt, Feedback, Teilen und Unterstützen
 "use strict";
 
 function renderAboutModalContent() {
@@ -34,28 +34,48 @@ function isAboutWhatsNewOpen() {
   return Boolean(pane && !pane.classList.contains("hidden") && getOpenModalName() === "about");
 }
 
+function isAboutFeedbackOpen() {
+  const pane = document.getElementById("aboutFeedbackPane");
+  return Boolean(pane && !pane.classList.contains("hidden") && getOpenModalName() === "about");
+}
+
 function isAboutSubPaneOpen() {
-  return isAboutLegalOpen() || isAboutHelpOpen() || isAboutWhatsNewOpen();
+  return isAboutLegalOpen() || isAboutHelpOpen() || isAboutWhatsNewOpen() || isAboutFeedbackOpen();
+}
+
+// Unteransicht -> [Ansicht, Klasse am Fensterinhalt, „Zurück“-Knopf]
+const ABOUT_SUB_PANES = {
+  legal: ["aboutLegalPane", "is-legal-open", "aboutLegalBackBtn"],
+  help: ["aboutHelpPane", "is-help-open", "aboutHelpBackBtn"],
+  "whats-new": ["aboutWhatsNewPane", "is-whats-new-open", "aboutWhatsNewBackBtn"],
+  feedback: ["aboutFeedbackPane", "is-feedback-open", "aboutFeedbackBackBtn"]
+};
+
+/** Zeigt genau eine Unteransicht, ohne Namen die Übersicht. */
+function showAboutPane(name = null) {
+  const body = document.querySelector("#aboutBackdrop .about-modal-body");
+  Object.entries(ABOUT_SUB_PANES).forEach(([key, [paneId, bodyClass]]) => {
+    document.getElementById(paneId)?.classList.toggle("hidden", key !== name);
+    body?.classList.toggle(bodyClass, key === name);
+  });
 }
 
 function showAboutMainPane() {
-  document.getElementById("aboutLegalPane")?.classList.add("hidden");
-  document.getElementById("aboutHelpPane")?.classList.add("hidden");
-  document.getElementById("aboutWhatsNewPane")?.classList.add("hidden");
-  document.querySelector("#aboutBackdrop .about-modal-body")?.classList.remove("is-legal-open", "is-help-open", "is-whats-new-open");
+  showAboutPane();
+}
+
+function openAboutSubPane(name, { focusBack = true } = {}) {
+  document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
+  document.getElementById("aboutContactFallback")?.classList.add("hidden");
+  showAboutPane(name);
+  const body = document.querySelector("#aboutBackdrop .about-modal-body");
+  if (body) body.scrollTop = 0;
+  if (!focusBack) return;
+  try { document.getElementById(ABOUT_SUB_PANES[name][2])?.focus({ preventScroll: true }); } catch (_) {}
 }
 
 function openAboutHelp() {
-  document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
-  document.getElementById("aboutContactFallback")?.classList.add("hidden");
-  document.getElementById("aboutLegalPane")?.classList.add("hidden");
-  document.getElementById("aboutWhatsNewPane")?.classList.add("hidden");
-  const body = document.querySelector("#aboutBackdrop .about-modal-body");
-  body?.classList.remove("is-legal-open", "is-whats-new-open");
-  body?.classList.add("is-help-open");
-  document.getElementById("aboutHelpPane")?.classList.remove("hidden");
-  if (body) body.scrollTop = 0;
-  try { document.getElementById("aboutHelpBackBtn")?.focus({ preventScroll: true }); } catch (_) {}
+  openAboutSubPane("help");
 }
 
 function closeAboutHelp() {
@@ -74,6 +94,20 @@ function closeAboutWhatsNew() {
   try { document.querySelector('#aboutBackdrop [data-about-action="whats-new"]')?.focus({ preventScroll: true }); } catch (_) {}
 }
 
+function openAboutFeedback() {
+  renderAboutFeedback();
+  openAboutSubPane("feedback");
+  loadFeedbackDeviceHints();
+}
+
+function closeAboutFeedback() {
+  if (!isAboutFeedbackOpen()) return;
+  showAboutMainPane();
+  const body = document.querySelector("#aboutBackdrop .about-modal-body");
+  if (body) body.scrollTop = 0;
+  try { document.querySelector('#aboutBackdrop [data-about-action="feedback"]')?.focus({ preventScroll: true }); } catch (_) {}
+}
+
 function closeAboutSubPane() {
   if (isAboutHelpOpen()) {
     closeAboutHelp();
@@ -81,6 +115,10 @@ function closeAboutSubPane() {
   }
   if (isAboutWhatsNewOpen()) {
     closeAboutWhatsNew();
+    return true;
+  }
+  if (isAboutFeedbackOpen()) {
+    closeAboutFeedback();
     return true;
   }
   if (isAboutLegalOpen()) {
@@ -203,32 +241,14 @@ function openAboutWhatsNew() {
           openAboutWhatsNew();
         } else {
           renderAboutWhatsNewList();
-          document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
-          document.getElementById("aboutContactFallback")?.classList.add("hidden");
-          document.getElementById("aboutLegalPane")?.classList.add("hidden");
-          document.getElementById("aboutHelpPane")?.classList.add("hidden");
-          const body = document.querySelector("#aboutBackdrop .about-modal-body");
-          body?.classList.remove("is-legal-open", "is-help-open");
-          body?.classList.add("is-whats-new-open");
-          document.getElementById("aboutWhatsNewPane")?.classList.remove("hidden");
-          if (body) body.scrollTop = 0;
-          try { document.getElementById("aboutWhatsNewBackBtn")?.focus({ preventScroll: true }); } catch (_) {}
+          openAboutSubPane("whats-new");
         }
       }
     });
     return;
   }
   renderAboutWhatsNewList();
-  document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
-  document.getElementById("aboutContactFallback")?.classList.add("hidden");
-  document.getElementById("aboutLegalPane")?.classList.add("hidden");
-  document.getElementById("aboutHelpPane")?.classList.add("hidden");
-  const body = document.querySelector("#aboutBackdrop .about-modal-body");
-  body?.classList.remove("is-legal-open", "is-help-open");
-  body?.classList.add("is-whats-new-open");
-  document.getElementById("aboutWhatsNewPane")?.classList.remove("hidden");
-  if (body) body.scrollTop = 0;
-  try { document.getElementById("aboutWhatsNewBackBtn")?.focus({ preventScroll: true }); } catch (_) {}
+  openAboutSubPane("whats-new");
 }
 
 function openAboutLegal(kind = "privacy") {
@@ -285,15 +305,7 @@ function openAboutLegal(kind = "privacy") {
     onlineRow?.classList.add("hidden");
   }
 
-  document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
-  document.getElementById("aboutContactFallback")?.classList.add("hidden");
-  document.getElementById("aboutHelpPane")?.classList.add("hidden");
-  document.getElementById("aboutWhatsNewPane")?.classList.add("hidden");
-  const body = document.querySelector("#aboutBackdrop .about-modal-body");
-  body?.classList.remove("is-help-open", "is-whats-new-open");
-  body?.classList.add("is-legal-open");
-  document.getElementById("aboutLegalPane")?.classList.remove("hidden");
-  if (body) body.scrollTop = 0;
+  openAboutSubPane("legal", { focusBack: false });
 }
 
 function closeAboutLegal() {
@@ -306,6 +318,8 @@ function closeAboutLegal() {
 // ---------- Über-Fenster: Aktionen ----------
 // Adresse der eigenen Domain, Postfach bei Proton Mail (Anbieter steht in der Datenschutzerklärung).
 const LAUSCHER_CONTACT_EMAIL = "info@lauscher.app";
+// Eigene Adresse für „Feedback geben“, ebenfalls auf der eigenen Domain
+const LAUSCHER_FEEDBACK_EMAIL = "feedback@lauscher.app";
 // „App bewerten“ erst einblenden, wenn Lauscher in den App-Stores ist (dann Store-Link in handleAboutAction ergänzen).
 const ABOUT_RATE_ENABLED = false;
 // Freiwillige Unterstützung (Ko-fi). Bei späterer Store-Einreichung prüfen, ob externe Links zulässig sind.
@@ -323,6 +337,10 @@ function handleAboutAction(action) {
   }
   if (action === "whats-new") {
     openAboutWhatsNew();
+    return;
+  }
+  if (action === "feedback") {
+    openAboutModal("feedback"); // auch aus den Einstellungen
     return;
   }
   if (action === "contact") {
@@ -401,6 +419,21 @@ function renderAboutVersionBadge() {
   badge.textContent = label ? `${word} ${label}` : word;
 }
 
+/** mailto-Adresse mit Betreff und Text. Zeilenenden als CRLF (RFC 6068), sonst zeigt Outlook alles in einer Zeile. */
+function buildMailtoUrl(address, subject, body) {
+  return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
+}
+
+// Android- und iOS-App: Capacitor reicht mailto: an das Mail-Programm weiter; Browser öffnen den Standard-Mailer.
+function openMailto(url) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.rel = "noopener";
+  document.body?.appendChild?.(a);
+  a.click?.();
+  a.remove?.();
+}
+
 function buildContactMailUrl() {
   const subject = tr("Lauscher – Nachricht", "Lauscher – Message", {
     fr: "Lauscher – Message",
@@ -434,19 +467,113 @@ function buildContactMailUrl() {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const infoLine = [version ? `Lauscher ${version}` : "Lauscher", platform, lang.toUpperCase()].join(" · ");
   const body = `${greeting}\n\n\n\n—\n${infoLine}`;
-  return `mailto:${LAUSCHER_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return buildMailtoUrl(LAUSCHER_CONTACT_EMAIL, subject, body);
 }
 
 function openContactMail() {
-  const url = buildContactMailUrl();
-  // Android-App: Capacitor leitet mailto: als Intent an das Mail-Programm weiter; Browser öffnen den Standard-Mailer.
-  const a = document.createElement("a");
-  a.href = url;
-  a.rel = "noopener";
-  document.body?.appendChild?.(a);
-  a.click?.();
-  a.remove?.();
+  openMailto(buildContactMailUrl());
   showContactFallback();
+}
+
+// ---------- Über-Fenster: Feedback geben ----------
+// Bereitet nur eine E-Mail vor, gesendet wird nichts. Die Infozeile steht sichtbar in der Ansicht
+// und lässt sich in der Nachricht löschen (Datenschutz: legal.js, Abschnitt „Kontakt per E-Mail“).
+let _feedbackDeviceHints = null; // Modell und Systemversion, die Chrome nicht mehr im User-Agent nennt
+
+function loadFeedbackDeviceHints() {
+  const request = typeof navigator !== "undefined" && navigator.userAgentData?.getHighEntropyValues?.(["model", "platformVersion"]);
+  request?.then?.((hints) => {
+    _feedbackDeviceHints = { model: String(hints?.model || ""), platformVersion: String(hints?.platformVersion || "") };
+    renderAboutFeedback();
+  }).catch(() => {});
+}
+
+/** Gerät und System, z. B. "iPhone, iOS 26.1", "Pixel 8, Android 16", "Windows 11" */
+function describeFeedbackDevice(ua, { hints = null, isIos = false } = {}) {
+  const shortVersion = (value) => String(value || "").replace(/_/g, ".").replace(/(\.0)+$/, "");
+  const hintVersion = shortVersion(hints?.platformVersion);
+  if (isIos || /iPhone|iPad|iPod/.test(ua)) {
+    const isPhone = /iPhone|iPod/.test(ua);
+    const safari = /CriOS|FxiOS|EdgiOS/.test(ua) ? "" : shortVersion(ua.match(/Version\/([\d.]+)/)?.[1]);
+    const os = shortVersion(ua.match(/OS (\d+_\d+)/)?.[1]);
+    // Seit iOS 26 bleibt die Systemversion im User-Agent bei 18.6/18.7 stehen, die von Safari stimmt weiter
+    const version = safari || (/^18\.[67]$/.test(os) ? `${os}+` : os);
+    return [isPhone ? "iPhone" : "iPad", version && `${isPhone ? "iOS" : "iPadOS"} ${version}`].filter(Boolean).join(", ");
+  }
+  const android = ua.match(/Android ([\d.]+)(?:; ([^;)]+))?/);
+  if (android) {
+    const model = hints?.model || String(android[2] || "").replace(/ Build\/.*$/, "").trim();
+    const isReduced = model === "K" || android[2] === "K"; // gekürzter User-Agent: immer "Android 10; K"
+    const version = hintVersion || (isReduced ? "" : shortVersion(android[1]));
+    const name = /^(K|Mobile|Tablet|wv)$/.test(model) ? "" : model;
+    return [name, version ? `Android ${version}` : "Android"].filter(Boolean).join(", ");
+  }
+  if (/Windows/.test(ua)) return hintVersion ? `Windows ${Number.parseInt(hintVersion, 10) >= 13 ? 11 : 10}` : "Windows";
+  if (/Macintosh/.test(ua)) return hintVersion ? `Mac, macOS ${hintVersion}` : "Mac";
+  if (/CrOS/.test(ua)) return "ChromeOS";
+  return /Linux/.test(ua) ? "Linux" : "";
+}
+
+/** Browser mit Hauptversion, z. B. "Firefox 146" */
+function describeFeedbackBrowser(ua) {
+  const known = [
+    ["Edge", /(?:Edg|EdgA|EdgiOS)\/(\d+)/], ["Opera", /(?:OPR|OPT)\/(\d+)/], ["Samsung Internet", /SamsungBrowser\/(\d+)/],
+    ["Firefox", /(?:Firefox|FxiOS)\/(\d+)/], ["WebView", /; wv\).*Chrome\/(\d+)/], ["Chrome", /(?:Chrome|CriOS)\/(\d+)/],
+    ["Safari", /Version\/(\d+).*Safari\//]
+  ];
+  const hit = known.find(([, pattern]) => pattern.test(ua));
+  return hit ? `${hit[0]} ${ua.match(hit[1])[1]}` : "";
+}
+
+/** Infozeile am Ende der Nachricht: Version, App oder Browser, Gerät, Sprache */
+function getFeedbackInfoLine() {
+  const ua = typeof navigator === "undefined" ? "" : String(navigator.userAgent || "");
+  const version = getAppVersionLabel();
+  const app = isRunningInNativeApp()
+    ? (window.Capacitor?.getPlatform?.() === "ios" ? "iOS-App" : "Android-App")
+    : isStandaloneWebApp() ? "Web-App" : "Browser";
+  return [
+    version ? `Lauscher ${version}` : "Lauscher",
+    app,
+    describeFeedbackDevice(ua, { hints: _feedbackDeviceHints, isIos: isIOSLikeDevice() }),
+    describeFeedbackBrowser(ua),
+    getAppLanguage().toUpperCase()
+  ].filter(Boolean).join(" · ");
+}
+
+function renderAboutFeedback() {
+  const info = document.getElementById("aboutFeedbackInfo");
+  if (info) info.textContent = getFeedbackInfoLine();
+  const address = document.getElementById("aboutFeedbackAddress");
+  if (address) address.textContent = LAUSCHER_FEEDBACK_EMAIL;
+  const copyBtn = document.getElementById("aboutFeedbackCopyBtn");
+  if (copyBtn) copyBtn.textContent = getCopyContactLabel(false);
+}
+
+/** kind: "bug" | "idea" | "other" */
+function buildFeedbackMailUrl(kind) {
+  const gap = "\n\n\n";
+  const mails = {
+    bug: {
+      subject: tr("Lauscher – Fehler", "Lauscher – Bug"),
+      text: `${tr("Was ist passiert?", "What happened?")}${gap}${tr("Wo in Lauscher war das, zum Beispiel in welcher Übung?", "Where in Lauscher was it, for example in which exercise?")}${gap}`
+    },
+    idea: {
+      subject: tr("Lauscher – Idee", "Lauscher – Idea"),
+      text: `${tr("Was wünschst du dir?", "What would you like to see?")}${gap}${tr("Wobei würde dir das helfen?", "What would it help you with?")}${gap}`
+    },
+    other: { subject: "Lauscher – Feedback", text: gap }
+  };
+  const { subject, text } = mails[kind] || mails.other;
+  return buildMailtoUrl(LAUSCHER_FEEDBACK_EMAIL, subject, `${text}—\n${getFeedbackInfoLine()}`);
+}
+
+async function copyFeedbackAddress() {
+  const btn = document.getElementById("aboutFeedbackCopyBtn");
+  const ok = await copyTextToClipboard(LAUSCHER_FEEDBACK_EMAIL, document.getElementById("aboutFeedbackAddress"));
+  if (!btn || !ok) return;
+  btn.textContent = getCopyContactLabel(true);
+  setTimeout(() => { btn.textContent = getCopyContactLabel(false); }, 1800);
 }
 
 function showContactFallback() {
@@ -756,6 +883,8 @@ function openAboutModal(legalKind = null) {
   }
   if (legalKind === "whats-new") {
     openAboutWhatsNew();
+  } else if (legalKind === "feedback") {
+    openAboutFeedback();
   } else if (legalKind) {
     openAboutLegal(legalKind);
   }

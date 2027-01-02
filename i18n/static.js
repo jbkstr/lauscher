@@ -14770,6 +14770,50 @@ registerColocatedStatic({
     ko: "Lauscher는 음감 훈련과 음악 이론을 위한 차분한 동반자예요. 음정, 코드, 음계, 리듬, 악보 읽기, 노래, 스튜디오 청음에 테스트와 지식, 튜너·메트로놈·5도권 같은 도구까지 담았어요. 광고도 계정도 추적도 없이 모두 이 기기에서만 작동해요.",
     hu: "A Lauscher nyugodt társad a hallásfejlesztésben és a zeneelméletben: hangközök, akkordok, skálák, ritmus, kottaolvasás, éneklés és stúdióhallás – vizsgákkal, tudástárral és olyan eszközökkel, mint a hangoló, a metronóm és a kvintkör. Reklám, fiók és követés nélkül, teljesen helyben, az eszközödön."
   },
+  "feedback.title": {
+    de: "Feedback geben",
+    en: "Give Feedback"
+  },
+  "feedback.linkSub": {
+    de: "Fehler melden oder eine Idee schicken",
+    en: "Report a bug or send an idea"
+  },
+  "feedback.intro": {
+    de: "Worum geht es? Tippe etwas an, dann öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Du schickst sie selbst ab.",
+    en: "What is it about? Tap one and your email app opens with a prepared message. You send it yourself."
+  },
+  "feedback.bug": {
+    de: "Fehler",
+    en: "Bug"
+  },
+  "feedback.bugSub": {
+    de: "Etwas klappt nicht, klingt falsch oder sieht seltsam aus",
+    en: "Something doesn’t work, sounds wrong or looks odd"
+  },
+  "feedback.idea": {
+    de: "Idee",
+    en: "Idea"
+  },
+  "feedback.ideaSub": {
+    de: "Etwas fehlt dir oder könnte besser sein",
+    en: "Something is missing or could be better"
+  },
+  "feedback.other": {
+    de: "Sonstiges",
+    en: "Something Else"
+  },
+  "feedback.otherSub": {
+    de: "Lob, eine Frage oder etwas anderes",
+    en: "Praise, a question or anything else"
+  },
+  "feedback.noMailApp": {
+    de: "Kein E-Mail-Programm? Dann schreib einfach an:",
+    en: "No email app? Just write to:"
+  },
+  "feedback.infoHint": {
+    de: "Diese Angaben stehen am Ende der Nachricht. Sie helfen bei der Fehlersuche, und du kannst sie vor dem Senden löschen:",
+    en: "These details are added at the end of the message. They help with finding bugs, and you can delete them before sending:"
+  },
   "about.linkContact": {
     de: "Nachricht an den Entwickler / Kontakt",
     en: "Message the Developer / Contact",

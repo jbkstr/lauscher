@@ -4005,6 +4005,14 @@
                 </div>
                 <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
               </button>
+              <button type="button" id="settingsFeedbackRow" class="settings-row settings-row-compact settings-row-btn" data-about-action="feedback">
+                <span class="settings-tile t-lilac" aria-hidden="true"><svg width="20" height="20" data-icon="ui-feedback"></svg></span>
+                <div class="settings-row-txt">
+                  <b data-i18n="feedback.title">Feedback geben</b>
+                  <span data-i18n="feedback.linkSub">Fehler melden oder eine Idee schicken</span>
+                </div>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
 
               <!-- Freiwillige Übungsstatistik (js/practice-stats.js) -->
               <div class="settings-row settings-switch-row">
@@ -5385,6 +5393,17 @@
             <span class="about-link-chevron" aria-hidden="true">›</span>
           </button>
 
+          <button type="button" class="about-link-btn" data-about-action="feedback">
+            <span class="about-link-icon badge-lilac" aria-hidden="true">
+              <svg width="17" height="17" data-icon="ui-feedback"></svg>
+            </span>
+            <span class="about-link-copy">
+              <span class="about-link-label" data-i18n="feedback.title">Feedback geben</span>
+              <span class="about-link-sub" data-i18n="feedback.linkSub">Fehler melden oder eine Idee schicken</span>
+            </span>
+            <span class="about-link-chevron" aria-hidden="true">›</span>
+          </button>
+
           <button type="button" class="about-link-btn about-whats-new-btn" data-about-action="whats-new">
             <span class="about-link-icon badge-peach" aria-hidden="true">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -5669,6 +5688,54 @@
               <p data-i18n="about.helpTipDesc">Schon 5–10&nbsp;Minuten ganz in Ruhe ein paar Mal pro Woche schärfen dein Ohr spürbar. Nutze Lauscher als Begleiter neben deinem Instrument oder Unterricht.</p>
             </div>
           </div>
+        </section>
+
+        <!-- Feedback geben – bereitet eine E-Mail vor (js/about-window.js), ersetzt beim Öffnen die Übersicht -->
+        <section id="aboutFeedbackPane" class="about-feedback-pane hidden" aria-labelledby="aboutFeedbackTitle">
+          <button type="button" id="aboutFeedbackBackBtn" class="btn-tool about-legal-back-btn" data-i18n="welcome.backBtn">←&nbsp;Zurück</button>
+          <h2 id="aboutFeedbackTitle" class="about-legal-title" data-i18n="feedback.title">Feedback geben</h2>
+          <p class="about-help-intro" data-i18n="feedback.intro">Worum geht es? Tippe etwas an, dann öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Du schickst sie selbst ab.</p>
+          <div class="about-links-list">
+            <button type="button" class="about-link-btn" data-feedback-kind="bug">
+              <span class="about-link-icon badge-peach" aria-hidden="true">
+                <svg width="17" height="17" data-icon="ui-bug"></svg>
+              </span>
+              <span class="about-link-copy">
+                <span class="about-link-label" data-i18n="feedback.bug">Fehler</span>
+                <span class="about-link-sub" data-i18n="feedback.bugSub">Etwas klappt nicht, klingt falsch oder sieht seltsam aus</span>
+              </span>
+              <span class="about-link-chevron" aria-hidden="true">›</span>
+            </button>
+            <button type="button" class="about-link-btn" data-feedback-kind="idea">
+              <span class="about-link-icon badge-sage" aria-hidden="true">
+                <svg width="17" height="17" data-icon="ui-idea"></svg>
+              </span>
+              <span class="about-link-copy">
+                <span class="about-link-label" data-i18n="feedback.idea">Idee</span>
+                <span class="about-link-sub" data-i18n="feedback.ideaSub">Etwas fehlt dir oder könnte besser sein</span>
+              </span>
+              <span class="about-link-chevron" aria-hidden="true">›</span>
+            </button>
+            <button type="button" class="about-link-btn" data-feedback-kind="other">
+              <span class="about-link-icon badge-lilac" aria-hidden="true">
+                <svg width="17" height="17" data-icon="ui-feedback"></svg>
+              </span>
+              <span class="about-link-copy">
+                <span class="about-link-label" data-i18n="feedback.other">Sonstiges</span>
+                <span class="about-link-sub" data-i18n="feedback.otherSub">Lob, eine Frage oder etwas anderes</span>
+              </span>
+              <span class="about-link-chevron" aria-hidden="true">›</span>
+            </button>
+          </div>
+          <div class="about-contact-fallback">
+            <p class="settings-hint" data-i18n="feedback.noMailApp">Kein E-Mail-Programm? Dann schreib einfach an:</p>
+            <div class="about-contact-fallback-row">
+              <span id="aboutFeedbackAddress" class="about-contact-address"></span>
+              <button type="button" id="aboutFeedbackCopyBtn" class="btn-tool about-contact-copy-btn"></button>
+            </div>
+          </div>
+          <p class="about-feedback-note" data-i18n="feedback.infoHint">Diese Angaben stehen am Ende der Nachricht. Sie helfen bei der Fehlersuche, und du kannst sie vor dem Senden löschen:</p>
+          <p id="aboutFeedbackInfo" class="about-feedback-info"></p>
         </section>
 
         <!-- Was ist neu? – kurze Übersicht der letzten Releases (js/whats-new.js), ersetzt beim Öffnen die Übersicht -->

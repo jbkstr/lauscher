@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Static prerendered legal pages in German and English (`/en/imprint`, `/en/privacy`, `/en/terms`, `/en/licenses`) and section-specific 1200×630 share preview images.
 - The 34 knowledge articles now also have their own pages in German and English, at `lauscher.app/wissen` and `lauscher.app/en/knowledge`, so search engines can find them and you can share a single article. Tap a listening example to open the same spot in Lauscher, or go straight to the matching exercise. In the app, the articles stay where they are and still work offline.
 - Dedicated English addresses for all public pages (`/en/android`, `/en/teachers`, `/en/discover`, `/en/knowledge`) with `301` redirects from `/teachers`, `/knowledge`, and trailing-slash URLs, plus a bilingual `404.html` page.
+- “Give Feedback” in “About Lauscher” and in the settings: choose “Bug”, “Idea” or “Something Else”, and your email app opens with a prepared message to `feedback@lauscher.app`. Lauscher shows you which details go along (version, device, browser and language), and you can delete them before sending.
 
 **Improved**
 - Fretboard tool: while a scale plays, all notes that are not part of the run step back, so you can see at a glance which shape you are hearing. When the scale ends, every note lights up again.
