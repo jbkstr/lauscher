@@ -793,6 +793,46 @@ function selectWelcomeLanguage(lang, clickedBtn) {
   openPendingDeviceSync();
 }
 
+function syncWelcomeIntroAndLinks() {
+  if (typeof document === "undefined") return;
+  const step = document.getElementById("welcomeStepLang");
+  const lang = state?.settings?.language || "de";
+  const staticLang = step?.dataset?.staticLang || "";
+  if (staticLang !== lang) {
+    const taglineEl = document.getElementById("welcomeIntroTagline");
+    const appTitle = getWelcomeText("app.title", "");
+    if (taglineEl && appTitle) {
+      const parts = appTitle.split("•");
+      taglineEl.textContent = (parts[1] || appTitle).trim();
+    }
+    const descEl = document.getElementById("welcomeIntroDesc");
+    if (descEl) {
+      descEl.textContent = lang === "de"
+        ? "Trainiere dein Gehör mit Lauschebär: Intervalle, Akkorde, Rhythmus und Notenlesen. Kostenlos, ohne Anmeldung, Werbung und Tracker, direkt im Browser."
+        : "Train your ear with Lauschebär: intervals, chords, rhythm and sight-reading. Free, no sign-up, no ads, no trackers, right in your browser.";
+    }
+  }
+  const nav = document.getElementById("welcomeSiteLinks");
+  if (!nav) return;
+  const inApp = typeof isRunningInNativeApp === "function" && isRunningInNativeApp();
+  const base = inApp ? (typeof LAUSCHER_WEB_URL === "string" ? LAUSCHER_WEB_URL : "https://lauscher.app/") : "/";
+  const paths = lang === "de"
+    ? ["wissen", "entdecken", "lehrkraefte", "android", "imprint.html", "privacy.html"]
+    : ["en/knowledge", "en/discover", "en/teachers", "en/android", "imprint.html?lang=en", "privacy.html?lang=en"];
+  nav.querySelectorAll("a[data-site-link]").forEach((a, i) => {
+    const rel = paths[i] || a.dataset.siteLink;
+    a.dataset.siteLink = rel;
+    a.setAttribute("href", base + rel);
+    if (inApp) {
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+    } else {
+      a.removeAttribute("target");
+      a.removeAttribute("rel");
+    }
+  });
+}
+
 function openFirstRunOnboarding() {
   const overlay = document.getElementById("welcomeOnboarding");
   if (!overlay) return false;
@@ -822,6 +862,7 @@ function openFirstRunOnboarding() {
   // Beim ersten Besuch hat index.html die Pose schon eingesetzt
   if (langMascot && !langMascot.querySelector?.("img")) renderSplashMascotInto(langMascot);
   const earlyLanguageBtn = bindWelcomeLanguageList();
+  syncWelcomeIntroAndLinks();
   applyThemeAndAppearance();
   renderWelcomeProfileStep();
   renderWelcomeFocusStep();

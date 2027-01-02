@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Lauscher • Wissensartikel als eigene Seiten für lauscher.app (/wissen/…, /knowledge/…)
+ * Lauscher • Wissensartikel als eigene Seiten für lauscher.app (/wissen/…, /en/knowledge/…)
  *
  * In der App liegen die Artikel in Skripten, Suchmaschinen sehen sie dort nicht. Dieses Skript schreibt aus denselben Texten
  * (knowledge/articles) je Artikel eine deutsche und eine englische Seite, dazu zwei Übersichten. Im Repo liegen sie nicht.
- * Adresse und Titel für Suchmaschinen: knowledge-pages/pages.json, Aussehen: knowledge-pages/page.css.
+ * Adresse, Titel und Daten für Suchmaschinen: knowledge-pages/pages.json, Aussehen: knowledge-pages/page.css.
  *
  * Klänge spielt nur die App. Hörknöpfe werden deshalb zu Links „#go=…“, die den Artikel dort an derselben Stelle öffnen
  * (captureGoTarget in js/onboarding.js).
@@ -24,14 +24,29 @@ const SITE = "https://lauscher.app/";
 const PLAY_ICON = '<svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z"/></svg>';
 // Welche App-Ansicht zu welchem Werkzeug-Knopf gehört (GO_TOOLS in js/onboarding.js)
 const TOOL_BUTTONS = { "data-open-tuner": "tuner", "data-open-nashville-tool": "nashville", "data-open-capo-tool": "capo" };
+const AUTHOR = { "@type": "Person", name: "Jens Strauch", url: `${SITE}imprint.html` };
+const PUBLISHER = {
+  "@type": "Organization",
+  name: "Lauscher",
+  url: SITE,
+  logo: { "@type": "ImageObject", url: `${SITE}icons/icon-512.png` }
+};
+
+function describeArticle(text, fullSuffix, shortSuffix) {
+  const full = `${text} ${fullSuffix}`;
+  if (full.length <= 160) return full;
+  const compact = `${text} ${shortSuffix}`;
+  return compact.length <= 160 ? compact : text;
+}
 
 const LANGUAGES = {
   de: {
     folder: "wissen", app: "/", legal: "", locale: "de_DE",
-    hubTitle: "Gehörbildung und Musiktheorie verständlich erklärt",
+    teachers: "/lehrkraefte", discover: "/entdecken", android: "/android",
+    hubTitle: "Gehörbildung und Musiktheorie einfach erklärt",
     hubText: count => `${count} kurze Artikel über Hören, Harmonie und Klang. In Lauscher kannst du jedes Beispiel gleich anhören.`,
     hubCrumb: "Wissen", hubOpen: "Lauscher öffnen",
-    describe: text => `${text} Mit Hörbeispielen in Lauscher, kostenlos und ohne Konto.`,
+    describe: text => describeArticle(text, "Mit Hörbeispielen in Lauscher, kostenlos und ohne Konto.", "Mit Hörbeispielen in Lauscher."),
     imageAlt: "Der Waschbär Lauschebär hält die Hand ans Ohr. Daneben steht: Lauscher.",
     languages: "Sprache", listen: "Anhören", open: "In Lauscher lesen und hören", fine: "Kostenlos, ohne Konto und direkt im Browser.",
     hint: "Die Klänge spielt Lauscher. Tippst du ein Beispiel an, öffnet sich dort dieselbe Stelle im Artikel.",
@@ -39,14 +54,15 @@ const LANGUAGES = {
     tryText: label => `Dazu passt in Lauscher der Bereich „${label}“.`,
     readTitle: "Selbst hören statt nur lesen", readText: "In Lauscher kannst du den Artikel lesen, hören und danach gleich üben.", readButton: "Lauscher öffnen",
     more: "Das könnte dich auch interessieren", all: "Alle Artikel ansehen",
-    footer: { app: "Zur Web-App", android: "Android-App", imprint: "Impressum", privacy: "Datenschutz", licenses: "Lizenzen" }
+    footer: { app: "Zur Web-App", discover: "Entdecken", teachers: "Lehrkräfte", android: "Android-App", imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen", licenses: "Lizenzen" }
   },
   en: {
-    folder: "knowledge", app: "/en", legal: "?lang=en", locale: "en_US",
+    folder: "en/knowledge", app: "/en", legal: "?lang=en", locale: "en_US",
+    teachers: "/en/teachers", discover: "/en/discover", android: "/en/android",
     hubTitle: "Ear training and music theory made clear",
     hubText: count => `${count} short articles on listening, harmony and sound. In Lauscher, you can hear every example right away.`,
     hubCrumb: "Knowledge", hubOpen: "Open Lauscher",
-    describe: text => `${text} With listening examples in Lauscher, free and without an account.`,
+    describe: text => describeArticle(text, "With listening examples in Lauscher, free and without an account.", "With listening examples in Lauscher."),
     imageAlt: "Lauschebär the raccoon cups a hand to one ear. Next to it: Lauscher.",
     languages: "Language", listen: "Listen", open: "Read and listen in Lauscher", fine: "Free, no account, right in your browser.",
     hint: "Lauscher plays the sounds. Tap an example to open the same spot of this article there.",
@@ -54,7 +70,7 @@ const LANGUAGES = {
     tryText: label => `In Lauscher, the matching section is “${label}”.`,
     readTitle: "Hear it, don’t just read it", readText: "In Lauscher you can read the article, hear it and then start practicing.", readButton: "Open Lauscher",
     more: "You might also like", all: "See all articles",
-    footer: { app: "Open the web app", android: "Android app", imprint: "Legal notice", privacy: "Privacy", licenses: "Licenses" }
+    footer: { app: "Open the web app", discover: "Discover", teachers: "Teachers", android: "Android app", imprint: "Legal notice", privacy: "Privacy", terms: "Terms of use", licenses: "Licenses" }
   }
 };
 const NAMES = { de: "Deutsch", en: "English" };
@@ -81,12 +97,17 @@ function readArticles() {
       title: group.getTitle(),
       articles: [...group.ids].filter(id => byId.has(id)).map(id => {
         const article = byId.get(id);
-        const page = pages[id]?.[lang];
+        const entry = pages[id];
+        const page = entry?.[lang];
         if (!page) throw new Error(`knowledge-pages/pages.json: ${id} fehlt auf ${NAMES[lang]}`);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(entry.published || "") || !/^\d{4}-\d{2}-\d{2}$/.test(entry.modified || "")) {
+          throw new Error(`knowledge-pages/pages.json: ${id} braucht published und modified (JJJJ-MM-TT)`);
+        }
         const target = app.resolveTrainEarTarget(get("KNOWLEDGE_ARTICLE_TRAIN_CATEGORY")[id]);
         byId.delete(id);
         return {
           id, title: article.title, subtitle: article.subtitle, slug: page[0], searchTitle: page[1] || article.title,
+          published: entry.published, modified: entry.modified,
           exercise: target ? app.getTrainEarTargetLabel(target.category, target.sectionId) : "",
           html: article.render()
             .replace(/<div data-tab-figure="(\w+)"><\/div>/g, (_, key) => `<div data-tab-figure>${app.buildTablatureExampleSVG(key)}</div>`)
@@ -135,7 +156,7 @@ function buildBody(article, lang, slugs) {
   return { html: outlined, examples: example + 1 };
 }
 
-function buildPage({ lang, css, title, description, address, other, main, hero, data }) {
+function buildPage({ lang, css, title, description, address, other, ogType, main, hero, data }) {
   const t = LANGUAGES[lang];
   const addresses = { [lang]: address, [lang === "de" ? "en" : "de"]: other };
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
@@ -153,7 +174,7 @@ function buildPage({ lang, css, title, description, address, other, main, hero, 
   <link rel="alternate" hreflang="de" href="${SITE}${addresses.de}">
   <link rel="alternate" hreflang="en" href="${SITE}${addresses.en}">
   <link rel="alternate" hreflang="x-default" href="${SITE}${addresses.en}">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="${ogType}">
   <meta property="og:site_name" content="Lauscher">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
@@ -188,8 +209,10 @@ ${main}
 
   <footer class="band">
     <a href="${t.app}">${t.footer.app}</a>
-    <a href="/android">${t.footer.android}</a>
-${["imprint", "privacy", "licenses"].map(name => `    <a href="/${name}.html${t.legal}">${t.footer[name]}</a>`).join("\n")}
+    <a href="${t.discover}">${t.footer.discover}</a>
+    <a href="${t.teachers}">${t.footer.teachers}</a>
+    <a href="${t.android}">${t.footer.android}</a>
+${["imprint", "privacy", "terms", "licenses"].map(name => `    <a href="/${name}.html${t.legal}">${t.footer[name]}</a>`).join("\n")}
   </footer>
 </body>
 </html>
@@ -199,7 +222,7 @@ ${["imprint", "privacy", "licenses"].map(name => `    <a href="/${name}.html${t.
 const buildList = (articles, folder) => `<ul>\n${articles.map(article =>
   `        <li><a href="/${folder}/${article.slug}"><b>${escape(article.title)}</b><span>${escape(article.subtitle)}</span></a></li>`).join("\n")}\n      </ul>`;
 
-/** Alle Seiten als { address, file, html }. */
+/** Alle Seiten als { address, file, html, lastmod }. */
 function buildPages() {
   // Kommentare bleiben in der Quelle
   const css = fs.readFileSync(path.join(ROOT, "knowledge-pages/page.css"), "utf8").replace(/\/\*[\s\S]*?\*\/\n?/g, "");
@@ -210,13 +233,20 @@ function buildPages() {
   for (const [lang, groups] of Object.entries(content)) {
     const t = LANGUAGES[lang];
     const other = lang === "de" ? "en" : "de";
-    const add = (address, options) => pages.push({ address, file: `${address}.html`, html: buildPage({ lang, css, address, ...options }) });
+    const add = (address, options) => pages.push({
+      address,
+      file: `${address}.html`,
+      lastmod: options.lastmod || "",
+      html: buildPage({ lang, css, address, ...options })
+    });
     const crumb = (position, name, address) => ({ "@type": "ListItem", position, name, item: SITE + address });
     const hubCrumb = crumb(1, t.hubCrumb, t.folder);
     const count = Object.keys(slugs[lang]).length;
+    const latestMod = groups.flatMap(g => g.articles).map(a => a.modified).sort().at(-1) || "";
 
     add(t.folder, {
       title: `${t.hubTitle} • Lauscher`, description: t.hubText(count), other: LANGUAGES[other].folder,
+      ogType: "website", lastmod: latestMod,
       data: { "@context": "https://schema.org", "@type": "CollectionPage", name: t.hubTitle, url: SITE + t.folder, inLanguage: lang },
       hero: `      <h1>${escape(t.hubTitle)}</h1>
       <p class="sub">${escape(t.hubText(count))}</p>
@@ -237,9 +267,22 @@ function buildPages() {
         const inApp = `${t.app}#go=article/${article.id}`;
         add(address, {
           title: `${article.searchTitle} • Lauscher`, description, other: `${LANGUAGES[other].folder}/${slugs[other][article.id]}`,
+          ogType: "article", lastmod: article.modified,
           data: { "@context": "https://schema.org", "@graph": [
-            { "@type": "Article", headline: article.title, description, url: SITE + address, inLanguage: lang, image: `${SITE}share-preview.jpg`,
-              isAccessibleForFree: true, publisher: { "@type": "Organization", name: "Lauscher", url: SITE } },
+            {
+              "@type": "Article",
+              headline: article.title,
+              description,
+              url: SITE + address,
+              mainEntityOfPage: { "@type": "WebPage", "@id": SITE + address },
+              inLanguage: lang,
+              image: `${SITE}share-preview.jpg`,
+              isAccessibleForFree: true,
+              datePublished: article.published,
+              dateModified: article.modified,
+              author: AUTHOR,
+              publisher: PUBLISHER
+            },
             { "@type": "BreadcrumbList", itemListElement: [hubCrumb, crumb(2, article.title, address)] }
           ] },
           hero: `      <a class="up" href="/${t.folder}">${t.hubCrumb}</a>
@@ -275,8 +318,13 @@ function main() {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, html);
   }
-  // „no-transform“ für diese Seiten steht als Muster in _headers, denn Cloudflare erlaubt dort höchstens 100 Regeln
-  fs.appendFileSync(path.join(site, "_redirects"), pages.map(({ address, file }) => `/${address} /${file} 200\n`).join(""));
+  // „no-transform“ für diese Seiten steht als Muster in _headers, denn Cloudflare erlaubt dort höchstens 100 Regeln.
+  // Alte /knowledge-Adressen (vor /en/knowledge) per 301 weiterleiten, damit bestehende Links und Suchtreffer erhalten bleiben.
+  const rewrites = pages.map(({ address, file }) => `/${address} /${file} 200\n`);
+  const legacyRedirects = pages
+    .filter(({ address }) => address === "en/knowledge" || address.startsWith("en/knowledge/"))
+    .map(({ address }) => `/${address.slice(3)} /${address} 301\n`);
+  fs.appendFileSync(path.join(site, "_redirects"), rewrites.concat(legacyRedirects).join(""));
   console.log(`✓ ${pages.length} Wissensseiten auf Deutsch und Englisch`);
 }
 

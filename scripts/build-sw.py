@@ -25,6 +25,11 @@ STYLESHEET_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"
 SCRIPT_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
 # Kleine Maskottchen-Posen: laden erst nach dem Start, gehören offline aber zur App-Hülle
 PRECACHED_LAZY_SCRIPTS = {"samples/mascot-bundle.js"}
+# Kern-Schriftschnitte, die im <head> nicht mehr alle vorgeladen werden, offline aber sofort bereitliegen sollen
+PRECACHED_FONTS = {
+    "css/fonts/LauscherSans/LauscherSans-Medium.woff2",
+    "css/fonts/LauscherSans/LauscherSans-SemiBold.woff2",
+}
 LAZY_SCRIPT_RE = re.compile(r'<script\b[^>]*\sdata-lazy-src="([^"]+)"[^>]*></script>')
 PRELOAD_FONT_RE = re.compile(r'<link\b[^>]*\brel="preload"[^>]*\bhref="([^"]+\.(?:woff2|ttf))(?:\?[^"]*)?"[^>]*>')
 VERSION_NAME_RE = re.compile(r'\bname\s*:\s*"([^"]+)"')
@@ -39,9 +44,13 @@ ANDROID_PAGE_DIR = "android-page"
 # Seite für Lehrkräfte (/lehrkraefte und /teachers): ebenso
 TEACHERS_PAGE = "teachers.html"
 TEACHERS_PAGE_DIR = "teachers-page"
-ONLINE_PAGES = ("./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html",
-                "./robots.txt", "./sitemap.xml", "./share-preview.jpg")
-KNOWLEDGE_PAGES = ("./wissen", "./knowledge")  # samt allen Seiten darunter (scripts/build-knowledge-pages.js)
+ONLINE_PAGES = (
+    "./android", "./android.html", "./en/android",
+    "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers",
+    "./entdecken", "./discover.html", "./en/discover",
+    "./404.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg",
+)
+KNOWLEDGE_PAGES = ("./wissen", "./knowledge", "./en/knowledge")  # samt allen Seiten darunter (scripts/build-knowledge-pages.js)
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 
@@ -138,7 +147,7 @@ def split_sw_assets(root: Path, rels: list[str]) -> tuple[list[str], list[str]]:
     preloaded_fonts = {
         m for m in PRELOAD_FONT_RE.findall(html)
         if not re.match(r"^(https?:|//|data:)", m, re.I)
-    }
+    } | PRECACHED_FONTS
 
     core_rels: list[str] = []
     runtime_rels: list[str] = []

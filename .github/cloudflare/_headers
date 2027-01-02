@@ -1,6 +1,6 @@
 # „no-transform“ verbietet Cloudflare, die Seiten zu verändern, etwa die Skripte von Web Analytics
 # (Zählung) oder Bot Fight Mode (Prüfskript mit Cookie) einzufügen.
-# Nur für HTML: Die Angabe schaltet auch die Komprimierung ab, Skripte und Klänge sollen klein bleiben.
+# Nur für HTML: Die Angabe schaltet auch die Komprimierung ab, Skripte, Schriften, Bilder und Klänge sollen klein bleiben.
 # Auch für die App-Seite nötig: Ohne die Angabe kam am 31.12.2026 sofort das Prüfskript „JavaScript Detections“ samt
 # Cookie (cf_clearance, ein Jahr) in „/“ an, obwohl der Bot Fight Mode im Dashboard als aus angezeigt wurde. Die Komprimierung (rund 70 statt 420 KB) spart nur etwa 0,25 s.
 /
@@ -9,18 +9,37 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /lehrkraefte
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/teachers
+/entdecken
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /*.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/entdecken
+/404.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-# Wissensartikel (scripts/build-knowledge-pages.js). „:page“ meint genau einen Abschnitt, /knowledge/dist/… bleibt komprimiert
+  X-Robots-Tag: noindex
+/android/*.json
+  X-Robots-Tag: noindex
+# Wissensartikel (scripts/build-knowledge-pages.js) und englische Unterseiten (/en/android, /en/teachers, /en/discover, /en/knowledge).
+# „:page“ meint genau einen Abschnitt, /knowledge/dist/… bleibt komprimiert.
 /wissen
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /wissen/:page
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/knowledge
+/en/:page
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-/knowledge/:page
+/en/knowledge/:page
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+# Statische Assets für die öffentlichen Nicht-SW-Seiten: 7 Tage im Browser-Cache (ohne no-transform, damit Kompression greift)
+/css/fonts/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=604800
+/css/icons/*
+  Cache-Control: public, max-age=604800
+/android-page/*.webp
+  Cache-Control: public, max-age=604800
+/teachers-page/*.webp
+  Cache-Control: public, max-age=604800
+/teachers-page/*.svg
+  Cache-Control: public, max-age=604800
+/discover-page/*.m4a
+  Cache-Control: public, max-age=604800

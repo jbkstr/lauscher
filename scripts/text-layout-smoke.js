@@ -96,6 +96,8 @@
   const TEXT_SMOKE_ALLOWLIST = [
     { types: ["german-residue", "english-fallback"], selector: "#settingsLanguageDropdown .settings-row-txt b, #welcomeLangList",
       reason: "Sprachnamen stehen bewusst in der eigenen Sprache (Türkçe, Deutsch …)" },
+    { types: ["english-fallback"], selector: "#welcomeIntroDesc",
+      reason: "Die 20 nicht-deutschen Beschreibungen im Erststart-Einstieg setzt scripts/build-language-pages.py beim Deploy aus i18n/start-pages.json ein; lokal auf index.html gilt Englisch als Fallback" },
     { types: ["row-wrap", "widow"], selector: ".solfege-key-box",
       reason: "Schwarze Tasten zeigen beide enharmonischen Namen bewusst übereinander (Cis / Des)" },
     { types: ["row-wrap", "hyphen-control"], selector: ".degree-btn",

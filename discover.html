@@ -6,6 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="icons/favicon-32-v3.png">
   <link rel="canonical" href="https://lauscher.app/entdecken">
+  <link rel="alternate" hreflang="de" href="https://lauscher.app/entdecken">
+  <link rel="alternate" hreflang="en" href="https://lauscher.app/en/discover">
+  <link rel="alternate" hreflang="x-default" href="https://lauscher.app/en/discover">
   <title>Lauscher entdecken · Sechs Hörvergleiche</title>
   <meta name="description" content="Vergleiche Klänge, Rhythmen und Instrumente. Sechs kurze Hörbeispiele zum Ausprobieren mit Lauschebär.">
   <meta property="og:type" content="website">
@@ -24,64 +27,78 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="./"><img alt="" src="css/icons/app-icon.jpg" width="40" height="40">Lauscher</a>
+    <a class="brand" href="./" data-app-link><img alt="" src="css/icons/app-icon.jpg" width="40" height="40">Lauscher</a>
     <div class="langs">
-      <a lang="de" href="?lang=de" hreflang="de" aria-label="Deutsch">DE</a>
-      <a lang="en" href="?lang=en" hreflang="en" aria-label="English">EN</a>
+      <a lang="de" href="/entdecken" hreflang="de" aria-label="Deutsch" aria-current="page">DE</a>
+      <a lang="en" href="/en/discover" hreflang="en" aria-label="English">EN</a>
     </div>
-    <a class="app" href="./"><span class="de">Zur Web-App</span><span class="en">Open app</span></a>
+    <a class="app" href="./" data-app-link><span class="de">Zur Web-App</span><span class="en" lang="en">Open app</span></a>
   </header>
   <main>
-    <noscript>Zum Anhören bitte JavaScript einschalten. Please enable JavaScript to play the examples.</noscript>
-    <div class="panel" hidden>
+    <noscript><p class="noscript-note">Zum Anhören bitte JavaScript einschalten. Please enable JavaScript to play the examples.</p></noscript>
+    <div class="panel">
       <article>
         <div class="copy">
-          <div class="head"><span id="counter"></span><span class="steps" aria-hidden="true"></span></div>
-          <h1 tabindex="-1" aria-live="polite" aria-atomic="true"></h1>
-          <p id="prompt"></p>
+          <div class="head"><span id="counter"><span class="de">1 / 6 · Akkorde · Folk</span><span class="en" lang="en">1 / 6 · Chords · Folk</span></span><span class="steps" aria-hidden="true"></span></div>
+          <h1 tabindex="-1" aria-live="polite" aria-atomic="true"><span class="de">Welches Ende klingt für dich fertig?</span><span class="en" lang="en">Which ending sounds complete?</span></h1>
+          <p id="prompt"><span class="de">Hör erst A, dann B. Bei welcher Folge erwartest du noch einen Akkord?</span><span class="en" lang="en">Listen to A, then B. Which one leaves you waiting for another chord?</span></p>
           <div id="pair">
-            <button type="button"><span class="play" aria-hidden="true"></span><span><b></b><small></small></span></button>
-            <button type="button"><span class="play" aria-hidden="true"></span><span><b></b><small></small></span></button>
+            <button type="button"><span class="play" aria-hidden="true"></span><span><b><span class="de">Beispiel A</span><span class="en" lang="en">Example A</span></b><small><span class="de">4,2 Sek.</span><span class="en" lang="en">4.2 sec</span></small></span></button>
+            <button type="button"><span class="play" aria-hidden="true"></span><span><b><span class="de">Beispiel B</span><span class="en" lang="en">Example B</span></b><small><span class="de">5 Sek.</span><span class="en" lang="en">5 sec</span></small></span></button>
           </div>
           <div id="score" aria-hidden="true"></div>
           <p id="error" role="status"></p>
           <details>
-            <summary><span class="de">Was höre ich?</span><span class="en">What am I hearing?</span></summary>
-            <p id="hint"></p>
+            <summary><span class="de">Was höre ich?</span><span class="en" lang="en">What am I hearing?</span></summary>
+            <p id="hint"><span class="de">A bleibt auf G-Dur stehen. In B geht es zurück nach C-Dur. Dieser letzte Schritt kann sich wie ein Punkt am Satzende anfühlen.</span><span class="en" lang="en">A stops on G major. B returns to C major. That last step can feel like a full stop at the end of a sentence.</span></p>
           </details>
-          <a id="practice" class="app" href="./"></a>
+          <a id="practice" class="app" href="./#discover=cadence"><span class="de">Akkorde erkennen →</span><span class="en" lang="en">Practice chord progressions →</span></a>
         </div>
-        <div id="stage">
-          <button type="button" id="phone" aria-haspopup="dialog"><img id="shot" alt=""></button>
-          <img id="bear" alt="" width="384" height="384">
+        <div id="stage" class="folk">
+          <button type="button" id="phone" aria-haspopup="dialog"><img id="shot" src="android-page/folk-de.webp" width="390" height="844" fetchpriority="high" alt="Kadenzen mit vier Akkorden und einer Auswahl von Akkordstufen"></button>
+          <img id="bear" src="android-page/bear-folk.webp" alt="" width="384" height="384">
           <button type="button" id="light" hidden></button>
         </div>
       </article>
       <nav id="nav"></nav>
     </div>
     <div class="foot">
-      <button id="prev" type="button">← <span class="de">Zurück</span><span class="en">Back</span></button>
+      <button id="prev" type="button">← <span class="de">Zurück</span><span class="en" lang="en">Back</span></button>
       <p class="de">Tippe auf das Smartphone, um das Bild zu vergrößern.</p>
-      <p class="en">Tap the phone for a closer look.</p>
-      <button id="next" type="button"></button>
+      <p class="en" lang="en">Tap the phone for a closer look.</p>
+      <button id="next" type="button"><span class="de">Weiter →</span><span class="en" lang="en">Next →</span></button>
     </div>
+    <section class="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading"><span class="de">Alle sechs Hörvergleiche</span><span class="en" lang="en">All six listening comparisons</span></h2>
+      <ul class="overview-grid">
+        <li><a href="#cadence"><strong><span class="de">1. Akkorde</span><span class="en" lang="en">1. Chords</span></strong><span class="de">Welches Ende klingt für dich fertig? Vergleiche Halbschluss und Rückkehr zum Grundakkord.</span><span class="en" lang="en">Which ending sounds complete? Compare an open cadence with a return home.</span></a></li>
+        <li><a href="#rhythm"><strong><span class="de">2. Rhythmus</span><span class="en" lang="en">2. Rhythm</span></strong><span class="de">Wo fehlt ein Schlag? Zähle bis vier und erkenne eine Pause im laufenden Puls.</span><span class="en" lang="en">Which beat is missing? Count to four and spot a rest inside a steady pulse.</span></a></li>
+        <li><a href="#piano"><strong><span class="de">3. Klavier</span><span class="en" lang="en">3. Piano</span></strong><span class="de">Wohin geht der letzte Ton? Folge drei Tönen nach Gehör auf der Klaviatur.</span><span class="en" lang="en">Where does the last note go? Follow three notes by ear on the keyboard.</span></a></li>
+        <li><a href="#guitar"><strong><span class="de">4. Gitarre</span><span class="en" lang="en">4. Guitar</span></strong><span class="de">Erkennst du den Griff wieder? Höre einzelne Saiten und den ganzen D-Dur-Akkord im Vergleich.</span><span class="en" lang="en">Do you recognize the chord? Hear individual strings compared with a full D major strum.</span></a></li>
+        <li><a href="#studio"><strong><span class="de">5. Studio</span><span class="en" lang="en">5. Studio</span></strong><span class="de">Wo hörst du den Bass deutlicher? Vergleiche denselben Takt in zwei Band-Mischungen.</span><span class="en" lang="en">Which mix brings out the bass? Compare the same bar in two band mixes.</span></a></li>
+        <li><a href="#sound"><strong><span class="de">6. Dein Klang</span><span class="en" lang="en">6. Your sound</span></strong><span class="de">Welcher Klang passt zu dir? Vergleiche Klavier und Gitarre sowie helle und dunkle Farbwelten.</span><span class="en" lang="en">Which sound feels right for you? Compare piano and guitar, plus light and dark themes.</span></a></li>
+      </ul>
+    </section>
     <section>
       <h2 class="de">Was möchtest du als Nächstes hören?</h2>
-      <h2 class="en">What would you like to hear next?</h2>
+      <h2 class="en" lang="en">What would you like to hear next?</h2>
       <p class="de">Entdecke Musik in deinem eigenen Tempo. Kostenlos, ohne Werbung und ohne Anmeldung.</p>
-      <p class="en">Explore music at your own pace. Free, with no ads or sign-up.</p>
-      <a class="app" href="./"><span class="de">Lauscher ausprobieren</span><span class="en">Try Lauscher</span></a>
+      <p class="en" lang="en">Explore music at your own pace. Free, with no ads or sign-up.</p>
+      <a class="app" href="./" data-app-link><span class="de">Lauscher ausprobieren</span><span class="en" lang="en">Try Lauscher</span></a>
     </section>
   </main>
   <footer>
-    <a href="imprint.html"><span class="de">Impressum</span><span class="en">Legal notice</span></a>
-    <a href="privacy.html"><span class="de">Datenschutz</span><span class="en">Privacy</span></a>
-    <a href="terms.html"><span class="de">Nutzungsbedingungen</span><span class="en">Terms of use</span></a>
-    <a href="licenses.html"><span class="de">Lizenzen</span><span class="en">Licenses</span></a>
+    <a class="de" href="/wissen">Wissen</a><a class="en" lang="en" href="/en/knowledge">Knowledge</a>
+    <a class="de" href="/lehrkraefte">Lehrkräfte</a><a class="en" lang="en" href="/en/teachers">Teachers</a>
+    <a class="de" href="/android">Android-App</a><a class="en" lang="en" href="/en/android">Android app</a>
+    <a href="imprint.html" data-legal><span class="de">Impressum</span><span class="en" lang="en">Legal notice</span></a>
+    <a href="privacy.html" data-legal><span class="de">Datenschutz</span><span class="en" lang="en">Privacy</span></a>
+    <a href="terms.html" data-legal><span class="de">Nutzungsbedingungen</span><span class="en" lang="en">Terms of use</span></a>
+    <a href="licenses.html" data-legal><span class="de">Lizenzen</span><span class="en" lang="en">Licenses</span></a>
   </footer>
   <dialog>
     <img alt="">
-    <form method="dialog"><button autofocus><span class="de">Schließen</span><span class="en">Close</span></button></form>
+    <form method="dialog"><button autofocus><span class="de">Schließen</span><span class="en" lang="en">Close</span></button></form>
   </dialog>
 </body>
 </html>

@@ -13,7 +13,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const APP_ORIGINS = ["https://localhost", "capacitor://localhost"];
 
 function reply(status, body = null, revision = null) {
-  const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+  const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
   if (revision !== null) headers["Sync-Revision"] = String(revision);
   if (body) headers["Content-Type"] = "application/octet-stream";
   return new Response(body, { status, headers });
