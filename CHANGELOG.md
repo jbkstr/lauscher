@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- Setup, “What would you like to learn?”: the notes now sit centred between the headphones and inside the magnifying glass.
+
 ## 0.74.1-beta (Build 94) – 2027-01-02
 
 **Added**

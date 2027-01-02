@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.74.1-beta` (Build 94), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | Einführung, „Was möchtest du lernen?“: Noten sitzen mittig zwischen den Kopfhörern und in der Lupe. In den Apps mit dem nächsten Release. | folgt |
 | 02.01.2027 | Gemini | PageSpeed-Mobile-Optimierung (Welle 1–4): Reflow-Fixes, Erststart-Aufschub mit 6,5-s-Offline-Fallback, 3 kritische CSS + on-demand Theme-CSS, WebP-Splash-Posen, `defer` + 13 weitere Lazy-Skripte, verlustfreie Font-Subsets (~107 KiB Erststart) + 1-Jahr-Cache, Deploy-Minifizierung in `_site/`. App-Änderungen mit dem nächsten Release. | [320](https://github.com/jbkstr/lauscher/pull/320) |
 | 02.01.2027 | Claude 1 | „Feedback geben“ in „Über Lauscher“ und in den Einstellungen: bereitet für Fehler, Idee oder Sonstiges eine E-Mail an feedback@lauscher.app vor, mit sichtbarer Infozeile (Version, Gerät, Browser, Sprache), in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [319](https://github.com/jbkstr/lauscher/pull/319) |
 | 02.01.2027 | Claude 1 | Griffbrett: Beim Abspielen einer Tonleiter bleiben nur die gespielten Töne farbig, alle anderen treten zurück. In den Apps mit dem nächsten Release. | [318](https://github.com/jbkstr/lauscher/pull/318) |
 | 02.01.2027 | Gemini | Fuzzing-Tests ausgebaut: Stateful-Fuzzing für Profil-Merge und Geräte-Abgleich (3 Geräte, Konflikte, Offline), Mutations-Fuzzing für Links, Web-Move, Sync-Payloads und MIDI, Randwert-Fuzzing für Tuner-DSP und Rhythmus-Tap, Session-/Navigations-Chaos sowie Browser-Monkey (`browser-check.py --monkey`). Aufgedeckte MIDI-Randwerte in `js/midi.js` und `js/midi-play.js` gehärtet (in den Apps mit dem nächsten Release). | [317](https://github.com/jbkstr/lauscher/pull/317) |
-| 02.01.2027 | Gemini | SEO-Ausbau P1–P13: alle 34 Wissensartikel in 21 Sprachen (inkl. RTL & Sprach-Fonts), 96 DE/EN-Seiten für Nachschlagewerk, Werkzeuge & Prüfungs-/Übungsziele, einsprachiges Deploy-HTML, Sprach-Links, statische Android-Galerie/Rechtstexte, vollständiges JSON-LD & Sitemap (866 URLs), externes gecachtes CSS & weiteres Lazy-Loading. App-Änderungen mit dem nächsten Release. | [316](https://github.com/jbkstr/lauscher/pull/316) |
 
 ## Gerade in Arbeit
 
