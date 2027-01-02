@@ -15,9 +15,10 @@ const ROOT = path.join(__dirname, "..");
 /** [{ id: "d1-de", hash: "#hw=…", url }] – jede fertige Hausaufgabe steht als <a class="try" data-task="…"> in der Seite. */
 function readTeacherLinks() {
   const html = fs.readFileSync(path.join(ROOT, "teachers.html"), "utf8");
-  return [...html.matchAll(/<a class="(de|en) try"[^>]* data-task="([a-z0-9]+)" href="\.\/(#hw=[^"]+)"/g)].map(([, lang, task, raw]) => {
+  return [...html.matchAll(/<a class="(de|en) try"[^>]* data-task="([a-z0-9]+)" href="(\.\/|\/en)(#hw=[^"]+)"/g)].map(([, lang, task, base, raw]) => {
     const hash = raw.replaceAll("&amp;", "&");
-    return { id: `${task}-${lang}`, lang, hash, url: `https://lauscher.app/${hash}` };
+    const prefix = base === "/en" ? "en" : "";
+    return { id: `${task}-${lang}`, lang, hash, url: `https://lauscher.app/${prefix}${hash}` };
   });
 }
 

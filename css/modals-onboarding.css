@@ -2027,8 +2027,28 @@
   letter-spacing: -0.02em;
 }
 
+.welcome-intro-tagline {
+  margin: 0.22rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  line-height: 1.3;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+.welcome-intro-desc {
+  margin: 0.34rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--raccoon-mid);
+  line-height: 1.45;
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+
 .welcome-lang-sub {
-  margin: 0.26rem 0 1.05rem;
+  margin: 0.72rem 0 0.8rem;
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--raccoon-muted);
@@ -2072,6 +2092,12 @@
   }
 }
 
+.welcome-lang-btn.is-suggested {
+  border-color: var(--sage-strong);
+  border-width: 2px;
+  background-color: var(--sage-soft);
+}
+
 .welcome-lang-btn:active,
 .welcome-lang-btn.is-selected {
   border-color: var(--sage-strong);
@@ -2110,6 +2136,44 @@
 /* Gewählt, bevor die App fertig geladen ist */
 .welcome-lang-btn.is-waiting .welcome-lang-arrow {
   animation: welcomeLangWaiting 0.9s ease-in-out infinite alternate;
+}
+
+.welcome-site-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem 0.65rem;
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-soft);
+  width: 100%;
+}
+
+.welcome-site-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.welcome-site-links a:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .welcome-site-links a:hover {
+    color: var(--raccoon-dark);
+    background-color: var(--tint-subtle);
+  }
 }
 
 @keyframes welcomeLangWaiting {

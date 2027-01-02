@@ -20,7 +20,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Der Waschbär Lauschebär hält die Hand ans Ohr. Daneben steht: Lauscher.">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Downloadseite für die Android-APK (lauscher.app/android). Der Service Worker speichert sie bewusst nicht (scripts/build-sw.py).
+  <link rel="alternate" hreflang="de" href="https://lauscher.app/android">
+  <link rel="alternate" hreflang="en" href="https://lauscher.app/en/android">
+  <link rel="alternate" hreflang="x-default" href="https://lauscher.app/en/android">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Lauscher","applicationCategory":"EducationalApplication","operatingSystem":"Android 7.0+","inLanguage":"de","url":"https://lauscher.app/android","downloadUrl":"https://lauscher.app/android/lauscher.apk","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+  <!-- Downloadseite für die Android-APK (lauscher.app/android und /en/android). Der Service Worker speichert sie bewusst nicht (scripts/build-sw.py).
        Version, Größe, Prüfsumme und Adresse der APK stehen nur in android-page/release.js, das scripts/android-release.py bei jedem Veröffentlichen schreibt.
        Deutsch und Englisch stehen nebeneinander im HTML (.de / .en), damit die Seite auch ohne JavaScript lesbar ist. -->
   <style>
@@ -232,10 +236,10 @@
   <header class="hero">
     <svg class="staff" viewBox="0 0 1200 190" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 60C260 150 430 10 690 50S1040 130 1200 30"/><path vector-effect="non-scaling-stroke" d="M0 77C260 163 430 29 690 67S1040 142 1200 49"/><path vector-effect="non-scaling-stroke" d="M0 94C260 176 430 48 690 84S1040 154 1200 68"/><path vector-effect="non-scaling-stroke" d="M0 111C260 189 430 67 690 101S1040 166 1200 87"/><path vector-effect="non-scaling-stroke" d="M0 128C260 202 430 86 690 118S1040 178 1200 106"/></svg>
     <div class="band top">
-      <a class="brand" href="./"><img src="css/icons/app-icon.jpg" alt="" width="40" height="40">Lauscher</a>
+      <a class="brand" href="./" data-app-link><img src="css/icons/app-icon.jpg" alt="" width="40" height="40">Lauscher</a>
       <nav class="langs" aria-label="Sprache / Language">
-        <a href="?lang=de" data-lang="de" lang="de" aria-current="true">Deutsch</a>
-        <a href="?lang=en" data-lang="en" lang="en">English</a>
+        <a href="/android" data-lang="de" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+        <a href="/en/android" data-lang="en" lang="en" hreflang="en">English</a>
       </nav>
     </div>
     <div class="band main">
@@ -245,12 +249,12 @@
         <a class="get" id="download" href="https://lauscher.app/android/lauscher.apk" download><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span class="de">APK herunterladen</span><span class="en" lang="en">Download APK</span></a>
         <p class="facts" id="facts" hidden></p>
         <a class="jump" href="#how"><span class="de">Zur Installationsanleitung</span><span class="en" lang="en">See installation steps</span></a>
-        <p class="de ios">Du bist gerade mit iPhone oder iPad hier. Darauf läuft die APK nicht. <a href="./#app">Leg stattdessen die Web-App auf deinen Home-Bildschirm</a>.</p><p class="en ios" lang="en">You’re on an iPhone or iPad, where the APK won’t run. <a href="./#app">Add the web app to your Home Screen instead</a>.</p>
+        <p class="de ios">Du bist gerade mit iPhone oder iPad hier. Darauf läuft die APK nicht. <a href="./#app">Leg stattdessen die Web-App auf deinen Home-Bildschirm</a>.</p><p class="en ios" lang="en">You’re on an iPhone or iPad, where the APK won’t run. <a href="/en#app">Add the web app to your Home Screen instead</a>.</p>
         <p class="de bring">Schon im Browser geübt? <a href="#progress">So nimmst du deinen Fortschritt mit</a>.</p><p class="en bring" lang="en">Already practiced in your browser? <a href="#progress">Here’s how to bring your progress along</a>.</p>
         <div class="scan"><svg viewBox="0 0 35 35" width="116" height="116" shape-rendering="crispEdges" role="img" aria-label="QR-Code: lauscher.app/android"><rect width="35" height="35" fill="#fff"/><path d="M3,3h7v1h-7zM13,3h2v1h-2zM16,3h1v1h-1zM19,3h4v1h-4zM25,3h7v1h-7zM3,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM17,4h3v1h-3zM21,4h3v1h-3zM25,4h1v1h-1zM31,4h1v1h-1zM3,5h1v1h-1zM5,5h3v1h-3zM9,5h1v1h-1zM14,5h4v1h-4zM19,5h1v1h-1zM21,5h1v1h-1zM23,5h1v1h-1zM25,5h1v1h-1zM27,5h3v1h-3zM31,5h1v1h-1zM3,6h1v1h-1zM5,6h3v1h-3zM9,6h1v1h-1zM12,6h1v1h-1zM15,6h4v1h-4zM21,6h2v1h-2zM25,6h1v1h-1zM27,6h3v1h-3zM31,6h1v1h-1zM3,7h1v1h-1zM5,7h3v1h-3zM9,7h1v1h-1zM11,7h3v1h-3zM17,7h1v1h-1zM21,7h2v1h-2zM25,7h1v1h-1zM27,7h3v1h-3zM31,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM20,8h4v1h-4zM25,8h1v1h-1zM31,8h1v1h-1zM3,9h7v1h-7zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h7v1h-7zM13,10h2v1h-2zM16,10h2v1h-2zM19,10h2v1h-2zM23,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM12,11h1v1h-1zM15,11h1v1h-1zM17,11h2v1h-2zM20,11h1v1h-1zM22,11h2v1h-2zM27,11h1v1h-1zM30,11h1v1h-1zM3,12h1v1h-1zM7,12h1v1h-1zM12,12h4v1h-4zM17,12h2v1h-2zM20,12h2v1h-2zM24,12h2v1h-2zM28,12h1v1h-1zM31,12h1v1h-1zM7,13h1v1h-1zM9,13h2v1h-2zM12,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM20,13h2v1h-2zM23,13h1v1h-1zM25,13h2v1h-2zM29,13h3v1h-3zM3,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM18,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM25,14h2v1h-2zM30,14h1v1h-1zM6,15h1v1h-1zM9,15h1v1h-1zM12,15h3v1h-3zM19,15h2v1h-2zM24,15h3v1h-3zM28,15h1v1h-1zM30,15h2v1h-2zM3,16h2v1h-2zM6,16h3v1h-3zM15,16h2v1h-2zM18,16h2v1h-2zM23,16h3v1h-3zM28,16h1v1h-1zM31,16h1v1h-1zM3,17h1v1h-1zM8,17h2v1h-2zM14,17h2v1h-2zM17,17h4v1h-4zM23,17h1v1h-1zM26,17h3v1h-3zM30,17h2v1h-2zM7,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM16,18h2v1h-2zM19,18h4v1h-4zM24,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM4,19h1v1h-1zM9,19h5v1h-5zM15,19h1v1h-1zM17,19h2v1h-2zM20,19h1v1h-1zM24,19h3v1h-3zM28,19h1v1h-1zM30,19h2v1h-2zM4,20h1v1h-1zM6,20h2v1h-2zM11,20h3v1h-3zM15,20h1v1h-1zM17,20h2v1h-2zM23,20h3v1h-3zM28,20h2v1h-2zM31,20h1v1h-1zM3,21h1v1h-1zM6,21h1v1h-1zM8,21h4v1h-4zM14,21h1v1h-1zM16,21h1v1h-1zM21,21h1v1h-1zM24,21h4v1h-4zM30,21h2v1h-2zM4,22h1v1h-1zM10,22h2v1h-2zM13,22h1v1h-1zM18,22h1v1h-1zM20,22h3v1h-3zM26,22h1v1h-1zM28,22h1v1h-1zM30,22h1v1h-1zM3,23h1v1h-1zM5,23h1v1h-1zM7,23h1v1h-1zM9,23h2v1h-2zM12,23h1v1h-1zM14,23h1v1h-1zM19,23h2v1h-2zM23,23h5v1h-5zM11,24h1v1h-1zM13,24h4v1h-4zM18,24h3v1h-3zM22,24h2v1h-2zM27,24h1v1h-1zM29,24h3v1h-3zM3,25h7v1h-7zM12,25h1v1h-1zM17,25h3v1h-3zM22,25h2v1h-2zM25,25h1v1h-1zM27,25h2v1h-2zM30,25h2v1h-2zM3,26h1v1h-1zM9,26h1v1h-1zM12,26h6v1h-6zM19,26h2v1h-2zM23,26h1v1h-1zM27,26h2v1h-2zM30,26h1v1h-1zM3,27h1v1h-1zM5,27h3v1h-3zM9,27h1v1h-1zM11,27h1v1h-1zM13,27h2v1h-2zM17,27h2v1h-2zM21,27h1v1h-1zM23,27h5v1h-5zM30,27h1v1h-1zM3,28h1v1h-1zM5,28h3v1h-3zM9,28h1v1h-1zM12,28h7v1h-7zM22,28h2v1h-2zM26,28h2v1h-2zM29,28h1v1h-1zM3,29h1v1h-1zM5,29h3v1h-3zM9,29h1v1h-1zM11,29h2v1h-2zM14,29h1v1h-1zM17,29h1v1h-1zM20,29h1v1h-1zM22,29h1v1h-1zM24,29h1v1h-1zM26,29h3v1h-3zM31,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM14,30h3v1h-3zM18,30h1v1h-1zM22,30h3v1h-3zM26,30h1v1h-1zM30,30h1v1h-1zM3,31h7v1h-7zM11,31h1v1h-1zM13,31h2v1h-2zM17,31h1v1h-1zM19,31h1v1h-1zM23,31h1v1h-1zM26,31h1v1h-1zM30,31h2v1h-2z" fill="#1a1a1a"/></svg><p class="de">Du sitzt am Computer? Scanne den Code, dann öffnet sich diese Seite auf deinem Handy.</p><p class="en" lang="en">On a computer? Scan the code to open this page on your phone.</p></div>
       </div>
       <div class="stage">
-        <div class="phone"><div><img class="de" src="android-page/home-de.webp" width="798" height="1728" alt="Startseite von Lauscher mit Lauschebär, Tagesrunde und Übungen"><img class="en" lang="en" src="android-page/home-en.webp" width="798" height="1728" alt="Lauscher home screen with the raccoon, daily round and exercises"></div></div>
+        <div class="phone"><div><img class="de" src="android-page/home-de.webp" width="798" height="1728" fetchpriority="high" alt="Startseite von Lauscher mit Lauschebär, Tagesrunde und Übungen"><img class="en" lang="en" src="android-page/home-en.webp" width="798" height="1728" fetchpriority="high" alt="Lauscher home screen with the raccoon, daily round and exercises"></div></div>
         <img class="bear" src="android-page/bear-listening.webp" width="576" height="576" alt="">
       </div>
     </div>
@@ -265,7 +269,8 @@
           <button id="next" type="button"><span aria-hidden="true">→</span><span class="de">Nächstes Beispiel</span><span class="en" lang="en">Next example</span></button>
         </div>
       </div>
-      <a class="listen" href="./entdecken?lang=de" data-lang-link><span class="de">Hör dir die sechs Beispiele an</span><span class="en" lang="en">Listen to all six examples</span></a>
+      <a class="listen de" href="/entdecken">Hör dir die sechs Beispiele an</a>
+      <a class="listen en" lang="en" href="/en/discover">Listen to all six examples</a>
       <div class="rail" id="examplesRail">
         <article class="scene folk">
           <p>Folk</p>
@@ -387,13 +392,13 @@
     <section class="band faq" aria-labelledby="questions">
       <h2 id="questions"><span class="de">Fragen und Antworten</span><span class="en" lang="en">Questions and answers</span></h2>
       <dl>
-        <div id="progress"><dt><span class="de">Wie nehme ich meinen Fortschritt aus dem Browser mit?</span><span class="en" lang="en">How do I bring my progress from the browser?</span></dt><dd class="de">Die App hat einen eigenen Speicher und beginnt deshalb ohne deinen Stand. Öffne vorher die <a href="./">Web-App</a> und tipp im Konto auf „Profil sichern“. Beim ersten Start der App wählst du „Sicherung laden“ und dann diese Datei.</dd><dd class="en" lang="en">The app has its own storage, so it starts without your progress. Before you switch, open the <a href="./">web app</a> and tap “Back Up Profile” in your account. When you first start the app, choose “Load backup” and pick that file.</dd></div>
+        <div id="progress"><dt><span class="de">Wie nehme ich meinen Fortschritt aus dem Browser mit?</span><span class="en" lang="en">How do I bring my progress from the browser?</span></dt><dd class="de">Die App hat einen eigenen Speicher und beginnt deshalb ohne deinen Stand. Öffne vorher die <a href="./">Web-App</a> und tipp im Konto auf „Profil sichern“. Beim ersten Start der App wählst du „Sicherung laden“ und dann diese Datei.</dd><dd class="en" lang="en">The app has its own storage, so it starts without your progress. Before you switch, open the <a href="/en">web app</a> and tap “Back Up Profile” in your account. When you first start the app, choose “Load backup” and pick that file.</dd></div>
         <div><dt><span class="de">Warum warnt Android vor der Installation?</span><span class="en" lang="en">Why does Android show a warning?</span></dt><dd class="de">Android warnt bei Apps, die nicht aus dem Play Store kommen. Der Hinweis kommt bei allen solchen Apps und bedeutet nicht, dass mit Lauscher etwas nicht stimmt. Lade die APK trotzdem immer nur von dieser Seite.</dd><dd class="en" lang="en">Android warns you about apps that don’t come from the Play Store. The message appears for all of them and doesn’t mean there’s anything wrong with Lauscher. Still, only ever download the APK from this page.</dd></div>
         <div><dt><span class="de">Mein Samsung blockiert die Installation. Was nun?</span><span class="en" lang="en">My Samsung blocks the installation. What now?</span></dt><dd class="de">Auf vielen Galaxy-Geräten ist die „Automatische Sperre“ aktiv. Schalte sie unter „Einstellungen“, „Sicherheit und Datenschutz“, „Automatische Sperre“ aus, installiere Lauscher und schalte sie wieder ein.</dd><dd class="en" lang="en">Many Galaxy devices have “Auto Blocker” turned on. Turn it off under “Settings”, “Security and privacy”, “Auto Blocker”, install Lauscher, then turn it back on.</dd></div>
         <div><dt><span class="de">Läuft Lauscher auf meinem Gerät?</span><span class="en" lang="en">Will Lauscher run on my device?</span></dt><dd class="de">Du brauchst Android <span class="min">7.0</span> oder neuer. Bleibt die App auf einem älteren Gerät leer oder sieht sie seltsam aus, aktualisiere im Play Store „Android System WebView“ und „Chrome“.</dd><dd class="en" lang="en">You need Android <span class="min">7.0</span> or later. If the app stays blank or looks odd on an older device, update “Android System WebView” and “Chrome” in the Play Store.</dd></div>
         <div><dt><span class="de">Welche Daten fallen beim Download an?</span><span class="en" lang="en">What data does the download involve?</span></dt><dd class="de">Die Datei kommt wie diese Website von Cloudflare. Dabei fallen Verbindungsdaten wie deine IP-Adresse an. Die App selbst kommt ohne Konto, Werbung und Tracking aus. Mehr steht in der <a href="privacy.html">Datenschutzerklärung</a>.</dd><dd class="en" lang="en">Like this website, the file is delivered by Cloudflare, which processes connection data such as your IP address. Lauscher itself has no account, ads or tracking. The <a href="privacy.html?lang=en">privacy policy</a> has the details.</dd></div>
-        <div><dt><span class="de">Geht es auch ohne Installation?</span><span class="en" lang="en">Can I use it without installing anything?</span></dt><dd class="de">Ja. Die <a href="./">Web-App</a> läuft im Browser und nach dem ersten Laden auch ohne Internet.</dd><dd class="en" lang="en">Yes. The <a href="./">web app</a> runs in your browser and also works offline once it has loaded.</dd></div>
-        <div><dt><span class="de">Gibt es Lauscher für iPhone und iPad?</span><span class="en" lang="en">Is Lauscher available for iPhone and iPad?</span></dt><dd class="de">Dort nutzt du die <a href="./">Web-App</a>, am besten vom Home-Bildschirm aus. <a href="./#app">Zur Anleitung</a></dd><dd class="en" lang="en">Use the <a href="./">web app</a> there, ideally from your Home Screen. <a href="./#app">See how to add it</a></dd></div>
+        <div><dt><span class="de">Geht es auch ohne Installation?</span><span class="en" lang="en">Can I use it without installing anything?</span></dt><dd class="de">Ja. Die <a href="./">Web-App</a> läuft im Browser und nach dem ersten Laden auch ohne Internet.</dd><dd class="en" lang="en">Yes. The <a href="/en">web app</a> runs in your browser and also works offline once it has loaded.</dd></div>
+        <div><dt><span class="de">Gibt es Lauscher für iPhone und iPad?</span><span class="en" lang="en">Is Lauscher available for iPhone and iPad?</span></dt><dd class="de">Dort nutzt du die <a href="./">Web-App</a>, am besten vom Home-Bildschirm aus. <a href="./#app">Zur Anleitung</a></dd><dd class="en" lang="en">Use the <a href="/en">web app</a> there, ideally from your Home Screen. <a href="/en#app">See how to add it</a></dd></div>
       </dl>
       <div class="sum" id="sum" hidden>
         <h3><span class="de">Prüfsumme (SHA-256)</span><span class="en" lang="en">Checksum (SHA-256)</span></h3>
@@ -405,7 +410,10 @@
   </main>
 
   <footer class="band">
-    <a href="./"><span class="de">Zur Web-App</span><span class="en" lang="en">Open the web app</span></a>
+    <a href="./" data-app-link><span class="de">Zur Web-App</span><span class="en" lang="en">Open the web app</span></a>
+    <a class="de" href="/wissen">Wissen</a><a class="en" lang="en" href="/en/knowledge">Knowledge</a>
+    <a class="de" href="/entdecken">Entdecken</a><a class="en" lang="en" href="/en/discover">Discover</a>
+    <a class="de" href="/lehrkraefte">Lehrkräfte</a><a class="en" lang="en" href="/en/teachers">Teachers</a>
     <a href="imprint.html" data-lang-link><span class="de">Impressum</span><span class="en" lang="en">Legal notice</span></a>
     <a href="privacy.html" data-lang-link><span class="de">Datenschutz</span><span class="en" lang="en">Privacy</span></a>
     <a href="terms.html" data-lang-link><span class="de">Nutzungsbedingungen</span><span class="en" lang="en">Terms of use</span></a>
@@ -423,12 +431,13 @@
       // iPadOS meldet sich als Mac, hat aber einen Touchscreen
       root.dataset.os = /Android/.test(ua) ? "android" : /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : "other";
 
+      var assetBase = location.pathname.indexOf("/en/") === 0 ? "/" : "";
       function setLang(lang) {
         var en = lang === "en";
         root.lang = lang;
         document.querySelectorAll("[data-shot]").forEach(function (img) {
           img.alt = img.dataset[lang];
-          img.src = "android-page/" + img.dataset.shot + "-" + lang + ".webp";
+          img.src = assetBase + "android-page/" + img.dataset.shot + "-" + lang + ".webp";
         });
         document.title = en ? "Lauscher for Android" : "Lauscher für Android";
         document.querySelectorAll(".langs a").forEach(function (a) {
@@ -436,7 +445,10 @@
           else a.removeAttribute("aria-current");
         });
         document.querySelectorAll("[data-lang-link]").forEach(function (a) {
-          a.search = "?lang=" + lang;
+          a.href = a.getAttribute("href").split("?")[0] + (en ? "?lang=en" : "");
+        });
+        document.querySelectorAll("[data-app-link]").forEach(function (a) {
+          a.href = en ? "/en" : "/";
         });
         $("copied").textContent = "";
         if (!release) return;
@@ -462,6 +474,7 @@
 
       document.querySelectorAll(".langs a").forEach(function (a) {
         a.addEventListener("click", function (event) {
+          if (location.protocol !== "file:" && !/\/android\.html$/.test(location.pathname)) return;
           event.preventDefault();
           setLang(a.dataset.lang);
           try { history.replaceState(null, "", "?lang=" + a.dataset.lang); } catch (err) { /* Vorschau ohne eigene Adresse */ }
@@ -514,7 +527,8 @@
       document.querySelector(".gallery").hidden = false;
       updateArrows();
       var wanted = new URLSearchParams(location.search).get("lang");
-      setLang(wanted === "de" || wanted === "en" ? wanted : /^de/i.test(navigator.language || "de") ? "de" : "en");
+      var byPath = /\/en\/android\/?$/.test(location.pathname) ? "en" : /\/android\/?$/.test(location.pathname) ? "de" : "";
+      setLang(wanted === "de" || wanted === "en" ? wanted : byPath || "de");
     })();
   </script>
 </body>

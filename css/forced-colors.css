@@ -337,6 +337,10 @@
     .welcome-onboarding {
       background: Canvas !important;
     }
+    .welcome-lang-btn.is-suggested:not(:focus-visible) {
+      outline: 2px solid Highlight !important;
+      outline-offset: -2px !important;
+    }
 
     /* --- 2. Ränder & Anzeigen --- */
     :is(button, summary, select, [role="button"], [role="radio"], [role="tab"], [role="option"], [role="switch"]):not(svg *, :focus-visible,

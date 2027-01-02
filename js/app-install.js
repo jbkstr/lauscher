@@ -338,7 +338,7 @@ function openAppInstallGuide() {
 
 /** Downloadseite der Android-App. Es gibt sie auf Deutsch und Englisch. */
 function openAndroidAppPage() {
-  openLauscherSitePage(`android?lang=${getAppLanguage() === "de" ? "de" : "en"}`);
+  openLauscherSitePage(getAppLanguage() === "de" ? "android" : "en/android");
 }
 
 async function runBrowserInstall() {

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.0-beta-b93-ceffc9d84afb";
+const CACHE_NAME = "lauscher-0.74.0-beta-b93-d1c487cf93f5";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -203,16 +203,16 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=cf3bd3e0b894",
+  "./index.html": "./index.html?h=64e5602c3c88",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
-  "./imprint.html": "./imprint.html?h=9e76c9c0f133",
-  "./privacy.html": "./privacy.html?h=13232da4c36a",
-  "./terms.html": "./terms.html?h=5b5995bed517",
-  "./licenses.html": "./licenses.html?h=e9182058bfa0",
+  "./imprint.html": "./imprint.html?h=b80337a5f4bc",
+  "./privacy.html": "./privacy.html?h=5e1f2a6247d3",
+  "./terms.html": "./terms.html?h=dbf74e302fc5",
+  "./licenses.html": "./licenses.html?h=1516176b09fb",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=5dc06d573926",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=8915d1fe8b74",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=51dac80b3f4d",
-  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=48e985803473",
+  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=fd56ef8cf515",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=3aeb9e2bc599",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=13f61eb14e78",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=05978444d51a",
@@ -226,7 +226,7 @@ const PRECACHE_KEYS = {
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=0c63cf94b76a",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=b935cbb0414d",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",
@@ -264,7 +264,7 @@ const PRECACHE_KEYS = {
   "./js/notation-terms.js": "./js/notation-terms.js?h=39b1f23e4e08",
   "./js/navigation.js": "./js/navigation.js?h=66e22031afd9",
   "./js/lazy-modules.js": "./js/lazy-modules.js?h=8413cc06aca6",
-  "./js/about-window.js": "./js/about-window.js?h=3a23269c5bf6",
+  "./js/about-window.js": "./js/about-window.js?h=9d3a10af935d",
   "./js/home-staff.js": "./js/home-staff.js?h=8e98de927765",
   "./js/a11y-focus.js": "./js/a11y-focus.js?h=58dda94ec24a",
   "./js/categories-progress.js": "./js/categories-progress.js?h=de9ab8d5676d",
@@ -343,7 +343,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=322f303d8731",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=f904baed7d77",
+  "./js/onboarding.js": "./js/onboarding.js?h=18d0e6d34859",
   "./js/exam-setup.js": "./js/exam-setup.js?h=1e7c1705cae9",
   "./js/exam.js": "./js/exam.js?h=263f0f963a5b",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -372,7 +372,7 @@ const PRECACHE_KEYS = {
   "./js/homework.js": "./js/homework.js?h=732797e9ec5e",
   "./js/lesson-card.js": "./js/lesson-card.js?h=fb8685415cb8",
   "./js/web-move.js": "./js/web-move.js?h=ba6006210a6b",
-  "./js/app-install.js": "./js/app-install.js?h=708eb4681ee1",
+  "./js/app-install.js": "./js/app-install.js?h=7eff52bdd01a",
   "./js/explorer.js": "./js/explorer.js?h=d3cbf5734850",
   "./js/sync-merge.js": "./js/sync-merge.js?h=194449bf0a93",
   "./js/device-sync.js": "./js/device-sync.js?h=9d57c2a9c36a",
@@ -523,9 +523,9 @@ const RUNTIME_KEY_BY_HREF = new Map(
 );
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
-const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./lehrkraefte", "./teachers", "./teachers.html", "./entdecken", "./discover.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg"].map((url) => new URL(url, self.location).href));
+const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./en/android", "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers", "./entdecken", "./discover.html", "./en/discover", "./404.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg"].map((url) => new URL(url, self.location).href));
 // Wissensartikel als Seiten (/wissen/…, /knowledge/…), ebenso
-const KNOWLEDGE_PAGE_HREFS = ["./wissen", "./knowledge"].map((url) => new URL(url, self.location).href);
+const KNOWLEDGE_PAGE_HREFS = ["./wissen", "./knowledge", "./en/knowledge"].map((url) => new URL(url, self.location).href);
 const isOnlinePage = (href) => ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL("./android/", self.location).href;

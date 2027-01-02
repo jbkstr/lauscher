@@ -1,4 +1,4 @@
-// Wissensartikel als Seiten (/wissen/…, /knowledge/…, scripts/build-knowledge-pages.js): Jeder Artikel hat beide Seiten,
+// Wissensartikel als Seiten (/wissen/…, /en/knowledge/…, scripts/build-knowledge-pages.js): Jeder Artikel hat beide Seiten,
 // und jeder Link darauf führt zu einer vorhandenen Seite oder zu einem Ziel, das die App kennt.
 "use strict";
 
@@ -17,24 +17,41 @@ module.exports = (t) => {
 
   t.test("Wissensseiten: je Artikel eine deutsche und eine englische Seite, dazu zwei Übersichten mit allen Artikeln", { tier: "fast" }, () => {
     assert.equal(addresses.size, pages.length, "Adresse doppelt vergeben");
-    for (const folder of ["wissen", "knowledge"]) {
+    for (const folder of ["wissen", "en/knowledge"]) {
       const list = pages.filter(page => page.address.startsWith(`${folder}/`));
       assert.equal(list.length, articles.length);
       const hub = pages.find(page => page.address === folder).html;
       for (const { address } of list) {
-        assert.match(address, /^\w+\/[a-z0-9]+(-[a-z0-9]+)*$/, address);
+        assert.match(address, /^(?:wissen|en\/knowledge)\/[a-z0-9]+(-[a-z0-9]+)*$/, address);
         assert.ok(hub.includes(`href="/${address}"`), `${folder}: ${address} fehlt in der Übersicht`);
       }
     }
     assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/pages.json"), "utf8"))).sort(), [...articles].map(a => a.id).sort());
   });
 
-  t.test("Wissensseiten: alle Links führen zu einer Seite oder zu einem Ziel, das die App kennt", { tier: "fast" }, () => {
+  t.test("Wissensseiten: alle Links, Metadaten, Längen und Artikel-JSON-LD sind gültig", { tier: "fast" }, () => {
     const playCount = Object.fromEntries([...articles].map(a => [a.id, (a.render().match(/<button\b[^>]*\sdata-play-/g) || []).length]));
+    const allowedPages = new Set(["/", "/en", "/android", "/en/android", "/lehrkraefte", "/en/teachers", "/entdecken", "/en/discover"]);
     for (const { address, html } of pages) {
-      const english = address.startsWith("knowledge");
+      const english = address.startsWith("en/knowledge");
+      const isHub = address === "wissen" || address === "en/knowledge";
       assert.ok(!/<button|<script(?! type="application\/ld\+json")/.test(html), `${address}: Knöpfe und Skripte gibt es hier nicht`);
       assert.ok(!/G\/H/.test(html) || !english, `${address}: deutscher Notenname`);
+      const title = html.match(/<title>([^<]+)<\/title>/)[1];
+      const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
+      assert.ok(title.length <= 60, `${address}: Titel zu lang (${title.length} > 60): ${title}`);
+      assert.ok(desc.length <= 160, `${address}: Beschreibung zu lang (${desc.length} > 160): ${desc}`);
+      assert.ok(html.includes(`<meta property="og:type" content="${isHub ? "website" : "article"}">`), `${address}: og:type`);
+      const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+      if (!isHub) {
+        const art = ld["@graph"].find(n => n["@type"] === "Article");
+        assert.equal(art.author.name, "Jens Strauch", `${address}: author fehlt`);
+        assert.equal(art.author.url, "https://lauscher.app/imprint.html", `${address}: author.url fehlt`);
+        assert.match(art.datePublished, /^\d{4}-\d{2}-\d{2}$/, `${address}: datePublished`);
+        assert.match(art.dateModified, /^\d{4}-\d{2}-\d{2}$/, `${address}: dateModified`);
+        assert.equal(art.mainEntityOfPage["@id"], `https://lauscher.app/${address}`, `${address}: mainEntityOfPage`);
+        assert.equal(art.publisher.logo.url, "https://lauscher.app/icons/icon-512.png", `${address}: publisher.logo`);
+      }
       for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
         const [target, hash] = href.split("#");
         if (hash) {
@@ -42,8 +59,8 @@ module.exports = (t) => {
           const go = sb.parseGoTarget(`#${hash}`);
           assert.ok(go, `${address}: Die App kennt ${href} nicht`);
           if (go.kind === "article") assert.ok(go.id in playCount && (go.example === null || go.example < playCount[go.id]), `${address}: ${href}`);
-        } else if (/^\/(wissen|knowledge)/.test(target)) assert.ok(addresses.has(target), `${address}: ${href} gibt es nicht`);
-        else assert.ok(["/", "/en", "/android"].includes(target) || fs.existsSync(path.join(ROOT, target.split("?")[0])), `${address}: ${href}`);
+        } else if (/^\/(?:wissen|en\/knowledge)/.test(target)) assert.ok(addresses.has(target), `${address}: ${href} gibt es nicht`);
+        else assert.ok(allowedPages.has(target) || fs.existsSync(path.join(ROOT, target.split("?")[0])), `${address}: ${href}`);
       }
       const other = html.match(new RegExp(`hreflang="${english ? "de" : "en"}" href="https://lauscher\\.app(/[^"]+)"`))[1];
       assert.ok(pages.find(page => `/${page.address}` === other).html.includes(`hreflang="${english ? "en" : "de"}" href="https://lauscher.app/${address}"`), `${address}: Sprachen verweisen nicht aufeinander`);

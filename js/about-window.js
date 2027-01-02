@@ -362,7 +362,7 @@ function handleAboutAction(action) {
     return;
   }
   if (action === "discover") {
-    openLauscherSitePage(`entdecken?lang=${getAppLanguage() === "de" ? "de" : "en"}`);
+    openLauscherSitePage(getAppLanguage() === "de" ? "entdecken" : "en/discover");
     return;
   }
   if (action === "teachers") {
@@ -697,7 +697,7 @@ function openLauscherSitePage(path) {
 
 /** Seite für Lehrkräfte (teachers.html). Es gibt sie auf Deutsch und Englisch. */
 function openTeachersPage() {
-  openLauscherSitePage(getAppLanguage() === "de" ? "lehrkraefte" : "teachers");
+  openLauscherSitePage(getAppLanguage() === "de" ? "lehrkraefte" : "en/teachers");
 }
 
 function openWebVersionPage() {
