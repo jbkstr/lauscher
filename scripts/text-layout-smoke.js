@@ -620,6 +620,7 @@
       w.openAboutModal();
       w.openAboutHelp();
     });
+    modal("about-feedback", "modals", "aboutBackdrop", () => w.openAboutModal("feedback"));
     modal("about-whats-new", "modals", "aboutBackdrop", async () => {
       if (typeof w.ensureWhatsNewScriptLoaded === "function") await w.ensureWhatsNewScriptLoaded();
       w.openAboutModal();

@@ -191,7 +191,7 @@ const LAUSCHER_LEGAL_DOCS = {
   privacy: {
     de: {
       title: "Datenschutzerklärung",
-      updated: "Stand: 01.01.2027",
+      updated: "Stand: 02.01.2027",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Web-Version unter <a href="https://lauscher.app/" target="_blank" rel="noopener">lauscher.app</a> und <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>, die Android-App und, sobald sie verfügbar ist, die iOS-App. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
@@ -290,6 +290,7 @@ const LAUSCHER_LEGAL_DOCS = {
 
 <h3>5. Kontakt per E-Mail</h3>
 <p>Über <strong>Info („Über Lauscher“) → „Nachricht an den Entwickler / Kontakt“</strong> öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht. Die Nachricht enthält eine Infozeile mit App-Version, Plattform (Android-App, iOS-App oder Browser) und App-Sprache. Du kannst sie vor dem Senden löschen. Erst wenn du die Nachricht abschickst, erhalte ich sie. Die Kontaktaufnahme ist freiwillig. Für eine Antwort brauche ich eine erreichbare E-Mail-Adresse.</p>
+<p>Über <strong>„Feedback geben“</strong> (in „Über Lauscher“ und in den Einstellungen) öffnet sich ebenso eine vorbereitete Nachricht, hier an <a href="mailto:feedback@lauscher.app">feedback@lauscher.app</a>. Damit ich Fehler nachstellen kann, enthält ihre Infozeile zusätzlich dein Gerät mit Betriebssystem und deinen Browser, soweit dein Browser diese Angaben nennt. Lauscher stellt sie erst zusammen, wenn du „Feedback geben“ öffnest, zeigt sie dir dort an und speichert sie nicht. Auch diese Zeile kannst du vor dem Senden löschen.</p>
 <ul>
   <li><strong>Verarbeitete Daten:</strong> deine E-Mail-Adresse, ggf. dein Name, der Inhalt deiner Nachricht und die Infozeile, falls du sie mitsendest.</li>
   <li><strong>Zweck und Rechtsgrundlage.</strong> Ich nutze deine Nachricht, um dir zu antworten, gemeldete Fehler zu untersuchen und die App anhand deiner Rückmeldung zu verbessern. Darin liegt mein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO.</li>
@@ -371,7 +372,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Privacy Policy",
-      updated: "Last updated: 1 January 2027",
+      updated: "Last updated: 2 January 2027",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
@@ -471,6 +472,7 @@ const LAUSCHER_LEGAL_DOCS = {
 
 <h3>5. Contact by email</h3>
 <p>Via <strong>Info (“About Lauscher”) → “Message the Developer / Contact”</strong>, your email app opens with a prepared message. It contains an info line with the app version, platform (Android app, iOS app or browser) and app language, which you can delete before sending. I receive the message only when you send it. Contacting me is optional. I need a working email address to reply.</p>
+<p><strong>“Give Feedback”</strong> (in “About Lauscher” and in the settings) also opens a prepared message, in this case to <a href="mailto:feedback@lauscher.app">feedback@lauscher.app</a>. To help me reproduce bugs, its info line also contains your device with its operating system and your browser, as far as your browser provides these details. Lauscher puts them together only when you open “Give Feedback”, shows them to you there and does not store them. You can delete this line before sending, too.</p>
 <ul>
   <li><strong>Data processed:</strong> your email address, possibly your name, the content of your message and the info line if you include it.</li>
   <li><strong>Purpose and legal basis.</strong> I use your message to respond to you, investigate reported issues and improve the app based on your feedback. These are my legitimate interests under Art. 6(1)&#8288;(f) GDPR.</li>

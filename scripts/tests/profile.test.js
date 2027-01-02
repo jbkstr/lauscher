@@ -847,6 +847,49 @@ module.exports = (t) => {
     }
   });
 
+  t.test("Feedback-Mail: Adresse, Betreff und Fragen je Anlass, Infozeile am Ende", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    sb.window.Capacitor = undefined;
+    const subjects = new Set();
+    for (const kind of ["bug", "idea", "other"]) {
+      const url = sb.buildFeedbackMailUrl(kind);
+      assert.ok(url.startsWith("mailto:feedback@lauscher.app?subject="), url);
+      assert.ok(!/%0A/.test(url.replace(/%0D%0A/g, "")), "Zeilenenden müssen CRLF sein");
+      const body = decodeURIComponent(url.split("&body=")[1]);
+      assert.strictEqual(body.split("\r\n").at(-1), sb.getFeedbackInfoLine());
+      assert.strictEqual(/Was ist passiert\?/.test(body), kind === "bug");
+      subjects.add(url.split("&body=")[0]);
+    }
+    assert.strictEqual(subjects.size, 3);
+  });
+
+  t.test("Feedback: Gerät und Browser aus dem User-Agent", { tier: "fast" }, () => {
+    const safari = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+    const iosApp = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+    const chromeAndroid = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36";
+    const webView = "Mozilla/5.0 (Linux; Android 16; Pixel 8 Build/BP2A.250605; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36";
+    const firefoxAndroid = "Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0";
+    const edge = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0";
+    const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
+    const cases = [
+      [safari, {}, "iPhone, iOS 26.1", "Safari 26"],
+      [iosApp, {}, "iPhone, iOS 18.7+", ""],
+      [mac, { isIos: true }, "iPad, iPadOS 26", "Safari 26"],
+      [mac, {}, "Mac", "Safari 26"],
+      [chromeAndroid, {}, "Android", "Chrome 143"],
+      [chromeAndroid, { hints: { model: "Pixel 8", platformVersion: "16.0.0" } }, "Pixel 8, Android 16", "Chrome 143"],
+      [webView, {}, "Pixel 8, Android 16", "WebView 143"],
+      [firefoxAndroid, {}, "Android 15", "Firefox 146"],
+      [edge, {}, "Windows", "Edge 143"],
+      [edge, { hints: { model: "", platformVersion: "15.0.0" } }, "Windows 11", "Edge 143"],
+      ["", {}, "", ""]
+    ];
+    for (const [ua, options, device, browser] of cases) {
+      assert.strictEqual(sb.describeFeedbackDevice(ua, options), device);
+      assert.strictEqual(sb.describeFeedbackBrowser(ua), browser);
+    }
+  });
+
   t.test("Profil-Sicherung iOS-App: direkt über Teilen-Menü ohne Auswahl und ohne DOCUMENTS (auch für Notfallkopie); Android unverändert", { tier: "fast" }, async (ctx) => {
     ctx.resetAppState();
     ctx.dom();
