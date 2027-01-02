@@ -41,18 +41,18 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5709–5876` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
 - `L5877–6468` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
-## `css/tools-exercise-layout.css` (6110 Zeilen)
+## `css/tools-exercise-layout.css` (6125 Zeilen)
 
 - `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
 - `L22–911` METRONOM-ANSICHT (#viewMetronome)
 - `L912–1077` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
 - `L1078–1707` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
-- `L1708–2474` FESTE ÜBUNGSHÖHE (vor allem mobil)
-- `L2475–2565` MELODIE IM NOTENSYSTEM
-- `L2566–3640` CHROMATISCHER TUNER (#viewTuner)
-- `L3641–4216` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L4217–5348` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L5349–6110` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+- `L1708–2489` FESTE ÜBUNGSHÖHE (vor allem mobil)
+- `L2490–2580` MELODIE IM NOTENSYSTEM
+- `L2581–3655` CHROMATISCHER TUNER (#viewTuner)
+- `L3656–4231` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
+- `L4232–5363` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5364–6125` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
 ## `css/tutorials-notation-themes.css` (4103 Zeilen)
 
@@ -151,7 +151,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`audio.js`** (2373 Z.): `AudioEngine` (L20), `audioEngine` (L2241), `getSamplePackPlaceholder` (L2258), `hasSamplePackBundlePlaceholder` (L2263), `ensureSamplePackBundleLoaded` (L2267), `preloadPianoSampleBundle` (L2310), `startSamplePackBundleLoading` (L2326)
 - **`js/audio-demos.js`** (1266 Z.): –
 - **`js/audio-studio.js`** (1335 Z.): `CLOSING_MUSIC_TRACKS` (L15), `evenOutSwell` (L25), `CLOSING_MUSIC_PERC_LEVELS` (L35)
-- **`i18n.js`** (1110 Z.): `registerColocatedStatic` (L277), `registerColocatedQuotes` (L293), `registerColocatedTables` (L311), `registerColocatedPhrases` (L332), `applyFrenchTypography` (L352), `applyKoreanTypography` (L398), `applyLanguageTypographyDeep` (L417)
+- **`i18n.js`** (1111 Z.): `registerColocatedStatic` (L277), `registerColocatedQuotes` (L293), `registerColocatedTables` (L311), `registerColocatedPhrases` (L332), `applyFrenchTypography` (L352), `applyKoreanTypography` (L398), `applyLanguageTypographyDeep` (L417)
 - **`knowledge.js`** (2261 Z.): `registerKnowledgeBundle` (L9), `loadSingleKnowledgeLangScript` (L36), `pickLocalizedKnowledgeData` (L108), `renderRelatedArticleLink` (L116), `renderMusicalFormDemo` (L123), `renderMusicalFormArticle` (L136), `renderMusicHistoryArticle` (L186)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
 - **`legal.js`** (1045 Z.): `LAUSCHER_LEGAL_DRAFT` (L27), `LAUSCHER_IMPRINT_URL` (L28), `LAUSCHER_PRIVACY_URL` (L29), `LAUSCHER_TERMS_URL` (L30), `LAUSCHER_LICENSES_URL` (L31), `LAUSCHER_LEGAL_URLS` (L32), `getLegalDocument` (L1032)
@@ -168,7 +168,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/profile-merge.js`** (343 Z.): `createEmptyPracticeShares` (L21), `sanitizePracticeShare` (L25), `isEmptyPracticeShare` (L37), `getPracticeShareLastDay` (L42), `sanitizePracticeShares` (L46), `combineShareDays` (L63), `buildPracticeSharesForExport` (L132)
 - **`js/tuner-dsp.js`** (959 Z.): `tunerNoteToMidi` (L293), `tunerMidiToFreq` (L300), `tunerFreqToMidiFloat` (L304), `tunerRmsToDb` (L308), `getTunerDspProfile` (L312), `getTunerTranspositionSemis` (L317), `getTunerRailsbackOffset` (L325)
 - **`js/state.js`** (1963 Z.): `syncColorVisionSettingsRow` (L962), `applyThemeAndAppearance` (L974), `syncLanguageControls` (L1127), `syncAutoNextControls` (L1315), `syncAnswerSoundToggleUI` (L1354), `applyPracticeProgressToSettings` (L1436), `switchMixerTab` (L1519)
-- **`js/notation.js`** (3072 Z.): `pickRandomNotationNoteItem` (L467), `buildNotationNoteGlyph` (L608), `buildNotationGrandStaffSVG` (L693), `buildNotationNoteLabelSVG` (L795), `buildNotationStaffSVG` (L805), `buildNotationMiniStaffSVG` (L950), `buildNotationKnowledgeStaffSVG` (L992)
+- **`js/notation.js`** (3092 Z.): `pickRandomNotationNoteItem` (L467), `buildNotationNoteGlyph` (L608), `buildNotationGrandStaffSVG` (L693), `buildNotationNoteLabelSVG` (L795), `buildNotationStaffSVG` (L805), `buildNotationMiniStaffSVG` (L950), `buildNotationKnowledgeStaffSVG` (L992)
 - **`js/notation-theory.js`** (201 Z.): `notationTheoryTitle` (L4), `notationTheoryHint` (L11), `notationTheoryPrompt` (L20), `notationTheoryLevelLabel` (L27), `notationKeyTonic` (L44), `notationKeyLabel` (L52), `buildNotationTheorySVG` (L172)
 - **`js/modulation.js`** (105 Z.): `modulationRelationName` (L9), `modulationLevelLabel` (L15), `modulationDestination` (L23), `modulationChoice` (L29), `modulationChords` (L36), `generateModulation` (L51), `playModulationExample` (L70)
 - **`js/phrase-listening.js`** (256 Z.): `isPhraseListeningMode` (L5), `renderPhraseLevels` (L102), `generatePhraseListening` (L122), `syncPhraseHeader` (L182), `buildPhrasePanel` (L188), `playPhraseExample` (L200), `playPhraseSequence` (L220)
@@ -234,7 +234,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/exercise-notation.js`** (1366 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `announceNotationTask` (L373), `renderNotationStaffPanel` (L381)
 - **`js/playback.js`** (3180 Z.): `handleAnswer` (L7), `playBlockChordRevealArpeggio` (L80), `playArpeggioChordRevealBlock` (L117), `handleDefaultCorrectAnswer` (L210), `handleDefaultWrongAnswer` (L281), `handleDefaultAnswer` (L309), `playMelodicIntervalPair` (L350)
 - **`js/tap-latency.js`** (232 Z.): `clampTapLatencyMs` (L22), `loadTapLatencyExtraMs` (L75), `saveTapLatencyExtraMs` (L89), `renderTapLatencySettings` (L105), `handleTapLatencyPadInput` (L165), `startTapLatencyCalibration` (L187), `initTapLatencySettings` (L215)
-- **`js/rhythm-tap.js`** (385 Z.): `renderRhythmTapPad` (L5), `isRhythmTapStartLocked` (L59), `playRhythmTapDemoOnly` (L66), `handleRhythmTapInput` (L141), `finishRhythmTapRound` (L249)
+- **`js/rhythm-tap.js`** (403 Z.): `renderRhythmTapPad` (L5), `isRhythmTapStartLocked` (L59), `playRhythmTapDemoOnly` (L66), `handleRhythmTapInput` (L141), `showRhythmTapHint` (L250), `finishRhythmTapRound` (L263)
 - **`js/listen-only.js`** (428 Z.): `cancelListenOnlyTimers` (L16), `isListenOnlyUnavailable` (L31), `syncListenOnlyUI` (L38), `scheduleListenOnlyStep` (L58), `scheduleNextListenOnlyExercise` (L73), `handleListenOnlyPromptEnded` (L316), `startListenOnlyCycle` (L354)
 - **`js/musical-moments.js`** (360 Z.): `getHighestMidiOfPc` (L85), `buildIntervalEchoVoicing` (L90), `buildEchoRun` (L116), `buildIntervalSuccessEcho` (L188), `pickSuccessEchoScene` (L252), `playSuccessEcho` (L298), `initSuccessEcho` (L356)
 - **`js/musical-moments-harmony.js`** (177 Z.): `toEchoChord` (L43), `continueEchoChords` (L48), `buildProgressionEcho` (L56), `addProgressionArrival` (L75), `buildCadenceSuccessEcho` (L91), `buildModulationSuccessEcho` (L116), `buildModeSuccessEcho` (L144)
@@ -330,7 +330,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/reminders.js`** (1103 Z.): `noteReminderPracticeToday` (L256), `buildReminderFirstMessages` (L327), `buildReminderNextDayMessages` (L341), `buildReminderExamMessage` (L356), `buildReminderRefreshMessage` (L365), `buildReminderComebackMessages` (L374), `buildReminderFarewellMessage` (L388)
 - **`js/home-return.js`** (85 Z.): `HOME_RETURN_ENABLED` (L11), `isHomeReturnActive` (L19), `pickHomeReturnTarget` (L35), `buildHomeReturnPlan` (L44), `renderHomeReturnQuote` (L50), `renderHomeReturnRow` (L65), `initHomeReturn` (L77)
 - **`js/android-widgets.js`** (755 Z.): `buildWidgetPaletteFromTokens` (L204), `buildAndroidWidgetThemePalettes` (L253), `buildWidgetContinueSection` (L278), `buildWidgetLearningPathSection` (L319), `buildWidgetDailyRoundSection` (L358), `buildWidgetTrickySection` (L399), `buildWidgetOverviewSection` (L424)
-- **`js/homework.js`** (1474 Z.): `generateQrMatrix` (L283), `renderQrCodeSvg` (L390), `buildHomeworkPayloadFromCurrentExercise` (L511), `buildHomeworkPayloadFromMix` (L551), `buildHomeworkPayloadFromSavedExercise` (L566), `buildHomeworkShareUrl` (L742), `renderHomeworkCardChips` (L851)
+- **`js/homework.js`** (1475 Z.): `generateQrMatrix` (L283), `renderQrCodeSvg` (L390), `buildHomeworkPayloadFromCurrentExercise` (L511), `buildHomeworkPayloadFromMix` (L551), `buildHomeworkPayloadFromSavedExercise` (L567), `buildHomeworkShareUrl` (L743), `renderHomeworkCardChips` (L852)
 - **`js/lesson-card.js`** (244 Z.): `noteLessonAnswer` (L20), `buildLessonCard` (L75), `loadLessonCard` (L102), `buildLessonCardHtml` (L133), `renderLessonCardInSummary` (L154), `syncLessonSaveButton` (L163), `renderHomeLessonRow` (L199)
 - **`js/web-move.js`** (177 Z.): `getWebMoveRole` (L23), `startWebMoveWaiting` (L35), `startWebMove` (L84), `handleWebMoveMessageOnOldSite` (L97), `saveWebMoveBackup` (L118), `handleWebMoveMessageOnNewSite` (L139), `initWebMove` (L160)
 - **`js/app-install.js`** (548 Z.): `loadAppInstallChoice` (L89), `noteAppInstallPractice` (L122), `renderAppInstallAsk` (L183), `renderAppInstallGuide` (L279), `openAppInstallModal` (L311), `openAppInstallGuide` (L334), `openAndroidAppPage` (L340)

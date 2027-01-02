@@ -927,8 +927,9 @@ function getLocalizedProfileFocus(key) {
 
 function getLocalizedMixModeLabel(mode) {
   const de = MIX_MODE_CATALOG[mode]?.label || mode;
-  if (getAppLanguage() === "de") return de;
-  return getLocalizedTableEntry("mixModes", mode) || de;
+  const label = getAppLanguage() === "de" ? de : getLocalizedTableEntry("mixModes", mode) || de;
+  // „(Aufwärts ↗)“: Der Pfeil rutscht nie allein in die nächste Zeile
+  return label.replace(/ (?=[↗↘])/g, "\u00a0");
 }
 
 function getLocalizedMixTitle(mix) {

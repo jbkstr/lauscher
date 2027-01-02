@@ -1553,7 +1553,7 @@ function renderExerciseBarsGridContent(ex, flags, barsGrid) {
 
       const tag = document.createElement("span");
       tag.className = "bar-tag";
-      tag.textContent = tf("Schlag {n}", "Beat {n}", { n: idx + 1 });
+      updateRhythmTapBeatTag(tag, ex, idx);
 
       const mainText = document.createElement("div");
       mainText.className = "bar-roman";

@@ -532,6 +532,45 @@ module.exports = (t) => {
     assert.equal(diagnose([0, 1, 2], all).kind, "extra");
   });
 
+  t.test("Nachklopfen: Nach einem Fehler stehen auf Stufe 1 und 2 die Merkwörter über den Noten", async (ctx) => {
+    const { state } = setup(ctx);
+    const hint = sb.document.getElementById("stageFunctionText");
+    const tags = () => {
+      const ex = state.currentExercise;
+      return ex.tapSlots.map((_, i) => { const tag = t.createStubElement(); sb.updateRhythmTapBeatTag(tag, ex, i); return tag.textContent; });
+    };
+    const fail = async (level, { taps = 1, lang = "de" } = {}) => {
+      state.settings.language = lang;
+      setModeLevel(state, "rhythm-tap", level);
+      const ex = state.currentExercise = sb.buildRhythmTapExercise({
+        level, meterKey: "4/4", pickedKeys: ["quarter", "eighth2", "rest", "quarter"], toleranceMs: 90, blind: level === 4
+      });
+      await sb.playSequence();
+      const session = state.rhythmTapSession;
+      session.phase = "listen";
+      session.expectedEvents.slice(0, taps).forEach(event => sb.handleRhythmTapInput(event.relMs));
+      sb.finishRhythmTapRound();
+      return ex;
+    };
+    for (const level of [1, 2]) {
+      await fail(level);
+      assert.deepEqual(tags(), ["Brot", "Ap-fel", "–", "Brot"]);
+      assert.match(hint.textContent, /^Es fehlen Schläge\. Sprich die Wörter mit\./);
+    }
+    await sb.playSequence();
+    assert.deepEqual(tags(), ["Brot", "Ap-fel", "–", "Brot"], "beim nächsten Versuch zum Mitsprechen");
+    await fail(2, { lang: "en" });
+    assert.deepEqual(tags(), ["Drum", "Cof-fee", "–", "Drum"]);
+    await fail(2, { taps: 0 });
+    assert.equal(tags()[0], "Schlag 1", "ohne einen Schlag bleibt es beim Hinweis zum Mitklopfen");
+    await fail(3);
+    assert.equal(tags()[0], "Schlag 1");
+    await fail(1, { lang: "fr" });
+    assert.equal(tags().includes("Brot"), false, "Sprachen ohne Merkwörter");
+    await fail(2, { taps: 4 });
+    assert.equal(tags()[0], "Schlag 1", "nach einer richtigen Runde");
+  });
+
   t.test("Nachklopfen: Nach der Runde startet die Leertaste nicht aus Versehen neu, Abbruch setzt das Feld zurück", async (ctx) => {
     const { state } = setup(ctx);
     setModeLevel(state, "rhythm-tap", 1);

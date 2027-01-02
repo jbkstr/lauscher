@@ -2128,6 +2128,21 @@
 #viewExercise.fit-3 .bar-tag {
   display: none;
 }
+/* Merkwörter zum Mitsprechen bleiben auch auf kleinen Handys stehen, dafür weicht dort das Ergebnis unter den Noten.
+   Farbe und Zeitstrahl zeigen es weiter. */
+#viewExercise .bar-card .bar-tag.is-cue-word {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+#viewExercise .bar-card:not(.rhythm-tap-missed) .bar-tag.is-cue-word {
+  color: var(--raccoon-dark);
+}
+#viewExercise:is(.fit-2, .fit-3) .bar-card:has(.is-cue-word) .bar-label {
+  display: none;
+}
 #viewExercise.fit-2 .degree-btn {
   min-height: 50px;
   padding: 0.3rem 0.24rem;

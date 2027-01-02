@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | „Rhythmus nachklopfen“: Nach einem Fehler stehen auf Stufe 1 und 2 Merkwörter („Brot“, „Ap-fel“) über den Noten, auf Deutsch und Englisch (`RHYTHM_CUE_WORDS`). Der Pfeil in „Akkord-Arpeggio (Aufwärts ↗)“ steht nie mehr allein in einer Zeile. In den Apps mit dem nächsten Release. | offen |
 | 02.01.2027 | Claude 1 | Tagesrunde: Ohne Lernpfad bleibt „Neuer Impuls“ bei derselben Stufe, bis dort 20 Aufgaben gelöst sind (`profile.dailyRoundNewLevel`, auch im Geräte-Abgleich). In den Apps mit dem nächsten Release. | [328](https://github.com/jbkstr/lauscher/pull/328) |
 | 02.01.2027 | Gemini | Pull-to-Refresh (Touch + Mausrad/Trackpad mit Momentum-Schutz) in allen Übersichts-Ansichten mit ruhiger Glas-Kapsel-Animation, gekoppelt an Geräte-Abgleich (Hintergrund-Takt auf 10 Min. gesenkt), sofortige PWA-Update-Installation und Android-APK-Versionscheck (`apk.json` + Download-Hinweis), in allen 21 Sprachen. App-Änderungen mit dem nächsten Release. | [326](https://github.com/jbkstr/lauscher/pull/326) |
 | 02.01.2027 | Claude 1 | „Geräte abgleichen“: „QR-Code scannen“ mit der Kamera direkt in Lauscher (auch im Onboarding, jsQR lädt erst beim Scannen), in allen 21 Sprachen. Fenster öffnen wieder auch direkt nach dem Start (`js/closing-music.js` lädt sofort). In den Apps mit dem nächsten Release, dort vorher Native-Sync (Kamera-Berechtigung). | [325](https://github.com/jbkstr/lauscher/pull/325) |
 | 02.01.2027 | Gemini | SEO-Feinschliff: Startseiten-Links zu `/nachschlagewerk`, `/werkzeuge`, `/ueben` (DE/EN), alle 34 abgeschnittenen `…`-Titel behoben (Wächter auf 0), Schlagwerk-Referenz vollständig statisch gerendert (~777/868 Wörter), `/llms.txt` & IndexNow-Ping nach Deploy. App-Änderungen mit dem nächsten Release. | [324](https://github.com/jbkstr/lauscher/pull/324) |
-| 02.01.2027 | Gemini | Security-Header auf `lauscher.app` ergänzt (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `HSTS` 1 Jahr + `includeSubDomains; preload`, `COOP: same-origin` mit Ausnahme auf `/index.html` für `js/web-move.js`, HTTP-CSP inkl. `frame-ancestors 'none'`) + Wächter-Tests. Nur Web-Deploy. | [323](https://github.com/jbkstr/lauscher/pull/323) |
 
 ## Gerade in Arbeit
 
@@ -34,6 +34,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
 - [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07). Dazu Siri oder Wecker bei laufendem Metronom
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt
+- [ ] iPhone und Android: „Rhythmus nachklopfen“ auf Stufe 2 absichtlich falsch klopfen: Merkwörter über den Noten ansehen, Ansage mit VoiceOver und TalkBack anhören
 - [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind
 - [ ] iPhone und Android: „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Pille „Auswahl“ und „Nur diese beiden üben“ mit VoiceOver und TalkBack durchgehen, dazu „Gerade knifflig“ mit dem Wechsel nach vier Aufgaben (neuer Hinweis wird angesagt, Fokus bleibt auf der Kachel)
