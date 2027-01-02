@@ -51,7 +51,7 @@ ONLINE_PAGES = (
     "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers",
     "./entdecken", "./discover.html", "./en/discover",
     "./en/imprint", "./en/privacy", "./en/terms", "./en/licenses",
-    "./404.html", "./robots.txt", "./sitemap.xml",
+    "./404.html", "./robots.txt", "./sitemap.xml", "./llms.txt",
     "./share-preview.jpg", "./share-preview-teachers.jpg", "./share-preview-android.jpg",
     "./share-preview-discover.jpg", "./share-preview-knowledge.jpg",
 )

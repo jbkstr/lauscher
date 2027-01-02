@@ -45,6 +45,9 @@ VOID_TAGS = frozenset({
 EN_SITE_LINKS = (
     '        <nav id="welcomeSiteLinks" class="welcome-site-links" aria-label="About Lauscher" data-i18n-aria="about.title">\n'
     '          <a href="/en/knowledge" data-site-link="en/knowledge" data-i18n="nav.knowledge">Knowledge</a>\n'
+    '          <a href="/en/reference" data-site-link="en/reference" data-i18n="knowledge.tabTheory">Theory</a>\n'
+    '          <a href="/en/tools" data-site-link="en/tools" data-i18n="nav.tools">Tools</a>\n'
+    '          <a href="/en/practice" data-site-link="en/practice" data-i18n="profileImport.examsLabel">Exams</a>\n'
     '          <a href="/en/discover" data-site-link="en/discover" data-i18n="about.linkDiscover">Discover Lauscher</a>\n'
     '          <a href="/en/teachers" data-site-link="en/teachers" data-i18n="about.linkTeachers">For teachers</a>\n'
     '          <a href="/en/android" data-site-link="en/android" data-i18n="about.linkGetApp">Get the app</a>\n'

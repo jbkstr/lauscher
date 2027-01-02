@@ -35,6 +35,10 @@ module.exports = (t) => {
         assert.ok(hub.html.includes(`href="/${child.address}"`), `${prefix}: ${child.address} fehlt im Hub`);
       }
     }
+    assert.ok(typeof pages.llmsTxt === "string" && pages.llmsTxt.startsWith("# Lauscher\n"), "llms.txt fehlt");
+    for (const marker of ["/werkzeuge/", "/ueben/", "/nachschlagewerk/", "/wissen/", "/en/tools/", "/en/practice/"]) {
+      assert.ok(pages.llmsTxt.includes(marker), `llms.txt: Abschnitt ${marker} fehlt`);
+    }
   });
 
   t.test("Nachschlagewerk, Werkzeuge & Üben: Metadaten, Längen, JSON-LD, hreflang und App-Links sind gültig", { tier: "fast" }, () => {
@@ -44,8 +48,10 @@ module.exports = (t) => {
       assert.ok(!/<style>/.test(html), `${address}: externes CSS nutzen`);
       assert.ok(html.includes(`<link rel="stylesheet" href="/${pages.cssFile}">`), `${address}: CSS-Link fehlt`);
       const title = html.match(/<title>([^<]+)<\/title>/)[1];
+      const visibleTitle = title.replace(/&amp;/g, "&");
       const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
-      assert.ok(title.length <= 60, `${address}: Titel > 60 (${title.length}): ${title}`);
+      assert.ok(visibleTitle.length <= 60, `${address}: Titel > 60 (${visibleTitle.length}): ${visibleTitle}`);
+      assert.ok(!visibleTitle.includes("…"), `${address}: Titel abgeschnitten: ${visibleTitle}`);
       assert.ok(desc.length <= 160, `${address}: Beschreibung > 160 (${desc.length}): ${desc}`);
       assert.ok(html.includes('hreflang="x-default"'), `${address}: x-default fehlt`);
 
@@ -60,8 +66,16 @@ module.exports = (t) => {
         assert.ok(ld["@graph"].some(n => n["@type"] === "WebApplication"), `${address}: WebApplication fehlt`);
         assert.ok(ld["@graph"].some(n => n["@type"] === "FAQPage"), `${address}: FAQPage fehlt`);
       }
+      if (address === "nachschlagewerk/schlagwerk-und-percussion" || address === "en/reference/drums-and-percussion") {
+        const art = ld["@graph"].find(n => n["@type"] === "Article");
+        assert.ok(art && art.wordCount >= 300, `${address}: Schlagwerk-Karten fehlen (wordCount=${art?.wordCount})`);
+      }
       if (/^(?:ueben|en\/practice)\//.test(address)) {
         assert.ok(ld["@graph"].some(n => n["@type"] === "FAQPage"), `${address}: FAQPage fehlt`);
+      }
+      if (address === "nachschlagewerk/schlagwerk-und-percussion" || address === "en/reference/drums-and-percussion") {
+        const art = ld["@graph"].find(n => n["@type"] === "Article");
+        assert.ok(art && art.wordCount >= 300, `${address}: Schlagwerk-Karten fehlen (wordCount=${art?.wordCount})`);
       }
 
       const otherLang = lang === "de" ? "en" : "de";
@@ -84,6 +98,10 @@ module.exports = (t) => {
           assert.ok(knownAddrs.has(target) || fs.existsSync(path.join(ROOT, target)), `${address}: unbekannter Link ${href}`);
         }
       }
+    }
+    assert.ok(typeof pages.llmsTxt === "string" && pages.llmsTxt.startsWith("# Lauscher\n"), "llms.txt fehlt");
+    for (const marker of ["/werkzeuge/", "/ueben/", "/nachschlagewerk/", "/wissen/", "/en/tools/", "/en/practice/"]) {
+      assert.ok(pages.llmsTxt.includes(marker), `llms.txt: Abschnitt ${marker} fehlt`);
     }
   });
 };

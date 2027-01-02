@@ -152,8 +152,8 @@
       "modified": "2027-01-02"
     },
     "ensembles": {
-      "de": ["ensembles-und-besetzungen", "Ensembles: Orchester, Streichquartett, Band & Chor", "Welche Instrumente und Stimmen in Sinfonieorchester, Kammermusik, Jazz-Combo, Rockband und Chor zusammenspielen."],
-      "en": ["ensembles", "Ensembles: orchestra, string quartet, band & choir", "Which instruments and voices play together in a symphony orchestra, string quartet, jazz combo, rock band and choir."],
+      "de": ["ensembles-und-besetzungen", "Ensembles: Orchester, Quartett, Band & Chor", "Welche Instrumente und Stimmen in Sinfonieorchester, Kammermusik, Jazz-Combo, Rockband und Chor zusammenspielen."],
+      "en": ["ensembles", "Ensembles: orchestra, quartet, band & choir", "Which instruments and voices play together in a symphony orchestra, string quartet, jazz combo, rock band and choir."],
       "modified": "2027-01-02"
     }
   }

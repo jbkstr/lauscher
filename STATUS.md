@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Gemini | SEO-Feinschliff: Startseiten-Links zu `/nachschlagewerk`, `/werkzeuge`, `/ueben` (DE/EN), alle 34 abgeschnittenen `…`-Titel behoben (Wächter auf 0), Schlagwerk-Referenz vollständig statisch gerendert (~777/868 Wörter), `/llms.txt` & IndexNow-Ping nach Deploy. App-Änderungen mit dem nächsten Release. | [324](https://github.com/jbkstr/lauscher/pull/324) |
 | 02.01.2027 | Gemini | Security-Header auf `lauscher.app` ergänzt (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `HSTS` 1 Jahr + `includeSubDomains; preload`, `COOP: same-origin` mit Ausnahme auf `/index.html` für `js/web-move.js`, HTTP-CSP inkl. `frame-ancestors 'none'`) + Wächter-Tests. Nur Web-Deploy. | [323](https://github.com/jbkstr/lauscher/pull/323) |
 | 02.01.2027 | Claude 1 | Einführung, „Was möchtest du lernen?“: Noten sitzen mittig zwischen den Kopfhörern und in der Lupe. In den Apps mit dem nächsten Release. | [322](https://github.com/jbkstr/lauscher/pull/322) |
 | 02.01.2027 | Gemini | PageSpeed-Mobile-Optimierung (Welle 1–4): Reflow-Fixes, Erststart-Aufschub mit 6,5-s-Offline-Fallback, 3 kritische CSS + on-demand Theme-CSS, WebP-Splash-Posen, `defer` + 13 weitere Lazy-Skripte, verlustfreie Font-Subsets (~107 KiB Erststart) + 1-Jahr-Cache, Deploy-Minifizierung in `_site/`. App-Änderungen mit dem nächsten Release. | [320](https://github.com/jbkstr/lauscher/pull/320) |
 | 02.01.2027 | Claude 1 | „Feedback geben“ in „Über Lauscher“ und in den Einstellungen: bereitet für Fehler, Idee oder Sonstiges eine E-Mail an feedback@lauscher.app vor, mit sichtbarer Infozeile (Version, Gerät, Browser, Sprache), in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [319](https://github.com/jbkstr/lauscher/pull/319) |
-| 02.01.2027 | Claude 1 | Griffbrett: Beim Abspielen einer Tonleiter bleiben nur die gespielten Töne farbig, alle anderen treten zurück. In den Apps mit dem nächsten Release. | [318](https://github.com/jbkstr/lauscher/pull/318) |
 
 ## Gerade in Arbeit
 
