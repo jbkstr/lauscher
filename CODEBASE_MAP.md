@@ -40,7 +40,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5709–5876` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
 - `L5877–6468` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
 
-## `css/tools-exercise-layout.css` (6088 Zeilen)
+## `css/tools-exercise-layout.css` (6090 Zeilen)
 
 - `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
 - `L22–911` METRONOM-ANSICHT (#viewMetronome)
@@ -50,8 +50,8 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L2455–2545` MELODIE IM NOTENSYSTEM
 - `L2546–3620` CHROMATISCHER TUNER (#viewTuner)
 - `L3621–4196` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L4197–5326` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L5327–6088` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+- `L4197–5328` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5329–6090` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
 ## `css/tutorials-notation-themes.css` (4103 Zeilen)
 
@@ -125,9 +125,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4663–4726` SUCHFELDER: GLASPILLE MIT LUPE
 - `L4727–5102` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
-## `css/forced-colors.css` (645 Zeilen)
+## `css/forced-colors.css` (650 Zeilen)
 
-- `L1–645` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–650` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
 ## `index.html` (5964 Zeilen) – Views, Modals & Haupt-Container
 
@@ -289,7 +289,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/haptics.js`** (74 Z.): `HAPTICS_STORAGE_KEY` (L4), `cancelExerciseHaptics` (L8), `playLightImpact` (L13), `setExerciseHaptics` (L21), `initExerciseHaptics` (L31), `canPlayExerciseHaptics` (L45), `playExerciseHaptics` (L54)
 - **`js/freeplay.js`** (1415 Z.): `renderFreeplayMiniStaff` (L543), `playFreeplayNotes` (L695), `playFreeplayArpeggio` (L722), `syncFreeplayKeyboardRangeUI` (L872), `renderFreeplayKeyboard` (L925), `handleFreeplayKeyDown` (L1080), `handleFreeplayKeyUp` (L1117)
 - **`js/tablature.js`** (543 Z.): `buildTabSVG` (L96), `buildTabRhythm` (L216), `buildTabSign` (L243), `buildTabGripSVG` (L301), `buildTabBendCurve` (L360), `buildTabPitch` (L371), `playTab` (L490)
-- **`js/fretboard.js`** (1941 Z.): `generateGuitarChordVoicings` (L498), `playFretboardSingleNote` (L820), `playFretboardFrets` (L829), `playFretboardScaleRun` (L900), `playFretboardScaleCompanionChord` (L923), `loadFretboardChordVoicings` (L939), `renderFretboardTuningDropdowns` (L968)
+- **`js/fretboard.js`** (1968 Z.): `applyFretboardScaleRunFocus` (L354), `generateGuitarChordVoicings` (L522), `playFretboardSingleNote` (L844), `playFretboardFrets` (L853), `playFretboardScaleRun` (L924), `playFretboardScaleCompanionChord` (L949), `loadFretboardChordVoicings` (L965)
 - **`js/nashville.js`** (581 Z.): `getNashvilleState` (L92), `buildNnsChordNoteNames` (L187), `stopNashvillePlayback` (L205), `playNnsSingleToken` (L219), `renderNashvilleDiagramSVG` (L254), `buildNnsChevronSvg` (L359), `renderNashvilleView` (L363)
 - **`js/capo.js`** (269 Z.): `getCapoState` (L13), `bindCapoOutsideClickCloser` (L33), `closeCapoDropdowns` (L43), `renderCapoView` (L57), `bindCapoViewEvents` (L199)
 - **`js/drone.js`** (405 Z.): `applyDroneChange` (L141), `stopDroneSession` (L155), `playDroneTargetTone` (L182), `renderDroneRootGrid` (L196), `renderDroneOptionGrids` (L206), `renderDroneTargetGrid` (L228), `syncDroneView` (L245)

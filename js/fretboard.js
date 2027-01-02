@@ -131,6 +131,7 @@ const _fb = {
   scalePosIdx: -1,      // -1 = alle Bünde (0–15), 0..4 = Lage 1..5
   scaleBoxes: [],
   // Runtime
+  scaleRun: null,       // laufende Tonleiter: { key, cells } → alle übrigen Töne treten zurück
   timers: [],
   voicingCache: new Map(),
   bound: false
@@ -332,7 +333,30 @@ function clearFretboardTimers() {
   _fb.timers.forEach(id => clearTimeout(id));
   _fb.timers = [];
   document.querySelectorAll("#fbNeckHost .is-playing, #fbTabStrip .is-playing").forEach(el => el.classList.remove("is-playing"));
+  setFretboardScaleRun(null);
   fretboardVibrations.stop();
+}
+
+/** Gehört zur laufenden Tonleiter: Wird währenddessen etwas anderes gewählt, passt der Schlüssel nicht mehr. */
+function getFretboardScaleRunKey() {
+  return [_fb.tab, _fb.tuningId, _fb.scaleRoot, _fb.scaleId, _fb.scalePosIdx].join("|");
+}
+
+/** run: Töne aus getFretboardScaleRun() oder null (Lauf zu Ende) */
+function setFretboardScaleRun(run) {
+  _fb.scaleRun = run
+    ? { key: getFretboardScaleRunKey(), cells: new Set(run.map(n => `${n.stringIdx}:${n.fret}`)) }
+    : null;
+  applyFretboardScaleRunFocus();
+}
+
+/** Solange eine Tonleiter läuft, treten alle Töne zurück, die in diesem Lauf nicht vorkommen. */
+function applyFretboardScaleRunFocus() {
+  const run = _fb.scaleRun?.key === getFretboardScaleRunKey() ? _fb.scaleRun : null;
+  document.querySelectorAll("#fbNeckHost [data-fb-s][data-fb-f]").forEach(btn => {
+    const mark = btn.querySelector(".fb-dot") || btn.closest(".fb-nut-btn:not(.is-muted)");
+    mark?.classList.toggle("is-off-run", Boolean(run) && !run.cells.has(`${btn.dataset.fbS}:${btn.dataset.fbF}`));
+  });
 }
 
 function pulseFretboardPosition(stringIdx, fret, durationMs = 360, vibeDurationMs = null) {
@@ -910,6 +934,7 @@ async function playFretboardScaleRun() {
   const stepMs = 195;
   const noteNames = sequence.map(n => midiToNote(n.midi));
   audioEngine.playInstrumentSample("guitar", noteNames, 0.52, stepMs, 0.98 * FB_GUITAR_GAIN_BOOST);
+  setFretboardScaleRun(asc);
 
   sequence.forEach((n, idx) => {
     const tid = setTimeout(() => {
@@ -918,6 +943,7 @@ async function playFretboardScaleRun() {
     }, idx * stepMs);
     _fb.timers.push(tid);
   });
+  _fb.timers.push(setTimeout(() => setFretboardScaleRun(null), (sequence.length - 1) * stepMs + 520));
 }
 
 async function playFretboardScaleCompanionChord() {
@@ -1753,6 +1779,7 @@ function renderFretboardNeck() {
     });
   });
 
+  applyFretboardScaleRunFocus();
   renderFretboardTab();
 }
 

@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.74.0-beta` (Build 93), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | Griffbrett: Beim Abspielen einer Tonleiter bleiben nur die gespielten Töne farbig, alle anderen treten zurück. In den Apps mit dem nächsten Release. | [318](https://github.com/jbkstr/lauscher/pull/318) |
 | 02.01.2027 | Gemini | Fuzzing-Tests ausgebaut: Stateful-Fuzzing für Profil-Merge und Geräte-Abgleich (3 Geräte, Konflikte, Offline), Mutations-Fuzzing für Links, Web-Move, Sync-Payloads und MIDI, Randwert-Fuzzing für Tuner-DSP und Rhythmus-Tap, Session-/Navigations-Chaos sowie Browser-Monkey (`browser-check.py --monkey`). Aufgedeckte MIDI-Randwerte in `js/midi.js` und `js/midi-play.js` gehärtet (in den Apps mit dem nächsten Release). | [317](https://github.com/jbkstr/lauscher/pull/317) |
 | 02.01.2027 | Gemini | SEO-Ausbau P1–P13: alle 34 Wissensartikel in 21 Sprachen (inkl. RTL & Sprach-Fonts), 96 DE/EN-Seiten für Nachschlagewerk, Werkzeuge & Prüfungs-/Übungsziele, einsprachiges Deploy-HTML, Sprach-Links, statische Android-Galerie/Rechtstexte, vollständiges JSON-LD & Sitemap (866 URLs), externes gecachtes CSS & weiteres Lazy-Loading. App-Änderungen mit dem nächsten Release. | [316](https://github.com/jbkstr/lauscher/pull/316) |
 | 02.01.2027 | Claude 1 | Alle 16 Anleitungen „So funktioniert’s“ neu: viel weniger Text, dafür Probe-Aufgaben und Grafiken zum Antippen und Anhören, in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [315](https://github.com/jbkstr/lauscher/pull/315) |
 | 02.01.2027 | Gemini | Suche & Search Console: englische Seiten unter `/en/…` (`/en/android`, `/en/teachers`, `/en/discover`, `/en/knowledge`) mit 301- und Schrägstrich-Weiterleitungen, `404.html`, `noindex` für APK/Sync, erweiterte JSON-LD-Daten, gekürzte Titel/Beschreibungen, statische `/entdecken`-Übersicht, lokalisierter Erststart mit Querverlinkung, Asset-Caching und schlankere Font-Preloads. App-Änderungen mit dem nächsten Release. | [314](https://github.com/jbkstr/lauscher/pull/314) |
-| 01.01.2027 | Claude 2 | Startseite beim ersten Besuch schneller: 45 Übungs-Skripte laden erst danach, frühe Tipps werden nachgeholt, der Lauschebär erscheint früher, nichts verrutscht mehr. In den Apps mit dem nächsten Release. | [313](https://github.com/jbkstr/lauscher/pull/313) |
 
 ## Gerade in Arbeit
 

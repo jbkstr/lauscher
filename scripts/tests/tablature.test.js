@@ -320,6 +320,36 @@ module.exports = (t) => {
     });
   });
 
+  t.test("Laufende Tonleiter: genau die Töne des Laufs bleiben hervorgehoben, nach einer anderen Auswahl und am Ende keiner abgedunkelt", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const midis = getLex("FB_TUNINGS").find(x => x.id === "standard").midis;
+    const offRun = new Set();
+    const cells = midis.flatMap((_, s) => Array.from({ length: 16 }, (__, f) => {
+      const mark = { classList: { toggle: (cls, on) => { if (cls === "is-off-run") on ? offRun.add(`${s}:${f}`) : offRun.delete(`${s}:${f}`); } } };
+      return { dataset: { fbS: String(s), fbF: String(f) }, querySelector: () => (f > 0 ? mark : null), closest: () => (f === 0 ? mark : null) };
+    }));
+    const before = sb.document.querySelectorAll;
+    sb.document.querySelectorAll = sel => (sel === "#fbNeckHost [data-fb-s][data-fb-f]" ? cells : []);
+    try {
+      withFretboard({ tab: "scales", tuningId: "standard", scaleRoot: 9, scaleId: "minor-pent", scalePosIdx: -1, scaleRun: null }, (fb) => {
+        const run = sb.getFretboardScaleRun();
+        sb.setFretboardScaleRun(run);
+        assert.strictEqual(offRun.size, cells.length - run.length);
+        assert.ok(run.every(n => !offRun.has(`${n.stringIdx}:${n.fret}`)));
+        fb.scaleRoot = 2;
+        sb.applyFretboardScaleRunFocus();
+        assert.strictEqual(offRun.size, 0, "anderer Grundton");
+        fb.scaleRoot = 9;
+        sb.applyFretboardScaleRunFocus();
+        assert.ok(offRun.size > 0);
+        sb.setFretboardScaleRun(null);
+        assert.strictEqual(offRun.size, 0, "Ende");
+      });
+    } finally {
+      sb.document.querySelectorAll = before;
+    }
+  });
+
   t.test("Offener Griff und offener Halbschluss heißen in keiner Sprache wie eine noch nicht gelöste Aufgabe", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     // Ausgelöst durch „En attente“ (wartend) an offenen Griffen; auf Polnisch, Türkisch und Arabisch sind die Wörter verwandt
