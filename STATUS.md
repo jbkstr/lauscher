@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | Wissen „Modi & Tonleitern“ und „Akkorde“: Die gespielte Stufe behält ihre Farbe für Dur, Moll oder vermindert und bekommt einen Ring (`.is-degrees` in `css/knowledge-figures.css`). In den Apps mit dem nächsten Release. | [332](https://github.com/jbkstr/lauscher/pull/332) |
 | 02.01.2027 | Gemini | Weniger Arbeitsspeicher auf iPhone und iPad (N-07): ungenutzte Instrumente und Studio-Hall werden entladen und bei Bedarf neu geladen, Klänge nach dem Stoppen ganz abgebaut, kein großes Maskottchen im Datensparmodus. Die Apps warten beim Start nicht mehr auf alle Übungen, „Wissen“ lädt parallel. In den Apps mit dem nächsten Release. | [330](https://github.com/jbkstr/lauscher/pull/330) |
 | 02.01.2027 | Claude 1 | Fehlerpaket: Mikrofonstart auf dem iPhone, abgeschnittene Töne in Hörproben, Klänge nach kurzem Offline, Geräte-Abgleich (Änderungen während eines Abgleichs, überall beenden), mehrere offene Tabs (Update, Zurücksetzen), Seite mit allen 75 Notenzeichen, Sitemap-Datum und Schriftlizenzen. In den Apps mit dem nächsten Release. | [331](https://github.com/jbkstr/lauscher/pull/331) |
 | 02.01.2027 | Claude 1 | „Rhythmus nachklopfen“: Nach einem Fehler stehen auf Stufe 1 und 2 Merkwörter („Brot“, „Ap-fel“) über den Noten, auf Deutsch und Englisch (`RHYTHM_CUE_WORDS`). Der Pfeil in „Akkord-Arpeggio (Aufwärts ↗)“ steht nie mehr allein in einer Zeile. In den Apps mit dem nächsten Release. | [329](https://github.com/jbkstr/lauscher/pull/329) |
 | 02.01.2027 | Claude 1 | Tagesrunde: Ohne Lernpfad bleibt „Neuer Impuls“ bei derselben Stufe, bis dort 20 Aufgaben gelöst sind (`profile.dailyRoundNewLevel`, auch im Geräte-Abgleich). In den Apps mit dem nächsten Release. | [328](https://github.com/jbkstr/lauscher/pull/328) |
-| 02.01.2027 | Gemini | Pull-to-Refresh (Touch + Mausrad/Trackpad mit Momentum-Schutz) in allen Übersichts-Ansichten mit ruhiger Glas-Kapsel-Animation, gekoppelt an Geräte-Abgleich (Hintergrund-Takt auf 10 Min. gesenkt), sofortige PWA-Update-Installation und Android-APK-Versionscheck (`apk.json` + Download-Hinweis), in allen 21 Sprachen. App-Änderungen mit dem nächsten Release. | [326](https://github.com/jbkstr/lauscher/pull/326) |
 
 ## Gerade in Arbeit
 

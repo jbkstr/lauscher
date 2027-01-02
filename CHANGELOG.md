@@ -11,6 +11,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - “Rhythm Tap-Back”: after a round with mistakes on levels 1 and 2, word cues such as “Drum” and “Cof-fee” appear above the notes and stay there for your next try, so you can say them as you tap (German and English for now).
 
 **Fixed**
+- Knowledge, “Modes & Scales” and “Chords”: the scale degree you play keeps its color for major, minor or diminished and gets a clear ring, instead of every degree turning the same dark (or, in dark mode, green) color.
 - On narrow phones, the arrow in names such as “Chord Arpeggio (Ascending ↗)” no longer slips onto a line of its own.
 - iPhone and iPad: starting the microphone for singing exercises or the tuner can no longer cancel itself. If a Bluetooth microphone disconnects, listening now ends properly instead of going on silently. In the Android app, leaving and restarting quickly no longer stops the new recording.
 - Listening examples with several instruments play every note to the end; the second guitar chord in the rhythm section and the second violin in the string quartet used to be cut off. The “Reverb” effect example can be heard even when the room is set to “Dry”.
