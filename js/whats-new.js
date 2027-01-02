@@ -18,6 +18,22 @@ const LAUSCHER_WHATS_NEW_MAX_RELEASES = 5;
 
 const LAUSCHER_WHATS_NEW_RELEASES = [
   {
+    version: "0.75.0-beta",
+    date: "2027-01-02",
+    de: [
+      "QR-Code direkt scannen: In „Geräte abgleichen“ kannst du die Kamera jetzt direkt in Lauscher öffnen – auch schon bei der Einrichtung. Das Bild wird nur auf deinem Gerät gelesen und nie gespeichert oder gesendet. Die Code-Eingabe klappt weiterhin.",
+      "Zum Aktualisieren nach unten ziehen: Auf den Übersichtsseiten (Start, Kategorie, Lernpfade, Werkzeuge, Wissen, Konto) zieht ein Wisch nach unten den Geräte-Abgleich sofort an und prüft auf Updates – im Browser direkt, in der Android-App mit Hinweis auf eine neue APK.",
+      "Sparsamerer Hintergrund-Abgleich: Ist Lauscher offen, gleichen sich verbundene Geräte nun alle zehn statt alle fünf Minuten automatisch ab – jederzeit sofort per Ziehen nach unten.",
+      "Kleine Verbesserungen & Stabilität: zentrierte Noten in der Einführung, bessere Sicherheit und Auffindbarkeit im Netz sowie zuverlässiges Öffnen und Schließen von Fenstern direkt nach dem Start."
+    ],
+    en: [
+      "Scan QR codes directly: in “Sync devices”, you can now open the camera right inside Lauscher — also during setup. The image is read only on your device and never stored or sent. Entering the code still works.",
+      "Pull to refresh: on overview screens (Home, Category, Learning Paths, Tools, Knowledge, Account), pulling down syncs connected devices right away and checks for updates — installing directly in the browser, or offering a link to a newer APK in the Android app.",
+      "Lighter background sync: while Lauscher stays open, connected devices now sync every ten minutes instead of every five — and anytime on demand with pull to refresh.",
+      "Polish & stability: centered notes in the setup icons, improved web security and discoverability, and windows opening and closing reliably right after startup."
+    ]
+  },
+  {
     version: "0.74.1-beta",
     date: "2027-01-02",
     de: [
@@ -79,20 +95,6 @@ const LAUSCHER_WHATS_NEW_RELEASES = [
       "“Sync devices” is now in the Android app, too: practice in the app and carry on at lauscher.app on your computer. You find it under Account → Local & Private.",
       "How to connect devices: start syncing on the device that has your progress, then enter the code on the others. Progress from both is kept.",
       "Optional and encrypted: the app only connects to lauscher.app if you turn on syncing. Only your devices can read the data."
-    ]
-  },
-  {
-    version: "0.71.0-beta",
-    date: "2027-01-01",
-    de: [
-      "Sicherungen zusammenführen: Beim Laden eines Profils kannst du zwei Geräte verbinden. Fortschritte, Prüfungen, Meilensteine und eigene Themes bleiben von beiden erhalten, ohne dass etwas doppelt zählt.",
-      "Geräte abgleichen auf lauscher.app: Über Konto → Lokal & Privat → „Geräte abgleichen“ hältst du deinen Lernstand per Code oder QR-Code auf Handy, Tablet und Computer synchron – freiwillig, ohne Konto und verschlüsselt.",
-      "Neue Kontaktadresse: Nachrichten an den Entwickler gehen jetzt an info@lauscher.app (auch in Impressum, Datenschutz, Nutzungsbedingungen, Seite für Lehrkräfte und Barrierefreiheit)."
-    ],
-    en: [
-      "Merge backups: when you load a backup, you can now combine it with the profile on this device. Progress, exams, milestones, and custom themes from both are kept without counting anything twice.",
-      "Sync devices on lauscher.app: under Account → Local & Private → “Sync devices”, keep your progress in sync across phone, tablet, and computer with a code or QR code — optional, account-free, and encrypted.",
-      "New contact address: messages to the developer now go to info@lauscher.app (updated in the legal notice, privacy policy, terms of use, teacher page, and accessibility statement)."
     ]
   }
 ];
