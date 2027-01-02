@@ -4,21 +4,20 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.74.1-beta` (Build 94), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.1-beta` (Build 94), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Gemini | Security-Header auf `lauscher.app` ergänzt (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `HSTS` 1 Jahr + `includeSubDomains; preload`, `COOP: same-origin` mit Ausnahme auf `/index.html` für `js/web-move.js`, HTTP-CSP inkl. `frame-ancestors 'none'`) + Wächter-Tests. Nur Web-Deploy. | [323](https://github.com/jbkstr/lauscher/pull/323) |
 | 02.01.2027 | Claude 1 | Einführung, „Was möchtest du lernen?“: Noten sitzen mittig zwischen den Kopfhörern und in der Lupe. In den Apps mit dem nächsten Release. | [322](https://github.com/jbkstr/lauscher/pull/322) |
 | 02.01.2027 | Gemini | PageSpeed-Mobile-Optimierung (Welle 1–4): Reflow-Fixes, Erststart-Aufschub mit 6,5-s-Offline-Fallback, 3 kritische CSS + on-demand Theme-CSS, WebP-Splash-Posen, `defer` + 13 weitere Lazy-Skripte, verlustfreie Font-Subsets (~107 KiB Erststart) + 1-Jahr-Cache, Deploy-Minifizierung in `_site/`. App-Änderungen mit dem nächsten Release. | [320](https://github.com/jbkstr/lauscher/pull/320) |
 | 02.01.2027 | Claude 1 | „Feedback geben“ in „Über Lauscher“ und in den Einstellungen: bereitet für Fehler, Idee oder Sonstiges eine E-Mail an feedback@lauscher.app vor, mit sichtbarer Infozeile (Version, Gerät, Browser, Sprache), in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [319](https://github.com/jbkstr/lauscher/pull/319) |
 | 02.01.2027 | Claude 1 | Griffbrett: Beim Abspielen einer Tonleiter bleiben nur die gespielten Töne farbig, alle anderen treten zurück. In den Apps mit dem nächsten Release. | [318](https://github.com/jbkstr/lauscher/pull/318) |
-| 02.01.2027 | Gemini | Fuzzing-Tests ausgebaut: Stateful-Fuzzing für Profil-Merge und Geräte-Abgleich (3 Geräte, Konflikte, Offline), Mutations-Fuzzing für Links, Web-Move, Sync-Payloads und MIDI, Randwert-Fuzzing für Tuner-DSP und Rhythmus-Tap, Session-/Navigations-Chaos sowie Browser-Monkey (`browser-check.py --monkey`). Aufgedeckte MIDI-Randwerte in `js/midi.js` und `js/midi-play.js` gehärtet (in den Apps mit dem nächsten Release). | [317](https://github.com/jbkstr/lauscher/pull/317) |
 
 ## Gerade in Arbeit
 
-- **Security-Header für `lauscher.app`** (Gemini, Zweig `security_headers_cloudflare`): `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `HSTS` (1 Jahr + `includeSubDomains; preload`), `COOP: same-origin` (mit Ausnahme auf `/index.html` für `js/web-move.js`) und HTTP-CSP inkl. `frame-ancestors 'none'` in `.github/cloudflare/_headers` + Wächter-Tests ergänzt. Bereit für PR/Merge nach Freigabe.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.
