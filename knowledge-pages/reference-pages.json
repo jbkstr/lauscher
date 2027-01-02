@@ -1,0 +1,160 @@
+{
+  "groups": [
+    {
+      "id": "theory",
+      "de": "Musiktheorie & Gehör",
+      "en": "Music theory & ear",
+      "ids": ["intervals", "chords", "cadences", "circle-of-fifths", "keys", "modes", "solfege", "melody", "counterpoint", "rhythm", "notation", "tablature", "arranging", "vocals", "sing-and-play", "physics", "intonation", "production"]
+    },
+    {
+      "id": "glossary",
+      "de": "Notenschrift-Glossar",
+      "en": "Notation glossary",
+      "ids": ["notation-symbols"]
+    },
+    {
+      "id": "instruments",
+      "de": "Instrumentenkunde",
+      "en": "Instruments & ensembles",
+      "ids": ["strings", "woodwinds", "brass", "keyboards", "plucked", "electronic", "rhythm-instruments", "ensembles"]
+    }
+  ],
+  "refs": {
+    "intervals": {
+      "de": ["intervalle", "Intervalle: Tabelle, Halbtöne & Hörbeispiele", "Alle musikalischen Intervalle von der Prim bis zur Oktave: Halbtonschritte, Klangcharakter und direkte Hörbeispiele in Lauscher."],
+      "en": ["intervals", "Musical intervals: chart, semitones & audio", "All musical intervals from unison to octave: semitone counts, sound character and listening examples in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "chords": {
+      "de": ["akkorde", "Akkorde: Dreiklänge, Septakkorde & Umkehrungen", "Dur, Moll, vermindert, übermäßig und Septakkorde im Überblick: Aufbau, Klangfarbe und Hörbeispiele in Lauscher."],
+      "en": ["chords", "Chords: triads, seventh chords & inversions", "Major, minor, diminished, augmented and seventh chords explained with intervals, inversions and audio in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "cadences": {
+      "de": ["kadenzen", "Kadenzen & Akkordfolgen einfach erklärt", "Tonika, Subdominante, Dominante, Ganzschluss, Halbschluss und Trugschluss mit Hörbeispielen in Lauscher."],
+      "en": ["cadences", "Cadences & chord progressions explained", "Tonic, subdominant, dominant, authentic, half and deceptive cadences with audio examples in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "circle-of-fifths": {
+      "de": ["quintenzirkel", "Quintenzirkel einfach erklärt: Vorzeichen & Tonarten", "So liest du den Quintenzirkel: Kreuze, Bs, Paralleltonarten und Verwandtschaften mit direktem Einstieg in Lauscher."],
+      "en": ["circle-of-fifths", "Circle of fifths explained: keys & signatures", "How to read the circle of fifths: sharps, flats, relative minor keys and chord relationships in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "keys": {
+      "de": ["tonarten", "Tonarten & Vorzeichen: Dur und Moll im Überblick", "Alle Dur- und Molltonarten, ihre Vorzeichen, Paralleltonarten und wie du sie im Ohr und in Noten sicher erkennst."],
+      "en": ["keys-and-signatures", "Musical keys & key signatures: major and minor", "All major and minor keys, their key signatures and relative keys clearly explained for ear training and reading."],
+      "modified": "2027-01-02"
+    },
+    "modes": {
+      "de": ["kirchentonarten", "Kirchentonarten (Modi): Dorisch bis Lokrisch", "Ionisch, Dorisch, Phrygisch, Lydisch, Mixolydisch, Äolisch und Lokrisch mit charakteristischen Tönen und Hörbeispielen."],
+      "en": ["modes", "Musical modes: Dorian to Locrian explained", "Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian and Locrian modes with characteristic notes and audio."],
+      "modified": "2027-01-02"
+    },
+    "solfege": {
+      "de": ["solmisation", "Relative Solmisation (Do-Re-Mi) einfach erklärt", "Tonstufen mit Do, Re, Mi, Fa, Sol, La, Ti sicher hören und singen – in Dur und Moll mit Beispielen in Lauscher."],
+      "en": ["solfege", "Movable-do solfege (Do-Re-Mi) explained", "Hear and sing scale degrees using Do, Re, Mi, Fa, Sol, La, Ti in major and minor with examples in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "melody": {
+      "de": ["melodielehre", "Melodielehre: Schritt, Sprung, Phrasen & Motiv", "Wie Melodien aufgebaut sind: Tonbewegung, Motive, Phrasierung und wie du Melodien nach Gehör sicher erkennst."],
+      "en": ["melody", "Melody guide: steps, leaps, motifs & phrasing", "How melodies work: stepwise motion, leaps, motifs and phrasing explained with listening examples in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "counterpoint": {
+      "de": ["kontrapunkt", "Kontrapunkt & Stimmführung einfach erklärt", "Gegenbewegung, Parallelbewegung, Konsonanz und zweistimmiges Hören kompakt erklärt mit Beispielen in Lauscher."],
+      "en": ["counterpoint", "Counterpoint & voice leading explained", "Contrary motion, parallel motion, consonance and two-voice listening clearly explained with audio in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "rhythm": {
+      "de": ["rhythmus-und-takt", "Rhythmus, Notenwerte & Taktarten einfach erklärt", "Puls, Metrum, ganze bis sechzehntel Noten, Punktierung, Triolen und Synkopen anschaulich erklärt in Lauscher."],
+      "en": ["rhythm-and-meter", "Rhythm, note values & time signatures explained", "Pulse, meter, whole to sixteenth notes, dotted rhythms, triplets and syncopation clearly explained in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "notation": {
+      "de": ["notenschrift", "Notenlesen lernen: Schlüssel, Linien & Vorzeichen", "Violin-, Bass-, Alt- und Tenorschlüssel, Hilfslinien, Versetzungszeichen und Notennamen einfach nachschlagen."],
+      "en": ["music-notation", "Reading sheet music: clefs, staff & accidentals", "Treble, bass, alto and tenor clefs, ledger lines, accidentals and note names clearly explained in Lauscher."],
+      "modified": "2027-01-02"
+    },
+    "notation-symbols": {
+      "de": ["notenschrift-zeichen", "Vortragszeichen: Dynamik, Tempo & Artikulation", "Großes Notenschrift-Glossar: piano, forte, crescendo, allegro, adagio, staccato, legato, Fermate, Da Capo & mehr."],
+      "en": ["music-notation-symbols", "Music symbols glossary: dynamics, tempo & marks", "Complete music notation glossary: piano, forte, crescendo, allegro, adagio, staccato, legato, fermata, da capo & more."],
+      "isGlossary": true,
+      "modified": "2027-01-02"
+    },
+    "tablature": {
+      "de": ["tabulatur-lesen", "Gitarren- & Bass-Tabulatur (Tabs) lesen lernen", "Saiten, Bünde, Hammer-on, Pull-off, Slide, Bending und Rhythmus in Gitarren- und Bass-Tabs verständlich erklärt."],
+      "en": ["tablature", "How to read guitar & bass tablature (tabs)", "Strings, frets, hammer-on, pull-off, slides, bends and rhythm in guitar and bass tabs clearly explained."],
+      "modified": "2027-01-02"
+    },
+    "arranging": {
+      "de": ["arrangieren", "Arrangieren: Register, Stimmen & Klangbalance", "Wie Instrumente zusammenklingen: Tonlagen verteilen, Kontrast schaffen und klare Arrangements schreiben."],
+      "en": ["arranging", "Arranging music: registers, voices & balance", "How instruments blend: voicing across registers, creating contrast and writing clear arrangements."],
+      "modified": "2027-01-02"
+    },
+    "vocals": {
+      "de": ["gesang-und-stimme", "Gesang & Stimme: Stimmlagen, Atmung & Intonation", "Sopran bis Bass, Brust- und Kopfstimme, Stimmregister und wie du sauberer nach Gehör singst."],
+      "en": ["vocals-and-voice", "Vocals & voice: ranges, registers & pitch", "Soprano to bass, chest and head voice, vocal registers and how to sing more accurately by ear."],
+      "modified": "2027-01-02"
+    },
+    "sing-and-play": {
+      "de": ["singen-und-spielen", "Singen & gleichzeitig spielen: Unabhängigkeit", "Tipps und Schritte, um Melodie, Rhythmus und Begleitung auf Gitarre oder Klavier gleichzeitig sicher zu koordinieren."],
+      "en": ["sing-and-play", "Singing while playing: rhythm & independence", "Practical steps to coordinate melody, rhythm and accompaniment on guitar or piano at the same time."],
+      "modified": "2027-01-02"
+    },
+    "physics": {
+      "de": ["akustik-und-obertoene", "Akustik: Schallwellen, Frequenz & Obertöne", "Warum Töne hoch oder tief klingen, was Obertöne und Schwebungen sind und wie Klangfarben entstehen."],
+      "en": ["acoustics-and-overtones", "Acoustics: sound waves, frequency & overtones", "Why notes sound high or low, what overtones and beating are and how musical timbre is created."],
+      "modified": "2027-01-02"
+    },
+    "intonation": {
+      "de": ["intonation-und-stimmung", "Intonation & Stimmung: Cent, Schwebung & Reinheit", "Wie du unsaubere Töne hörst, Cent-Abweichungen einschätzt und zwischen reiner und gleichstufiger Stimmung unterscheidest."],
+      "en": ["intonation-and-tuning", "Intonation & tuning: cents, beating & pitch", "How to hear pitch deviations in cents, spot beating and distinguish just from equal temperament."],
+      "modified": "2027-01-02"
+    },
+    "production": {
+      "de": ["tontechnik-und-mixing", "Tontechnik & Mixing: EQ, Hall & Kompression", "Frequenzbereiche, Equalizer, Stereobild, Hall und Kompressor fürs kritische Hören im Studio verständlich erklärt."],
+      "en": ["audio-production-mixing", "Audio production & mixing: EQ, reverb & compression", "Frequency ranges, EQ, stereo balance, reverb and compression clearly explained for critical ear training."],
+      "modified": "2027-01-02"
+    },
+    "strings": {
+      "de": ["streichinstrumente", "Streichinstrumente: Violine, Bratsche, Cello, Bass", "Klang, Tonumfang, Spieltechniken (Pizzicato, Arco, Vibrato) und Rolle im Orchester einfach nachschlagen."],
+      "en": ["string-instruments", "String instruments: violin, viola, cello & bass", "Sound, range, playing techniques (pizzicato, arco, vibrato) and orchestral role explained clearly."],
+      "modified": "2027-01-02"
+    },
+    "woodwinds": {
+      "de": ["holzblasinstrumente", "Holzblasinstrumente: Flöte, Oboe, Klarinette, Fagott", "Klangfarben, Rohrblätter, Tonumfänge und Erkennungsmerkmale der Holzbläser im Überblick."],
+      "en": ["woodwind-instruments", "Woodwind instruments: flute, oboe, clarinet, bassoon", "Timbre, reeds, ranges and how to recognize woodwind instruments by ear."],
+      "modified": "2027-01-02"
+    },
+    "brass": {
+      "de": ["blechblasinstrumente", "Blechblasinstrumente: Trompete, Horn, Posaune, Tuba", "Klangcharakter, Naturtonreihe, Dämpfer und Tonumfänge der Blechbläser verständlich erklärt."],
+      "en": ["brass-instruments", "Brass instruments: trumpet, horn, trombone, tuba", "Sound character, harmonic series, mutes and ranges of brass instruments explained clearly."],
+      "modified": "2027-01-02"
+    },
+    "keyboards": {
+      "de": ["tasteninstrumente", "Tasteninstrumente: Klavier, Orgel, Cembalo, E-Piano", "Aufbau, Tonerzeugung, Klangfarbe und typische Einsatzgebiete der wichtigsten Tasteninstrumente."],
+      "en": ["keyboard-instruments", "Keyboard instruments: piano, organ, harpsichord", "How keyboard instruments produce sound, how they differ in timbre and how to recognize them by ear."],
+      "modified": "2027-01-02"
+    },
+    "plucked": {
+      "de": ["zupfinstrumente", "Zupfinstrumente: Gitarre, Bass, Harfe & mehr", "Klangfarben, Stimmung und Spielweisen von Akustik- und E-Gitarre, E-Bass, Harfe und weiteren Zupfinstrumenten."],
+      "en": ["plucked-instruments", "Plucked instruments: guitar, bass, harp & more", "Timbre, tuning and playing techniques of acoustic and electric guitar, bass, harp and plucked strings."],
+      "modified": "2027-01-02"
+    },
+    "electronic": {
+      "de": ["elektronische-instrumente", "Elektronische Instrumente: Synthesizer & Sampler", "Oszillatoren, Filter, Hüllkurven, Drum-Machines und typische Klänge elektronischer Musik erklärt."],
+      "en": ["electronic-instruments", "Electronic instruments: synthesizers & samplers", "Oscillators, filters, envelopes, drum machines and signature electronic music sounds explained."],
+      "modified": "2027-01-02"
+    },
+    "rhythm-instruments": {
+      "de": ["schlagwerk-und-percussion", "Schlagzeug, Pauke & Percussion im Überblick", "Kick, Snare, Hi-Hat, Becken, Pauke und Handpercussion: Klang, Aufgabe im Groove und Notation."],
+      "en": ["drums-and-percussion", "Drums, timpani & percussion instruments guide", "Kick, snare, hi-hat, cymbals, timpani and hand percussion: sound, groove role and notation."],
+      "modified": "2027-01-02"
+    },
+    "ensembles": {
+      "de": ["ensembles-und-besetzungen", "Ensembles: Orchester, Streichquartett, Band & Chor", "Welche Instrumente und Stimmen in Sinfonieorchester, Kammermusik, Jazz-Combo, Rockband und Chor zusammenspielen."],
+      "en": ["ensembles", "Ensembles: orchestra, string quartet, band & choir", "Which instruments and voices play together in a symphony orchestra, string quartet, jazz combo, rock band and choir."],
+      "modified": "2027-01-02"
+    }
+  }
+}

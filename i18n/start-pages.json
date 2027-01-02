@@ -125,17 +125,17 @@
   "teachers": {
     "en": {
       "locale": "en_US",
-      "title": "Lauscher for teachers",
+      "title": "Lauscher for teachers · Ear training homework",
       "description": "Ear training homework by link or QR code: three ready-made tasks, a short guide and the privacy facts in five sentences.",
-      "imageAlt": "A raccoon cups a hand to one ear. Next to it: Lauscher."
+      "imageAlt": "Lauschebär the raccoon reading. Next to it: Lauscher, QR and Link."
     }
   },
   "android": {
     "en": {
       "locale": "en_US",
-      "title": "Lauscher for Android",
+      "title": "Lauscher for Android · Free ear training app (APK)",
       "description": "Download Lauscher as an APK for Android and install it without the Play Store, explained step by step.",
-      "imageAlt": "A raccoon cups a hand to one ear. Next to it: Lauscher."
+      "imageAlt": "Lauschebär the raccoon gives a thumbs up. Next to it: Lauscher Android APK."
     }
   },
   "discover": {
@@ -143,7 +143,7 @@
       "locale": "en_US",
       "title": "Discover Lauscher · Six listening comparisons",
       "description": "Compare sounds, rhythms and instruments. Six short listening examples to try right away with Lauschebär.",
-      "imageAlt": "A raccoon cups a hand to one ear. Next to it: Lauscher."
+      "imageAlt": "Lauschebär the raccoon with acoustic music vibes. Next to it: Lauscher."
     }
   }
 }

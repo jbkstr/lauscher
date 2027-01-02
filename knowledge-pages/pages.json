@@ -1,36 +1,243 @@
 {
-  "art-why-ear-training": { "de": ["warum-gehoerbildung"], "en": ["why-ear-training"], "published": "2026-12-18", "modified": "2026-12-28" },
-  "art-functional": { "de": ["relatives-und-absolutes-gehoer", "Relatives und absolutes Gehör: der Unterschied"], "en": ["relative-vs-perfect-pitch", "Relative vs. perfect pitch: the difference"], "published": "2026-12-18", "modified": "2026-12-28" },
-  "art-kodaly-method": { "de": ["kodaly-methode", "Die Kodály-Methode: Silben und Handzeichen"], "en": ["kodaly-method", "The Kodály method: syllables and hand signs"], "published": "2026-12-28", "modified": "2026-12-31" },
-  "art-finding-key": { "de": ["tonart-heraushoeren"], "en": ["find-the-key-by-ear"], "published": "2026-12-27", "modified": "2026-12-28" },
-  "art-matching-pitch": { "de": ["toene-treffen-beim-singen", "Töne beim Singen treffen: warum es klemmt"], "en": ["matching-pitch-when-singing"], "published": "2026-12-27", "modified": "2026-12-28" },
-  "art-review-mistakes": { "de": ["fehler-gezielt-wiederholen"], "en": ["why-mistakes-come-back"], "published": "2026-12-18", "modified": "2026-12-30" },
-  "art-earworms": { "de": ["warum-ohrwuermer"], "en": ["why-we-get-earworms"], "published": "2026-12-26", "modified": "2026-12-31" },
-  "art-talking-about-music": { "de": ["ueber-musik-reden"], "en": ["talking-about-music"], "published": "2026-12-18", "modified": "2026-12-31" },
-  "art-song-tricks": { "de": ["intervalle-merken-mit-liedern", "Intervalle merken mit Liedanfängen"], "en": ["interval-songs", "Interval songs: the best cues for every interval"], "published": "2026-12-18", "modified": "2026-12-31" },
-  "art-song-intervals": { "de": ["intervalle-in-songs-erkennen", "Intervalle in Songs erkennen"], "en": ["recognize-intervals-in-songs"], "published": "2026-12-27", "modified": "2026-12-31" },
-  "art-hearing-the-band": { "de": ["instrumente-heraushoeren", "Instrumente in Songs heraushören"], "en": ["hear-each-instrument", "How to hear each instrument in a mix"], "published": "2026-12-27", "modified": "2026-12-28" },
-  "art-downbeat": { "de": ["wo-ist-die-eins", "Wo ist die Eins? So hörst du den Taktanfang"], "en": ["find-beat-one", "Where’s beat one? How to hear the downbeat"], "published": "2026-12-27", "modified": "2026-12-28" },
-  "art-mnemonics": { "de": ["eselsbruecken-musik", "Eselsbrücken: Quintenzirkel, Noten & Saiten"], "en": ["music-mnemonics", "Music mnemonics: circle of fifths & staff"], "published": "2026-12-18", "modified": "2026-12-31" },
-  "art-check-tabs": { "de": ["stimmt-dieser-tab", "Gitarren-Tabs mit den Ohren prüfen"], "en": ["is-this-tab-right", "Is this tab right? Check guitar tabs by ear"], "published": "2026-12-24", "modified": "2026-12-28" },
-  "art-musical-form": { "de": ["formenlehre", "Formenlehre: Liedform, Rondo & Sonatenform"], "en": ["musical-form", "Musical form: binary, rondo & sonata form"], "published": "2026-12-18", "modified": "2026-12-28" },
-  "art-music-history": { "de": ["musikgeschichte-epochen", "Musikgeschichte: die Epochen mit Hörbeispielen"], "en": ["music-history-periods", "Music history: periods with audio examples"], "published": "2026-12-18", "modified": "2026-12-28" },
-  "art-musical-genres": { "de": ["musikalische-gattungen", "Musikalische Gattungen: Sonate bis Requiem"], "en": ["musical-genres", "Musical genres from the sonata to the requiem"], "published": "2026-12-18", "modified": "2026-12-28" },
-  "art-4chords": { "de": ["4-akkorde-songs", "4-Akkorde-Songs: warum Hits ähnlich klingen"], "en": ["4-chord-songs", "4-chord songs: why so many hits share four chords"], "published": "2026-12-18", "modified": "2026-12-31" },
-  "art-major-mood": { "de": ["warum-klingt-dur-traurig"], "en": ["why-major-can-sound-sad"], "published": "2026-12-27", "modified": "2026-12-28" },
-  "art-piano-comping": { "de": ["klavierbegleitung-nach-akkorden", "Klavierbegleitung: vom Akkordblatt zum Song"], "en": ["piano-accompaniment-from-chords", "Piano accompaniment: from chord sheet to song"], "published": "2026-12-26", "modified": "2026-12-28" },
-  "art-jazz-voicings": { "de": ["jazz-voicings"], "en": ["jazz-voicings"], "published": "2026-12-21", "modified": "2026-12-28" },
-  "art-jazz-progressions": { "de": ["jazz-akkordverbindungen", "Jazzverbindungen: ii–V–I & Turnaround hören"], "en": ["jazz-chord-progressions", "Jazz progressions: ii–V–I & turnarounds"], "published": "2026-12-21", "modified": "2026-12-31" },
-  "art-jazz-phrasing": { "de": ["jazzphrasierung-swing"], "en": ["jazz-phrasing-swing"], "published": "2026-12-21", "modified": "2026-12-31" },
-  "art-nashville-number-system": { "de": ["nashville-zahlensystem"], "en": ["nashville-number-system"], "published": "2026-12-18", "modified": "2026-12-31" },
-  "art-gravity": { "de": ["leitton-und-tritonus", "Leitton und Tritonus: Spannung & Auflösung"], "en": ["leading-tone-and-tritone", "Leading tone & tritone: musical tension"], "published": "2026-12-18", "modified": "2026-12-28" },
-  "art-minor-plagal": { "de": ["moll-subdominante"], "en": ["minor-four-chord", "The minor iv chord: pop’s goosebump move"], "published": "2026-12-18", "modified": "2026-12-31" },
-  "art-enharmonics": { "de": ["enharmonik"], "en": ["enharmonics"], "published": "2026-12-21", "modified": "2026-12-28" },
-  "art-modes-colors": { "de": ["kirchentonarten-hoeren", "Kirchentonarten hören: Dorisch bis Lokrisch"], "en": ["hearing-modes", "Hearing modes: why Dorian sounds like Santana"], "published": "2026-12-18", "modified": "2026-12-28" },
-  "art-physics-waves": { "de": ["konsonanz-und-dissonanz", "Konsonanz und Dissonanz einfach erklärt"], "en": ["consonance-and-dissonance", "Consonance and dissonance explained"], "published": "2026-12-18", "modified": "2026-12-31" },
-  "art-missing-fundamental": { "de": ["fehlender-grundton", "Der fehlende Grundton einfach erklärt"], "en": ["missing-fundamental", "The missing fundamental: a note that isn’t there"], "published": "2026-12-27", "modified": "2026-12-28" },
-  "art-shepard": { "de": ["shepard-tonleiter", "Shepard-Tonleiter: die endlose Tonleiter"], "en": ["shepard-scale", "Shepard scale: the scale that never ends"], "published": "2026-12-27", "modified": "2026-12-28" },
-  "art-temperament": { "de": ["gleichstufige-stimmung", "Gleichstufige Stimmung: warum Klaviere schweben"], "en": ["equal-temperament", "Equal temperament: why the piano is out of tune"], "published": "2026-12-18", "modified": "2026-12-29" },
-  "art-frequency-words": { "de": ["frequenzbereiche-beim-mischen", "Frequenzbereiche beim Mischen hören"], "en": ["frequency-ranges-in-mixing", "Frequency ranges in mixing: core, edge and air"], "published": "2026-12-18", "modified": "2026-12-31" },
-  "art-world-music-cultures": { "de": ["musiksysteme-der-welt", "Musiksysteme der Welt: Mikrotonalität und 12 Töne"], "en": ["musical-systems-of-the-world", "Musical systems: microtonality & 12 tones"], "published": "2026-12-18", "modified": "2026-12-31" }
+  "art-why-ear-training": {
+    "de": ["warum-gehoerbildung"],
+    "en": ["why-ear-training"],
+    "published": "2026-12-18",
+    "modified": "2027-01-02",
+    "related": ["art-functional", "art-review-mistakes", "art-kodaly-method", "art-song-tricks"]
+  },
+  "art-functional": {
+    "de": ["relatives-und-absolutes-gehoer", "Relatives und absolutes Gehör: der Unterschied"],
+    "en": ["relative-vs-perfect-pitch", "Relative vs. perfect pitch: the difference"],
+    "published": "2026-12-18",
+    "modified": "2026-12-28",
+    "related": ["art-why-ear-training", "art-finding-key", "art-kodaly-method", "art-gravity"]
+  },
+  "art-kodaly-method": {
+    "de": ["kodaly-methode", "Die Kodály-Methode: Silben und Handzeichen"],
+    "en": ["kodaly-method", "The Kodály method: syllables and hand signs"],
+    "published": "2026-12-28",
+    "modified": "2026-12-31",
+    "related": ["art-functional", "art-matching-pitch", "art-finding-key", "art-gravity"]
+  },
+  "art-finding-key": {
+    "de": ["tonart-heraushoeren"],
+    "en": ["find-the-key-by-ear"],
+    "published": "2026-12-27",
+    "modified": "2026-12-28",
+    "related": ["art-gravity", "art-4chords", "art-nashville-number-system", "art-functional"]
+  },
+  "art-matching-pitch": {
+    "de": ["toene-treffen-beim-singen", "Töne beim Singen treffen: warum es klemmt"],
+    "en": ["matching-pitch-when-singing"],
+    "published": "2026-12-27",
+    "modified": "2026-12-28",
+    "related": ["art-kodaly-method", "art-functional", "art-why-ear-training", "art-earworms"]
+  },
+  "art-review-mistakes": {
+    "de": ["fehler-gezielt-wiederholen"],
+    "en": ["why-mistakes-come-back"],
+    "published": "2026-12-18",
+    "modified": "2026-12-30",
+    "related": ["art-why-ear-training", "art-song-tricks", "art-earworms", "art-mnemonics"]
+  },
+  "art-earworms": {
+    "de": ["warum-ohrwuermer"],
+    "en": ["why-we-get-earworms"],
+    "published": "2026-12-26",
+    "modified": "2026-12-31",
+    "related": ["art-major-mood", "art-4chords", "art-song-intervals", "art-musical-form"]
+  },
+  "art-talking-about-music": {
+    "de": ["ueber-musik-reden"],
+    "en": ["talking-about-music"],
+    "published": "2026-12-18",
+    "modified": "2026-12-31",
+    "related": ["art-musical-form", "art-music-history", "art-musical-genres", "art-frequency-words"]
+  },
+  "art-song-tricks": {
+    "de": ["intervalle-merken-mit-liedern", "Intervalle merken mit Liedanfängen"],
+    "en": ["interval-songs", "Interval songs: the best cues for every interval"],
+    "published": "2026-12-18",
+    "modified": "2027-01-02",
+    "description": {
+      "de": "Intervalle merken mit bekannten Liedanfängen von Star Wars bis zu den Simpsons. Mit Hörbeispielen in Lauscher, kostenlos und ohne Konto."
+    },
+    "related": ["art-song-intervals", "art-mnemonics", "art-why-ear-training", "art-modes-colors"]
+  },
+  "art-song-intervals": {
+    "de": ["intervalle-in-songs-erkennen", "Intervalle in Songs erkennen"],
+    "en": ["recognize-intervals-in-songs"],
+    "published": "2026-12-27",
+    "modified": "2026-12-31",
+    "related": ["art-song-tricks", "art-hearing-the-band", "art-finding-key", "art-4chords"]
+  },
+  "art-hearing-the-band": {
+    "de": ["instrumente-heraushoeren", "Instrumente in Songs heraushören"],
+    "en": ["hear-each-instrument", "How to hear each instrument in a mix"],
+    "published": "2026-12-27",
+    "modified": "2026-12-28",
+    "related": ["art-frequency-words", "art-downbeat", "art-song-intervals", "art-missing-fundamental"]
+  },
+  "art-downbeat": {
+    "de": ["wo-ist-die-eins", "Wo ist die Eins? So hörst du den Taktanfang"],
+    "en": ["find-beat-one", "Where’s beat one? How to hear the downbeat"],
+    "published": "2026-12-27",
+    "modified": "2026-12-28",
+    "related": ["art-hearing-the-band", "art-jazz-phrasing", "art-musical-form", "art-piano-comping"]
+  },
+  "art-mnemonics": {
+    "de": ["eselsbruecken-musik", "Eselsbrücken: Quintenzirkel, Noten & Saiten"],
+    "en": ["music-mnemonics", "Music mnemonics: circle of fifths & staff"],
+    "published": "2026-12-18",
+    "modified": "2026-12-31",
+    "related": ["art-song-tricks", "art-enharmonics", "art-check-tabs", "art-nashville-number-system"]
+  },
+  "art-check-tabs": {
+    "de": ["stimmt-dieser-tab", "Gitarren-Tabs mit den Ohren prüfen"],
+    "en": ["is-this-tab-right", "Is this tab right? Check guitar tabs by ear"],
+    "published": "2026-12-24",
+    "modified": "2026-12-28",
+    "related": ["art-mnemonics", "art-hearing-the-band", "art-4chords", "art-nashville-number-system"]
+  },
+  "art-musical-form": {
+    "de": ["formenlehre", "Formenlehre: Liedform, Rondo & Sonatenform"],
+    "en": ["musical-form", "Musical form: binary, rondo & sonata form"],
+    "published": "2026-12-18",
+    "modified": "2026-12-28",
+    "related": ["art-musical-genres", "art-music-history", "art-talking-about-music", "art-4chords"]
+  },
+  "art-music-history": {
+    "de": ["musikgeschichte-epochen", "Musikgeschichte: die Epochen mit Hörbeispielen"],
+    "en": ["music-history-periods", "Music history: periods with audio examples"],
+    "published": "2026-12-18",
+    "modified": "2026-12-28",
+    "related": ["art-musical-genres", "art-musical-form", "art-temperament", "art-modes-colors"]
+  },
+  "art-musical-genres": {
+    "de": ["musikalische-gattungen", "Musikalische Gattungen: Sonate bis Requiem"],
+    "en": ["musical-genres", "Musical genres from the sonata to the requiem"],
+    "published": "2026-12-18",
+    "modified": "2026-12-28",
+    "related": ["art-music-history", "art-musical-form", "art-talking-about-music", "art-world-music-cultures"]
+  },
+  "art-4chords": {
+    "de": ["4-akkorde-songs", "4-Akkorde-Songs: warum Hits ähnlich klingen"],
+    "en": ["4-chord-songs", "4-chord songs: why so many hits share four chords"],
+    "published": "2026-12-18",
+    "modified": "2026-12-31",
+    "related": ["art-nashville-number-system", "art-minor-plagal", "art-piano-comping", "art-major-mood"]
+  },
+  "art-major-mood": {
+    "de": ["warum-klingt-dur-traurig"],
+    "en": ["why-major-can-sound-sad"],
+    "published": "2026-12-27",
+    "modified": "2026-12-28",
+    "related": ["art-minor-plagal", "art-modes-colors", "art-4chords", "art-earworms"]
+  },
+  "art-piano-comping": {
+    "de": ["klavierbegleitung-nach-akkorden", "Klavierbegleitung: vom Akkordblatt zum Song"],
+    "en": ["piano-accompaniment-from-chords", "Piano accompaniment: from chord sheet to song"],
+    "published": "2026-12-26",
+    "modified": "2026-12-28",
+    "related": ["art-4chords", "art-jazz-voicings", "art-nashville-number-system", "art-downbeat"]
+  },
+  "art-jazz-voicings": {
+    "de": ["jazz-voicings"],
+    "en": ["jazz-voicings"],
+    "published": "2026-12-21",
+    "modified": "2026-12-28",
+    "related": ["art-jazz-progressions", "art-jazz-phrasing", "art-piano-comping", "art-gravity"]
+  },
+  "art-jazz-progressions": {
+    "de": ["jazz-akkordverbindungen", "Jazzverbindungen: ii–V–I & Turnaround hören"],
+    "en": ["jazz-chord-progressions", "Jazz progressions: ii–V–I & turnarounds"],
+    "published": "2026-12-21",
+    "modified": "2026-12-31",
+    "related": ["art-jazz-voicings", "art-jazz-phrasing", "art-gravity", "art-4chords"]
+  },
+  "art-jazz-phrasing": {
+    "de": ["jazzphrasierung-swing"],
+    "en": ["jazz-phrasing-swing"],
+    "published": "2026-12-21",
+    "modified": "2026-12-31",
+    "related": ["art-downbeat", "art-jazz-progressions", "art-jazz-voicings", "art-hearing-the-band"]
+  },
+  "art-nashville-number-system": {
+    "de": ["nashville-zahlensystem"],
+    "en": ["nashville-number-system"],
+    "published": "2026-12-18",
+    "modified": "2026-12-31",
+    "related": ["art-4chords", "art-finding-key", "art-piano-comping", "art-functional"]
+  },
+  "art-gravity": {
+    "de": ["leitton-und-tritonus", "Leitton und Tritonus: Spannung & Auflösung"],
+    "en": ["leading-tone-and-tritone", "Leading tone & tritone: musical tension"],
+    "published": "2026-12-18",
+    "modified": "2026-12-28",
+    "related": ["art-finding-key", "art-minor-plagal", "art-jazz-progressions", "art-physics-waves"]
+  },
+  "art-minor-plagal": {
+    "de": ["moll-subdominante"],
+    "en": ["minor-four-chord", "The minor iv chord: pop’s goosebump move"],
+    "published": "2026-12-18",
+    "modified": "2026-12-31",
+    "related": ["art-major-mood", "art-4chords", "art-gravity", "art-modes-colors"]
+  },
+  "art-enharmonics": {
+    "de": ["enharmonik"],
+    "en": ["enharmonics"],
+    "published": "2026-12-21",
+    "modified": "2026-12-28",
+    "related": ["art-temperament", "art-mnemonics", "art-gravity", "art-world-music-cultures"]
+  },
+  "art-modes-colors": {
+    "de": ["kirchentonarten-hoeren", "Kirchentonarten hören: Dorisch bis Lokrisch"],
+    "en": ["hearing-modes", "Hearing modes: why Dorian sounds like Santana"],
+    "published": "2026-12-18",
+    "modified": "2026-12-28",
+    "related": ["art-major-mood", "art-minor-plagal", "art-world-music-cultures", "art-music-history"]
+  },
+  "art-physics-waves": {
+    "de": ["konsonanz-und-dissonanz", "Konsonanz und Dissonanz einfach erklärt"],
+    "en": ["consonance-and-dissonance", "Consonance and dissonance explained"],
+    "published": "2026-12-18",
+    "modified": "2026-12-31",
+    "related": ["art-missing-fundamental", "art-temperament", "art-shepard", "art-gravity"]
+  },
+  "art-missing-fundamental": {
+    "de": ["fehlender-grundton", "Der fehlende Grundton einfach erklärt"],
+    "en": ["missing-fundamental", "The missing fundamental: a note that isn’t there"],
+    "published": "2026-12-27",
+    "modified": "2026-12-28",
+    "related": ["art-physics-waves", "art-frequency-words", "art-shepard", "art-hearing-the-band"]
+  },
+  "art-shepard": {
+    "de": ["shepard-tonleiter", "Shepard-Tonleiter: die endlose Tonleiter"],
+    "en": ["shepard-scale", "Shepard scale: the scale that never ends"],
+    "published": "2026-12-27",
+    "modified": "2026-12-28",
+    "related": ["art-missing-fundamental", "art-physics-waves", "art-temperament", "art-earworms"]
+  },
+  "art-temperament": {
+    "de": ["gleichstufige-stimmung", "Gleichstufige Stimmung: warum Klaviere schweben"],
+    "en": ["equal-temperament", "Equal temperament: why the piano is out of tune"],
+    "published": "2026-12-18",
+    "modified": "2026-12-29",
+    "related": ["art-physics-waves", "art-enharmonics", "art-world-music-cultures", "art-music-history"]
+  },
+  "art-frequency-words": {
+    "de": ["frequenzbereiche-beim-mischen", "Frequenzbereiche beim Mischen hören"],
+    "en": ["frequency-ranges-in-mixing", "Frequency ranges in mixing: core, edge and air"],
+    "published": "2026-12-18",
+    "modified": "2026-12-31",
+    "related": ["art-hearing-the-band", "art-missing-fundamental", "art-physics-waves", "art-talking-about-music"]
+  },
+  "art-world-music-cultures": {
+    "de": ["musiksysteme-der-welt", "Musiksysteme der Welt: Mikrotonalität und 12 Töne"],
+    "en": ["musical-systems-of-the-world", "Musical systems: microtonality & 12 tones"],
+    "published": "2026-12-18",
+    "modified": "2026-12-31",
+    "related": ["art-temperament", "art-modes-colors", "art-enharmonics", "art-musical-genres"]
+  }
 }

@@ -32,6 +32,7 @@
   <meta property="og:description" content="Trainiere dein Gehör mit Lauschebär: Intervalle, Akkorde, Rhythmus und Notenlesen. Kostenlos, ohne Anmeldung, Werbung und Tracker, direkt im Browser.">
   <meta property="og:url" content="https://lauscher.app/">
   <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:image" content="https://lauscher.app/share-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -62,10 +63,11 @@
   <link rel="stylesheet" href="css/tutorials-notation-themes.css">
   <link rel="stylesheet" href="css/input-landscape-tools.css">
   <link rel="stylesheet" href="css/account-categories-hubs.css">
-  <link rel="stylesheet" href="css/tablature.css">
-  <link rel="stylesheet" href="css/knowledge-figures.css">
-  <link rel="stylesheet" href="css/knowledge-figures-notation.css">
-  <link rel="stylesheet" href="css/knowledge-figures-timeline.css">
+  <link rel="stylesheet" href="css/tablature.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/knowledge-figures.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/knowledge-figures-notation.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/knowledge-figures-timeline.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/guide-figures.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/color-vision.css">
   <link rel="stylesheet" href="css/tutti-frutti.css">
   <link rel="stylesheet" href="css/exercise-fit-touch.css">
@@ -188,6 +190,7 @@
       }
     })();
   </script>
+  <noscript><style>.startup-splash{display:none!important}.welcome-onboarding.hidden{display:flex!important}.app-shell{visibility:hidden}</style></noscript>
 </head>
 <body>
   <!-- iOS-PWA (Standalone): deckender Streifen an top: 0 gegen WebKit-Scroll-Edge-Blur -->
@@ -227,39 +230,41 @@
           <div id="welcomeLangMascot" class="splash-mascot"></div>
         </div>
         <h1 id="welcomeLangTitle" class="welcome-brand-title">Lauscher</h1>
-        <p id="welcomeIntroTagline" class="welcome-intro-tagline">Gehörbildung und Musiktheorie üben</p>
+        <h2 id="welcomeIntroTagline" class="welcome-intro-tagline">Gehörbildung und Musiktheorie üben</h2>
         <p id="welcomeIntroDesc" class="welcome-intro-desc">Trainiere dein Gehör mit Lauschebär: Intervalle, Akkorde, Rhythmus und Notenlesen. Kostenlos, ohne Anmeldung, Werbung und Tracker, direkt im Browser.</p>
         <p id="welcomeLangSub" class="welcome-lang-sub">Sprache wählen · Language · Langue · Мова</p>
         <!-- Fest im HTML, damit die Liste beim ersten Besuch sofort dasteht und nicht auf die Skripte wartet. Namen und Mottos
              stehen genauso in APP_LANGUAGES (i18n.js), ein Logik-Test vergleicht beide. -->
         <div id="welcomeLangList" class="welcome-lang-list" role="group" aria-labelledby="welcomeLangSub">
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="de"><span class="welcome-lang-text" lang="de"><span class="welcome-lang-name"><bdi>Deutsch</bdi></span><span class="welcome-lang-tagline"><bdi>Genauer hinhören.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="en"><span class="welcome-lang-text" lang="en"><span class="welcome-lang-name"><bdi>English</bdi></span><span class="welcome-lang-tagline"><bdi>Listen a little closer.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="fr"><span class="welcome-lang-text" lang="fr"><span class="welcome-lang-name"><bdi>Français</bdi></span><span class="welcome-lang-tagline"><bdi>Écouter d’un peu plus près.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="es"><span class="welcome-lang-text" lang="es"><span class="welcome-lang-name"><bdi>Español</bdi></span><span class="welcome-lang-tagline"><bdi>Escucha un poco más de cerca.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="it"><span class="welcome-lang-text" lang="it"><span class="welcome-lang-name"><bdi>Italiano</bdi></span><span class="welcome-lang-tagline"><bdi>Ascolta un po’ più da vicino.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="nl"><span class="welcome-lang-text" lang="nl"><span class="welcome-lang-name"><bdi>Nederlands</bdi></span><span class="welcome-lang-tagline"><bdi>Luister iets aandachtiger.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="da"><span class="welcome-lang-text" lang="da"><span class="welcome-lang-name"><bdi>Dansk</bdi></span><span class="welcome-lang-tagline"><bdi>Lyt lidt nærmere.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="no"><span class="welcome-lang-text" lang="nb"><span class="welcome-lang-name"><bdi>Norsk</bdi></span><span class="welcome-lang-tagline"><bdi>Lytt litt nøyere.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="pl"><span class="welcome-lang-text" lang="pl"><span class="welcome-lang-name"><bdi>Polski</bdi></span><span class="welcome-lang-tagline"><bdi>Wsłuchaj się uważniej.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="cs"><span class="welcome-lang-text" lang="cs"><span class="welcome-lang-name"><bdi>Čeština</bdi></span><span class="welcome-lang-tagline"><bdi>Poslouchej o kousek pozorněji.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="hu"><span class="welcome-lang-text" lang="hu"><span class="welcome-lang-name"><bdi>Magyar</bdi></span><span class="welcome-lang-tagline"><bdi>Fülelj egy kicsit jobban.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="sv"><span class="welcome-lang-text" lang="sv"><span class="welcome-lang-name"><bdi>Svenska</bdi></span><span class="welcome-lang-tagline"><bdi>Lyssna lite noggrannare.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="tr"><span class="welcome-lang-text" lang="tr"><span class="welcome-lang-name"><bdi>Türkçe</bdi></span><span class="welcome-lang-tagline"><bdi>Biraz daha dikkatli dinle.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="el"><span class="welcome-lang-text" lang="el"><span class="welcome-lang-name"><bdi>Ελληνικά</bdi></span><span class="welcome-lang-tagline"><bdi>Άκου λίγο πιο προσεκτικά.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="fi"><span class="welcome-lang-text" lang="fi"><span class="welcome-lang-name"><bdi>Suomi</bdi></span><span class="welcome-lang-tagline"><bdi>Kuuntele hieman tarkemmin.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="pt"><span class="welcome-lang-text" lang="pt-BR"><span class="welcome-lang-name"><bdi>Português (Brasil)</bdi></span><span class="welcome-lang-tagline"><bdi>Ouça com um pouco mais de atenção.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="ja"><span class="welcome-lang-text" lang="ja"><span class="welcome-lang-name"><bdi>日本語</bdi></span><span class="welcome-lang-tagline"><bdi>もう少し、耳をすませて。</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="ko"><span class="welcome-lang-text" lang="ko"><span class="welcome-lang-name"><bdi>한국어</bdi></span><span class="welcome-lang-tagline"><bdi>조금 더 귀 기울여 들어요.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="uk"><span class="welcome-lang-text" lang="uk"><span class="welcome-lang-name"><bdi>Українська</bdi></span><span class="welcome-lang-tagline"><bdi>Прислухайся трохи уважніше.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="ur"><span class="welcome-lang-text" lang="ur"><span class="welcome-lang-name"><bdi>اردو</bdi></span><span class="welcome-lang-tagline"><bdi>ذرا غور سے سنیں۔</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
-          <button type="button" class="welcome-lang-btn" data-welcome-lang="ar"><span class="welcome-lang-text" lang="ar"><span class="welcome-lang-name"><bdi>العربية</bdi></span><span class="welcome-lang-tagline"><bdi>استمع بتركيز أكبر.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></button>
+          <a href="/" hreflang="de" class="welcome-lang-btn" data-welcome-lang="de"><span class="welcome-lang-text" lang="de"><span class="welcome-lang-name"><bdi>Deutsch</bdi></span><span class="welcome-lang-tagline"><bdi>Genauer hinhören.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/en" hreflang="en" class="welcome-lang-btn" data-welcome-lang="en"><span class="welcome-lang-text" lang="en"><span class="welcome-lang-name"><bdi>English</bdi></span><span class="welcome-lang-tagline"><bdi>Listen a little closer.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/fr" hreflang="fr" class="welcome-lang-btn" data-welcome-lang="fr"><span class="welcome-lang-text" lang="fr"><span class="welcome-lang-name"><bdi>Français</bdi></span><span class="welcome-lang-tagline"><bdi>Écouter d’un peu plus près.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/es" hreflang="es" class="welcome-lang-btn" data-welcome-lang="es"><span class="welcome-lang-text" lang="es"><span class="welcome-lang-name"><bdi>Español</bdi></span><span class="welcome-lang-tagline"><bdi>Escucha un poco más de cerca.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/it" hreflang="it" class="welcome-lang-btn" data-welcome-lang="it"><span class="welcome-lang-text" lang="it"><span class="welcome-lang-name"><bdi>Italiano</bdi></span><span class="welcome-lang-tagline"><bdi>Ascolta un po’ più da vicino.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/nl" hreflang="nl" class="welcome-lang-btn" data-welcome-lang="nl"><span class="welcome-lang-text" lang="nl"><span class="welcome-lang-name"><bdi>Nederlands</bdi></span><span class="welcome-lang-tagline"><bdi>Luister iets aandachtiger.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/da" hreflang="da" class="welcome-lang-btn" data-welcome-lang="da"><span class="welcome-lang-text" lang="da"><span class="welcome-lang-name"><bdi>Dansk</bdi></span><span class="welcome-lang-tagline"><bdi>Lyt lidt nærmere.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/no" hreflang="nb" class="welcome-lang-btn" data-welcome-lang="no"><span class="welcome-lang-text" lang="nb"><span class="welcome-lang-name"><bdi>Norsk</bdi></span><span class="welcome-lang-tagline"><bdi>Lytt litt nøyere.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/pl" hreflang="pl" class="welcome-lang-btn" data-welcome-lang="pl"><span class="welcome-lang-text" lang="pl"><span class="welcome-lang-name"><bdi>Polski</bdi></span><span class="welcome-lang-tagline"><bdi>Wsłuchaj się uważniej.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/cs" hreflang="cs" class="welcome-lang-btn" data-welcome-lang="cs"><span class="welcome-lang-text" lang="cs"><span class="welcome-lang-name"><bdi>Čeština</bdi></span><span class="welcome-lang-tagline"><bdi>Poslouchej o kousek pozorněji.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/hu" hreflang="hu" class="welcome-lang-btn" data-welcome-lang="hu"><span class="welcome-lang-text" lang="hu"><span class="welcome-lang-name"><bdi>Magyar</bdi></span><span class="welcome-lang-tagline"><bdi>Fülelj egy kicsit jobban.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/sv" hreflang="sv" class="welcome-lang-btn" data-welcome-lang="sv"><span class="welcome-lang-text" lang="sv"><span class="welcome-lang-name"><bdi>Svenska</bdi></span><span class="welcome-lang-tagline"><bdi>Lyssna lite noggrannare.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/tr" hreflang="tr" class="welcome-lang-btn" data-welcome-lang="tr"><span class="welcome-lang-text" lang="tr"><span class="welcome-lang-name"><bdi>Türkçe</bdi></span><span class="welcome-lang-tagline"><bdi>Biraz daha dikkatli dinle.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/el" hreflang="el" class="welcome-lang-btn" data-welcome-lang="el"><span class="welcome-lang-text" lang="el"><span class="welcome-lang-name"><bdi>Ελληνικά</bdi></span><span class="welcome-lang-tagline"><bdi>Άκου λίγο πιο προσεκτικά.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/fi" hreflang="fi" class="welcome-lang-btn" data-welcome-lang="fi"><span class="welcome-lang-text" lang="fi"><span class="welcome-lang-name"><bdi>Suomi</bdi></span><span class="welcome-lang-tagline"><bdi>Kuuntele hieman tarkemmin.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/pt" hreflang="pt-BR" class="welcome-lang-btn" data-welcome-lang="pt"><span class="welcome-lang-text" lang="pt-BR"><span class="welcome-lang-name"><bdi>Português (Brasil)</bdi></span><span class="welcome-lang-tagline"><bdi>Ouça com um pouco mais de atenção.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/ja" hreflang="ja" class="welcome-lang-btn" data-welcome-lang="ja"><span class="welcome-lang-text" lang="ja"><span class="welcome-lang-name"><bdi>日本語</bdi></span><span class="welcome-lang-tagline"><bdi>もう少し、耳をすませて。</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/ko" hreflang="ko" class="welcome-lang-btn" data-welcome-lang="ko"><span class="welcome-lang-text" lang="ko"><span class="welcome-lang-name"><bdi>한국어</bdi></span><span class="welcome-lang-tagline"><bdi>조금 더 귀 기울여 들어요.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/uk" hreflang="uk" class="welcome-lang-btn" data-welcome-lang="uk"><span class="welcome-lang-text" lang="uk"><span class="welcome-lang-name"><bdi>Українська</bdi></span><span class="welcome-lang-tagline"><bdi>Прислухайся трохи уважніше.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/ur" hreflang="ur" class="welcome-lang-btn" data-welcome-lang="ur"><span class="welcome-lang-text" lang="ur"><span class="welcome-lang-name"><bdi>اردو</bdi></span><span class="welcome-lang-tagline"><bdi>ذرا غور سے سنیں۔</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
+          <a href="/ar" hreflang="ar" class="welcome-lang-btn" data-welcome-lang="ar"><span class="welcome-lang-text" lang="ar"><span class="welcome-lang-name"><bdi>العربية</bdi></span><span class="welcome-lang-tagline"><bdi>استمع بتركيز أكبر.</bdi></span></span><span class="welcome-lang-arrow" aria-hidden="true">→</span></a>
         </div>
         <script>
           // Tipp, bevor die App geladen ist: Wahl zeigen und merken, bindWelcomeLanguageList (js/onboarding.js) macht dort weiter
           document.getElementById("welcomeLangList").addEventListener("click", function (e) {
             var btn = e.target.closest(".welcome-lang-btn");
-            if (!btn || this.hasAttribute("data-bound")) return;
+            if (!btn) return;
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) e.preventDefault();
+            if (this.hasAttribute("data-bound")) return;
             this.querySelectorAll(".is-selected").forEach(function (el) {
               el.classList.remove("is-selected", "is-waiting");
               el.removeAttribute("aria-busy");
@@ -5813,6 +5818,16 @@
   <script type="text/plain" data-lazy-module="knowledge-figures-physics" data-lazy-src="js/knowledge-figures-physics.js"></script>
   <script type="text/plain" data-lazy-module="knowledge-figures-intonation" data-lazy-src="js/knowledge-figures-intonation.js"></script>
   <script type="text/plain" data-lazy-module="knowledge-figures-production" data-lazy-src="js/knowledge-figures-production.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures" data-lazy-src="js/guide-figures.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-harmony" data-lazy-src="js/guide-figures-harmony.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-chords" data-lazy-src="js/guide-figures-chords.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-scales" data-lazy-src="js/guide-figures-scales.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-rhythm" data-lazy-src="js/guide-figures-rhythm.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-warmup" data-lazy-src="js/guide-figures-warmup.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-tablature" data-lazy-src="js/guide-figures-tablature.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-tab-exercises" data-lazy-src="js/guide-figures-tab-exercises.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-notation" data-lazy-src="js/guide-figures-notation.js"></script>
+  <script type="text/plain" data-lazy-module="guide-figures-production" data-lazy-src="js/guide-figures-production.js"></script>
   <script type="text/plain" data-lazy-module="knowledge-ui" data-lazy-src="js/knowledge-ui.js"></script>
   <script type="text/plain" data-lazy-module="rhythm-wheel" data-lazy-src="js/rhythm-wheel.js"></script>
   <script src="js/categories-progress.js"></script>
@@ -5826,12 +5841,12 @@
   <script src="js/notation-generators.js"></script>
   <script src="js/notation-intervals.js"></script>
   <script src="js/entry-editor.js"></script>
-  <script src="js/notation-entry.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-entry.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-chord-entry.js"></script>
   <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/notation-scale-entry.js"></script>
   <script src="js/first-steps.js"></script>
   <script src="js/exercises.js"></script>
-  <script src="js/melody-staff.js"></script>
+  <script type="text/plain" data-lazy-group="exercises" data-lazy-src="js/melody-staff.js"></script>
   <script src="js/sing-along.js"></script>
   <script src="js/glass-controls.js"></script>
   <script src="js/exercise-stage.js"></script>

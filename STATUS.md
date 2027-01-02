@@ -10,11 +10,11 @@
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Gemini | SEO-Ausbau P1–P13: alle 34 Wissensartikel in 21 Sprachen (inkl. RTL & Sprach-Fonts), 96 DE/EN-Seiten für Nachschlagewerk, Werkzeuge & Prüfungs-/Übungsziele, einsprachiges Deploy-HTML, Sprach-Links, statische Android-Galerie/Rechtstexte, vollständiges JSON-LD & Sitemap (866 URLs), externes gecachtes CSS & weiteres Lazy-Loading. App-Änderungen mit dem nächsten Release. | [316](https://github.com/jbkstr/lauscher/pull/316) |
+| 02.01.2027 | Claude 1 | Alle 16 Anleitungen „So funktioniert’s“ neu: viel weniger Text, dafür Probe-Aufgaben und Grafiken zum Antippen und Anhören, in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [315](https://github.com/jbkstr/lauscher/pull/315) |
 | 02.01.2027 | Gemini | Suche & Search Console: englische Seiten unter `/en/…` (`/en/android`, `/en/teachers`, `/en/discover`, `/en/knowledge`) mit 301- und Schrägstrich-Weiterleitungen, `404.html`, `noindex` für APK/Sync, erweiterte JSON-LD-Daten, gekürzte Titel/Beschreibungen, statische `/entdecken`-Übersicht, lokalisierter Erststart mit Querverlinkung, Asset-Caching und schlankere Font-Preloads. App-Änderungen mit dem nächsten Release. | [314](https://github.com/jbkstr/lauscher/pull/314) |
 | 01.01.2027 | Claude 2 | Startseite beim ersten Besuch schneller: 45 Übungs-Skripte laden erst danach, frühe Tipps werden nachgeholt, der Lauschebär erscheint früher, nichts verrutscht mehr. In den Apps mit dem nächsten Release. | [313](https://github.com/jbkstr/lauscher/pull/313) |
 | 01.01.2027 | Claude 1 | Alle 34 Wissensartikel haben eigene Seiten auf Deutsch und Englisch (`lauscher.app/wissen`, `/knowledge`), erzeugt aus den Texten der App. Hörbeispiele und die passende Übung öffnen sich von dort in Lauscher. Die Apps öffnen solche Links ab dem nächsten Release. | [312](https://github.com/jbkstr/lauscher/pull/312) |
-| 01.01.2027 | Claude 1 | Jede Sprache hat eine eigene Adresse (`lauscher.app/en`, `/fr` …) mit Titel, Beschreibung und Link-Vorschau in dieser Sprache. Geteilte Links nutzen sie, die Sitemap entsteht bei jeder Veröffentlichung neu. Android-Apps bis 0.74.0 öffnen diese Links zuerst im Browser, ab dem nächsten Release in der App. | [311](https://github.com/jbkstr/lauscher/pull/311) |
-| 01.01.2027 | Claude 1 | Besser zu finden und zu teilen: Titel mit „Gehörbildung“, Beschreibung für Suchmaschinen, Sitemap und Vorschaubild für geteilte Links. | [310](https://github.com/jbkstr/lauscher/pull/310) |
 
 ## Gerade in Arbeit
 
@@ -65,7 +65,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 
 ## Fahrplan und Ideen
 
-- **Gefunden werden & Zeigen:** Nachschlagewerk als eigene Seiten, sobald die Artikel in der Suche ankommen; Roh-Screenshot-Bibliothek 3.2 (`scripts/capture-screenshots.py`, 40 Motive + Galerie), offen sind kurze Showcase-Videos mit echtem App-Ton.
+- **Gefunden werden & Zeigen:** Roh-Screenshot-Bibliothek 3.2 (`scripts/capture-screenshots.py`, 40 Motive + Galerie), offen sind kurze Showcase-Videos mit echtem App-Ton.
 - **Apps gleichziehen** (`--topic native-apps#unterschiede-zwischen-den-plattformen`): Widgets für iOS, Vibration im Browser auf Android. MIDI in der iPhone- und iPad-App mit Instrument prüfen (Tester gesucht). Store-Grafiken sind zurückgestellt.
 - **Größere Ideen:** Studio-Mix-Lernpfad, eigenes Instrument per Mikrofon als Antwort.
 

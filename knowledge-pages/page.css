@@ -4,6 +4,11 @@
 @font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Medium.woff2") format("woff2"); font-weight: 500 649; font-display: swap; }
 @font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-SemiBold.woff2") format("woff2"); font-weight: 650 749; font-display: swap; }
 @font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSans/LauscherSans-Bold.woff2") format("woff2"); font-weight: 750 1000; font-display: swap; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSansGreek/LauscherSansGreek.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; unicode-range: U+0370-0393, U+0395-03FF; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSansJP/LauscherSansJP-Medium.woff2") format("woff2"); font-weight: 100 649; font-display: swap; unicode-range: U+3000-30FF, U+4E00-9FFF; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSansJP/LauscherSansJP-Bold.woff2") format("woff2"); font-weight: 650 1000; font-display: swap; unicode-range: U+3000-30FF, U+4E00-9FFF; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSansKR/LauscherSansKR-Regular.woff2") format("woff2"); font-weight: 100 649; font-display: swap; unicode-range: U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "Lauscher Sans"; src: url("/css/fonts/LauscherSansKR/LauscherSansKR-Bold.woff2") format("woff2"); font-weight: 650 1000; font-display: swap; unicode-range: U+3130-318F, U+AC00-D7A3; }
 @font-face { font-family: "Lauscher Display"; src: url("/css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
 
 /* Farben wie Theme „Waldlichtung & Salbei“ (css/tokens-themes.css), gleiche Namen wie in der App */
@@ -59,6 +64,15 @@ img { display: block; }
 .top nav { display: flex; gap: 4px; }
 .top nav a { display: grid; place-items: center; min-height: 44px; padding-inline: 12px; border-radius: 12px; color: var(--raccoon-dark); text-decoration: none; }
 .top nav a[aria-current] { background: var(--surface-white); font-weight: 700; }
+.lang-menu { position: relative; }
+.lang-menu > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 12px; background: var(--surface-white); color: var(--raccoon-dark); font-weight: 700; cursor: pointer; list-style: none; border: 1px solid var(--border-soft); }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary::after { content: "▾"; font-size: 0.9em; }
+.lang-menu[open] > summary::after { content: "▴"; }
+.lang-menu nav { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 30; display: grid; grid-template-columns: repeat(2, minmax(126px, 1fr)); gap: 4px; padding: 8px; width: min(320px, calc(100vw - 32px)); max-height: 68dvh; overflow-y: auto; border-radius: 16px; border: 1px solid var(--border-strong); background: var(--surface-white); box-shadow: 0 14px 32px rgba(30, 34, 48, 0.22); }
+.lang-menu nav a { display: flex; align-items: center; justify-content: flex-start; min-height: 40px; padding: 6px 10px; border-radius: 10px; color: var(--raccoon-dark); font-size: 0.9375rem; text-decoration: none; }
+.lang-menu nav a[aria-current] { background: var(--sage-soft); color: var(--sage-strong); font-weight: 700; }
+@media (hover: hover) { .lang-menu nav a:hover { background: var(--surface-warm); } }
 .head { display: grid; gap: 14px; justify-items: start; padding-top: 12px; }
 .up { display: inline-flex; align-items: center; min-height: 44px; color: var(--raccoon-dark); font-size: 1rem; }
 .head p { color: var(--raccoon-dark); }
@@ -72,7 +86,7 @@ main { padding-block: 32px 48px; }
 .article-body, .k-accordion-body, .article-highlight-box, .k-meta-box, .comping-example { display: flex; flex-direction: column; gap: 16px; }
 .article-body > h3, .article-body > section > h3 { margin-top: 20px; }
 .article-lead { color: var(--raccoon-dark); font-size: 1.1875rem; line-height: 1.5; }
-.article-body ul, .article-body ol { display: grid; gap: 12px; margin: 0; padding-left: 1.3em; }
+.article-body ul, .article-body ol { display: grid; gap: 12px; margin: 0; padding-inline-start: 1.3em; }
 .article-body li::marker { color: var(--sage-strong); font-weight: 700; }
 .article-highlight-box { padding: 20px; border-radius: 18px; background: var(--sage-soft); }
 .k-meta-box, .k-accordion, .k-compare-box, .spectrum-row, .physics-fact-item { border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface-white); }
@@ -85,7 +99,7 @@ main { padding-block: 32px 48px; }
 .tag-peach { background: var(--peach); color: var(--raccoon-dark); }
 .tag-lilac { background: var(--lilac); color: var(--raccoon-dark); }
 .tag-plain { background: var(--surface-warm); color: var(--raccoon-dark); box-shadow: inset 0 0 0 1px var(--border-strong); }
-.k-song-ref { padding: 14px 18px; border-left: 4px solid var(--lilac-strong); border-radius: 10px; background: var(--lilac-soft); }
+.k-song-ref { padding: 14px 18px; border-inline-start: 4px solid var(--lilac-strong); border-radius: 10px; background: var(--lilac-soft); }
 .k-compare-grid, .physics-fact-grid, .nns-legend-grid, .spectrum-list, .song-cheat-grid { display: grid; gap: 12px; }
 .k-compare-box { display: grid; gap: 8px; align-content: start; padding: 16px; }
 .k-compare-box.is-sage { background: var(--sage-soft); }
@@ -189,6 +203,17 @@ main { padding-block: 32px 48px; }
 main > .list:first-child { margin-top: 0; }
 footer { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-block: 18px 28px; border-top: 1px solid var(--border-soft); }
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Nachschlagewerk, Werkzeuge & Übungsseiten (scripts/build-content-pages.js) */
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.go.secondary { background: var(--surface-white); color: var(--raccoon-dark); border: 1.5px solid var(--border-strong); }
+.content-section { display: grid; gap: 14px; margin-top: 32px; }
+.content-section ul, .content-section ol { display: grid; gap: 10px; margin: 0; padding-inline-start: 1.35em; }
+.faq-list { display: grid; gap: 16px; margin: 0; }
+.faq-item { padding: 16px 18px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface-white); }
+.faq-item dt { color: var(--raccoon-dark); font-weight: 700; margin-bottom: 6px; }
+.faq-item dd { margin: 0; }
+.ref-note { padding: 14px 16px; border-radius: 14px; background: var(--surface-warm); color: var(--raccoon-dark); }
 
 @media (max-width: 359px) { .top nav a { padding-inline: 8px; font-size: 1rem; } .article-highlight-box, .k-meta-box { padding: 16px; } }
 @media (min-width: 620px) {

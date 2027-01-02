@@ -248,18 +248,19 @@ module.exports = (t) => {
     });
   });
 
-  t.test("Sprachauswahl: Die Sprachen sind für Bildschirmleser Knöpfe in einer benannten Gruppe", { tier: "fast" }, () => {
+  t.test("Sprachauswahl: Die Sprachen sind echte Sprach-Links in einer benannten Gruppe", { tier: "fast" }, () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert.match(html, /id="welcomeLangList"[^>]*role="group" aria-labelledby="welcomeLangSub"/);
     const list = html.slice(html.indexOf('id="welcomeLangList"'), html.indexOf("</div>", html.indexOf('id="welcomeLangList"')));
     assert.ok(!/listitem/.test(list));
-    // Die Liste steht fest im HTML, damit sie vor den Skripten erscheint
-    const rows = [...list.matchAll(/<button type="button" class="welcome-lang-btn" data-welcome-lang="([^"]+)"><span class="welcome-lang-text" lang="([^"]+)"><span class="welcome-lang-name"><bdi>([^<]+)<\/bdi><\/span><span class="welcome-lang-tagline"><bdi>([^<]+)<\/bdi><\/span><\/span>/g)]
+    // Die Liste steht fest im HTML, damit sie vor den Skripten erscheint und jede Sprachadresse verlinkt ist
+    const rows = [...list.matchAll(/<a href="([^"]+)" hreflang="([^"]+)" class="welcome-lang-btn" data-welcome-lang="([^"]+)"><span class="welcome-lang-text" lang="([^"]+)"><span class="welcome-lang-name"><bdi>([^<]+)<\/bdi><\/span><span class="welcome-lang-tagline"><bdi>([^<]+)<\/bdi><\/span><\/span>/g)]
       .map(m => m.slice(1).join(" | "));
     const languages = getLex("APP_LANGUAGES");
     assert.deepEqual(rows, [...sb.getAvailableLanguages()].map(code => {
       const cfg = languages[code];
-      return [code, cfg.htmlLang, cfg.nativeName, cfg.tagline].join(" | ");
+      const href = code === "de" ? "/" : `/${code}`;
+      return [href, cfg.htmlLang, code, cfg.htmlLang, cfg.nativeName, cfg.tagline].join(" | ");
     }), "Sprachliste in index.html und APP_LANGUAGES (i18n.js) angleichen");
   });
 

@@ -446,6 +446,5 @@ module.exports = t => {
     }
     // Beispiel „Schritt oder Sprung“: Saite 2 und 3 heißen auf beiden Instrumenten D und G
     for (const strings of [STRINGS.guitar, STRINGS.bass]) assert.deepEqual([strings[2] % 12, strings[3] % 12], [2, 7]);
-    assert.ok(sb.getLocalizedCategoryHelpGuide("tablature-dictation").sections.includes("Stufe 4"));
   });
 };

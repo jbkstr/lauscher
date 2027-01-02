@@ -55,7 +55,8 @@ article { display: grid; grid-template-columns: 45% 55%; grid-template-areas: "i
 .steps { gap: 5px; }
 .steps span { width: 16px; height: 5px; border-radius: 4px; background: var(--line); }
 .steps .on { background: var(--green); }
-h1, h2 { font: clamp(2rem,4.2vw,3.4rem)/1.07 Display,sans-serif; margin: 18px 0 12px; text-wrap: balance; letter-spacing: -.02em; }
+.page-title { font: clamp(1.15rem, 2vw, 1.4rem)/1.25 Display, sans-serif; margin: 0 0 14px; color: var(--green); letter-spacing: -.01em; text-wrap: balance; }
+#question, h2 { font: clamp(2rem,4.2vw,3.4rem)/1.07 Display,sans-serif; margin: 18px 0 12px; text-wrap: balance; letter-spacing: -.02em; }
 p { margin: 0; text-wrap: pretty; }
 #prompt { color: var(--sub); font-size: 1.18rem; }
 #pair { display: flex; gap: 12px; margin: 24px 0 10px; }
@@ -112,7 +113,8 @@ body:has(dialog[open]) { overflow: hidden; }
   article { grid-template-columns: 100%; grid-template-areas: "copy" "image"; }
   .copy { padding: 19px 5% 16px; }
   .head { font-size: .875rem; }
-  h1 { font-size: clamp(1.7rem,8vw,2.3rem); margin: 12px 0 9px; }
+  .page-title { font-size: 1.05rem; margin-bottom: 10px; }
+  #question { font-size: clamp(1.7rem,8vw,2.3rem); margin: 12px 0 9px; }
   #prompt { font-size: 1rem; }
   #pair { margin: 14px 0 3px; }
   #pair button { font-size: 1rem; border-radius: 14px; }

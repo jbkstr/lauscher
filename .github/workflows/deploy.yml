@@ -121,9 +121,10 @@ jobs:
           set -euo pipefail
           cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
           # Für Suchmaschinen, Fehlerseite und Vorschau beim Teilen, nur auf lauscher.app
-          cp .github/cloudflare/robots.txt .github/cloudflare/share-preview.jpg .github/cloudflare/404.html _site/
-          # Wissensartikel als Seiten (/wissen/…, /en/knowledge/…), danach Startadressen je Sprache (/en, /fr …), EN-Unterseiten und sitemap.xml
+          cp .github/cloudflare/robots.txt .github/cloudflare/share-preview*.jpg .github/cloudflare/404.html _site/
+          # Wissensartikel (21 Sprachen), Nachschlagewerk/Werkzeuge/Üben (DE+EN), danach Sprach-Startseiten, EN-Unterseiten, Rechtstexte und sitemap.xml
           node scripts/build-knowledge-pages.js --site _site
+          node scripts/build-content-pages.js --site _site
           python3 scripts/build-language-pages.py --site _site
           cp -R _apk/android _site/android
           # Damit Android geteilte Links an die installierte App geben darf (js/shared-links.js)
@@ -164,19 +165,19 @@ jobs:
           check() {
             local page source
             # release.js mitprüfen: Nach einem Android-Release ändert sich nur diese Datei
-            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml share-preview.jpg; do
+            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml share-preview.jpg share-preview-teachers.jpg share-preview-android.jpg share-preview-discover.jpg share-preview-knowledge.jpg; do
               curl -fsS --max-time 20 "https://lauscher.app/$page" -o live && cmp -s live "_site/$page" ||
                 { problem="lauscher.app/$page zeigt den neuen Stand nicht."; return 1; }
             done
             # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (Web Analytics, Bot Fight Mode), aber teils nur
             # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
-            for page in "" $(python3 scripts/build-language-pages.py --list) index.html privacy.html 404.html android en/android entdecken en/discover lehrkraefte en/teachers wissen wissen/wo-ist-die-eins en/knowledge en/knowledge/find-beat-one; do
+            for page in "" $(python3 scripts/build-language-pages.py --list) index.html privacy.html en/privacy 404.html android en/android entdecken en/discover lehrkraefte en/teachers wissen wissen/wo-ist-die-eins en/knowledge en/knowledge/find-beat-one fr/knowledge ar/knowledge ja/knowledge/find-beat-one nachschlagewerk en/reference werkzeuge/stimmgeraet en/tools/tuner ueben/d1-d2-d3-pruefung; do
               source="${page:-index.html}"
               case "$page" in
                 android) source=android.html ;;
                 entdecken) source=discover.html ;;
                 lehrkraefte) source=teachers.html ;;
-                ??|wissen*|en/*) source="$page.html" ;;
+                ??|wissen*|nachschlagewerk*|werkzeuge*|ueben*|??/*) source="$page.html" ;;
               esac
               curl -fsS --compressed --max-time 20 -A "Mozilla/5.0 Chrome/140.0 Safari/537.36" -H "Accept: text/html" "https://lauscher.app/$page" -o live && cmp -s live "_site/$source" ||
                 { problem="Cloudflare verändert lauscher.app/$page. Im Cloudflare-Dashboard für lauscher.app Web Analytics, Bot Fight Mode und JavaScript Detections ausschalten."; return 1; }

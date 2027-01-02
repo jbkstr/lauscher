@@ -3151,7 +3151,7 @@ registerExerciseMode(["notation-treble", "notation-bass", "notation-alto", "nota
       ? handleNotationTileChoice(selectedKey, btnElement, options)
       : handleDefaultAnswer(ex, selectedKey, btnElement, options, options.inputPoint)
   ),
-  refreshLabels: refreshNotationQueueLocalization,
+  refreshLabels: (ex) => refreshNotationQueueLocalization(ex),
   tutorialGroup: (ex) => (ex?.isChordReading ? "notation-chords" : "notation-keys")
 });
 
@@ -3160,7 +3160,7 @@ registerExerciseMode("notation-chords", {
   play: playNotationSequence,
   syncHeader: syncNotationExerciseHeader,
   evaluate: (_ex, selectedKey, btnElement, options) => handleNotationTileChoice(selectedKey, btnElement, options),
-  refreshLabels: refreshNotationQueueLocalization,
+  refreshLabels: (ex) => refreshNotationQueueLocalization(ex),
   tutorialGroup: "notation-chords"
 });
 

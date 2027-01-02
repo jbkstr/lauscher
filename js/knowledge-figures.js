@@ -10,10 +10,12 @@ const KFIG_MOVE_MS = 320;
  * Meldet eine Grafik an. def:
  *   initial()              Startzustand, z. B. { quality: "maj" }
  *   stageFirst             true = Bild über der Auswahl, wenn sie so hoch ist, dass das Bild sonst aus dem Blick rutscht
- *   controls(state)        Auswahlgruppen: [{ key, label, options: [{ value, label, sub, name, cls }], variant }]
+ *   controls(state)        Auswahlgruppen: [{ key, label, options: [{ value, label, sub, name, cls, icon }], variant }], icon = SVG über dem Wort
  *   stage(state)           { html, label } – Bild und seine Beschreibung für Screenreader
  *   caption(state)         HTML unter dem Bild, wird beim Wechsel vorgelesen
  *   actions(state)         Hörknöpfe: [{ id, label }]
+ *   answers(state)         optional: Antworten einer Probe-Aufgabe, Aufbau wie controls. Dann stehen die Hörknöpfe unter dem
+ *                          Bild, darunter die Frage (caption) und die Antworten
  *   select(state, key)     optional: passt den Zustand nach einem Tipp an
  *   play(state, id, mark)  spielt den Hörknopf oder nach einer Auswahl (id = null) das Gewählte. mark(i) hebt
  *                          data-kf-step="i" im Bild hervor, −1 löscht die Hervorhebung. Als vierter Wert kommt
@@ -30,11 +32,13 @@ function renderKnowledgeFigureHTML(id) {
   const stage = def.stage(figState);
   const controlsHtml = `<div class="k-figure-controls">${renderKnowledgeFigureControls(def, figState)}</div>`;
   const stageHtml = `<div class="k-figure-stage" role="img" aria-label="${escapeHtml(stage.label)}">${stage.html}</div>`;
+  const captionHtml = `<figcaption class="k-figure-caption" aria-live="polite">${def.caption?.(figState) || ""}</figcaption>`;
+  const actionsHtml = `<div class="k-btn-row k-figure-actions">${renderKnowledgeFigureActions(def, figState)}</div>`;
+  const answersHtml = def.answers ? `<div class="k-figure-answers">${renderKnowledgeFigureControls(def, figState, "answers")}</div>` : "";
   return `
     <figure class="k-figure" data-k-figure="${id}">
       ${def.stageFirst ? stageHtml + controlsHtml : controlsHtml + stageHtml}
-      <figcaption class="k-figure-caption" aria-live="polite">${def.caption?.(figState) || ""}</figcaption>
-      <div class="k-btn-row k-figure-actions">${renderKnowledgeFigureActions(def, figState)}</div>
+      ${answersHtml ? actionsHtml + captionHtml + answersHtml : captionHtml + actionsHtml}
     </figure>
   `;
 }
@@ -59,15 +63,15 @@ function collectKnowledgeFigureCaptions(pageHtml) {
   }).join(" ");
 }
 
-function renderKnowledgeFigureControls(def, figState) {
-  return (def.controls?.(figState) || []).map(group => `
+function renderKnowledgeFigureControls(def, figState, part = "controls") {
+  return (def[part]?.(figState) || []).map(group => `
     <div class="k-figure-group${group.variant ? ` is-${group.variant}` : ""}" role="group" aria-label="${escapeHtml(group.label)}">
       ${group.showLabel ? `<span class="k-figure-group-label" aria-hidden="true">${escapeHtml(group.label)}</span>` : ""}
       ${group.options.map(opt => {
         const isOn = String(figState[group.key]) === String(opt.value);
         return `<button type="button" class="k-figure-option${opt.cls ? ` ${opt.cls}` : ""}${isOn ? " active" : ""}" aria-pressed="${isOn}"` +
           ` data-kf-key="${group.key}" data-kf-value="${escapeHtml(String(opt.value))}"${opt.name ? ` aria-label="${escapeHtml(opt.name)}"` : ""}>` +
-          `<span${opt.ltr ? ' dir="ltr"' : ""}>${escapeHtml(opt.label)}</span>${opt.sub ? `<small dir="ltr">${escapeHtml(opt.sub)}</small>` : ""}</button>`;
+          `${opt.icon || ""}<span${opt.ltr ? ' dir="ltr"' : ""}>${escapeHtml(opt.label)}</span>${opt.sub ? `<small dir="auto">${escapeHtml(opt.sub)}</small>` : ""}</button>`;
       }).join("")}
     </div>
   `).join("");
@@ -86,12 +90,14 @@ function bindKnowledgeFigures(rootEl) {
     const figState = def.initial?.() || {};
     const controls = figure.querySelector(".k-figure-controls");
     const actions = figure.querySelector(".k-figure-actions");
+    const answers = figure.querySelector(".k-figure-answers");
     const mark = step => markKnowledgeFigureStep(figure, step);
 
     const caption = figure.querySelector(".k-figure-caption");
     const redraw = () => {
       updateFigurePart(controls, renderKnowledgeFigureControls(def, figState));
       updateFigurePart(actions, renderKnowledgeFigureActions(def, figState));
+      if (answers) updateFigurePart(answers, renderKnowledgeFigureControls(def, figState, "answers"));
       updateKnowledgeFigureStage(figure, def.stage(figState));
       caption.innerHTML = def.caption?.(figState) || "";
     };

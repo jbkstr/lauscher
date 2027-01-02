@@ -50,9 +50,21 @@ ONLINE_PAGES = (
     "./android", "./android.html", "./en/android",
     "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers",
     "./entdecken", "./discover.html", "./en/discover",
-    "./404.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg",
+    "./en/imprint", "./en/privacy", "./en/terms", "./en/licenses",
+    "./404.html", "./robots.txt", "./sitemap.xml",
+    "./share-preview.jpg", "./share-preview-teachers.jpg", "./share-preview-android.jpg",
+    "./share-preview-discover.jpg", "./share-preview-knowledge.jpg",
 )
-KNOWLEDGE_PAGES = ("./wissen", "./knowledge", "./en/knowledge")  # samt allen Seiten darunter (scripts/build-knowledge-pages.js)
+KNOWLEDGE_PAGES = (
+    "./wissen", "./knowledge",
+    "./nachschlagewerk", "./en/reference",
+    "./werkzeuge", "./en/tools",
+    "./ueben", "./en/practice",
+    "./en/knowledge", "./fr/knowledge", "./es/knowledge", "./it/knowledge", "./nl/knowledge",
+    "./da/knowledge", "./no/knowledge", "./pl/knowledge", "./cs/knowledge", "./hu/knowledge",
+    "./sv/knowledge", "./tr/knowledge", "./el/knowledge", "./fi/knowledge", "./pt/knowledge",
+    "./ja/knowledge", "./ko/knowledge", "./uk/knowledge", "./ur/knowledge", "./ar/knowledge",
+)  # samt allen Seiten darunter (scripts/build-knowledge-pages.js, build-content-pages.js)
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 

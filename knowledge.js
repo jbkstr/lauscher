@@ -1102,27 +1102,11 @@ function getLocalizedPhysicsWaveExplanation(key) {
 function getLocalizedCategoryHelpGuide(categoryKey) {
   const map = pickLocalizedKnowledgeData("categoryHelpGuides");
   const fallback = typeof CATEGORY_HELP_GUIDES !== "undefined" ? CATEGORY_HELP_GUIDES[categoryKey] : null;
-  const guide = (map && map[categoryKey]) || fallback || null;
-  if (!guide || categoryKey !== "interval" || typeof formatIntervalSymbol !== "function") {
-    return guide;
-  }
-  const m3 = formatIntervalSymbol("M3");
-  const m9 = formatIntervalSymbol("M9");
-  const m10 = formatIntervalSymbol("M10");
-  return {
-    ...guide,
-    sections: guide.sections
-      .replace("große Terz (<code>M3</code>)", `große Terz (<code>${m3}</code>)`)
-      .replace("großen None (<code>M9</code>)", `großen None (<code>${m9}</code>)`)
-      .replace("Major 3rd (<code>M3</code>)", `Major 3rd (<code>${m3}</code>)`)
-      .replace("Major 9th (<code>M9</code>)", `Major 9th (<code>${m9}</code>)`)
-      .replace("Tierce majeure (<code>M3</code>)", `Tierce majeure (<code>${m3}</code>)`)
-      .replace("Neuvième majeure (<code>M9</code>)", `Neuvième majeure (<code>${m9}</code>)`)
-      .replace("Велика терція (<code>M3</code>)", `Велика терція (<code>${m3}</code>)`)
-      .replace("Великої нони (<code>M9</code>)", `Великої нони (<code>${m9}</code>)`)
-      .replace("großen Dezime (<code>M10</code>)", `großen Dezime (<code>${m10}</code>)`)
-      .replace("major 10th (<code>M10</code>)", `major 10th (<code>${m10}</code>)`)
-  };
+  return (map && map[categoryKey]) || fallback || null;
+}
+
+function getLocalizedGuideCopy() {
+  return pickLocalizedKnowledgeData("guideCopy");
 }
 
 function getLocalizedRhythmInstrumentsData() {

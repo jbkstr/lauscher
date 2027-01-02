@@ -50,385 +50,1066 @@ registerEntry("CATEGORY_HELP_GUIDES", "rhythm", {
     hu: "Így működik a ritmusgyakorlat"
   }),
   lead: text({
-    "de": "Trainiere Puls und Taktgefühl, Rhythmus-Diktat, Nachklopfen &amp; Vom-Blatt-Tappen sowie Groove-Timing – übersichtlich notiert im Einlinien-Notensystem und per Tempo (BPM) steuerbar.",
-    "en": "Train pulse and meter, rhythmic dictation, tap-back &amp; sight-tapping, and groove feel — cleanly drawn on a single-line percussion staff and adjustable in real time by tempo (BPM).",
-    "fr": "Travaille la pulsation et la mesure, la dictée rythmique, la frappe d’oreille &amp; à vue et le timing du groove, sur une portée à une ligne et au tempo de ton choix (BPM).",
-    "es": "Practica el pulso y el compás, el dictado rítmico, los ritmos de oído &amp; a primera vista y el timing del groove, en un pentagrama de una línea y con el tempo (BPM) que elijas.",
-    "it": "Allena pulsazione e metro, dettato ritmico, ritmi a orecchio &amp; a prima vista e il timing del groove, su un rigo a una linea e con il tempo (BPM) che preferisci.",
-    "nl": "Train puls en maatgevoel, ritmisch dictee, natikken &amp; van blad tappen en groovegevoel — overzichtelijk genoteerd op een eenlijnige percussienotenbalk en in realtime aan te passen via het tempo (BPM).",
-    "da": "Træn puls og taktfølelse, rytmediktat, klap efter gehør og fra noder samt groove-timing – overskuelig noteret på et énlinjet nodesystem og styrbart med tempo (BPM).",
-    "no": "Tren puls og taktfølelse, rytmediktat, klapping etter gehør og fra noter samt groove-timing – oversiktlig notert på et énlinjet notesystem og styrbart med tempo (BPM).",
-    "pl": "Ćwicz puls i metrum, dyktando rytmiczne, stukanie ze słuchu i z nut oraz wyczucie groove’u — na jednoliniowej pięciolinii i w wybranym tempie (BPM).",
-    "cs": "Trénuj puls a cit pro takt, rytmický diktát, vyťukávání podle sluchu i z listu a načasování groovu – přehledně zapsané na jedné lince a s nastavitelným tempem (BPM).",
-    "tr": "Nabzı ve ölçüyü, ritim diktesini, kulaktan ve notadan ritim çalmayı ve groove zamanlamasını çalış — tek çizgili dizekte ve seçtiğin tempoda (BPM).",
-    "uk": "Тренуй пульс і метр, ритмічний диктант, повторення ритмів на слух і з нот та відчуття ґруву — на однолінійному стані й у зручному темпі (BPM).",
-    "ur": "نبض اور میزان، ردھم ڈکٹیشن، سن کر اور دیکھ کر ٹیپنگ اور گروو کی ٹائمنگ کی مشق کریں — یک سطری اسٹاف پر اور اپنی پسند کے ٹیمپو (BPM) میں۔",
-    "ar": "تدرّب على النبض والميزان، والإملاء الإيقاعي، والنقر بالسماع ومن النوتة، وتوقيت الغروف — على مدرج أحادي الخط وبالسرعة (BPM) التي تختارها.",
-    sv: "Träna puls och taktart, rytmdiktat, att knacka efter &amp; knacka från blad och känsla för groove. Allt ritas tydligt på en slagverkslinje, och tempot (BPM) ändrar du i realtid.",
-    el: "Εξασκήσου σε παλμό και μέτρο, ρυθμική υπαγόρευση, χτύπημα με το αυτί και από τις νότες και αίσθηση του γκρουβ. Όλα γραμμένα καθαρά σε μία ρυθμική γραμμή, με τέμπο (BPM) που αλλάζει όποτε θέλεις.",
-    fi: "Harjoittelet perussykettä ja tahtilajeja, rytmidiktaattia, taputusta kaikuna ja nuoteista sekä grooven tuntua – selkeästi yhden viivan rytmiviivastolla, ja tempoa (BPM) voit säätää koska tahansa.",
-    pt: "Treine pulso e compasso, ditado rítmico, eco e leitura rítmica à primeira vista &amp; sensação de groove. Tudo escrito com clareza em uma pauta de percussão de uma linha, com andamento (BPM) ajustável na hora.",
-    ja: "拍と拍子、リズム聴音、叩いて返す練習、楽譜を見て叩く練習、グルーヴの感覚を育てます。1本線の打楽器の譜で見やすく表示され、テンポ（BPM）はいつでも変えられます。",
-    ko: "박과 박자 감각, 리듬 받아쓰기, 따라 치기 &amp; 악보 보고 치기, 그루브 타이밍을 연습해요. 한 줄 악보에 보기 쉽게 적혀 있고 빠르기(BPM)를 조절할 수 있어요.",
-    hu: "Gyakorold a lüktetést és az ütemérzéket, a ritmusdiktálást, a visszakopogást és a lapról kopogást, valamint a groove időzítését – áttekinthetően lekottázva az egyvonalas rendszerben, szabályozható tempóval (BPM)."
+    "de": "Hier schulst du dein Taktgefühl: Takte erkennen, Rhythmen aufschreiben und selbst klopfen.",
+    "en": "Here you train your sense of time: recognize meters, write down rhythms and tap them yourself.",
+    "fr": "Ici, tu travailles ton sens du rythme : reconnaître des mesures, noter des rythmes et les taper toi-même.",
+    "es": "Aquí entrenas tu sentido del ritmo: reconocer compases, escribir ritmos y marcarlos.",
+    "it": "Qui alleni il senso del tempo: riconoscere i metri, scrivere ritmi e batterli.",
+    "nl": "Hier train je je maatgevoel: maatsoorten herkennen, ritmes opschrijven en zelf tikken.",
+    "da": "Her træner du taktfornemmelsen: Genkend taktarter, skriv rytmer, og bank dem selv.",
+    "no": "Her trener du taktfølelsen: Kjenn igjen taktarter, skriv ned rytmer og bank dem selv.",
+    "pl": "Tutaj ćwiczysz poczucie rytmu: rozpoznajesz metrum, zapisujesz rytmy i je wystukujesz.",
+    "tr": "Burada ritim duygunu geliştirirsin: ölçüleri tanır, ritimleri yazar ve kendin vurursun.",
+    "uk": "Тут ти тренуєш відчуття ритму: впізнаєш розміри, записуєш ритми й відстукуєш їх.",
+    "ur": "یہاں آپ تال کا احساس بڑھاتے ہیں: ٹائم سگنیچر پہچاننا، ردھم لکھنا اور خود تھپکنا۔",
+    "ar": "هنا تدرّب إحساسك بالإيقاع: تمييز الأوزان وكتابة الإيقاعات ونقرها بنفسك.",
+    "sv": "Här tränar du taktkänslan: känn igen taktarter, skriv ner rytmer och knacka dem själv.",
+    "el": "Εδώ εξασκείς την αίσθηση του ρυθμού: αναγνωρίζεις μέτρα, γράφεις ρυθμούς και τους χτυπάς.",
+    "fi": "Täällä harjoitat rytmitajua: tunnistat tahtilajeja, kirjoitat rytmejä ja taputat niitä itse.",
+    "pt": "Aqui você treina o senso rítmico: reconhecer compassos, escrever ritmos e batê-los.",
+    "ja": "ここではリズム感を養います。拍子を聴き分け、リズムを書き取り、自分でたたきます。",
+    "cs": "Tady trénuješ cit pro rytmus: poznáváš takty, zapisuješ rytmy a vyťukáváš je.",
+    "ko": "여기서는 박자감을 길러요. 박자를 알아듣고, 리듬을 받아쓰고, 직접 두드려요.",
+    "hu": "Itt a ritmusérzékedet fejleszted: ütemfajtákat ismersz fel, ritmusokat írsz le és kopogsz el."
   }),
-  sections: html({
-    de: `
-      <h3>Die Übungen im Überblick</h3>
-      <ul class="article-steps-list">
-        <li><strong>Taktart &amp; Metrum erkennen:</strong> Höre zwei Takte Percussion (mit betonter <code>1</code>) und unterscheide <code>4/4</code> &amp; <code>3/4</code> (Stufe 1), <code>2/4</code> &amp; <code>6/8</code> (Stufe 2) sowie ungerade Takte <code>5/4</code> &amp; <code>7/8</code> (Stufe 3). Unten gibt <strong>Viertel-Puls</strong> jederzeit das Grundmetrum.</li>
-        <li><strong>Rhythmus-Diktat:</strong> Nach 1 Takt Vorzähler erklingt ein Rhythmus auf der Clave. Bis Stufe 4 löst du ein Muster Schlag für Schlag, von Vierteln, Achteln &amp; Pausen über Offbeats &amp; Triolen bis zu Sechzehnteln und Synkopen. Ab Stufe 5 hörst du mehrere Takte und wählst für jeden das passende Notenbild. Dabei helfen <strong>Metronom (1–4)</strong>, <strong>Schlag nochmal</strong> oder <strong>Takt nochmal</strong> und <strong>Auto-Weiter</strong>.</li>
-        <li><strong>Puls und Echo:</strong> Tippe im Puls mit, bis alle Felder voll sind. Später bestimmst du dazu den Takt oder tippst zwei Takte nach.</li>
-        <li><strong>Rhythmus nachklopfen:</strong> Du hörst Vorzähler und Vorgabe und klopfst den Rhythmus auf dem <strong>Tap-Pad</strong> (oder der <code>Leertaste</code>) nach. <strong>Klick: An/Aus</strong> und <strong>Vorspielen</strong> helfen dir, auf Stufe 4 (<em>Blindflug</em>) verstummt der Klick während deiner Runde.</li>
-        <li><strong>Rhythmus vom Blatt tappen:</strong> Hier entfällt das Vorspielen. Du liest den Rhythmus direkt vom Notensystem ab und tippst ihn nach 1 Takt Vorzähler zum Metronom (Stufe 4: <em>Ohne Metronom</em>).</li>
-        <li><strong>Zeitstrahl:</strong> Nach dem Klopfen und Tappen siehst du für jeden Schlag, ob er <code>exakt</code>, <code>knapp</code>, <code>verpasst</code> oder <code>zu viel</code> war.</li>
-        <li><strong>Groove, Akzente &amp; Mikro-Timing:</strong> Stufe 1 unterscheidet <em>Groove-Stile</em> (Marsch, Backbeat, Synkope, Swing, 3 vs. 2), Stufe 2 sucht den Cowbell-<em>Offbeat-Akzent</em> (<code>1</code>–<code>4+</code>), Stufe 3 trainiert <em>Mikro-Timing (±55 ms)</em> und Stufe 4 <em>Profi-Timing (±28 ms)</em> (zu früh, exakt „In the Pocket“ oder laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Tipps zum Üben &amp; Kategorie-Prüfung</h4>
-        <p>Starte beim <strong>Tap-Pad</strong> mit eingeschaltetem <strong>Klick</strong> bei 80–95 BPM und schalte links unten bei Bedarf <strong>Auto-Weiter</strong> zu. Wenn dein innerer Puls sitzt, prüfe dich im <strong>Blindflug</strong>, beim <strong>Vom-Blatt-Tappen ohne Metronom</strong>, im <strong>Nur-Hören-Modus</strong> oder in der <strong>Kategorie-Prüfung</strong>.</p>
-      </div>
-    `,
-    en: `
-      <h3>The Exercises at a Glance</h3>
-      <ul class="article-steps-list">
-        <li><strong>Time Signature &amp; Meter:</strong> Listen to two bars of percussion (with an accented Beat <code>1</code>) and distinguish <code>4/4</code> &amp; <code>3/4</code> (Level 1), <code>2/4</code> &amp; <code>6/8</code> (Level 2), and odd meters <code>5/4</code> &amp; <code>7/8</code> (Level 3). Use <strong>Quarter Pulse</strong> anytime as a neutral reference.</li>
-        <li><strong>Rhythm Dictation:</strong> After one count-in bar, a rhythm plays on clave. Up to level 4 you solve one pattern beat by beat, from quarters, eighths &amp; rests through offbeats &amp; triplets to 16th notes and syncopations. From level 5 you hear several bars and choose the matching notation for each one. <strong>Metronome (1–4)</strong>, <strong>Replay Beat</strong> or <strong>Replay bar</strong>, and <strong>Auto-Next</strong> help you along.</li>
-        <li><strong>Pulse and echo:</strong> Tap along with the beat until all boxes are full. Later you also name the meter or echo two bars.</li>
-        <li><strong>Rhythm Tap-Back:</strong> Lauscher counts in and plays the pattern, then you tap it back on the <strong>Tap Pad</strong> (or <code>Spacebar</code>). <strong>Click: On/Off</strong> and <strong>Play Pattern</strong> help you; on level 4 (<em>Blind Mode</em>) the click drops out during your turn.</li>
-        <li><strong>Tap Rhythms from Notation:</strong> There is no audio demo here. Read the rhythm straight off the staff and tap it to the metronome after 1 bar of count-in (level 4: <em>No Metronome</em>).</li>
-        <li><strong>Timeline:</strong> After tapping, you see for every beat whether it was <code>exact</code>, <code>close</code>, <code>missed</code>, or <code>extra</code>.</li>
-        <li><strong>Groove, Accents &amp; Micro-Timing:</strong> Level 1 spots <em>Groove Styles</em> (march, backbeat, syncopation, swing, 3-against-2), Level 2 finds the <em>Offbeat Cowbell Accent</em> (<code>1</code>–<code>4+</code>), Level 3 trains <em>Micro-Timing (±55 ms)</em> and Level 4 <em>Pro Timing (±28 ms)</em> (rushing / early, in the pocket, or laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Practice Tips &amp; Category Exam</h4>
-        <p>Start <strong>Rhythm Tap-Back</strong> with the <strong>Click helper ON</strong> around 80–95 BPM and toggle <strong>Auto-Next</strong> bottom-left if desired. Once your clock feels solid, tackle <strong>Blind Mode</strong>, <strong>Tap Rhythms from Notation without a metronome</strong>, <strong>Listen Only</strong>, or the <strong>Category Exam</strong>.</p>
-      </div>
-    `,
-    fr: `
-      <h3>Les exercices en un coup d’œil</h3>
-      <ul class="article-steps-list">
-        <li><strong>Chiffrage &amp; Mesure :</strong> Écoute deux mesures de percussion (Temps <code>1</code> accentué) et distingue <code>4/4</code> &amp; <code>3/4</code> (Niveau 1), <code>2/4</code> &amp; <code>6/8</code> (Niveau 2) et les mesures impaires <code>5/4</code> &amp; <code>7/8</code> (Niveau 3). <strong>Pulsation noire</strong> donne le repère neutre à tout moment.</li>
-        <li><strong>Dictée rythmique :</strong> Après une mesure de décompte, un rythme est joué aux claves. Jusqu’au niveau 4, tu résous un motif temps par temps : noires, croches et silences, puis contretemps et triolets, enfin doubles croches et syncopes. À partir du niveau 5, tu entends plusieurs mesures et choisis la bonne notation pour chacune. <strong>Métronome (1–4)</strong>, <strong>Rejouer le temps</strong> ou <strong>Rejouer la mesure</strong> et <strong>Suivant auto</strong> t’aident.</li>
-        <li><strong>Pulsation et écho :</strong> Tape la pulsation jusqu’à ce que toutes les cases soient remplies. Plus tard, tu trouves aussi la mesure ou reproduis deux mesures.</li>
-        <li><strong>Reproduire un rythme :</strong> Lauscher joue le décompte et le modèle, puis tu reproduis le rythme sur le <strong>pad</strong> (ou avec <code>Espace</code>). Le <strong>clic</strong> et <strong>Écouter le rythme</strong> t’aident ; au niveau 4 (<em>Mode aveugle</em>), le clic se tait pendant ton tour.</li>
-        <li><strong>Taper des rythmes à vue :</strong> Ici, rien n’est joué avant. Lis le rythme directement sur la portée et tape-le avec le métronome après une mesure de décompte (niveau 4 : <em>sans métronome</em>).</li>
-        <li><strong>Chronologie :</strong> Après avoir tapé, tu vois pour chaque frappe si elle était <code>exact</code>, <code>juste</code>, <code>manqué</code> ou <code>en trop</code>.</li>
-        <li><strong>Groove, Accents &amp; Micro-Timing :</strong> Niveau 1 : <em>Styles de groove</em> (marche, backbeat, syncope, swing, 3 pour 2) ; Niveau 2 : <em>Accent de cloche</em> en contretemps (<code>1</code>–<code>4+</code>) ; Niveau 3 : <em>Micro-timing (±55 ms)</em> et Niveau 4 : <em>Micro-timing Pro (±28 ms)</em> (en avance, dans le pocket ou laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Conseils &amp; Examen de catégorie</h4>
-        <p>Démarre <strong>Reproduire un rythme</strong> avec le <strong>Clic activé</strong> vers 80–95 BPM et active <strong>Suivant auto</strong> en bas à gauche si souhaité. Une fois ta pulsation solide, relève le défi du <strong>Mode aveugle</strong>, de la <strong>lecture rythmique sans métronome</strong>, de l’<strong>Écoute seule</strong> ou de l’<strong>Examen</strong>.</p>
-      </div>
-    `,
-    es: `
-      <h3>Los ejercicios de un vistazo</h3>
-      <ul class="article-steps-list">
-        <li><strong>Cifrado &amp; compás:</strong> Escucha dos compases de percusión (tiempo <code>1</code> acentuado) y distingue <code>4/4</code> &amp; <code>3/4</code> (nivel 1), <code>2/4</code> &amp; <code>6/8</code> (nivel 2) y los compases irregulares <code>5/4</code> &amp; <code>7/8</code> (nivel 3). <strong>Pulso de negra</strong> da la referencia neutra en cualquier momento.</li>
-        <li><strong>Dictado rítmico:</strong> Tras un compás de cuenta previa suena un ritmo en las claves. Hasta el nivel 4 resuelves un patrón tiempo a tiempo: de negras, corcheas y silencios, pasando por contratiempos y tresillos, hasta semicorcheas y síncopas. A partir del nivel 5 oyes varios compases y eliges la notación correcta de cada uno. Te ayudan <strong>Metrónomo (1–4)</strong>, <strong>Repetir el tiempo</strong> o <strong>Repetir compás</strong> y <strong>Siguiente automático</strong>.</li>
-        <li><strong>Pulso y eco:</strong> Toca al pulso hasta llenar todas las casillas. Más adelante también reconoces el compás o repites dos compases.</li>
-        <li><strong>Reproducir un ritmo:</strong> Lauscher toca la cuenta previa y el modelo, y tú repites el ritmo en el <strong>pad</strong> (o con <code>Espacio</code>). El <strong>clic</strong> y <strong>Oír el ritmo</strong> te ayudan; en el nivel 4 (<em>Modo a ciegas</em>) el clic se calla durante tu turno.</li>
-        <li><strong>Tocar ritmos a primera vista:</strong> Aquí no suena nada antes. Lee el ritmo directamente en el pentagrama y tócalo con el metrónomo tras un compás de cuenta previa (nivel 4: <em>sin metrónomo</em>).</li>
-        <li><strong>Línea de tiempo:</strong> Después de tocar ves si cada golpe fue <code>exacto</code>, <code>justo</code>, <code>fallado</code> o <code>de más</code>.</li>
-        <li><strong>Groove, acentos &amp; micro-timing:</strong> Nivel 1: <em>estilos de groove</em> (marcha, backbeat, síncopa, swing, 3 contra 2); nivel 2: <em>acento de cencerro</em> a contratiempo (<code>1</code>–<code>4+</code>); nivel 3: <em>microtiming (±55 ms)</em> y nivel 4: <em>microtiming pro (±28 ms)</em> (por delante, in the pocket o laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Consejos &amp; examen de categoría</h4>
-        <p>Empieza <strong>Reproducir un ritmo</strong> con el <strong>clic activado</strong> hacia 80–95 BPM y activa <strong>Siguiente automático</strong> abajo a la izquierda si quieres. Cuando tu pulso sea sólido, acepta el reto del <strong>modo a ciegas</strong>, de la <strong>lectura rítmica sin metrónomo</strong>, de <strong>Solo escucha</strong> o del <strong>Examen</strong>.</p>
-      </div>
-    `,
-    it: `
-      <h3>Gli esercizi in breve</h3>
-      <ul class="article-steps-list">
-        <li><strong>Riconoscere tempo &amp; metro:</strong> Ascolta due battute di percussione (battito <code>1</code> accentato) e distingui <code>4/4</code> &amp; <code>3/4</code> (livello 1), <code>2/4</code> &amp; <code>6/8</code> (livello 2) e i tempi irregolari <code>5/4</code> &amp; <code>7/8</code> (livello 3). <strong>Pulsazione di semiminima</strong> offre in qualsiasi momento il riferimento neutro.</li>
-        <li><strong>Dettato ritmico:</strong> Dopo una battuta di conteggio iniziale senti un ritmo alle claves. Fino al livello 4 risolvi uno schema battito per battito: da semiminime, crome e pause, attraverso controtempi e terzine, fino a semicrome e sincopi. Dal livello 5 senti più battute e scegli la notazione giusta per ciascuna. Ti aiutano <strong>Metronomo (1–4)</strong>, <strong>Ripeti battito</strong> o <strong>Ripeti battuta</strong> e <strong>Avanti automatico</strong>.</li>
-        <li><strong>Pulsazione ed eco:</strong> Batti a tempo finché tutte le caselle sono piene. Più avanti riconosci anche il metro o ripeti due battute.</li>
-        <li><strong>Riproduci il ritmo:</strong> Lauscher suona il conteggio iniziale e il modello, poi tu ripeti il ritmo sul <strong>Tap-Pad</strong> (o con <code>Spazio</code>). Il <strong>clic</strong> e <strong>Ascolta il ritmo</strong> ti aiutano; al livello 4 (<em>Alla cieca</em>) il clic tace durante il tuo turno.</li>
-        <li><strong>Batti il ritmo a prima vista:</strong> Qui non c’è alcun esempio sonoro. Leggi il ritmo direttamente sul rigo e battilo col metronomo dopo una battuta di conteggio iniziale (livello 4: <em>senza metronomo</em>).</li>
-        <li><strong>Linea temporale:</strong> Dopo aver battuto vedi se ogni colpo era <code>esatto</code>, <code>vicino</code>, <code>mancato</code> o <code>di troppo</code>.</li>
-        <li><strong>Groove, accenti &amp; microtiming:</strong> Livello 1: <em>stili di groove</em> (marcia, backbeat, sincope, swing, 3 contro 2); livello 2: <em>accento di campanaccio</em> in levare (<code>1</code>–<code>4+</code>); livello 3: <em>microtiming (±55 ms)</em> e livello 4: <em>microtiming pro (±28 ms)</em> (in anticipo, in the pocket o laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Consigli &amp; esame di categoria</h4>
-        <p>Inizia <strong>Riproduci il ritmo</strong> con il <strong>click attivo</strong> intorno a 80–95 BPM e attiva <strong>Avanti automatico</strong> in basso a sinistra se preferisci. Quando la tua pulsazione è salda, accetta la sfida della <strong>modalità alla cieca</strong>, della <strong>lettura ritmica senza metronomo</strong>, di <strong>Solo ascolto</strong> o dell’<strong>Esame</strong>.</p>
-      </div>
-    `,
-    nl: `
-      <h3>De oefeningen in vogelvlucht</h3>
-      <ul class="article-steps-list">
-        <li><strong>Maatsoort &amp; metrum:</strong> Luister naar twee maten percussie (met een geaccentueerde tel <code>1</code>) en onderscheid <code>4/4</code> &amp; <code>3/4</code> (niveau 1), <code>2/4</code> &amp; <code>6/8</code> (niveau 2) en onregelmatige maatsoorten <code>5/4</code> &amp; <code>7/8</code> (niveau 3). Gebruik <strong>Kwartpuls</strong> op elk moment als neutraal referentiepunt.</li>
-        <li><strong>Ritmedictee:</strong> Na één maat voortellen klinkt een ritme op de clave. Tot en met niveau 4 los je één patroon tel voor tel op, van kwartnoten, achtsten &amp; rusten via offbeats &amp; triolen tot zestiende noten en syncopen. Vanaf niveau 5 hoor je meerdere maten en kies je bij elke maat de juiste notatie. <strong>Metronoom (1–4)</strong>, <strong>Tel herhalen</strong> of <strong>Maat herhalen</strong> en <strong>Automatisch volgende</strong> helpen je verder.</li>
-        <li><strong>Puls en echo:</strong> Tik mee met de puls totdat alle vakjes vol zijn. Later benoem je ook de maatsoort of herhaal je twee maten als echo.</li>
-        <li><strong>Ritme natikken:</strong> Lauscher telt voor en speelt het patroon voor, daarna tik je het na op de <strong>Tap-pad</strong> (of <code>Spacebar</code>). <strong>Klik: Aan/Uit</strong> en <strong>Patroon afspelen</strong> helpen je op weg; op niveau 4 (<em>Blinde modus</em>) valt de klik weg tijdens jouw beurt.</li>
-        <li><strong>Ritmes van blad tikken:</strong> Hier is geen audiovoorbeeld. Lees het ritme rechtstreeks van de notenbalk af en tik het na 1 maat voortellen mee met de metronoom (niveau 4: <em>Zonder metronoom</em>).</li>
-        <li><strong>Tijdlijn:</strong> Na het tappen zie je bij elke tel of deze <code>exact</code>, <code>close</code>, <code>missed</code> of <code>extra</code> was.</li>
-        <li><strong>Groove, accenten &amp; microtiming:</strong> Niveau 1 herkent <em>groovestijlen</em> (mars, backbeat, syncope, swing, 3 tegen 2), niveau 2 zoekt het <em>offbeat cowbell-accent</em> (<code>1</code>–<code>4+</code>), niveau 3 traint <em>microtiming (±55 ms)</em> en niveau 4 <em>pro-timing (±28 ms)</em> (te vroeg / gehaast, strak in the pocket of laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Oefentips &amp; categorie-examen</h4>
-        <p>Begin bij <strong>Ritme natikken</strong> met de <strong>klik AAN</strong> rond 80–95 BPM en zet linksonder zo nodig <strong>Automatisch volgende</strong> aan. Zodra je interne klok stevig zit, waag je je aan de <strong>Blinde modus</strong>, <strong>Ritmes van blad tikken zonder metronoom</strong>, <strong>Alleen luisteren</strong> of het <strong>Categorie-examen</strong>.</p>
-      </div>
-    `,
-    da: `
-      <h3>Øvelserne i oversigt</h3>
-      <ul class="article-steps-list">
-        <li><strong>Genkende taktart og metrum:</strong> Hør to takter percussion (med betonet <code>1</code>) og skeln mellem <code>4/4</code> og <code>3/4</code> (niveau 1), <code>2/4</code> og <code>6/8</code> (niveau 2) samt odde taktarter <code>5/4</code> og <code>7/8</code> (niveau 3). Nedenfor giver <strong>Fjerdedelspuls</strong> altid grundmetrumet.</li>
-        <li><strong>Rytmediktat:</strong> Efter 1 takt indtælling klinger en rytme på clave. Op til niveau 4 løser du et mønster slag for slag, fra fjerdedele, ottendedele og pauser via offbeats og trioler til sekstendedele og synkoper. Fra niveau 5 hører du flere takter og vælger det rigtige nodebillede for hver af dem. Her hjælper <strong>Metronom (1–4)</strong>, <strong>Slag igen</strong> eller <strong>Takt igen</strong> og <strong>Auto-næste</strong> dig.</li>
-        <li><strong>Puls og ekko:</strong> Klap med i pulsen til alle felter er fulde. Senere bestemmer du også taktarten eller klapper to takter efter.</li>
-        <li><strong>Klap efter gehør:</strong> Du hører indtælling og mønster og klapper rytmen efter på <strong>Tryk-Pad</strong> (eller <code>mellemrumstasten</code>). <strong>Klik: Til/Fra</strong> og <strong>Afspil</strong> hjælper dig; på niveau 4 (<em>Blindflyvning</em>) stilner klikket under din runde.</li>
-        <li><strong>Klap fra noder:</strong> Her falder afspilningen bort. Du læser rytmen direkte fra nodesystemet og klapper den til metronomen efter 1 takt indtælling (niveau 4: <em>Uden metronom</em>).</li>
-        <li><strong>Tidslinje:</strong> Efter klapen ser du for hvert slag om det var <code>præcis</code>, <code>nær</code>, <code>bommet</code> eller <code>for meget</code>.</li>
-        <li><strong>Groove, accenter og mikrotiming:</strong> Niveau 1 skiller mellem <em>groovestiler</em> (march, backbeat, synkope, swing, 3 mod 2), niveau 2 finder koklokke-<em>offbeat-accenten</em> (<code>1</code>–<code>4+</code>), niveau 3 træner <em>mikrotiming (±55 ms)</em> og niveau 4 <em>professionel-timing (±28 ms)</em> (for tidlig, præcis »in the pocket« eller laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Tip til øvning og kategoriprøve</h4>
-        <p>Start med <strong>Tryk-Pad</strong> med <strong>Klik</strong> slået på rundt 80–95 BPM og slå på <strong>Auto-næste</strong> nederst til venstre ved behov. Når den indre puls din sidder, test dig i <strong>Blindflyvning</strong>, i <strong>Klap fra noder uden metronom</strong>, i <strong>Lyt kun</strong> eller i <strong>kategoriprøven</strong>.</p>
-      </div>
-    `,
-    no: `
-      <h3>Øvelsene i oversikt</h3>
-      <ul class="article-steps-list">
-        <li><strong>Gjenkjenne taktart og metrum:</strong> Hør to takter perkusjon (med betont <code>1</code>) og skill mellom <code>4/4</code> og <code>3/4</code> (nivå 1), <code>2/4</code> og <code>6/8</code> (nivå 2) samt odde taktarter <code>5/4</code> og <code>7/8</code> (nivå 3). Nedenfor gir <strong>Fjerdedelspuls</strong> alltid grunnmetrumet.</li>
-        <li><strong>Rytmediktat:</strong> Etter 1 takt opptelling klinger en rytme på clave. Opp til nivå 4 løser du et mønster slag for slag, fra fjerdedeler, åttendedeler og pauser via offbeats og trioler til sekstendedeler og synkoper. Fra nivå 5 hører du flere takter og velger riktig notebilde for hver av dem. Her hjelper <strong>Metronom (1–4)</strong>, <strong>Slag på nytt</strong> eller <strong>Takt på nytt</strong> og <strong>Auto-neste</strong> deg.</li>
-        <li><strong>Puls og ekko:</strong> Klapp med i pulsen til alle feltene er fulle. Senere bestemmer du også taktarten eller klapper to takter etter.</li>
-        <li><strong>Klapp etter gehør:</strong> Du hører opptelling og mønster og klapper rytmen etter på <strong>Tap-Pad</strong> (eller <code>mellomromstasten</code>). <strong>Klikk: På/Av</strong> og <strong>Spill av</strong> hjelper deg; på nivå 4 (<em>Blindflyging</em>) stilner klikket under din runde.</li>
-        <li><strong>Klapp fra noter:</strong> Her faller avspillingen bort. Du leser rytmen direkte fra notesystemet og klapper den til metronomen etter 1 takt opptelling (nivå 4: <em>Uten metronom</em>).</li>
-        <li><strong>Tidslinje:</strong> Etter klappingen ser du for hvert slag om det var <code>nøyaktig</code>, <code>nær</code>, <code>bommet</code> eller <code>for mye</code>.</li>
-        <li><strong>Groove, aksenter og mikrotiming:</strong> Nivå 1 skiller mellom <em>groovestiler</em> (marsj, backbeat, synkope, swing, 3 mot 2), nivå 2 finner kubjelle-<em>offbeat-aksenten</em> (<code>1</code>–<code>4+</code>), nivå 3 trener <em>mikrotiming (±55 ms)</em> og nivå 4 <em>proff-timing (±28 ms)</em> (for tidlig, nøyaktig «in the pocket» eller laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Tips til øving og kategoriprøve</h4>
-        <p>Start med <strong>Tap-Pad</strong> med <strong>Klikk</strong> slått på rundt 80–95 BPM og slå på <strong>Auto-neste</strong> nederst til venstre ved behov. Når den indre pulsen din sitter, test deg i <strong>Blindflyging</strong>, i <strong>Klapp fra noter uten metronom</strong>, i <strong>Bare lytt-modus</strong> eller i <strong>kategoriprøven</strong>.</p>
-      </div>
-    `,
-    pl: `
-      <h3>Ćwiczenia w skrócie</h3>
-      <ul class="article-steps-list">
-        <li><strong>Rozpoznaj takt i metrum:</strong> Posłuchaj dwóch taktów perkusji (akcent na <code>1</code>) i rozróżniaj <code>4/4</code> &amp; <code>3/4</code> (Poziom 1), <code>2/4</code> &amp; <code>6/8</code> (Poziom 2) oraz metra nieparzyste <code>5/4</code> &amp; <code>7/8</code> (Poziom 3). <strong>Puls ćwierćnutowy</strong> daje czysty punkt odniesienia.</li>
-        <li><strong>Dyktando rytmiczne:</strong> Po jednym takcie odliczania słyszysz rytm na klawesach. Do poziomu 4 rozwiązujesz wzór miara po mierze: od ćwierćnut, ósemek i pauz przez offbeaty i triole po szesnastki i synkopy. Od poziomu 5 słyszysz kilka taktów i do każdego wybierasz pasujący zapis. Pomagają <strong>Metronom (1–4)</strong>, <strong>Powtórz miarę</strong> lub <strong>Powtórz takt</strong> oraz <strong>Autonastępne</strong>.</li>
-        <li><strong>Puls i echo:</strong> Stukaj w pulsie, aż zapełnią się wszystkie pola. Później rozpoznajesz też metrum albo powtarzasz dwa takty.</li>
-        <li><strong>Powtórz rytm:</strong> Lauscher odlicza i gra wzór, a Ty powtarzasz rytm na <strong>Tap-Padzie</strong> (lub <code>Spacją</code>). Pomagają <strong>Klik</strong> i <strong>Posłuchaj rytmu</strong>; na poziomie 4 (<em>Tryb ślepy</em>) klik milknie w Twojej kolejce.</li>
-        <li><strong>Wystukuj rytmy z nut:</strong> Tu nic nie jest grane wcześniej. Czytasz rytm prosto z pięciolinii i wystukujesz go z metronomem po takcie odliczania (poziom 4: <em>bez metronomu</em>).</li>
-        <li><strong>Oś czasu:</strong> Po stukaniu widzisz przy każdym uderzeniu, czy było <code>dokładnie</code>, <code>blisko</code>, <code>pominięte</code> czy <code>za dużo</code>.</li>
-        <li><strong>Groove, akcenty i mikrotiming:</strong> Poziom 1 to <em>Style groovu</em> (marsz, backbeat, synkopa, swing, 3 na 2), Poziom 2 szuka akcentu cowbella na słabych częściach (<code>1</code>–<code>4+</code>), Poziom 3 ćwiczy <em>Mikrotiming (±55 ms)</em>, a Poziom 4 <em>Pro (±28 ms)</em> (przed klikiem, w punkt lub za klikiem).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Wskazówka treningowa i Egzamin</h4>
-        <p>Rozpocznij <strong>Powtórz rytm</strong> z włączonym <strong>klikiem</strong> przy 80–95 BPM i w razie potrzeby włącz <strong>Autonastępne</strong> w lewym dolnym rogu. Gdy puls okrzepnie, zmierz się z <strong>Trybem ślepym</strong>, czytaniem <strong>z nut bez metronomu</strong>, trybem <strong>Tylko słuchaj</strong> lub <strong>Egzaminem kategorii</strong>.</p>
-      </div>
-    `,
-    cs: `
-      <h3>Přehled cvičení</h3>
-      <ul class="article-steps-list">
-        <li><strong>Poznávání druhu taktu a metra:</strong> Poslechni si dva takty perkusí (s přízvučnou <code>1</code>) a rozliš <code>4/4</code> a <code>3/4</code> (úroveň 1), <code>2/4</code> a <code>6/8</code> (úroveň 2) a liché takty <code>5/4</code> a <code>7/8</code> (úroveň 3). Dole ti <strong>Čtvrťový puls</strong> kdykoli dá základní metrum.</li>
-        <li><strong>Rytmický diktát:</strong> Po 1 taktu odpočítání zazní rytmus na claves. Do úrovně 4 řešíš vzorec dobu po době, od čtvrťových a osminových not s pomlkami přes offbeaty a trioly až po šestnáctiny a synkopy. Od úrovně 5 slyšíš několik taktů a pro každý volíš správný zápis. Pomohou <strong>Metronom (1–4)</strong>, <strong>Dobu ještě jednou</strong> nebo <strong>Takt ještě jednou</strong> a <strong>Automaticky dál</strong>.</li>
-        <li><strong>Puls a ozvěna:</strong> Ťukej v pulsu, dokud se nezaplní všechna políčka. Později k tomu určíš druh taktu nebo vyťukáš dva takty po vzoru.</li>
-        <li><strong>Vyťukávání rytmu:</strong> Uslyšíš odpočítání a předlohu a vyťukáš rytmus na <strong>podložce</strong> (nebo <code>mezerníkem</code>). <strong>Klik: zap./vyp.</strong> a <strong>Předehrát</strong> ti pomohou, na úrovni 4 (<em>Naslepo</em>) klik během tvého kola utichne.</li>
-        <li><strong>Vyťukávání rytmu z listu:</strong> Tady se nic nepředehrává. Rytmus čteš přímo z not a po 1 taktu odpočítání ho vyťukáš s metronomem (úroveň 4: <em>Bez metronomu</em>).</li>
-        <li><strong>Časová osa:</strong> Po vyťukávání podle sluchu i z listu vidíš u každého úderu, jestli byl <code>přesně</code>, <code>těsně</code>, <code>chybí</code>, nebo je <code>navíc</code>.</li>
-        <li><strong>Groove, akcenty a mikrotiming:</strong> Úroveň 1 rozlišuje <em>styly groovu</em> (pochod, backbeat, synkopa, swing, 3 proti 2), úroveň 2 hledá <em>offbeatový akcent</em> cowbellu (<code>1</code>–<code>4 a</code>), úroveň 3 trénuje <em>mikrotiming (±55 ms)</em> a úroveň 4 <em>profi timing (±28 ms)</em> (moc brzy, přesně „in the pocket“, nebo laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Tipy ke cvičení a zkouška kategorie</h4>
-        <p>S <strong>podložkou</strong> začni se zapnutým <strong>klikem</strong> na 80–95 BPM a podle potřeby zapni vlevo dole <strong>Automaticky dál</strong>. Až bude tvůj vnitřní puls sedět, vyzkoušej se <strong>naslepo</strong>, při <strong>vyťukávání z listu bez metronomu</strong>, v <strong>režimu Jen poslech</strong> nebo ve <strong>zkoušce kategorie</strong>.</p>
-      </div>
-    `,
-    tr: `
-      <h3>Alıştırmalara genel bakış</h3>
-      <ul class="article-steps-list">
-        <li><strong>Ölçü Birimi &amp; Tartım Tanı:</strong> İki ölçülük vurmalı kalıp dinle (<code>1.</code> vuruş vurgulu) ve <code>4/4</code> &amp; <code>3/4</code> (seviye 1), <code>2/4</code> &amp; <code>6/8</code> (seviye 2) ile aksak <code>5/4</code> &amp; <code>7/8</code> (seviye 3) ölçülerini ayırt et. <strong>Dörtlük vuruş</strong> istediğin an nötr referans sunar.</li>
-        <li><strong>Ritim Diktesi:</strong> Bir ölçülük ön sayımdan sonra klaveyle bir ritim çalınır. 4. seviyeye kadar tek bir kalıbı vuruş vuruş çözersin: dörtlük, sekizlik ve suslardan offbeat ve üçlemelere, oradan on altılık ve senkoplara. 5. seviyeden itibaren birkaç ölçü duyar ve her biri için doğru notayı seçersin. <strong>Metronom (1–4)</strong>, <strong>Vuruşu tekrar çal</strong> veya <strong>Ölçüyü tekrarla</strong> ve <strong>Otomatik İleri</strong> sana yardımcı olur.</li>
-        <li><strong>Nabız ve yankı:</strong> Tüm kutular dolana kadar vuruşla birlikte dokun. İleride ölçüyü de bulur veya iki ölçüyü tekrarlarsın.</li>
-        <li><strong>Ritim tekrarı:</strong> Lauscher ön sayımı ve kalıbı çalar, sen de ritmi <strong>Tap Pedi</strong> üzerinde (veya <code>Boşluk</code> tuşuyla) tekrarlarsın. <strong>Tık</strong> ve <strong>Ritmi dinle</strong> sana yardımcı olur; 4. seviyede (<em>Kör Uçuş</em>) sıra sendeyken tık susar.</li>
-        <li><strong>Ritmi notadan çal:</strong> Burada önceden bir şey çalınmaz. Ritmi doğrudan dizekten okur ve bir ölçülük ön sayımdan sonra metronomla vurursun (seviye 4: <em>metronomsuz</em>).</li>
-        <li><strong>Zaman çizelgesi:</strong> Vurduktan sonra her vuruşun <code>tam</code>, <code>yakın</code>, <code>kaçırıldı</code> veya <code>fazla</code> olduğunu görürsün.</li>
-        <li><strong>Groove, Vurgular &amp; Mikro Zamanlama:</strong> Seviye 1: <em>groove stilleri</em> (marş, backbeat, senkop, swing, 3'e karşı 2); seviye 2: aksak vuruşta <em>çan vurgusu</em> (<code>1</code>–<code>4+</code>); seviye 3: <em>mikrozamanlama (±55 ms)</em> ve seviye 4: <em>pro mikrozamanlama (±28 ms)</em> (erken, tam vuruşta veya geriden / laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>İpuçları &amp; kategori sınavı</h4>
-        <p><strong>Ritim tekrarı</strong> alıştırmasına 80–95 BPM civarında <strong>tık açık</strong> başla ve istersen sol alttan <strong>Otomatik İleri</strong>'yi aç. Nabzın oturduğunda <strong>kör mod</strong>, <strong>metronomsuz ritim deşifresi</strong>, <strong>Yalnızca Dinle</strong> veya <strong>Kategori Sınavı</strong>'nı dene.</p>
-      </div>
-    `,
-    uk: `
-      <h3>Огляд вправ</h3>
-      <ul class="article-steps-list">
-        <li><strong>Розпізнавання розміру та метра:</strong> Слухай два такти перкусії (з акцентом на <code>1</code>) і розрізняй <code>4/4</code> &amp; <code>3/4</code> (Рівень 1), <code>2/4</code> &amp; <code>6/8</code> (Рівень 2) і непарні розміри <code>5/4</code> &amp; <code>7/8</code> (Рівень 3). <strong>Чвертний пульс</strong> завжди дає базовий метр.</li>
-        <li><strong>Ритмічний диктант:</strong> Після одного такту відліку звучить ритм на клаве. До рівня 4 ти розв’язуєш один візерунок доля за долею: від чвертей, восьмих і пауз через офбіти й тріолі до шістнадцятих і синкоп. Від рівня 5 чуєш кілька тактів і для кожного вибираєш відповідний запис. Допомагають <strong>Метроном (1–4)</strong>, <strong>Повторити долю</strong> або <strong>Повторити такт</strong> і <strong>Авто-перехід</strong>.</li>
-        <li><strong>Пульс і відлуння:</strong> Тапай у пульсі, доки не заповняться всі поля. Згодом ти також визначаєш розмір або повторюєш два такти.</li>
-        <li><strong>Повторити ритм:</strong> Lauscher дає відлік і грає зразок, а ти повторюєш ритм на <strong>Tap-педі</strong> (або <code>Пробілом</code>). Допомагають <strong>Клік</strong> і <strong>Послухати ритм</strong>; на рівні 4 (<em>Сліпий режим</em>) клік замовкає під час твоєї черги.</li>
-        <li><strong>Вистукуй ритми з нот:</strong> Тут нічого не грають наперед. Читаєш ритм просто з нотного стану й вистукуєш його під метроном після такту відліку (рівень 4: <em>без метронома</em>).</li>
-        <li><strong>Часова шкала:</strong> Після вистукування бачиш для кожного удару, чи він був <code>точно</code>, <code>майже</code>, <code>пропущено</code> чи <code>зайве</code>.</li>
-        <li><strong>Ґрув, акценти та мікротаймінг:</strong> Рівень 1 — <em>Стилі ґруву</em> (марш, бекбіт, синкопа, свінг, 3 проти 2); Рівень 2 — <em>Акцент ковбела</em> на слабкій долі (<code>1</code>–<code>4+</code>); Рівень 3 — <em>Мікротаймінг (±55 мс)</em> і Рівень 4 — <em>Профі (±28 мс)</em> (поспіх, точно «в кишеню» або відтяжка).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Порада та Іспит категорії</h4>
-        <p>Починай <strong>Повторити ритм</strong> з увімкненим <strong>кліком</strong> близько 80–95 BPM і за бажанням увімкни <strong>Авто-перехід</strong> ліворуч знизу. Коли відчуєш впевнений пульс, переходь у <strong>Сліпий режим</strong>, <strong>читання з нот без метронома</strong>, режим <strong>Лише слухати</strong> або <strong>Іспит категорії</strong>.</p>
-      </div>
-    `,
-    ur: `
-      <h3>مشقوں کا جائزہ</h3>
-      <ul class="article-steps-list">
-        <li><strong>ٹائم سگنیچر اور تال کی پہچان:</strong> دو بار پرکشن سنیں (پہلی بیٹ <code>1</code> پر توجہ) اور <code>4/4</code> و <code>3/4</code> (لیول 1)، <code>2/4</code> و <code>6/8</code> (لیول 2) نیز طاق تال <code>5/4</code> و <code>7/8</code> (لیول 3) پہچانیں۔ <strong>کوارٹر نبض</strong> صاف حوالہ دیتا ہے۔</li>
-        <li><strong>ردھم ڈکٹیشن:</strong> ایک بار گنتی کے بعد کلیو پر ایک ردھم بجتا ہے۔ لیول 4 تک آپ ایک پیٹرن بیٹ بہ بیٹ حل کرتے ہیں: کوارٹر، ایٹتھ اور وقفوں سے آف بیٹ اور ٹرپلٹ تک، پھر سکسٹینتھ اور سنکوپیشن تک۔ لیول 5 سے آپ کئی بار سنتے ہیں اور ہر ایک کے لیے درست نوٹیشن چنتے ہیں۔ <strong>میٹرونوم (1–4)</strong>، <strong>بیٹ دوبارہ سنیں</strong> یا <strong>میزان دہرائیں</strong> اور <strong>خودکار اگلا</strong> مدد کرتے ہیں۔</li>
-        <li><strong>نبض اور گونج:</strong> نبض کے ساتھ ٹیپ کریں یہاں تک کہ تمام خانے بھر جائیں۔ بعد میں آپ میزان بھی پہچانتے ہیں یا دو بار دہراتے ہیں۔</li>
-        <li><strong>ردھم ٹیپ بیک:</strong> Lauscher گنتی اور نمونہ بجاتا ہے، پھر آپ ردھم <strong>ٹیپ پیڈ</strong> (یا <code>Spacebar</code>) پر دہراتے ہیں۔ <strong>کلک</strong> اور <strong>ردھم سنیں</strong> مدد کرتے ہیں؛ لیول 4 (<em>بلائنڈ موڈ</em>) میں آپ کی باری پر کلک خاموش ہو جاتا ہے۔</li>
-        <li><strong>نوٹیشن سے ردھم ٹیپ کریں:</strong> یہاں پہلے کچھ نہیں بجایا جاتا۔ ردھم سیدھا اسٹاف سے پڑھیں اور ایک بار گنتی کے بعد میٹرونوم کے ساتھ ٹیپ کریں (لیول 4: <em>بغیر میٹرونوم</em>)۔</li>
-        <li><strong>ٹائم لائن:</strong> ٹیپ کرنے کے بعد آپ ہر ضرب کے لیے دیکھتے ہیں کہ وہ <code>درست</code>، <code>قریب</code>، <code>چھوٹ گیا</code> یا <code>زائد</code> تھی۔</li>
-        <li><strong>گروو، اکسنٹس اور مائیکرو ٹائمنگ:</strong> لیول 1 <em>گروو انداز</em> (مارچ، بیک بیٹ، سنکوپیشن، سوئنگ، 3 بمقابلہ 2)، لیول 2 <em>کاؤ بیل آف بیٹ</em> (<code>1</code>–<code>4+</code>)، لیول 3 <em>مائیکرو ٹائمنگ (±55 ms)</em> اور لیول 4 <em>پرو (±28 ms)</em>۔</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>مشق کا مشورہ اور امتحان</h4>
-        <p><strong>ردھم ٹیپ بیک</strong> کو 80–95 BPM پر <strong>کلک آن</strong> رکھ کر شروع کریں۔ ہاتھ جمنے پر <strong>بلائنڈ موڈ</strong>، <strong>بغیر میٹرونوم اسٹاف ٹیپ</strong>، <strong>صرف سنیں</strong> یا <strong>زمرہ امتحان</strong> آزمائیں۔</p>
-      </div>
-    `,
-    ar: `
-      <h3>نظرة على التمارين</h3>
-      <ul class="article-steps-list">
-        <li><strong>التعرّف على الوزن &amp; المقياس الإيقاعي:</strong> استمع لمازورتين من الإيقاع (مع نبضة <code>1</code> مُبرزة) وميّز بين <code>4/4</code> و <code>3/4</code> (المستوى 1)، و<code>2/4</code> و <code>6/8</code> (المستوى 2)، والأوزان الفردية <code>5/4</code> و <code>7/8</code> (المستوى 3). استخدم <strong>نبض الأرباع</strong> في أي وقت كمرجع محايد.</li>
-        <li><strong>إملاء إيقاعي:</strong> بعد مازورة عدّ واحدة يُعزف إيقاع على الكلافيس. حتى المستوى 4 تحلّ نمطاً واحداً نبضة بعد نبضة: من الأرباع والأثمان والسكتات، مروراً بالأوف بيت والثلاثيات، إلى أجزاء الستة عشر والسنكوب. ومن المستوى 5 تسمع عدة مازورات وتختار لكل منها التدوين المناسب. ويساعدك <strong>المترونوم (1–4)</strong> و<strong>إعادة النبضة</strong> أو <strong>أعد المازورة</strong> و<strong>التالي تلقائياً</strong>.</li>
-        <li><strong>النبض والصدى:</strong> انقر مع النبض حتى تمتلئ جميع الخانات. ولاحقاً تحدد الميزان أيضاً أو تعيد مازورتين.</li>
-        <li><strong>النقر الإيقاعي:</strong> يعدّ Lauscher ويعزف النمط، ثم تعيد الإيقاع على <strong>لوحة النقر</strong> (أو بمفتاح <code>المسافة</code>). ويساعدك <strong>النقر</strong> و<strong>سماع الإيقاع</strong>؛ وفي المستوى 4 (<em>إيقاع أعمى</em>) يصمت النقر أثناء دورك.</li>
-        <li><strong>نقر الإيقاع من النوتة:</strong> هنا لا يُعزف شيء مسبقاً. اقرأ الإيقاع مباشرةً من المدرج وانقره مع المترونوم بعد مازورة عدّ (المستوى 4: <em>دون مترونوم</em>).</li>
-        <li><strong>الخط الزمني:</strong> بعد النقر ترى لكل ضربة هل كانت <code>دقيق</code> أو <code>قريب</code> أو <code>فائت</code> أو <code>زائد</code>.</li>
-        <li><strong>الإيقاع، النبرات &amp; التوقيت الدقيق:</strong> يميّز المستوى 1 <em>أنماط الغروف</em> (مارش، باكبيت، سنكوب، سوينغ، 3 ضد 2)، ويجد المستوى 2 <em>نبرة الجرس المعاكسة</em> (<code>1</code>–<code>4+</code>)، ويدرّب المستوى 3 <em>التوقيت الدقيق (±55 ms)</em> والمستوى 4 <em>التوقيت الاحترافي (±28 ms)</em> (متعجّل، في قلب النبضة، أم متأخر قليلاً).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>نصائح التمرين واختبار الفئة</h4>
-        <p>ابدأ <strong>النقر الإيقاعي</strong> مع تشغيل <strong>مساعد النقرة</strong> حول 80–95 BPM وفعّل <strong>التالي تلقائياً</strong> إذا رغبت. وما إن يرسخ إحساسك بالزمن، انتقل إلى <strong>الوضع الأعمى</strong> أو <strong>النقر من النوتة بلا مترونوم</strong> أو <strong>الاستماع فقط</strong> أو <strong>اختبار الفئة</strong>.</p>
-      </div>
-    `,
-    sv: `
-      <h3>Övningarna i en överblick</h3>
-      <ul class="article-steps-list">
-        <li><strong>Känn igen taktart &amp; metrum:</strong> Hör två takter slagverk (med betonad <code>1</code>) och skilj på <code>4/4</code> &amp; <code>3/4</code> (nivå 1), <code>2/4</code> &amp; <code>6/8</code> (nivå 2) och de udda takterna <code>5/4</code> &amp; <code>7/8</code> (nivå 3). Längst ner ger <strong>Fjärdedelspuls</strong> grundpulsen när som helst.</li>
-        <li><strong>Rytmdiktat:</strong> Efter 1 takts inräkning spelas en rytm på clave. Till och med nivå 4 löser du ett mönster slag för slag, från fjärdedelar, åttondelar &amp; pauser via offbeats &amp; trioler till sextondelar och synkoper. Från nivå 5 hör du flera takter och väljer notbilden som passar för var och en. Till hjälp har du <strong>Metronom (1–4)</strong>, <strong>Slaget igen</strong> eller <strong>Takten igen</strong> och automatisk fortsättning.</li>
-        <li><strong>Puls och eko:</strong> Tryck med i pulsen tills alla fält är fulla. Senare bestämmer du dessutom takten eller trycker efter två takter.</li>
-        <li><strong>Tryck efter rytmen:</strong> Du hör inräkningen och förebilden och trycker rytmen på <strong>tryckplattan</strong> (eller med <code>mellanslag</code>). <strong>Klick: på/av</strong> och <strong>Spela upp</strong> hjälper dig. På nivå 4 (<em>I blindo</em>) tystnar klicket under din omgång.</li>
-        <li><strong>Tryck rytmer direkt från noter:</strong> Här spelas inget upp i förväg. Du läser rytmen direkt i notsystemet och trycker den till metronomen efter 1 takts inräkning (nivå 4: <em>utan metronom</em>).</li>
-        <li><strong>Tidslinje:</strong> Efteråt ser du för varje slag om det var <code>exakt</code>, <code>nära</code>, <code>missat</code> eller <code>för mycket</code>.</li>
-        <li><strong>Groove, accenter &amp; mikrotiming:</strong> Nivå 1 skiljer på <em>groovestilar</em> (marsch, backbeat, synkop, swing, 3 mot 2), nivå 2 söker koskällans <em>offbeataccent</em> (<code>1</code>–<code>4+</code>), nivå 3 tränar <em>mikrotiming (±55 ms)</em> och nivå 4 <em>proffstiming (±28 ms)</em> (för tidigt, exakt ”i pocket” eller bakåtlutat).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Tips för övningen &amp; kategoriprovet</h4>
-        <p>Börja på <strong>tryckplattan</strong> med <strong>klicket</strong> på i 80–95 BPM, och slå vid behov på automatisk fortsättning nere till vänster. När din inre puls sitter testar du dig <strong>i blindo</strong>, med <strong>noter utan metronom</strong>, i läget <strong>Bara lyssna</strong> eller i <strong>kategoriprovet</strong>.</p>
-      </div>
-    `,
-    el: `
-      <h3>Οι ασκήσεις με μια ματιά</h3>
-      <ul class="article-steps-list">
-        <li><strong>Αναγνώριση μέτρου και παλμού:</strong> Άκου δύο μέτρα με κρουστά (με τονισμένο χτύπο <code>1</code>) και ξεχώρισε <code>4/4</code> και <code>3/4</code> (επίπεδο 1), <code>2/4</code> και <code>6/8</code> (επίπεδο 2) και ασύμμετρα μέτρα <code>5/4</code> και <code>7/8</code> (επίπεδο 3). Ο <strong>Παλμός τετάρτων</strong> είναι πάντα διαθέσιμος ως ουδέτερη αναφορά.</li>
-        <li><strong>Υπαγόρευση ρυθμού:</strong> Μετά από ένα μέτρο προμέτρημα παίζει ένας ρυθμός με κλάβες. Ως το επίπεδο 4 λύνεις ένα μοτίβο χτύπο χτύπο, από τέταρτα, όγδοα και παύσεις, μέσα από off-beat και τρίηχα, ως δέκατα έκτα και συγκοπές. Από το επίπεδο 5 ακούς πολλά μέτρα και διαλέγεις για καθένα τη γραφή που ταιριάζει. Βοηθούν ο <strong>Μετρονόμος (1–4)</strong>, <strong>Ο χτύπος ξανά</strong> ή <strong>Το μέτρο ξανά</strong> και το <strong>Αυτόματα επόμενο</strong>.</li>
-        <li><strong>Παλμός και ηχώ:</strong> Χτύπα μαζί με τον παλμό μέχρι να γεμίσουν όλα τα κουτάκια. Αργότερα λες και το μέτρο ή επαναλαμβάνεις δύο μέτρα.</li>
-        <li><strong>Χτύπημα ρυθμού:</strong> Ο Lauscher μετρά και παίζει το μοτίβο και μετά το χτυπάς στην <strong>επιφάνεια αφής</strong> (ή με το <code>πλήκτρο διαστήματος</code>). Βοηθούν το <strong>Κλικ: Ναι/Όχι</strong> και το <strong>Άκου το μοτίβο</strong>. Στο επίπεδο 4 (<em>Στα τυφλά</em>) το κλικ σωπαίνει όταν είναι η σειρά σου.</li>
-        <li><strong>Χτύπημα ρυθμού από τις νότες:</strong> Εδώ δεν ακούς παράδειγμα. Διάβασε τον ρυθμό από τις νότες και χτύπα τον με τον μετρονόμο μετά από 1 μέτρο προμέτρημα (επίπεδο 4: <em>χωρίς μετρονόμο</em>).</li>
-        <li><strong>Γραμμή του χρόνου:</strong> Μετά το χτύπημα βλέπεις για κάθε χτύπο αν ήταν <code>ακριβώς</code>, <code>κοντά</code>, <code>χαμένος</code> ή <code>παραπάνω</code>.</li>
-        <li><strong>Γκρουβ, τονισμοί και micro-timing:</strong> Το επίπεδο 1 αναγνωρίζει <em>στιλ γκρουβ</em> (εμβατήριο, backbeat, συγκοπή, swing, 3 εναντίον 2), το επίπεδο 2 βρίσκει τον <em>τονισμό του cowbell στα off-beat</em> (<code>1</code>–<code>4+</code>), το επίπεδο 3 γυμνάζει το <em>micro-timing (±55 ms)</em> και το επίπεδο 4 το <em>micro-timing για προχωρημένους (±28 ms)</em> (πιο μπροστά, ακριβώς στον χτύπο ή laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Συμβουλές εξάσκησης και εξέταση κατηγορίας</h4>
-        <p>Ξεκίνα το <strong>Χτύπημα ρυθμού</strong> με το <strong>Κλικ: Ναι</strong> γύρω στα 80–95 BPM και βάλε αν θέλεις κάτω αριστερά το <strong>Αυτόματα επόμενο</strong>. Όταν ο εσωτερικός σου παλμός σταθεροποιηθεί, δοκίμασε το <strong>Στα τυφλά</strong>, το <strong>Χτύπημα ρυθμού από τις νότες χωρίς μετρονόμο</strong>, το <strong>Μόνο ακρόαση</strong> ή την <strong>εξέταση κατηγορίας</strong>.</p>
-      </div>
-    `,
-    fi: `
-      <h3>Harjoitukset yhdellä silmäyksellä</h3>
-      <ul class="article-steps-list">
-        <li><strong>Tahtilaji ja metri:</strong> Kuuntele kaksi tahtia lyömäsoittimia (isku <code>1</code> on painotettu) ja erota <code>4/4</code> ja <code>3/4</code> (taso 1), <code>2/4</code> ja <code>6/8</code> (taso 2) sekä epäsymmetriset tahtilajit <code>5/4</code> ja <code>7/8</code> (taso 3). <strong>Neljäsosasykettä</strong> voit käyttää milloin tahansa neutraalina kiintopisteenä.</li>
-        <li><strong>Rytmidiktaatti:</strong> Yhden tahdin sisäänlaskun jälkeen rytmi soi clavesilla. Tasolle 4 asti ratkaiset yhden kuvion isku kerrallaan – neljäsosista, kahdeksasosista ja tauoista iskujen välien ja triolien kautta kuudestoistaosiin ja synkooppeihin. Tasosta 5 alkaen kuulet useita tahteja ja valitset jokaiseen sopivan nuottikuvan. Apunasi ovat <strong>Metronomi (1–4)</strong>, <strong>Isku uudelleen</strong> tai <strong>Tahti uudelleen</strong> ja <strong>Siirry eteenpäin automaattisesti</strong>.</li>
-        <li><strong>Syke ja kaiku:</strong> Taputa sykkeen mukana, kunnes kaikki ruudut ovat täynnä. Myöhemmin tunnistat myös tahtilajin tai taputat kaksi tahtia kaikuna.</li>
-        <li><strong>Rytmin taputus:</strong> Lauscher laskee sisään ja soittaa kuvion, sitten taputat sen perässä <strong>taputusalustalla</strong> (tai <code>välilyönnillä</code>). <strong>Klikki: päällä/pois</strong> ja <strong>Soita kuvio</strong> auttavat sinua; tasolla 4 (<em>Sokkolento</em>) klikki vaikenee vuorollasi.</li>
-        <li><strong>Taputus nuoteista:</strong> Tässä et kuule mallia. Lue rytmi suoraan nuottiviivastolta ja taputa se metronomin mukana 1 tahdin sisäänlaskun jälkeen (taso 4: <em>Ilman metronomia</em>).</li>
-        <li><strong>Aikajana:</strong> Taputuksen jälkeen näet jokaisesta iskusta, oliko se <code>tarkka</code>, <code>lähellä</code>, <code>ohi</code> vai <code>ylimääräinen</code>.</li>
-        <li><strong>Groove, korostukset ja mikroajoitus:</strong> Tasolla 1 tunnistat <em>groovetyylejä</em> (marssi, backbeat, synkooppi, swing, 3 vastaan 2), tasolla 2 löydät <em>lehmänkellon korostuksen</em> (<code>1</code>–<code>4 ja</code>), tasolla 3 harjoittelet <em>mikroajoitusta (±55 ms)</em> ja tasolla 4 <em>ammattilaisen ajoitusta (±28 ms)</em> (edellä, tarkalleen iskulla vai hieman jäljessä).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Harjoitteluvinkkejä ja kategoriakoe</h4>
-        <p>Aloita <strong>rytmin taputus</strong> niin, että <strong>klikki on päällä</strong> ja tempo noin 80–95 BPM, ja kytke halutessasi vasemmalta alhaalta <strong>Siirry eteenpäin automaattisesti</strong>. Kun sisäinen sykkeesi tuntuu varmalta, siirry <strong>sokkolentoon</strong>, <strong>taputukseen nuoteista ilman metronomia</strong>, <strong>Vain kuuntelu -tilaan</strong> tai <strong>kategoriakokeeseen</strong>.</p>
-      </div>
-    `,
-    pt: `
-      <h3>Os exercícios em resumo</h3>
-      <ul class="article-steps-list">
-        <li><strong>Fórmula de compasso &amp; métrica:</strong> ouça dois compassos de percussão (com acento no tempo <code>1</code>) e distinga <code>4/4</code> &amp; <code>3/4</code> (nível 1), <code>2/4</code> &amp; <code>6/8</code> (nível 2) e os compassos irregulares <code>5/4</code> &amp; <code>7/8</code> (nível 3). Use <strong>Pulso em semínimas</strong> quando quiser, como referência neutra.</li>
-        <li><strong>Ditado rítmico:</strong> depois de um compasso de contagem, a clave toca um ritmo. Até o nível 4, você resolve um padrão tempo por tempo: de semínimas, colcheias &amp; pausas, passando por contratempos &amp; tercinas, até semicolcheias e síncopes. A partir do nível 5, você ouve vários compassos e escolhe a notação certa de cada um. <strong>Metrônomo (1–4)</strong>, <strong>Tempo de novo</strong> ou <strong>Compasso de novo</strong> e <strong>Avançar automaticamente</strong> ajudam.</li>
-        <li><strong>Pulso e eco:</strong> bata junto com o pulso até preencher todos os quadros. Mais adiante, você também identifica o compasso ou repete dois compassos em eco.</li>
-        <li><strong>Bater o ritmo:</strong> o Lauscher conta e toca o padrão, e você o repete batendo na <strong>área</strong> (ou na <code>barra de espaço</code>). <strong>Clique: ligado/desligado</strong> e <strong>Ouvir o padrão</strong> ajudam; no nível 4 (<em>às cegas</em>), o clique some durante a sua vez.</li>
-        <li><strong>Ritmo: bater pela partitura:</strong> aqui não há exemplo sonoro. Leia o ritmo direto da pauta e bata com o metrônomo depois de 1 compasso de contagem (nível 4: <em>sem metrônomo</em>).</li>
-        <li><strong>Linha do tempo:</strong> depois de bater, você vê em cada batida se ela foi <code>exata</code>, <code>próxima</code>, <code>perdida</code> ou <code>a mais</code>.</li>
-        <li><strong>Groove, acentos &amp; microtempo:</strong> o nível 1 reconhece <em>estilos de groove</em> (marcha, backbeat, síncope, swing, 3 contra 2), o nível 2 localiza o <em>acento do cowbell no contratempo</em> (<code>1</code>–<code>4e</code>), o nível 3 treina <em>microtempo (±55 ms)</em> e o nível 4 <em>microtempo profissional (±28 ms)</em> (adiantado, no tempo ou atrasado / laid back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Dicas de prática &amp; prova de categoria</h4>
-        <p>Comece <strong>Bater o ritmo</strong> com o <strong>clique ligado</strong>, em torno de 80–95 BPM, e ative <strong>Avançar automaticamente</strong> embaixo, à esquerda, se quiser. Quando seu pulso interno estiver firme, experimente o modo <strong>às cegas</strong>, <strong>bater pela partitura sem metrônomo</strong>, <strong>Só ouvir</strong> ou a <strong>prova de categoria</strong>.</p>
-      </div>
-    `,
-    ja: `
-      <h3>練習の一覧</h3>
-      <ul class="article-steps-list">
-        <li><strong>拍子：</strong>打楽器の2小節（<code>1</code>拍目にアクセント）を聴いて、<code>4/4</code>と<code>3/4</code>（レベル1）、<code>2/4</code>と<code>6/8</code>（レベル2）、変拍子の<code>5/4</code>と<code>7/8</code>（レベル3）を聴き分けます。<strong>4分音符の拍</strong>で、いつでも基準の拍を確かめられます。</li>
-        <li><strong>リズム聴音：</strong>1小節のカウントのあと、クラベスでリズムが鳴ります。レベル4までは、1つのリズムを1拍ずつ解きます。4分音符、8分音符、休符から、裏拍、3連符、16分音符、シンコペーションへ進みます。レベル5からは数小節を聴き、小節ごとに合う楽譜を選びます。<strong>メトロノーム（1–4）</strong>、<strong>拍をもう一度</strong>または<strong>小節をもう一度</strong>、<strong>自動で次へ</strong>が助けになります。</li>
-        <li><strong>拍とこだま：</strong>すべての枠が埋まるまで、拍に合わせて叩きます。進むと、拍子を答えたり、2小節をまねして返したりします。</li>
-        <li><strong>リズムを叩いて返す：</strong>Lauscherがカウントして手本を鳴らし、続けて<strong>タップパッド</strong>（または<code>スペースキー</code>）で叩いて返します。<strong>クリック：オン／オフ</strong>と<strong>手本を再生</strong>が助けになります。レベル4（<em>ブラインドモード</em>）では、叩く番の間、クリックが消えます。</li>
-        <li><strong>楽譜のリズムを叩く：</strong>ここには音のお手本がありません。五線のリズムを読み、1小節のカウントのあと、メトロノームに合わせて叩きます（レベル4：<em>メトロノームなし</em>）。</li>
-        <li><strong>タイムライン：</strong>叩いたあと、拍ごとに<code>ぴったり</code>、<code>惜しい</code>、<code>抜け</code>、<code>余分</code>のどれだったかがわかります。</li>
-        <li><strong>グルーヴ、アクセント、細かなタイミング：</strong>レベル1では<em>グルーヴの種類</em>（行進、バックビート、シンコペーション、スウィング、3対2）、レベル2では<em>カウベルの裏拍アクセント</em>（<code>1</code>〜<code>4と</code>）、レベル3では<em>細かなタイミング（±55 ms）</em>、レベル4では<em>上級のタイミング（±28 ms）</em>（前ノリ、ジャスト、後ノリ）を聴き分けます。</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>練習のコツと分野テスト</h4>
-        <p><strong>リズムを叩いて返す</strong>は、<strong>クリックをオン</strong>にして、80〜95 BPMほどから始めましょう。<strong>自動で次へ</strong>は左下で切り替えられます。拍が安定してきたら、<strong>ブラインドモード</strong>、<strong>メトロノームなしで楽譜のリズムを叩く</strong>練習、<strong>聴くだけ</strong>、<strong>分野テスト</strong>に挑戦しましょう。</p>
-      </div>
-    `,
-    ko: `
-      <h3>연습 한눈에 보기</h3>
-      <ul class="article-steps-list">
-        <li><strong>박자와 강세 알아맞히기:</strong> 타악기 두 마디(<code>1</code>박이 세요)를 듣고 <code>4/4</code>와 <code>3/4</code>(레벨 1), <code>2/4</code>와 <code>6/8</code>(레벨 2), 홀수 박자 <code>5/4</code>와 <code>7/8</code>(레벨 3)을 구별해요. 아래쪽의 <strong>4분음표 박</strong>은 언제든지 기본 박을 들려줘요.</li>
-        <li><strong>리듬 받아쓰기:</strong> 예비 박 한 마디 다음에 클라베로 리듬이 울려요. 레벨 4까지는 4분·8분음표와 쉼표에서 엇박과 셋잇단음표, 16분음표와 당김음까지, 무늬를 한 박씩 풀어요. 레벨 5부터는 여러 마디를 듣고 마디마다 맞는 악보를 골라요. <strong>메트로놈 (1–4)</strong>, <strong>박 다시 듣기</strong>나 <strong>마디 다시 듣기</strong>, <strong>자동으로 다음</strong>이 도와줘요.</li>
-        <li><strong>박과 메아리:</strong> 칸이 모두 찰 때까지 박에 맞춰 누르세요. 나중에는 박자도 알아맞히거나 두 마디를 따라 쳐요.</li>
-        <li><strong>리듬 따라 치기:</strong> 예비 박과 시범을 듣고 <strong>탭 패드</strong>(또는 <code>스페이스 바</code>)로 리듬을 따라 쳐요. <strong>클릭: 켜짐/꺼짐</strong>과 <strong>재생</strong>이 도와줘요. 레벨 4(<em>블라인드 모드</em>)에서는 직접 치는 동안 클릭이 멈춰요.</li>
-        <li><strong>악보의 리듬 치기:</strong> 여기서는 미리 들려주지 않아요. 오선에서 리듬을 바로 읽고, 예비 박 한 마디 다음에 메트로놈에 맞춰 쳐요(레벨 4: <em>메트로놈 없이</em>).</li>
-        <li><strong>타임라인:</strong> 치고 나면 박마다 <code>정확</code>, <code>아깝게</code>, <code>놓침</code>, <code>더 침</code> 가운데 무엇이었는지 보여 줘요.</li>
-        <li><strong>그루브, 강세 &amp; 미세 타이밍:</strong> 레벨 1은 <em>그루브 스타일</em>(행진곡, 백비트, 당김음, 스윙, 3 대 2)을 구별하고, 레벨 2는 카우벨의 <em>엇박 강세</em>(<code>1</code>–<code>4+</code>)를 찾아요. 레벨 3은 <em>미세 타이밍(±55 ms)</em>, 레벨 4는 <em>전문가 타이밍(±28 ms)</em>을 연습해요(이르게, 딱 ‘포켓’에, 느긋하게 늦게).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>연습 도움말 &amp; 분야별 테스트</h4>
-        <p><strong>탭 패드</strong>에서 <strong>클릭</strong>을 켜고 80–95 BPM으로 시작하고, 필요하면 왼쪽 아래에서 <strong>자동으로 다음</strong>을 켜세요. 마음속 박이 자리 잡으면 <strong>블라인드 모드</strong>, <strong>메트로놈 없이 악보의 리듬 치기</strong>, <strong>듣기만 모드</strong>, <strong>분야별 테스트</strong>로 확인해 보세요.</p>
-      </div>
-    `,
-    hu: `
-      <h3>A gyakorlatok áttekintése</h3>
-      <ul class="article-steps-list">
-        <li><strong>Ütemfajta és metrum felismerése:</strong> hallgass meg két ütemnyi ütőhangszert (hangsúlyos <code>1</code>-gyel), és különböztesd meg a <code>4/4</code>-et és a <code>3/4</code>-et (1. szint), a <code>2/4</code>-et és a <code>6/8</code>-ot (2. szint), valamint a páratlan <code>5/4</code>-et és <code>7/8</code>-ot (3. szint). Alul a <strong>Negyedlüktetés</strong> bármikor megadja az alapmetrumot.</li>
-        <li><strong>Ritmusdiktálás:</strong> 1 ütem beszámolás után megszólal egy ritmus klávén. A 4. szintig ütésről ütésre oldasz meg egy mintát: a negyedektől, nyolcadoktól és szünetektől az offbeateken és triolákon át a tizenhatodokig és szinkópákig. Az 5. szinttől több ütemet hallasz, és mindegyikhez kiválasztod a megfelelő kottaképet. Ebben segít a <strong>Metronóm (1–4)</strong>, az <strong>Ütés még egyszer</strong> vagy az <strong>Ütem még egyszer</strong> és az <strong>automatikus továbblépés</strong>.</li>
-        <li><strong>Lüktetés és visszhang:</strong> koppints a lüktetésre, amíg minden mező be nem telik. Később az ütemet is meghatározod hozzá, vagy két ütemet kopogsz vissza.</li>
-        <li><strong>Ritmus visszakopogása:</strong> hallod a beszámolást és a mintát, majd visszakopogod a ritmust a <strong>kopogófelületen</strong> (vagy a <code>szóközzel</code>). A <strong>Kattanás: be/ki</strong> és a <strong>Lejátszás</strong> segít, a 4. szinten (<em>vakrepülés</em>) a te köröd alatt elhallgat a kattanás.</li>
-        <li><strong>Ritmuskopogás kottából:</strong> itt nincs előzetes lejátszás. A ritmust közvetlenül a kottából olvasod le, és 1 ütem beszámolás után a metronómra kopogod el (4. szint: <em>metronóm nélkül</em>).</li>
-        <li><strong>Idővonal:</strong> a kopogás után minden ütésnél látod, hogy <code>pontos</code>, <code>majdnem</code>, <code>kimaradt</code> vagy <code>fölösleges</code> volt-e.</li>
-        <li><strong>Groove, hangsúlyok és mikroidőzítés:</strong> az 1. szint <em>groove-stílusokat</em> különböztet meg (induló, backbeat, szinkópa, swing, 3 a 2 ellen), a 2. szint a kolomp <em>offbeat-hangsúlyát</em> keresi (<code>1</code>–<code>4+</code>), a 3. szint a <em>mikroidőzítést (±55 ms)</em>, a 4. szint a <em>profi időzítést (±28 ms)</em> gyakoroltatja (túl korán, pontosan „in the pocket” vagy laid-back).</li>
-      </ul>
-
-      <div class="article-highlight-box">
-        <h4>Tippek a gyakorláshoz és kategóriavizsga</h4>
-        <p>A <strong>kopogófelületen</strong> bekapcsolt <strong>kattanással</strong>, 80–95 BPM-en kezdj, és szükség esetén balra lent kapcsold be az <strong>automatikus továbblépést</strong>. Ha a belső lüktetésed már biztos, tedd próbára magad <strong>vakrepülésben</strong>, <strong>metronóm nélküli lapról kopogásban</strong>, a <strong>Csak hallgatás módban</strong> vagy a <strong>kategóriavizsgában</strong>.</p>
-      </div>
-    `
-  })
+  quiz: {
+    meter: {
+      name: text({
+        "de": "Taktart",
+        "en": "Meter",
+        "fr": "Mesure",
+        "es": "Compás",
+        "it": "Tempo",
+        "nl": "Maatsoort",
+        "da": "Taktart",
+        "no": "Taktart",
+        "pl": "Metrum",
+        "tr": "Ölçü Birimi",
+        "uk": "Розмір",
+        "ur": "ٹائم سگنیچر",
+        "ar": "الوزن الإيقاعي",
+        "sv": "Taktart",
+        "el": "Μέτρο",
+        "fi": "Tahtilaji",
+        "pt": "Compasso",
+        "ja": "拍子",
+        "cs": "Druh taktu",
+        "ko": "박자",
+        "hu": "Ütemfajta"
+      }),
+      ask: text({
+        "de": "Zwölf Schläge, einige davon betont. Welche Taktart hörst du?",
+        "en": "Twelve beats, some of them accented. Which meter do you hear?",
+        "fr": "Douze temps, certains accentués. Quelle mesure entends-tu ?",
+        "es": "Doce tiempos, algunos acentuados. ¿Qué compás oyes?",
+        "it": "Dodici battiti, alcuni accentati. Quale metro senti?",
+        "nl": "Twaalf tellen, sommige met accent. Welke maatsoort hoor je?",
+        "da": "Tolv slag, nogle af dem betonede. Hvilken taktart hører du?",
+        "no": "Tolv slag, noen av dem betonte. Hvilken taktart hører du?",
+        "pl": "Dwanaście uderzeń, niektóre akcentowane. Jakie metrum słyszysz?",
+        "tr": "On iki vuruş, bazıları vurgulu. Hangi ölçü birimini duyuyorsun?",
+        "uk": "Дванадцять ударів, деякі з акцентом. Який розмір ти чуєш?",
+        "ur": "بارہ بیٹ، کچھ پر زور ہے۔ آپ کون سا ٹائم سگنیچر سنتے ہیں؟",
+        "ar": "اثنتا عشرة نبضة، بعضها مشدّد. أي وزن تسمع؟",
+        "sv": "Tolv slag, några av dem betonade. Vilken taktart hör du?",
+        "el": "Δώδεκα χτύποι, μερικοί τονισμένοι. Ποιο μέτρο ακούς;",
+        "fi": "Kaksitoista iskua, osa painollisia. Minkä tahtilajin kuulet?",
+        "pt": "Doze tempos, alguns acentuados. Qual compasso você ouve?",
+        "ja": "12回の拍の中に、強い拍があります。どの拍子？",
+        "cs": "Dvanáct dob, některé s přízvukem. Jaký druh taktu slyšíš?",
+        "ko": "열두 박 가운데 몇 개에 강세가 있어요. 몇 박자인가요?",
+        "hu": "Tizenkét ütés, néhány hangsúlyos. Melyik ütemfajtát hallod?"
+      }),
+      solved: text({
+        "de": "Richtig, 3/4. Auf jede betonte Eins folgen zwei leichte Schläge.",
+        "en": "Right, 3/4. Every accented one is followed by two light beats.",
+        "fr": "Exact, 3/4. Après chaque premier temps accentué viennent deux temps légers.",
+        "es": "Correcto, 3/4. A cada uno acentuado le siguen dos tiempos ligeros.",
+        "it": "Giusto, 3/4. A ogni uno accentato seguono due battiti leggeri.",
+        "nl": "Juist, 3/4. Na elke één met accent volgen twee lichte tellen.",
+        "da": "Rigtigt, 3/4. Efter hvert betonet etslag følger to lette slag.",
+        "no": "Riktig, 3/4. Etter hver betont ener følger to lette slag.",
+        "pl": "Dobrze, 3/4. Po każdym akcentowanym „raz” następują dwa lekkie uderzenia.",
+        "tr": "Doğru, 3/4. Her vurgulu birinci vuruştan sonra iki hafif vuruş gelir.",
+        "uk": "Правильно, 3/4. Після кожної акцентованої першої долі йдуть дві легкі.",
+        "ur": "درست، 3/4۔ ہر زور والی پہلی بیٹ کے بعد دو ہلکی بیٹ آتی ہیں۔",
+        "ar": "صحيح، 3/4. بعد كل نبضة أولى مشدّدة تأتي نبضتان خفيفتان.",
+        "sv": "Rätt, 3/4. Efter varje betonad etta följer två lätta slag.",
+        "el": "Σωστά, 3/4. Μετά από κάθε τονισμένο «ένα» έρχονται δύο ελαφριοί χτύποι.",
+        "fi": "Oikein, 3/4. Jokaisen painollisen ykkösen jälkeen tulee kaksi kevyttä iskua.",
+        "pt": "Certo, 3/4. Depois de cada um acentuado vêm dois tempos leves.",
+        "ja": "正解、3/4。強い1拍目の後に、軽い拍が2つ続きます。",
+        "cs": "Správně, 3/4. Po každé přízvučné první době jdou dvě lehké.",
+        "ko": "정답, 3/4. 강한 첫 박 뒤에 가벼운 박이 두 번 이어져요.",
+        "hu": "Helyes, 3/4. Minden hangsúlyos egy után két könnyű ütés jön."
+      })
+    },
+    dictation: {
+      name: text({
+        "de": "Diktat",
+        "en": "Dictation",
+        "fr": "Dictée",
+        "es": "Dictado",
+        "it": "Dettato",
+        "nl": "Dictee",
+        "da": "Diktat",
+        "no": "Diktat",
+        "pl": "Dyktando",
+        "tr": "Dikte",
+        "uk": "Диктант",
+        "ur": "ڈکٹیشن",
+        "ar": "إملاء",
+        "sv": "Diktat",
+        "el": "Υπαγόρευση",
+        "fi": "Diktaatti",
+        "pt": "Ditado",
+        "ja": "聴音",
+        "cs": "Diktát",
+        "ko": "받아쓰기",
+        "hu": "Diktálás"
+      }),
+      ask: text({
+        "de": "Erst vier Klicks, dann der Rhythmus. Was klingt auf Schlag 3?",
+        "en": "First four clicks, then the rhythm. What do you hear on beat 3?",
+        "fr": "D’abord quatre clics, puis le rythme. Qu’entends-tu sur le temps 3 ?",
+        "es": "Primero cuatro clics, luego el ritmo. ¿Qué suena en el tiempo 3?",
+        "it": "Prima quattro clic, poi il ritmo. Cosa suona sul battito 3?",
+        "nl": "Eerst vier klikken, dan het ritme. Wat klinkt op tel 3?",
+        "da": "Først fire klik, så rytmen. Hvad lyder på slag 3?",
+        "no": "Først fire klikk, så rytmen. Hva låter på slag 3?",
+        "pl": "Najpierw cztery kliknięcia, potem rytm. Co brzmi na miarze 3?",
+        "tr": "Önce dört klik, sonra ritim. 3. vuruşta ne duyuluyor?",
+        "uk": "Спершу чотири кліки, потім ритм. Що звучить на долі 3?",
+        "ur": "پہلے چار کلک، پھر ردھم۔ بیٹ 3 پر کیا سنائی دیتا ہے؟",
+        "ar": "أربع نقرات أولاً، ثم الإيقاع. ماذا يُسمع في النبضة 3؟",
+        "sv": "Först fyra klick, sedan rytmen. Vad hörs på slag 3?",
+        "el": "Πρώτα τέσσερα κλικ, μετά ο ρυθμός. Τι ακούγεται στον χτύπο 3;",
+        "fi": "Ensin neljä naksahdusta, sitten rytmi. Mitä soi iskulla 3?",
+        "pt": "Primeiro quatro cliques, depois o ritmo. O que soa no tempo 3?",
+        "ja": "まずクリックが4回、次にリズム。3拍目は何？",
+        "cs": "Nejdřív čtyři kliknutí, pak rytmus. Co zní na době 3?",
+        "ko": "먼저 클릭 네 번, 그다음 리듬. 3박에서 무엇이 들리나요?",
+        "hu": "Először négy kattanás, aztán a ritmus. Mi szól a 3. ütésen?"
+      }),
+      solved: text({
+        "de": "Richtig, zwei Achtel. Sie teilen den Schlag in zwei gleiche Hälften.",
+        "en": "Right, two eighth notes. They split the beat into two equal halves.",
+        "fr": "Exact, deux croches. Elles partagent le temps en deux moitiés égales.",
+        "es": "Correcto, dos corcheas. Dividen el tiempo en dos mitades iguales.",
+        "it": "Giusto, due crome. Dividono il battito in due metà uguali.",
+        "nl": "Juist, twee achtsten. Ze delen de tel in twee gelijke helften.",
+        "da": "Rigtigt, to ottendedele. De deler slaget i to lige halvdele.",
+        "no": "Riktig, to åttendedeler. De deler slaget i to like halvdeler.",
+        "pl": "Dobrze, dwie ósemki. Dzielą miarę na dwie równe połowy.",
+        "tr": "Doğru, iki sekizlik. Vuruşu iki eşit yarıya böler.",
+        "uk": "Правильно, дві восьмі. Вони ділять долю на дві рівні половини.",
+        "ur": "درست، دو آٹھویں نوٹ۔ وہ بیٹ کو دو برابر حصوں میں بانٹتے ہیں۔",
+        "ar": "صحيح، نغمتان من ذات السن. تقسمان النبضة إلى نصفين متساويين.",
+        "sv": "Rätt, två åttondelar. De delar slaget i två lika halvor.",
+        "el": "Σωστά, δύο όγδοα. Χωρίζουν τον χτύπο σε δύο ίσα μισά.",
+        "fi": "Oikein, kaksi kahdeksasosaa. Ne jakavat iskun kahteen yhtä suureen osaan.",
+        "pt": "Certo, duas colcheias. Elas dividem o tempo em duas metades iguais.",
+        "ja": "正解、8分音符2つ。1拍を等しく2つに分けます。",
+        "cs": "Správně, dvě osminy. Dělí dobu na dvě stejné poloviny.",
+        "ko": "정답, 8분음표 두 개. 한 박을 똑같이 둘로 나눠요.",
+        "hu": "Helyes, két nyolcad. Az ütést két egyenlő félre osztják."
+      })
+    },
+    groove: {
+      name: text({
+        "de": "Groove",
+        "en": "Groove",
+        "fr": "Groove",
+        "es": "Groove",
+        "it": "Groove",
+        "nl": "Groove",
+        "da": "Groove",
+        "no": "Groove",
+        "pl": "Groove",
+        "tr": "Groove",
+        "uk": "Ґрув",
+        "ur": "گروو",
+        "ar": "غروف",
+        "sv": "Groove",
+        "el": "Groove",
+        "fi": "Groove",
+        "pt": "Groove",
+        "ja": "グルーヴ",
+        "cs": "Groove",
+        "ko": "그루브",
+        "hu": "Groove"
+      }),
+      ask: text({
+        "de": "Achte auf die Snare. Welcher Groove ist das?",
+        "en": "Listen for the snare. Which groove is it?",
+        "fr": "Écoute la caisse claire. Quel groove est-ce ?",
+        "es": "Fíjate en la caja. ¿Qué groove es?",
+        "it": "Ascolta il rullante. Che groove è?",
+        "nl": "Let op de snare. Welke groove is dit?",
+        "da": "Læg mærke til lilletrommen. Hvilket groove er det?",
+        "no": "Følg med på skarptrommen. Hvilken groove er det?",
+        "pl": "Zwróć uwagę na werbel. Jaki to groove?",
+        "tr": "Trampete dikkat et. Bu hangi groove?",
+        "uk": "Слухай малий барабан. Який це грув?",
+        "ur": "اسنیئر پر دھیان دیں۔ یہ کون سا گروو ہے؟",
+        "ar": "انتبه إلى السنير. أي غروف هذا؟",
+        "sv": "Lyssna på virveltrumman. Vilket groove är det?",
+        "el": "Πρόσεξε το ταμπούρο. Ποιο groove είναι;",
+        "fi": "Kuuntele virvelirumpua. Mikä groove tämä on?",
+        "pt": "Preste atenção na caixa. Que groove é este?",
+        "ja": "スネアに注目しましょう。どのグルーヴ？",
+        "cs": "Všímej si virblu. Jaký je to groove?",
+        "ko": "스네어에 귀를 기울여 보세요. 어떤 그루브인가요?",
+        "hu": "Figyeld a pergődobot. Melyik groove ez?"
+      }),
+      solved: text({
+        "de": "Richtig, Backbeat. Die Snare kommt auf 2 und 4.",
+        "en": "Right, backbeat. The snare lands on 2 and 4.",
+        "fr": "Exact, backbeat. La caisse claire tombe sur 2 et 4.",
+        "es": "Correcto, backbeat. La caja suena en 2 y 4.",
+        "it": "Giusto, backbeat. Il rullante arriva su 2 e 4.",
+        "nl": "Juist, backbeat. De snare komt op 2 en 4.",
+        "da": "Rigtigt, backbeat. Lilletrommen kommer på 2 og 4.",
+        "no": "Riktig, backbeat. Skarptrommen kommer på 2 og 4.",
+        "pl": "Dobrze, backbeat. Werbel wypada na 2 i 4.",
+        "tr": "Doğru, backbeat. Trampet 2 ve 4’te gelir.",
+        "uk": "Правильно, бекбіт. Малий барабан звучить на 2 і 4.",
+        "ur": "درست، بیک بیٹ۔ اسنیئر 2 اور 4 پر آتا ہے۔",
+        "ar": "صحيح، باك بيت. يأتي السنير على 2 و4.",
+        "sv": "Rätt, backbeat. Virveltrumman kommer på 2 och 4.",
+        "el": "Σωστά, backbeat. Το ταμπούρο έρχεται στο 2 και στο 4.",
+        "fi": "Oikein, backbeat. Virveli tulee iskuille 2 ja 4.",
+        "pt": "Certo, backbeat. A caixa vem no 2 e no 4.",
+        "ja": "正解、バックビート。スネアが2拍目と4拍目に入ります。",
+        "cs": "Správně, backbeat. Virbl přichází na 2 a 4.",
+        "ko": "정답, 백비트. 스네어가 2박과 4박에 나와요.",
+        "hu": "Helyes, backbeat. A pergő a 2-re és a 4-re jön."
+      })
+    }
+  },
+  levels: {
+    kind: text({
+      "de": "Übung",
+      "en": "Exercise",
+      "fr": "Exercice",
+      "es": "Ejercicio",
+      "it": "Esercizio",
+      "nl": "Oefening",
+      "da": "Øvelse",
+      "no": "Øvelse",
+      "pl": "Ćwiczenie",
+      "tr": "Alıştırma",
+      "uk": "Вправа",
+      "ur": "مشق",
+      "ar": "تمرين",
+      "sv": "Övning",
+      "el": "Άσκηση",
+      "fi": "Harjoitus",
+      "pt": "Exercício",
+      "ja": "練習",
+      "cs": "Cvičení",
+      "ko": "연습",
+      "hu": "Gyakorlat"
+    }),
+    group: text({
+      "de": "Stufe",
+      "en": "Level",
+      "fr": "Niveau",
+      "es": "Nivel",
+      "it": "Livello",
+      "nl": "Niveau",
+      "da": "Niveau",
+      "no": "Nivå",
+      "pl": "Poziom",
+      "tr": "Seviye",
+      "uk": "Рівень",
+      "ur": "لیول",
+      "ar": "المستوى",
+      "sv": "Nivå",
+      "el": "Επίπεδο",
+      "fi": "Taso",
+      "pt": "Nível",
+      "ja": "レベル",
+      "cs": "Úroveň",
+      "ko": "레벨",
+      "hu": "Szint"
+    }),
+    kinds: {
+      meter: text({
+        "de": "Taktart",
+        "en": "Meter",
+        "fr": "Mesure",
+        "es": "Compás",
+        "it": "Tempo",
+        "nl": "Maatsoort",
+        "da": "Taktart",
+        "no": "Taktart",
+        "pl": "Metrum",
+        "tr": "Ölçü Birimi",
+        "uk": "Розмір",
+        "ur": "ٹائم سگنیچر",
+        "ar": "الوزن الإيقاعي",
+        "sv": "Taktart",
+        "el": "Μέτρο",
+        "fi": "Tahtilaji",
+        "pt": "Compasso",
+        "ja": "拍子",
+        "cs": "Druh taktu",
+        "ko": "박자",
+        "hu": "Ütemfajta"
+      }),
+      dictation: text({
+        "de": "Diktat",
+        "en": "Dictation",
+        "fr": "Dictée",
+        "es": "Dictado",
+        "it": "Dettato",
+        "nl": "Dictee",
+        "da": "Diktat",
+        "no": "Diktat",
+        "pl": "Dyktando",
+        "tr": "Dikte",
+        "uk": "Диктант",
+        "ur": "ڈکٹیشن",
+        "ar": "إملاء",
+        "sv": "Diktat",
+        "el": "Υπαγόρευση",
+        "fi": "Diktaatti",
+        "pt": "Ditado",
+        "ja": "聴音",
+        "cs": "Diktát",
+        "ko": "받아쓰기",
+        "hu": "Diktálás"
+      }),
+      tap: text({
+        "de": "Klopfen",
+        "en": "Tapping",
+        "fr": "Taper",
+        "es": "Marcar",
+        "it": "Battere",
+        "nl": "Tikken",
+        "da": "Banke",
+        "no": "Banke",
+        "pl": "Stukanie",
+        "tr": "Vurma",
+        "uk": "Стукати",
+        "ur": "تھپکنا",
+        "ar": "النقر",
+        "sv": "Knacka",
+        "el": "Χτύπημα",
+        "fi": "Taputus",
+        "pt": "Bater",
+        "ja": "たたく",
+        "cs": "Ťukání",
+        "ko": "두드리기",
+        "hu": "Kopogás"
+      }),
+      groove: text({
+        "de": "Groove",
+        "en": "Groove",
+        "fr": "Groove",
+        "es": "Groove",
+        "it": "Groove",
+        "nl": "Groove",
+        "da": "Groove",
+        "no": "Groove",
+        "pl": "Groove",
+        "tr": "Groove",
+        "uk": "Ґрув",
+        "ur": "گروو",
+        "ar": "غروف",
+        "sv": "Groove",
+        "el": "Groove",
+        "fi": "Groove",
+        "pt": "Groove",
+        "ja": "グルーヴ",
+        "cs": "Groove",
+        "ko": "그루브",
+        "hu": "Groove"
+      })
+    },
+    marked: text({
+      "de": "Neues ist hervorgehoben.",
+      "en": "New ones are highlighted.",
+      "fr": "Les nouveautés sont mises en valeur.",
+      "es": "Lo nuevo está resaltado.",
+      "it": "Le novità sono evidenziate.",
+      "nl": "Wat nieuw is, is gemarkeerd.",
+      "da": "Det nye er fremhævet.",
+      "no": "Det nye er uthevet.",
+      "pl": "Nowości są wyróżnione.",
+      "tr": "Yeni olanlar vurgulanmıştır.",
+      "uk": "Нове виділено.",
+      "ur": "نئی چیزیں نمایاں ہیں۔",
+      "ar": "الجديد مميَّز.",
+      "sv": "Det nya är markerat.",
+      "el": "Τα καινούρια είναι τονισμένα.",
+      "fi": "Uudet asiat on korostettu.",
+      "pt": "O que é novo está destacado.",
+      "ja": "新しいものは強調されています。",
+      "cs": "Novinky jsou zvýrazněné.",
+      "ko": "새로운 것은 강조되어 있어요.",
+      "hu": "Az újdonságok ki vannak emelve."
+    }),
+    texts: {
+      meter: [
+        text({
+          "de": "Vier Schläge oder drei?",
+          "en": "Four beats or three?",
+          "fr": "Quatre temps ou trois ?",
+          "es": "¿Cuatro tiempos o tres?",
+          "it": "Quattro battiti o tre?",
+          "nl": "Vier tellen of drie?",
+          "da": "Fire slag eller tre?",
+          "no": "Fire slag eller tre?",
+          "pl": "Cztery miary czy trzy?",
+          "tr": "Dört vuruş mu, üç mü?",
+          "uk": "Чотири долі чи три?",
+          "ur": "چار بیٹ یا تین؟",
+          "ar": "أربع نبضات أم ثلاث؟",
+          "sv": "Fyra slag eller tre?",
+          "el": "Τέσσερις χτύποι ή τρεις;",
+          "fi": "Neljä iskua vai kolme?",
+          "pt": "Quatro tempos ou três?",
+          "ja": "4拍？それとも3拍？",
+          "cs": "Čtyři doby, nebo tři?",
+          "ko": "네 박인가요, 세 박인가요?",
+          "hu": "Négy ütés vagy három?"
+        }),
+        text({
+          "de": "Dazu der knappe 2/4 und der wiegende 6/8.",
+          "en": "Plus the brisk 2/4 and the swaying 6/8.",
+          "fr": "En plus, le 2/4 vif et le 6/8 balancé.",
+          "es": "Además, el ágil 2/4 y el 6/8 que se mece.",
+          "it": "In più il rapido 2/4 e il cullante 6/8.",
+          "nl": "Plus de vlotte 2/4 en de wiegende 6/8.",
+          "da": "Plus den korte 2/4 og den vuggende 6/8.",
+          "no": "I tillegg den korte 2/4 og den vuggende 6/8.",
+          "pl": "Do tego krótkie 2/4 i kołyszące 6/8.",
+          "tr": "Ayrıca kısa 2/4 ve salınan 6/8.",
+          "uk": "А також короткий 2/4 і колисковий 6/8.",
+          "ur": "ساتھ مختصر 2/4 اور جھولتا 6/8۔",
+          "ar": "ومعها 2/4 القصير و6/8 المتمايل.",
+          "sv": "Dessutom den korta 2/4 och den gungande 6/8.",
+          "el": "Επίσης το σύντομο 2/4 και το λικνιστικό 6/8.",
+          "fi": "Lisäksi napakka 2/4 ja keinuva 6/8.",
+          "pt": "Mais o curto 2/4 e o embalado 6/8.",
+          "ja": "短い2/4と、揺れるような6/8が加わります。",
+          "cs": "K tomu krátký 2/4 a houpavý 6/8.",
+          "ko": "짧은 2/4와 흔들리는 6/8이 더해져요.",
+          "hu": "Mellé a rövid 2/4 és a ringó 6/8."
+        }),
+        text({
+          "de": "Ungerade Takte, gezählt als 3 + 2 und 2 + 2 + 3.",
+          "en": "Odd meters, counted as 3 + 2 and 2 + 2 + 3.",
+          "fr": "Des mesures asymétriques, comptées 3 + 2 et 2 + 2 + 3.",
+          "es": "Compases irregulares, contados como 3 + 2 y 2 + 2 + 3.",
+          "it": "Metri irregolari, contati come 3 + 2 e 2 + 2 + 3.",
+          "nl": "Onregelmatige maten, geteld als 3 + 2 en 2 + 2 + 3.",
+          "da": "Ulige taktarter, talt som 3 + 2 og 2 + 2 + 3.",
+          "no": "Ulike taktarter, telt som 3 + 2 og 2 + 2 + 3.",
+          "pl": "Nieregularne metra, liczone jako 3 + 2 i 2 + 2 + 3.",
+          "tr": "Aksak ölçüler, 3 + 2 ve 2 + 2 + 3 diye sayılır.",
+          "uk": "Несиметричні розміри, лік 3 + 2 і 2 + 2 + 3.",
+          "ur": "غیر متوازن ٹائم سگنیچر، ⁦3 + 2⁩ اور ⁦2 + 2 + 3⁩ کے طور پر گنے جاتے ہیں۔",
+          "ar": "أوزان غير منتظمة، تُعدّ ⁦3 + 2⁩ و⁦2 + 2 + 3⁩.",
+          "sv": "Udda taktarter, räknade som 3 + 2 och 2 + 2 + 3.",
+          "el": "Ασύμμετρα μέτρα, μετρημένα 3 + 2 και 2 + 2 + 3.",
+          "fi": "Epäsäännöllisiä tahtilajeja, laskettuna 3 + 2 ja 2 + 2 + 3.",
+          "pt": "Compassos irregulares, contados como 3 + 2 e 2 + 2 + 3.",
+          "ja": "変拍子。3 + 2、2 + 2 + 3と数えます。",
+          "cs": "Nepravidelné takty, počítané jako 3 + 2 a 2 + 2 + 3.",
+          "ko": "불규칙한 박자. 3 + 2, 2 + 2 + 3으로 세요.",
+          "hu": "Páratlan ütemek, így számolva: 3 + 2 és 2 + 2 + 3."
+        })
+      ],
+      dictation: [
+        text({
+          "de": "Ein Takt, Schlag für Schlag.",
+          "en": "One bar, beat by beat.",
+          "fr": "Une mesure, temps par temps.",
+          "es": "Un compás, tiempo a tiempo.",
+          "it": "Una battuta, battito per battito.",
+          "nl": "Eén maat, tel voor tel.",
+          "da": "Én takt, slag for slag.",
+          "no": "Én takt, slag for slag.",
+          "pl": "Jeden takt, miara po mierze.",
+          "tr": "Bir ölçü, vuruş vuruş.",
+          "uk": "Один такт, доля за долею.",
+          "ur": "ایک بار، بیٹ بہ بیٹ۔",
+          "ar": "مازورة واحدة، نبضة بعد نبضة.",
+          "sv": "En takt, slag för slag.",
+          "el": "Ένα μέτρο, χτύπο χτύπο.",
+          "fi": "Yksi tahti, isku iskulta.",
+          "pt": "Um compasso, tempo por tempo.",
+          "ja": "1小節を、1拍ずつ。",
+          "cs": "Jeden takt, doba po době.",
+          "ko": "한 마디를 한 박씩.",
+          "hu": "Egy ütem, ütésről ütésre."
+        }),
+        text({
+          "de": "Der Ton auf dem „und“ und drei Töne auf einen Schlag.",
+          "en": "The note on the “and”, and three notes to a beat.",
+          "fr": "La note sur le « et », et trois notes sur un temps.",
+          "es": "La nota en el «y», y tres notas en un tiempo.",
+          "it": "La nota sulla “e” e tre note su un battito.",
+          "nl": "De toon op de ‘en’ en drie tonen op één tel.",
+          "da": "Tonen på »og« og tre toner på ét slag.",
+          "no": "Tonen på «og» og tre toner på ett slag.",
+          "pl": "Dźwięk na „i” oraz trzy dźwięki na jedną miarę.",
+          "tr": "“Ve”ye gelen ses ve bir vuruşa üç ses.",
+          "uk": "Звук на «і» та три звуки на одну долю.",
+          "ur": "دو بیٹ کے بیچ کا سُر اور ایک بیٹ پر تین سُر۔",
+          "ar": "النغمة بين النبضتين، وثلاث نغمات في نبضة واحدة.",
+          "sv": "Tonen på ”och” och tre toner på ett slag.",
+          "el": "Η νότα στο «και», και τρεις νότες σε έναν χτύπο.",
+          "fi": "Sävel ”ja”-kohdassa ja kolme säveltä yhdellä iskulla.",
+          "pt": "A nota no “e”, e três notas em um tempo.",
+          "ja": "拍の裏の音と、1拍に3つの音。",
+          "cs": "Tón na „a“ a tři tóny na jednu dobu.",
+          "ko": "박 사이의 음, 그리고 한 박에 세 음.",
+          "hu": "Hang az „és”-en, és három hang egy ütésre."
+        }),
+        text({
+          "de": "Sechzehntel, allein und mit Achteln gemischt.",
+          "en": "Sixteenth notes, alone and mixed with eighths.",
+          "fr": "Des doubles croches, seules et mêlées à des croches.",
+          "es": "Semicorcheas, solas y mezcladas con corcheas.",
+          "it": "Semicrome, da sole e mescolate con crome.",
+          "nl": "Zestienden, alleen en gemengd met achtsten.",
+          "da": "Sekstendedele, alene og blandet med ottendedele.",
+          "no": "Sekstendedeler, alene og blandet med åttendedeler.",
+          "pl": "Szesnastki, same i zmieszane z ósemkami.",
+          "tr": "On altılıklar, tek başına ve sekizliklerle karışık.",
+          "uk": "Шістнадцяті, окремо та разом із восьмими.",
+          "ur": "سولہویں نوٹ، اکیلے اور آٹھویں نوٹوں کے ساتھ۔",
+          "ar": "نغمات ذات سنّين، وحدها وممزوجة بذات السن.",
+          "sv": "Sextondelar, ensamma och blandade med åttondelar.",
+          "el": "Δέκατα έκτα, μόνα τους και μαζί με όγδοα.",
+          "fi": "Kuudestoistaosia, yksin ja kahdeksasosiin sekoitettuna.",
+          "pt": "Semicolcheias, sozinhas e misturadas com colcheias.",
+          "ja": "16分音符。単独でも、8分音符と混ざっても出ます。",
+          "cs": "Šestnáctiny, samotné i smíchané s osminami.",
+          "ko": "16분음표. 혼자 나오거나 8분음표와 섞여 나와요.",
+          "hu": "Tizenhatodok, magukban és nyolcadokkal keverve."
+        }),
+        text({
+          "de": "Punktierte Noten und Synkopen.",
+          "en": "Dotted notes and syncopation.",
+          "fr": "Notes pointées et syncopes.",
+          "es": "Notas con puntillo y síncopas.",
+          "it": "Note col punto e sincopi.",
+          "nl": "Gepunteerde noten en syncopen.",
+          "da": "Punkterede noder og synkoper.",
+          "no": "Punkterte noter og synkoper.",
+          "pl": "Nuty z kropką i synkopy.",
+          "tr": "Noktalı notalar ve senkoplar.",
+          "uk": "Ноти з крапкою і синкопи.",
+          "ur": "ڈاٹڈ نوٹ اور سنکوپیشن۔",
+          "ar": "نوتات منقوطة وسنكوب.",
+          "sv": "Punkterade noter och synkoper.",
+          "el": "Παρεστιγμένες νότες και συγκοπές.",
+          "fi": "Pisteellisiä nuotteja ja synkooppeja.",
+          "pt": "Notas pontuadas e síncopes.",
+          "ja": "付点音符とシンコペーション。",
+          "cs": "Noty s tečkou a synkopy.",
+          "ko": "점음표와 당김음.",
+          "hu": "Pontozott hangok és szinkópák."
+        }),
+        text({
+          "de": "Ab hier suchst du ganze Takte, zuerst zwei im 2/4.",
+          "en": "From here you look for whole bars, starting with two in 2/4.",
+          "fr": "À partir d’ici, tu cherches des mesures entières, d’abord deux en 2/4.",
+          "es": "Desde aquí buscas compases enteros, primero dos en 2/4.",
+          "it": "Da qui cerchi battute intere, per cominciare due in 2/4.",
+          "nl": "Vanaf hier zoek je hele maten, eerst twee in 2/4.",
+          "da": "Herfra leder du efter hele takter, først to i 2/4.",
+          "no": "Herfra leter du etter hele takter, først to i 2/4.",
+          "pl": "Odtąd szukasz całych taktów, najpierw dwóch w 2/4.",
+          "tr": "Buradan sonra tam ölçüler ararsın, önce 2/4’te iki ölçü.",
+          "uk": "Звідси ти шукаєш цілі такти, спершу два в 2/4.",
+          "ur": "یہاں سے آپ پورے بار ڈھونڈتے ہیں، پہلے 2/4 میں دو۔",
+          "ar": "من هنا تبحث عن موازير كاملة، أولاً مازورتان في 2/4.",
+          "sv": "Härifrån söker du hela takter, först två i 2/4.",
+          "el": "Από εδώ ψάχνεις ολόκληρα μέτρα, πρώτα δύο σε 2/4.",
+          "fi": "Tästä eteenpäin etsit kokonaisia tahteja, ensin kaksi 2/4-tahtia.",
+          "pt": "A partir daqui você procura compassos inteiros, primeiro dois em 2/4.",
+          "ja": "ここからは小節単位で探します。まずは2/4を2小節。",
+          "cs": "Odtud hledáš celé takty, nejdřív dva v 2/4.",
+          "ko": "여기부터는 마디 전체를 찾아요. 먼저 2/4 두 마디.",
+          "hu": "Innen egész ütemeket keresel, először kettőt 2/4-ben."
+        }),
+        text({
+          "de": "Drei Takte im 3/4.",
+          "en": "Three bars in 3/4.",
+          "fr": "Trois mesures en 3/4.",
+          "es": "Tres compases en 3/4.",
+          "it": "Tre battute in 3/4.",
+          "nl": "Drie maten in 3/4.",
+          "da": "Tre takter i 3/4.",
+          "no": "Tre takter i 3/4.",
+          "pl": "Trzy takty w 3/4.",
+          "tr": "3/4’te üç ölçü.",
+          "uk": "Три такти в 3/4.",
+          "ur": "3/4 میں تین بار۔",
+          "ar": "ثلاث موازير في 3/4.",
+          "sv": "Tre takter i 3/4.",
+          "el": "Τρία μέτρα σε 3/4.",
+          "fi": "Kolme 3/4-tahtia.",
+          "pt": "Três compassos em 3/4.",
+          "ja": "3/4を3小節。",
+          "cs": "Tři takty v 3/4.",
+          "ko": "3/4 세 마디.",
+          "hu": "Három ütem 3/4-ben."
+        }),
+        text({
+          "de": "Vier Takte im 6/8.",
+          "en": "Four bars in 6/8.",
+          "fr": "Quatre mesures en 6/8.",
+          "es": "Cuatro compases en 6/8.",
+          "it": "Quattro battute in 6/8.",
+          "nl": "Vier maten in 6/8.",
+          "da": "Fire takter i 6/8.",
+          "no": "Fire takter i 6/8.",
+          "pl": "Cztery takty w 6/8.",
+          "tr": "6/8’de dört ölçü.",
+          "uk": "Чотири такти в 6/8.",
+          "ur": "6/8 میں چار بار۔",
+          "ar": "أربع موازير في 6/8.",
+          "sv": "Fyra takter i 6/8.",
+          "el": "Τέσσερα μέτρα σε 6/8.",
+          "fi": "Neljä 6/8-tahtia.",
+          "pt": "Quatro compassos em 6/8.",
+          "ja": "6/8を4小節。",
+          "cs": "Čtyři takty v 6/8.",
+          "ko": "6/8 네 마디.",
+          "hu": "Négy ütem 6/8-ban."
+        }),
+        text({
+          "de": "Vier Takte im 4/4, ohne Pausen.",
+          "en": "Four bars in 4/4, without rests.",
+          "fr": "Quatre mesures en 4/4, sans silences.",
+          "es": "Cuatro compases en 4/4, sin silencios.",
+          "it": "Quattro battute in 4/4, senza pause.",
+          "nl": "Vier maten in 4/4, zonder rusten.",
+          "da": "Fire takter i 4/4 uden pauser.",
+          "no": "Fire takter i 4/4, uten pauser.",
+          "pl": "Cztery takty w 4/4, bez pauz.",
+          "tr": "4/4’te dört ölçü, essiz.",
+          "uk": "Чотири такти в 4/4, без пауз.",
+          "ur": "4/4 میں چار بار، وقفوں کے بغیر۔",
+          "ar": "أربع موازير في 4/4، دون سكتات.",
+          "sv": "Fyra takter i 4/4, utan pauser.",
+          "el": "Τέσσερα μέτρα σε 4/4, χωρίς παύσεις.",
+          "fi": "Neljä 4/4-tahtia ilman taukoja.",
+          "pt": "Quatro compassos em 4/4, sem pausas.",
+          "ja": "4/4を4小節、休符なし。",
+          "cs": "Čtyři takty v 4/4, bez pomlk.",
+          "ko": "쉼표 없는 4/4 네 마디.",
+          "hu": "Négy ütem 4/4-ben, szünetek nélkül."
+        })
+      ],
+      tap: [
+        text({
+          "de": "Viertel und Pausen.",
+          "en": "Quarter notes and rests.",
+          "fr": "Noires et silences.",
+          "es": "Negras y silencios.",
+          "it": "Semiminime e pause.",
+          "nl": "Kwartnoten en rusten.",
+          "da": "Fjerdedele og pauser.",
+          "no": "Fjerdedeler og pauser.",
+          "pl": "Ćwierćnuty i pauzy.",
+          "tr": "Dörtlükler ve esler.",
+          "uk": "Чвертні й паузи.",
+          "ur": "کوارٹر نوٹ اور وقفے۔",
+          "ar": "نغمات ربع وسكتات.",
+          "sv": "Fjärdedelar och pauser.",
+          "el": "Τέταρτα και παύσεις.",
+          "fi": "Neljäsosia ja taukoja.",
+          "pt": "Semínimas e pausas.",
+          "ja": "4分音符と休符。",
+          "cs": "Čtvrťové noty a pomlky.",
+          "ko": "4분음표와 쉼표.",
+          "hu": "Negyedek és szünetek."
+        }),
+        text({
+          "de": "Zwei Töne auf einen Schlag, auch im 3/4-Takt.",
+          "en": "Two notes to a beat, in 3/4 as well.",
+          "fr": "Deux notes sur un temps, aussi en 3/4.",
+          "es": "Dos notas en un tiempo, también en 3/4.",
+          "it": "Due note su un battito, anche in 3/4.",
+          "nl": "Twee tonen op één tel, ook in 3/4.",
+          "da": "To toner på ét slag, også i 3/4.",
+          "no": "To toner på ett slag, også i 3/4.",
+          "pl": "Dwa dźwięki na jedną miarę, także w 3/4.",
+          "tr": "Bir vuruşa iki ses, 3/4’te de.",
+          "uk": "Два звуки на одну долю, також у 3/4.",
+          "ur": "ایک بیٹ پر دو سُر، 3/4 میں بھی۔",
+          "ar": "نغمتان في نبضة واحدة، وفي 3/4 أيضاً.",
+          "sv": "Två toner på ett slag, även i 3/4.",
+          "el": "Δύο νότες σε έναν χτύπο, και σε 3/4.",
+          "fi": "Kaksi säveltä yhdellä iskulla, myös 3/4-tahdissa.",
+          "pt": "Duas notas em um tempo, também em 3/4.",
+          "ja": "1拍に2つの音。3/4も出ます。",
+          "cs": "Dva tóny na jednu dobu, i v 3/4.",
+          "ko": "한 박에 두 음. 3/4에서도 나와요.",
+          "hu": "Két hang egy ütésre, 3/4-ben is."
+        }),
+        text({
+          "de": "Offbeats und Triolen. Du musst jetzt genauer treffen.",
+          "en": "Offbeats and triplets. You need to be more precise now.",
+          "fr": "Contretemps et triolets. Il faut maintenant viser plus juste.",
+          "es": "Contratiempos y tresillos. Ahora tienes que acertar con más precisión.",
+          "it": "Note in levare e terzine. Ora serve più precisione.",
+          "nl": "Offbeats en triolen. Je moet nu nauwkeuriger tikken.",
+          "da": "Offbeats og trioler. Nu skal du ramme mere præcist.",
+          "no": "Offbeats og trioler. Nå må du treffe mer nøyaktig.",
+          "pl": "Offbeaty i triole. Teraz trzeba trafiać dokładniej.",
+          "tr": "Zayıf vuruşlar ve üçlemeler. Artık daha kesin vurman gerekir.",
+          "uk": "Офбіти й тріолі. Тепер треба влучати точніше.",
+          "ur": "آف بیٹ اور ٹرپلیٹ۔ اب زیادہ درست نشانہ چاہیے۔",
+          "ar": "أوف بيت وثلاثيات. عليك الآن أن تصيب بدقة أكبر.",
+          "sv": "Offbeats och trioler. Nu måste du träffa mer exakt.",
+          "el": "Αντιχρονισμοί και τρίηχα. Τώρα χρειάζεται μεγαλύτερη ακρίβεια.",
+          "fi": "Takapotkuja ja trioleita. Nyt on osuttava tarkemmin.",
+          "pt": "Contratempos e tercinas. Agora é preciso acertar com mais precisão.",
+          "ja": "裏拍と3連符。より正確なタイミングが必要です。",
+          "cs": "Offbeaty a trioly. Teď je potřeba trefovat přesněji.",
+          "ko": "엇박과 셋잇단음표. 이제 더 정확히 두드려야 해요.",
+          "hu": "Offbeatek és triolák. Most pontosabban kell eltalálni."
+        }),
+        text({
+          "de": "Der Klick verstummt, du hältst das Tempo allein.",
+          "en": "The click falls silent, you keep the tempo yourself.",
+          "fr": "Le clic se tait, tu tiens le tempo sans aide.",
+          "es": "El clic se calla y mantienes el tempo sin ayuda.",
+          "it": "Il clic tace e tieni il tempo senza aiuto.",
+          "nl": "De klik valt weg, jij houdt het tempo zelf vast.",
+          "da": "Klikket forsvinder, og du holder selv tempoet.",
+          "no": "Klikket blir borte, og du holder tempoet selv.",
+          "pl": "Kliknięcia milkną, a tempo trzymasz bez pomocy.",
+          "tr": "Klik susar, tempoyu kendin tutarsın.",
+          "uk": "Клік замовкає, і темп ти тримаєш без нього.",
+          "ur": "کلک خاموش ہو جاتا ہے، رفتار آپ خود سنبھالتے ہیں۔",
+          "ar": "تصمت النقرات وتحافظ على السرعة بنفسك.",
+          "sv": "Klicket tystnar och du håller tempot själv.",
+          "el": "Το κλικ σωπαίνει και κρατάς το τέμπο χωρίς βοήθεια.",
+          "fi": "Naksutus vaikenee, ja pidät tempon itse.",
+          "pt": "O clique some e você mantém o andamento por conta própria.",
+          "ja": "クリックが止まり、自分でテンポを保ちます。",
+          "cs": "Klikání utichne a tempo držíš bez pomoci.",
+          "ko": "클릭이 멈추고 템포를 스스로 지켜요.",
+          "hu": "A kattogás elhallgat, a tempót te tartod."
+        })
+      ],
+      groove: [
+        text({
+          "de": "Jeder Groove betont andere Schläge.",
+          "en": "Each groove accents different beats.",
+          "fr": "Chaque groove accentue d’autres temps.",
+          "es": "Cada groove acentúa otros tiempos.",
+          "it": "Ogni groove accenta battiti diversi.",
+          "nl": "Elke groove legt het accent op andere tellen.",
+          "da": "Hvert groove betoner andre slag.",
+          "no": "Hver groove betoner andre slag.",
+          "pl": "Każdy groove akcentuje inne miary.",
+          "tr": "Her groove başka vuruşları vurgular.",
+          "uk": "Кожен грув акцентує інші долі.",
+          "ur": "ہر گروو مختلف بیٹ پر زور دیتا ہے۔",
+          "ar": "كل غروف يشدّد نبضات أخرى.",
+          "sv": "Varje groove betonar andra slag.",
+          "el": "Κάθε groove τονίζει άλλους χτύπους.",
+          "fi": "Jokainen groove painottaa eri iskuja.",
+          "pt": "Cada groove acentua outros tempos.",
+          "ja": "グルーヴごとに強い拍が違います。",
+          "cs": "Každý groove zdůrazňuje jiné doby.",
+          "ko": "그루브마다 강한 박이 달라요.",
+          "hu": "Minden groove más ütéseket hangsúlyoz."
+        }),
+        text({
+          "de": "Eine Kuhglocke schlägt einmal an. Auf welcher Zählzeit?",
+          "en": "A cowbell strikes once. On which count?",
+          "fr": "Une cloche sonne une fois. Sur quel temps ?",
+          "es": "Un cencerro suena una vez. ¿En qué tiempo?",
+          "it": "Un campanaccio suona una volta. Su quale battito?",
+          "nl": "Een koebel klinkt één keer. Op welke tel?",
+          "da": "En koklokke lyder én gang. På hvilket taktslag?",
+          "no": "En kubjelle låter én gang. På hvilket taktslag?",
+          "pl": "Krowi dzwonek odzywa się raz. Na której mierze?",
+          "tr": "Bir çan bir kez çalar. Hangi vuruşta?",
+          "uk": "Коров’ячий дзвоник лунає один раз. На якій долі?",
+          "ur": "ایک کاؤ بیل ایک بار بجتی ہے۔ کس بیٹ پر؟",
+          "ar": "يُقرع جرس البقر مرة واحدة. في أي نبضة؟",
+          "sv": "En koskälla hörs en gång. På vilket taktslag?",
+          "el": "Ένα κουδούνι χτυπά μία φορά. Σε ποιον χτύπο;",
+          "fi": "Lehmänkello soi kerran. Millä iskulla?",
+          "pt": "Um cowbell toca uma vez. Em qual tempo?",
+          "ja": "カウベルが1回鳴ります。何拍目？",
+          "cs": "Kravský zvonec zazní jednou. Na které době?",
+          "ko": "카우벨이 한 번 울려요. 몇째 박인가요?",
+          "hu": "Egy kolomp egyszer szólal meg. Melyik ütésen?"
+        }),
+        text({
+          "de": "Kommt die Snare zu früh, genau oder zu spät? Es geht um rund 55 Millisekunden.",
+          "en": "Is the snare early, on time or late? It’s a matter of about 55 milliseconds.",
+          "fr": "La caisse claire arrive-t-elle trop tôt, pile ou trop tard ? Il s’agit d’environ 55 millisecondes.",
+          "es": "¿La caja llega antes, a tiempo o tarde? Se trata de unos 55 milisegundos.",
+          "it": "Il rullante arriva in anticipo, a tempo o in ritardo? Si tratta di circa 55 millisecondi.",
+          "nl": "Komt de snare te vroeg, precies of te laat? Het gaat om ongeveer 55 milliseconden.",
+          "da": "Kommer lilletrommen for tidligt, præcist eller for sent? Det handler om cirka 55 millisekunder.",
+          "no": "Kommer skarptrommen for tidlig, nøyaktig eller for sent? Det handler om rundt 55 millisekunder.",
+          "pl": "Werbel gra za wcześnie, równo czy za późno? Chodzi o około 55 milisekund.",
+          "tr": "Trampet erken mi, tam zamanında mı, geç mi geliyor? Fark yaklaşık 55 milisaniyedir.",
+          "uk": "Малий барабан звучить зарано, вчасно чи запізно? Ідеться приблизно про 55 мілісекунд.",
+          "ur": "اسنیئر جلدی، بروقت یا دیر سے آتا ہے؟ فرق تقریباً 55 ملی سیکنڈ کا ہے۔",
+          "ar": "هل يأتي السنير مبكراً أم في وقته أم متأخراً؟ الفرق نحو 55 ميلي ثانية.",
+          "sv": "Kommer virveltrumman för tidigt, precis eller för sent? Det handlar om ungefär 55 millisekunder.",
+          "el": "Το ταμπούρο έρχεται νωρίς, ακριβώς ή αργά; Η διαφορά είναι περίπου 55 χιλιοστά του δευτερολέπτου.",
+          "fi": "Tuleeko virveli liian aikaisin, ajallaan vai liian myöhään? Kyse on noin 55 millisekunnista.",
+          "pt": "A caixa vem antes, na hora ou depois? A diferença é de cerca de 55 milissegundos.",
+          "ja": "スネアは早い？ぴったり？遅い？差は約55ミリ秒です。",
+          "cs": "Přichází virbl moc brzo, přesně, nebo moc pozdě? Jde asi o 55 milisekund.",
+          "ko": "스네어가 이른가요, 맞나요, 늦나요? 약 55밀리초 차이예요.",
+          "hu": "A pergő korán, pontosan vagy későn jön? Körülbelül 55 ezredmásodpercről van szó."
+        }),
+        text({
+          "de": "Dasselbe mit nur rund 28 Millisekunden.",
+          "en": "The same with just about 28 milliseconds.",
+          "fr": "La même chose avec seulement 28 millisecondes environ.",
+          "es": "Lo mismo con solo unos 28 milisegundos.",
+          "it": "Lo stesso con soli 28 millisecondi circa.",
+          "nl": "Hetzelfde met maar ongeveer 28 milliseconden.",
+          "da": "Det samme med kun cirka 28 millisekunder.",
+          "no": "Det samme med bare rundt 28 millisekunder.",
+          "pl": "To samo przy zaledwie około 28 milisekundach.",
+          "tr": "Aynısı, yalnızca yaklaşık 28 milisaniyeyle.",
+          "uk": "Те саме, але лише приблизно 28 мілісекунд.",
+          "ur": "وہی چیز، صرف تقریباً 28 ملی سیکنڈ کے ساتھ۔",
+          "ar": "الشيء نفسه بنحو 28 ميلي ثانية فقط.",
+          "sv": "Samma sak med bara ungefär 28 millisekunder.",
+          "el": "Το ίδιο, με μόλις 28 χιλιοστά του δευτερολέπτου περίπου.",
+          "fi": "Sama, mutta vain noin 28 millisekunnilla.",
+          "pt": "O mesmo, com só cerca de 28 milissegundos.",
+          "ja": "同じ問題で、差は約28ミリ秒だけ。",
+          "cs": "Totéž, ale jen asi 28 milisekund.",
+          "ko": "같은 문제인데 약 28밀리초 차이뿐이에요.",
+          "hu": "Ugyanez, csak körülbelül 28 ezredmásodperccel."
+        })
+      ]
+    }
+  },
+  more: {
+    "rhythm-tap": text({
+      "de": "Hören und auf dem Tap-Pad oder mit der Leertaste nachklopfen.",
+      "en": "Listen, then tap it back on the tap pad or with the space bar.",
+      "fr": "Écouter, puis reproduire sur le pad ou avec la barre d’espace.",
+      "es": "Escuchar y repetir en el pad o con la barra espaciadora.",
+      "it": "Ascoltare e ripetere sul pad o con la barra spaziatrice.",
+      "nl": "Luisteren en natikken op het tikvlak of met de spatiebalk.",
+      "da": "Lyt, og bank efter på trykfeltet eller med mellemrumstasten.",
+      "no": "Lytt og bank etter på trykkflaten eller med mellomromstasten.",
+      "pl": "Słuchaj i powtarzaj na polu dotykowym lub spacją.",
+      "tr": "Dinle, sonra dokunma alanında veya boşluk tuşuyla tekrarla.",
+      "uk": "Слухати й повторювати на панелі або пробілом.",
+      "ur": "سن کر ٹیپ پیڈ یا اسپیس بار سے دہرانا۔",
+      "ar": "الاستماع ثم الترديد على لوحة النقر أو بمفتاح المسافة.",
+      "sv": "Lyssna och knacka efter på tryckytan eller med mellanslagstangenten.",
+      "el": "Άκου και επανάλαβε στην επιφάνεια αφής ή με το πλήκτρο διαστήματος.",
+      "fi": "Kuuntele ja toista napautusalustalla tai välilyönnillä.",
+      "pt": "Ouvir e repetir no pad ou com a barra de espaço.",
+      "ja": "聴いてから、タップパッドかスペースキーでまねします。",
+      "cs": "Poslouchat a opakovat na ťukací ploše nebo mezerníkem.",
+      "ko": "듣고 나서 탭 패드나 스페이스바로 따라 두드려요.",
+      "hu": "Meghallgatás és visszakopogás az érintőfelületen vagy a szóközzel."
+    }),
+    "rhythm-tap-read": text({
+      "de": "Noten lesen und klopfen, ohne sie vorher zu hören.",
+      "en": "Read the notes and tap them without hearing them first.",
+      "fr": "Lire les notes et les taper sans les entendre avant.",
+      "es": "Leer las notas y marcarlas sin oírlas antes.",
+      "it": "Leggere le note e batterle senza sentirle prima.",
+      "nl": "Noten lezen en tikken zonder ze eerst te horen.",
+      "da": "Læs noder, og bank dem uden at høre dem først.",
+      "no": "Les noter og bank dem uten å høre dem først.",
+      "pl": "Czytaj nuty i wystukuj je bez wcześniejszego słuchania.",
+      "tr": "Notaları oku ve önceden duymadan vur.",
+      "uk": "Читати ноти й відстукувати, не слухаючи їх перед тим.",
+      "ur": "نوٹ پڑھ کر تھپکنا، پہلے سنے بغیر۔",
+      "ar": "قراءة النوتات ونقرها دون سماعها مسبقاً.",
+      "sv": "Läs noter och knacka dem utan att höra dem först.",
+      "el": "Διάβασε νότες και χτύπα τις χωρίς να τις ακούσεις πριν.",
+      "fi": "Lue nuotit ja taputa ne kuulematta niitä ensin.",
+      "pt": "Ler as notas e bater sem ouvi-las antes.",
+      "ja": "先に聴かずに、楽譜を読んでたたきます。",
+      "cs": "Číst noty a vyťukat je bez předchozího poslechu.",
+      "ko": "미리 듣지 않고 악보를 읽으며 두드려요.",
+      "hu": "Hangjegyek olvasása és kopogása előzetes meghallgatás nélkül."
+    }),
+    "aural-pulse": text({
+      "de": "Im Puls mittippen, später auch zwei Takte nachklopfen.",
+      "en": "Tap along with the pulse, later tap back two bars.",
+      "fr": "Taper avec la pulsation, puis reproduire deux mesures.",
+      "es": "Marcar con el pulso, más adelante repetir dos compases.",
+      "it": "Battere con la pulsazione, più avanti ripetere due battute.",
+      "nl": "Met de puls meetikken, later ook twee maten natikken.",
+      "da": "Tryk med på pulsen, og bank senere to takter efter.",
+      "no": "Trykk med på pulsen, senere også bank to takter etter.",
+      "pl": "Stukaj w pulsie, później powtarzaj też dwa takty.",
+      "tr": "Nabızla birlikte vur, sonra iki ölçüyü de tekrarla.",
+      "uk": "Стукати в пульсі, згодом також повторювати два такти.",
+      "ur": "نبض کے ساتھ تھپکنا، بعد میں دو بار دہرانا بھی۔",
+      "ar": "النقر مع النبض، ولاحقاً ترديد مازورتين أيضاً.",
+      "sv": "Tryck med i pulsen, senare även knacka två takter efter.",
+      "el": "Χτύπα στον παλμό, αργότερα επανάλαβε και δύο μέτρα.",
+      "fi": "Napauta sykkeessä, myöhemmin toista myös kaksi tahtia.",
+      "pt": "Bater com o pulso, mais adiante também repetir dois compassos.",
+      "ja": "ビートに合わせてたたき、後で2小節のまねもします。",
+      "cs": "Ťukat v pulsu, později i zopakovat dva takty.",
+      "ko": "기본 박에 맞춰 두드리고, 나중에는 두 마디도 따라 해요.",
+      "hu": "Kopogás a lüktetéssel, később két ütem visszakopogása is."
+    })
+  },
+  taps: {
+    group: text({
+      "de": "Markierung",
+      "en": "Mark",
+      "fr": "Repère",
+      "es": "Marca",
+      "it": "Segno",
+      "nl": "Markering",
+      "da": "Markering",
+      "no": "Markering",
+      "pl": "Oznaczenie",
+      "tr": "İşaret",
+      "uk": "Позначка",
+      "ur": "نشان",
+      "ar": "العلامة",
+      "sv": "Markering",
+      "el": "Ένδειξη",
+      "fi": "Merkintä",
+      "pt": "Marca",
+      "ja": "印",
+      "cs": "Značka",
+      "ko": "표시",
+      "hu": "Jelölés"
+    }),
+    texts: {
+      exact: text({
+        "de": "Du hast den Schlag getroffen.",
+        "en": "You hit the beat.",
+        "fr": "Tu as touché le temps.",
+        "es": "Has acertado el tiempo.",
+        "it": "Hai preso il battito.",
+        "nl": "Je hebt de tel geraakt.",
+        "da": "Du ramte slaget.",
+        "no": "Du traff slaget.",
+        "pl": "Miara trafiona.",
+        "tr": "Vuruşu yakaladın.",
+        "uk": "Влучання в долю.",
+        "ur": "بیٹ پر درست نشانہ لگا۔",
+        "ar": "أصبت النبضة.",
+        "sv": "Du träffade slaget.",
+        "el": "Πέτυχες τον χτύπο.",
+        "fi": "Osuit iskuun.",
+        "pt": "Você acertou o tempo.",
+        "ja": "拍に合いました。",
+        "cs": "Doba trefená.",
+        "ko": "박에 맞았어요.",
+        "hu": "Eltaláltad az ütést."
+      }),
+      close: text({
+        "de": "Etwas zu früh oder zu spät. Der Strich zeigt, wohin du getippt hast. Das zählt noch.",
+        "en": "A little early or late. The line shows where you tapped. It still counts.",
+        "fr": "Un peu trop tôt ou trop tard. Le trait montre où tu as tapé. Ça compte encore.",
+        "es": "Un poco antes o después. La raya muestra dónde has tocado. Todavía cuenta.",
+        "it": "Un po’ in anticipo o in ritardo. La linea mostra dove hai toccato. Vale ancora.",
+        "nl": "Iets te vroeg of te laat. Het streepje toont waar je tikte. Dat telt nog.",
+        "da": "Lidt for tidligt eller for sent. Stregen viser, hvor du trykkede. Det tæller stadig.",
+        "no": "Litt for tidlig eller for sent. Streken viser hvor du trykket. Det teller fortsatt.",
+        "pl": "Trochę za wcześnie lub za późno. Kreska pokazuje miejsce dotknięcia. To się jeszcze liczy.",
+        "tr": "Biraz erken veya geç. Çizgi nereye dokunduğunu gösterir. Yine de sayılır.",
+        "uk": "Трохи зарано або запізно. Риска показує, куди потрапив дотик. Це ще зараховується.",
+        "ur": "تھوڑا جلدی یا دیر سے۔ لکیر دکھاتی ہے کہ آپ نے کہاں چھوا۔ یہ پھر بھی شمار ہوتا ہے۔",
+        "ar": "مبكر أو متأخر قليلاً. يُظهر الخط موضع نقرتك. ما زالت محتسبة.",
+        "sv": "Lite för tidigt eller för sent. Strecket visar var du tryckte. Det räknas fortfarande.",
+        "el": "Λίγο νωρίς ή αργά. Η γραμμή δείχνει πού πάτησες. Μετράει ακόμη.",
+        "fi": "Hieman liian aikaisin tai myöhään. Viiva näyttää, mihin napautit. Se hyväksytään vielä.",
+        "pt": "Um pouco antes ou depois. O traço mostra onde você tocou. Ainda conta.",
+        "ja": "少し早いか遅いタイミング。線がたたいた位置を示します。これも正解です。",
+        "cs": "Trochu brzo nebo pozdě. Čárka ukazuje, kam padlo tvoje ťuknutí. Ještě se počítá.",
+        "ko": "조금 이르거나 늦었어요. 선이 두드린 위치를 보여 줘요. 이것도 정답이에요.",
+        "hu": "Kicsit korán vagy későn. A vonal mutatja, hová érintettél. Ez még számít."
+      }),
+      missed: text({
+        "de": "Hier hat dein Tipp gefehlt.",
+        "en": "Your tap was missing here.",
+        "fr": "Ici, il manquait une frappe.",
+        "es": "Aquí faltó tu toque.",
+        "it": "Qui è mancato il tuo tocco.",
+        "nl": "Hier ontbrak je tik.",
+        "da": "Her manglede dit tryk.",
+        "no": "Her manglet trykket ditt.",
+        "pl": "Tu zabrakło twojego stuknięcia.",
+        "tr": "Burada dokunuşun eksik kaldı.",
+        "uk": "Тут бракувало твого дотику.",
+        "ur": "یہاں آپ کی تھپکی نہیں آئی۔",
+        "ar": "هنا غابت نقرتك.",
+        "sv": "Här saknades ditt tryck.",
+        "el": "Εδώ έλειψε το πάτημά σου.",
+        "fi": "Tästä puuttui napautuksesi.",
+        "pt": "Aqui faltou o seu toque.",
+        "ja": "ここはタップがありませんでした。",
+        "cs": "Tady chybělo tvoje ťuknutí.",
+        "ko": "여기서는 탭이 빠졌어요.",
+        "hu": "Innen hiányzott az érintésed."
+      }),
+      extra: text({
+        "de": "Hier hast du getippt, obwohl kein Ton dran war.",
+        "en": "You tapped here although there was no note.",
+        "fr": "Ici, tu as tapé alors qu’il n’y avait pas de note.",
+        "es": "Aquí has tocado aunque no había nota.",
+        "it": "Qui hai toccato senza che ci fosse una nota.",
+        "nl": "Hier tikte je terwijl er geen toon was.",
+        "da": "Her trykkede du, selv om der ingen tone var.",
+        "no": "Her trykket du selv om det ikke var noen tone.",
+        "pl": "Tu było stuknięcie, choć nie było dźwięku.",
+        "tr": "Burada ses yokken dokundun.",
+        "uk": "Тут був дотик, хоча звука не було.",
+        "ur": "یہاں تھپکی آئی، حالانکہ کوئی سُر نہیں تھا۔",
+        "ar": "هنا نقرت دون وجود نغمة.",
+        "sv": "Här tryckte du fast det inte fanns någon ton.",
+        "el": "Εδώ πάτησες χωρίς να υπάρχει νότα.",
+        "fi": "Tässä napautit, vaikka säveltä ei ollut.",
+        "pt": "Aqui você tocou sem haver nota.",
+        "ja": "音がないところでタップしました。",
+        "cs": "Tady bylo ťuknutí, i když žádný tón nebyl na řadě.",
+        "ko": "음이 없는 곳에서 탭했어요.",
+        "hu": "Itt érintettél, pedig nem volt hang."
+      })
+    },
+    note: text({
+      "de": "Im Hörbeispiel ist der Holzblock dein Tippen und der Klick das Metronom.",
+      "en": "In the audio example, the woodblock is your tapping and the click is the metronome.",
+      "fr": "Dans l’exemple sonore, le wood-block est ta frappe et le clic est le métronome.",
+      "es": "En el ejemplo, la caja china es tu toque y el clic es el metrónomo.",
+      "it": "Nell’esempio il woodblock è il tuo tocco e il clic è il metronomo.",
+      "nl": "In het voorbeeld is het houtblok jouw tik en de klik de metronoom.",
+      "da": "I eksemplet er træblokken dit tryk, og klikket er metronomen.",
+      "no": "I eksempelet er treblokken trykket ditt, og klikket er metronomen.",
+      "pl": "W przykładzie drewniany klocek to twoje stukanie, a kliknięcie to metronom.",
+      "tr": "Örnekte tahta blok senin dokunuşun, klik ise metronomdur.",
+      "uk": "У прикладі дерев’яна коробочка — твій стук, а клік — метроном.",
+      "ur": "مثال میں لکڑی کی آواز آپ کی تھپکی ہے اور کلک میٹرونوم ہے۔",
+      "ar": "في المثال صوت الخشب هو نقرك، وصوت النقرة هو المترونوم.",
+      "sv": "I exemplet är träblocket ditt tryck och klicket är metronomen.",
+      "el": "Στο παράδειγμα το ξύλινο κρουστό είναι το πάτημά σου και το κλικ ο μετρονόμος.",
+      "fi": "Esimerkissä puupalikka on sinun napautuksesi ja naksutus on metronomi.",
+      "pt": "No exemplo, o bloco de madeira é o seu toque e o clique é o metrônomo.",
+      "ja": "例では、ウッドブロックがタップ、クリックがメトロノームです。",
+      "cs": "V ukázce je dřevěný blok tvoje ťukání a klikání je metronom.",
+      "ko": "예시에서 우드블록은 탭이고 클릭은 메트로놈이에요.",
+      "hu": "A példában a fakocka a te kopogásod, a kattogás pedig a metronóm."
+    })
+  }
 });

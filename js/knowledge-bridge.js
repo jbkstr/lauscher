@@ -38,6 +38,13 @@ const KNOWLEDGE_REF_TRAIN_CATEGORY = {
 
 // Artikel → Übungskategorie
 const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
+  "art-why-ear-training": "interval",
+  "art-review-mistakes": "interval",
+  "art-talking-about-music": "cadence",
+  "art-music-history": "melody",
+  "art-musical-genres": "melody",
+  "art-mnemonics": "notation",
+  "art-world-music-cultures": "modes",
   "art-earworms": "melody",
   "art-musical-form": "melody",
   "art-4chords": "cadence",

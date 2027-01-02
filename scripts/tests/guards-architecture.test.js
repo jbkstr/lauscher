@@ -438,26 +438,31 @@ module.exports = (t) => {
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
-    for (const page of ["/", "/*.html", "/404.html", "/android", "/entdecken", "/lehrkraefte", "/wissen", "/wissen/:page", "/en/:page", "/en/knowledge/:page"]) {
+    for (const page of ["/", "/*.html", "/404.html", "/android", "/entdecken", "/lehrkraefte", "/wissen", "/wissen/:page", "/en/:page", "/:lang/knowledge", "/:lang/knowledge/:page", "/nachschlagewerk", "/nachschlagewerk/:page", "/en/reference/:page", "/werkzeuge", "/werkzeuge/:page", "/en/tools/:page", "/ueben", "/ueben/:page", "/en/practice/:page"]) {
       const rule = headers.split("\n").findIndex(line => line === page);
       assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
     }
     assert.match(headers, /^\/404\.html\n[\s\S]*?^\s+X-Robots-Tag:\s*noindex$/m, "404.html noindex");
     assert.match(headers, /^\/android\/\*\.json\n\s+X-Robots-Tag:\s*noindex$/m, "apk.json noindex");
+    assert.match(headers, /^\/android\/\*\.part\*\n\s+X-Robots-Tag:\s*noindex$/m, "apk.part noindex");
     assert.match(headers, /^\/css\/fonts\/\*\n\s+Cache-Control:\s*public, max-age=604800$/m, "Font-Caching");
+    assert.match(headers, /^\/knowledge-pages\/\*\.css\n\s+Cache-Control:\s*public, max-age=31536000, immutable$/m, "Knowledge-CSS-Caching");
     assert.match(read(".github/cloudflare/apk-download.js"), /"X-Robots-Tag":\s*"noindex"/, "APK noindex");
     assert.match(read(".github/cloudflare/device-sync.js"), /"X-Robots-Tag":\s*"noindex"/, "Sync noindex");
     assert.match(read(".github/workflows/deploy.yml"), /cp [^\n]*_headers _site\//);
   });
 
-  t.test("Suche und Teilen: je Sprache eine Startadresse, /en/…-Unterseiten, 301-Regeln, Sitemap, Vorschau und Beschreibungen passen zusammen", { tier: "fast" }, () => {
+  t.test("Suche und Teilen: je Sprache eine Startadresse, einsprachige Unterseiten, Rechtstexte, 301-Regeln, Sitemap und Limits passen zusammen", { tier: "fast" }, () => {
     const { execFileSync } = require("child_process");
     const dir = path.join(ROOT, ".github/cloudflare");
     const site = fs.mkdtempSync(path.join(require("os").tmpdir(), "lauscher-site-"));
     try {
-      for (const file of ["index.html", "discover.html", "teachers.html", "android.html"]) fs.copyFileSync(path.join(ROOT, file), path.join(site, file));
+      for (const file of ["index.html", "discover.html", "teachers.html", "android.html", "imprint.html", "privacy.html", "terms.html", "licenses.html"]) {
+        fs.copyFileSync(path.join(ROOT, file), path.join(site, file));
+      }
       for (const file of ["_redirects", "_headers", "404.html"]) fs.copyFileSync(path.join(dir, file), path.join(site, file));
       execFileSync(process.execPath, [path.join(ROOT, "scripts/build-knowledge-pages.js"), "--site", site]);
+      execFileSync(process.execPath, [path.join(ROOT, "scripts/build-content-pages.js"), "--site", site]);
       execFileSync("python3", [path.join(ROOT, "scripts/build-language-pages.py"), "--site", site]);
       const out = file => fs.readFileSync(path.join(site, file), "utf8");
       const index = read("index.html");
@@ -470,54 +475,104 @@ module.exports = (t) => {
       }
 
       const redirectsOut = out("_redirects");
+      const redirectLines = redirectsOut.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#"));
+      const dynamicRedirects = redirectLines.filter(l => l.includes(":") || l.includes("*"));
+      const staticRedirects = redirectLines.length - dynamicRedirects.length;
+      assert.ok(staticRedirects <= 2000, `Cloudflare _redirects statisch > 2000 (${staticRedirects})`);
+      assert.ok(dynamicRedirects.length <= 100, `Cloudflare _redirects dynamisch > 100 (${dynamicRedirects.length})`);
+
       const pages = Object.fromEntries([...redirectsOut.matchAll(/^\/(\S*) \/(\S+\.html) 200$/gm)].map(m => [m[1], m[2]]));
       const redirects301 = new Map([...redirectsOut.matchAll(/^\/(\S+) \/(\S+) 301$/gm)].map(m => [m[1], m[2]]));
       const sitemapOut = out("sitemap.xml");
       const addresses = [...sitemapOut.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-      // Inhalt und Links der Wissensseiten prüft die Suite knowledge-pages
-      const articles = Object.keys(pages).filter(page => /^(?:wissen|en\/knowledge)(\/|$)/.test(page));
-      assert.equal(articles.length, 2 * t.sb.getLocalizedKnowledgeArticles().length + 2);
+      const legalDe = ["imprint.html", "privacy.html", "terms.html", "licenses.html"];
+      const legalEn = ["en/imprint", "en/privacy", "en/terms", "en/licenses"];
+      // Inhalt und Links der Wissensseiten (alle 21 Sprachen) sowie Nachschlagewerk/Werkzeuge/Üben
+      const articles = Object.keys(pages).filter(page => /^(?:wissen|[a-z]{2}\/knowledge)(\/|$)/.test(page));
+      const contentPages = Object.keys(pages).filter(page => /^(?:nachschlagewerk|en\/reference|werkzeuge|en\/tools|ueben|en\/practice)(\/|$)/.test(page));
+      assert.equal(articles.length, (languages.length + 1) * (t.sb.getLocalizedKnowledgeArticles().length + 1));
+      assert.equal(contentPages.length, 96, "56 Nachschlagewerk + 22 Werkzeuge + 18 Üben");
       assert.deepEqual(
         addresses.sort(),
-        ["", "android", "en/android", "entdecken", "en/discover", "lehrkraefte", "en/teachers", ...articles, ...languages].map(page => `https://lauscher.app/${page}`).sort()
+        ["", "android", "en/android", "entdecken", "en/discover", "lehrkraefte", "en/teachers", ...legalDe, ...legalEn, ...articles, ...contentPages, ...languages].map(page => `https://lauscher.app/${page}`).sort()
       );
       assert.equal(redirects301.get("teachers"), "en/teachers", "301 /teachers -> /en/teachers");
       assert.equal(redirects301.get("knowledge"), "en/knowledge", "301 /knowledge -> /en/knowledge");
       assert.ok(redirects301.get("knowledge/find-beat-one") === "en/knowledge/find-beat-one", "301 /knowledge/<slug>");
+      const hasTrailing301 = page => {
+        if (redirects301.get(`${page}/`) === page) return true;
+        const prefix = page.includes("/") ? page.slice(0, page.lastIndexOf("/")) : "";
+        return Boolean(prefix && redirects301.get(`${prefix}/:page/`) === `${prefix}/:page`);
+      };
       for (const page of Object.keys(pages)) {
-        if (page) assert.equal(redirects301.get(`${page}/`), page, `Trailing-Slash-301 fehlt für /${page}/`);
+        if (page) assert.ok(hasTrailing301(page), `Trailing-Slash-301 fehlt für /${page}/`);
       }
-      assert.ok(sitemapOut.includes("<lastmod>"), "Sitemap-lastmod für Wissensseiten fehlt");
+      // Alle Sitemap-Einträge haben <lastmod> und xhtml:link hreflang
+      for (const block of sitemapOut.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+        assert.ok(block[1].includes("<lastmod>"), `Sitemap <lastmod> fehlt: ${block[1]}`);
+        assert.ok(block[1].includes("xhtml:link"), `Sitemap hreflang fehlt: ${block[1]}`);
+      }
       const headerRules = out("_headers").split("\n").filter(line => line.startsWith("/"));
       assert.ok(headerRules.length <= 100, `Cloudflare _headers überschreitet 100 Regeln (${headerRules.length})`);
       execFileSync("python3", ["-c", "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])", path.join(site, "sitemap.xml")]);
       const headerMatches = page => {
-        const candidates = [page, page.replace(/\/[^/]+$/, "/:page")];
+        const candidates = [
+          page,
+          page.replace(/\/[^/]+$/, "/:page"),
+          page.replace(/^[a-z]{2}\/knowledge$/, ":lang/knowledge"),
+          page.replace(/^[a-z]{2}\/knowledge\/[^/]+$/, ":lang/knowledge/:page"),
+        ];
         return candidates.some(cand => new RegExp(`^/${cand.replace(/[.+?^${}()|[\]\\]/g, "\\$&")}\\n\\s+Cache-Control:.*\\bno-transform\\b`, "m").test(out("_headers")));
+      };
+      const expectedOgImage = page => {
+        if (["lehrkraefte", "en/teachers"].includes(page)) return "https://lauscher.app/share-preview-teachers.jpg";
+        if (["android", "en/android"].includes(page)) return "https://lauscher.app/share-preview-android.jpg";
+        if (["entdecken", "en/discover"].includes(page)) return "https://lauscher.app/share-preview-discover.jpg";
+        if (/^(?:wissen|[a-z]{2}\/knowledge|nachschlagewerk|en\/reference|werkzeuge|en\/tools|ueben|en\/practice)(?:\/|$)/.test(page)) return "https://lauscher.app/share-preview-knowledge.jpg";
+        return "https://lauscher.app/share-preview.jpg";
       };
       for (const [page, file] of Object.entries(pages)) {
         const html = out(file);
         const value = (attribute, name) => html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]+)"`))?.[1];
-        const lang = page.startsWith("en/") ? "en" : languages.includes(page) ? page : "de";
+        const prefixLang = page.match(/^([a-z]{2})\//)?.[1];
+        const lang = prefixLang && languages.includes(prefixLang) ? prefixLang : languages.includes(page) ? page : "de";
         assert.ok(html.includes(`<html lang="${t.sb.getLanguageConfig(lang).htmlLang}"`), `${file}: lang`);
         assert.equal(/<html [^>]*dir="rtl"/.test(html), t.sb.getLanguageConfig(lang).dir === "rtl", `${file}: dir`);
         assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
         assert.equal(value("property", "og:url"), `https://lauscher.app/${page}`, `${file}: og:url`);
         const title = html.match(/<title>([^<]+)</)[1];
+        assert.ok(title.length <= 60, `${file}: Titel > 60 (${title.length}): ${title}`);
         assert.equal(value("property", "og:title"), title, `${file}: og:title`);
         assert.ok(value("name", "description"), `${file}: Beschreibung fehlt`);
         assert.equal(value("property", "og:description"), value("name", "description"), `${file}: og:description`);
-        assert.equal(value("property", "og:image"), "https://lauscher.app/share-preview.jpg", `${file}: og:image`);
+        assert.equal(value("property", "og:image"), expectedOgImage(page), `${file}: og:image`);
+        assert.ok(html.includes('property="og:locale:alternate"'), `${file}: og:locale:alternate fehlt`);
         assert.ok(headerMatches(page), `${file}: no-transform fehlt für /${page}`);
-        if (["lehrkraefte", "en/teachers", "android", "en/android", "entdecken", "en/discover"].includes(page)) {
+        const bodyOnly = html.slice(html.indexOf("<body"), html.lastIndexOf("<script"));
+        if (["lehrkraefte", "android", "entdecken"].includes(page)) {
+          assert.ok(!/\bclass="(?:[^"]*\s)?en(?:\s[^"]*)?"/.test(bodyOnly), `${file}: fremde .en-Elemente im DE-Body`);
+        }
+        if (["en/teachers", "en/android", "en/discover"].includes(page)) {
+          assert.ok(!/\bclass="(?:[^"]*\s)?de(?:\s[^"]*)?"/.test(bodyOnly), `${file}: fremde .de-Elemente im EN-Body`);
+          assert.ok(!/href="\.\//.test(bodyOnly), `${file}: relativer ./-Link im EN-Body`);
+        }
+        if (["lehrkraefte", "en/teachers", "android", "en/android", "entdecken", "en/discover", ...legalEn].includes(page)) {
           assert.ok(html.includes('hreflang="x-default"'), `${file}: hreflang x-default fehlt`);
         }
         if (["lehrkraefte", "en/teachers"].includes(page)) {
-          assert.equal((html.match(/teachers-page\/task-(?:de|en)\.webp/g) || []).length, 1, `${file}: genau ein Hero-Bild`);
+          assert.equal((bodyOnly.match(/teachers-page\/task-(?:de|en)\.webp/g) || []).length, 1, `${file}: genau ein Hero-Bild`);
+          assert.ok(html.includes('"@type":"FAQPage"') && html.includes('"@type":"HowTo"') && html.includes('"@type":"BreadcrumbList"'), `${file}: JSON-LD unvollständig`);
         }
         if (["android", "en/android"].includes(page)) {
-          assert.equal((html.match(/android-page\/home-(?:de|en)\.webp/g) || []).length, 1, `${file}: genau ein Hero-Bild`);
-          assert.ok(html.includes('"@type":"MobileApplication"'), `${file}: MobileApplication JSON-LD fehlt`);
+          assert.equal((bodyOnly.match(/android-page\/home-(?:de|en)\.webp/g) || []).length, 1, `${file}: genau ein Hero-Bild`);
+          assert.ok(!html.includes('<section class="band gallery" aria-labelledby="examples" hidden>'), `${file}: Galerie soll statisch sichtbar sein`);
+          assert.ok(html.includes('"@type":"MobileApplication"') && html.includes('"softwareVersion":') && html.includes('"@type":"FAQPage"') && html.includes('"@type":"HowTo"'), `${file}: Android JSON-LD unvollständig`);
+        }
+        if (["entdecken", "en/discover"].includes(page)) {
+          assert.ok(html.includes('class="page-title"') && html.includes('"@type":"ItemList"') && html.includes('"@type":"BreadcrumbList"'), `${file}: Discover H1/JSON-LD fehlt`);
+        }
+        if (legalEn.includes(page)) {
+          assert.ok(!html.includes("Please enable JavaScript"), `${file}: EN-Rechtstext nicht vorgerendert`);
         }
         if (page !== "" && !languages.includes(page)) continue;
         assert.ok(html.includes('rel="alternate" hreflang="x-default" href="https://lauscher.app/en"'), `${file}: hreflang im Kopf fehlt`);
@@ -530,17 +585,27 @@ module.exports = (t) => {
           assert.ok(html.includes(`class="welcome-lang-btn is-suggested" data-welcome-lang="${lang}"`), `${file}: Sprache nicht hervorgehoben`);
         }
       }
+      for (const file of legalDe) {
+        const html = out(file);
+        assert.ok(!html.includes("Bitte JavaScript aktivieren"), `${file}: DE-Rechtstext nicht vorgerendert`);
+        assert.ok(html.includes('hreflang="en"'), `${file}: hreflang fehlt`);
+      }
     } finally {
       fs.rmSync(site, { recursive: true, force: true });
     }
-    assert.match(fs.readFileSync(path.join(dir, "robots.txt"), "utf8"), /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
+    const robotsTxt = fs.readFileSync(path.join(dir, "robots.txt"), "utf8");
+    assert.match(robotsTxt, /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
+    assert.match(robotsTxt, /^Disallow: \/sync\/$/m);
+    assert.match(robotsTxt, /^Disallow: \/android\/\*\.part\*$/m);
     const deploy = read(".github/workflows/deploy.yml");
-    for (const file of ["robots.txt", "share-preview.jpg", "404.html"]) {
-      assert.ok(fs.existsSync(path.join(dir, file)) && deploy.includes(`.github/cloudflare/${file}`), `${file} geht nicht online`);
+    for (const file of ["robots.txt", "share-preview.jpg", "share-preview-teachers.jpg", "share-preview-android.jpg", "share-preview-discover.jpg", "share-preview-knowledge.jpg", "404.html"]) {
+      assert.ok(fs.existsSync(path.join(dir, file)), `${file} fehlt in .github/cloudflare/`);
     }
+    assert.ok(deploy.includes(".github/cloudflare/share-preview*.jpg"), "share-preview*.jpg geht nicht online");
     assert.ok(deploy.includes("build-knowledge-pages.js --site _site"));
-    assert.ok(deploy.indexOf("build-knowledge-pages.js --site") < deploy.indexOf("build-language-pages.py --site"), "Die Sitemap entsteht zuletzt");
-    assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \["\.\/wissen", "\.\/knowledge", "\.\/en\/knowledge"\]/, "Der Service Worker zeigt sonst die App statt der Seite");
+    assert.ok(deploy.includes("build-content-pages.js --site _site"));
+    assert.ok(deploy.indexOf("build-content-pages.js --site") < deploy.indexOf("build-language-pages.py --site"), "Die Sitemap entsteht zuletzt");
+    assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \[[^\]]*"\.\/wissen"[^\]]*"\.\/nachschlagewerk"[^\]]*"\.\/werkzeuge"[^\]]*"\.\/ueben"[^\]]*"\.\/en\/knowledge"[^\]]*"\.\/ar\/knowledge"/, "Der Service Worker zeigt sonst die App statt der Seite");
   });
 
   t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {
