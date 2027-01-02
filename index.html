@@ -68,10 +68,10 @@
   <link rel="stylesheet" href="css/knowledge-figures-notation.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/knowledge-figures-timeline.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/guide-figures.css" media="print" data-lazy-css>
-  <link rel="stylesheet" href="css/color-vision.css">
-  <link rel="stylesheet" href="css/tutti-frutti.css">
+  <link rel="stylesheet" href="css/color-vision.css" media="print" data-lazy-css>
+  <link rel="stylesheet" href="css/tutti-frutti.css" media="print" data-lazy-css>
   <link rel="stylesheet" href="css/exercise-fit-touch.css">
-  <link rel="stylesheet" href="css/forced-colors.css">
+  <link rel="stylesheet" href="css/forced-colors.css" media="(forced-colors: active)">
   <script>
     (function () {
       try {
@@ -159,6 +159,11 @@
         }
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.setAttribute("data-appearance", effective);
+        var activeThemeCss = theme.indexOf("cvd-") === 0 ? "css/color-vision.css" : (theme === "tuttifrutti" ? "css/tutti-frutti.css" : "");
+        if (activeThemeCss) {
+          var themeLink = document.querySelector('link[rel="stylesheet"][href="' + activeThemeCss + '"]');
+          if (themeLink) themeLink.media = "all";
+        }
         if (window.Capacitor && ((typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) || window.Capacitor.isNative)) {
           document.documentElement.setAttribute("data-native-app", "1");
         }

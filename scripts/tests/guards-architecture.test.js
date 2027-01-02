@@ -466,6 +466,9 @@ module.exports = (t) => {
       execFileSync("python3", [path.join(ROOT, "scripts/build-language-pages.py"), "--site", site]);
       const out = file => fs.readFileSync(path.join(site, file), "utf8");
       const index = read("index.html");
+      const deployedIndex = out("index.html");
+      assert.ok(index.length - deployedIndex.length >= 50000, `Deploy-index.html sollte ohne Kommentare/Einrückung deutlich kleiner sein (${deployedIndex.length} vs ${index.length})`);
+      assert.ok(!deployedIndex.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").includes("<!--"), "Deploy-index.html enthält noch HTML-Kommentare");
       const startPages = JSON.parse(read("i18n/start-pages.json"));
       const texts = startPages.app;
       const languages = [...require("vm").runInContext("Object.keys(APP_LANGUAGES)", t.sb)].filter(lang => lang !== "de" && t.sb.isLanguageAvailable(lang));

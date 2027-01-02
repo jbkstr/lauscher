@@ -1091,7 +1091,10 @@ function initLocalReminders() {
     _localReminderActionBound = true;
     try {
       plugin.addListener("localNotificationActionPerformed", (action) => {
-        openReminderTarget(action?.notification?.extra?.target);
+        const target = action?.notification?.extra?.target;
+        const open = () => openReminderTarget(target);
+        if (typeof whenExerciseScriptsReady === "function") whenExerciseScriptsReady(open);
+        else open();
       });
     } catch (_) {
       // Listener optional

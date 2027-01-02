@@ -43,6 +43,7 @@ module.exports = (t) => {
 
   t.test("Empfang: während des Starts wartet der Link, danach öffnet er seine Karte, eine Prüfung geht vor", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
+    t.getLex("_sharedLinksReady = false");
     const calls = [];
     let welcome = false;
     let languageOpen = false;

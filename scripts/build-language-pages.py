@@ -54,6 +54,27 @@ EN_SITE_LINKS = (
 )
 
 LEGAL_KINDS = ("imprint", "privacy", "terms", "licenses")
+RAW_HTML_BLOCK_RE = re.compile(
+    r"(<(?:script|style|pre|textarea)\b[^>]*>[\s\S]*?</(?:script|style|pre|textarea)>)",
+    re.I,
+)
+HTML_COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
+
+
+def compact_deploy_html(html: str) -> str:
+    """Entfernt HTML-Kommentare und Zeileneinrückung außerhalb von script/style/pre/textarea.
+    Cloudflare liefert Startseiten wegen no-transform unkomprimiert aus – das spart ~80 KB je Seite."""
+    parts = RAW_HTML_BLOCK_RE.split(html)
+    out: list[str] = []
+    for idx, part in enumerate(parts):
+        if idx % 2 == 1:
+            out.append(part)
+            continue
+        cleaned = HTML_COMMENT_RE.sub("", part)
+        lines = [line.strip() for line in cleaned.splitlines() if line.strip()]
+        if lines:
+            out.append("\n".join(lines))
+    return "\n".join(out) + "\n"
 
 
 def load_texts() -> dict:
@@ -710,14 +731,14 @@ def build_site(site: Path) -> None:
     raw_index = (site / "index.html").read_text(encoding="utf-8")
     de_index = inject_start_hreflangs(raw_index, hreflang_tags, "index.html")
     de_index_full = set_start_og_locale_alternates(de_index, "de_DE", all_start_locales, "index.html")
-    (site / "index.html").write_text(de_index_full, encoding="utf-8")
+    (site / "index.html").write_text(compact_deploy_html(de_index_full), encoding="utf-8")
 
     for lang, text in texts["app"].items():
         page_html = build_head(de_index, lang, lang, text, "index.html")
         page_html = set_start_og_locale_alternates(page_html, text["locale"], all_start_locales, f"{lang}.html")
         page_html = localize_start_jsonld(page_html, lang, lang, text["description"], f"{lang}.html")
         page_html = localize_welcome_screen(page_html, lang, text, f"{lang}.html")
-        (site / f"{lang}.html").write_text(page_html, encoding="utf-8")
+        (site / f"{lang}.html").write_text(compact_deploy_html(page_html), encoding="utf-8")
 
     release = read_android_release(site)
     build_teachers_pages(site, texts)

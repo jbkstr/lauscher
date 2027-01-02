@@ -134,7 +134,11 @@ function initSharedLinks() {
   const capApp = getCapacitorNativePlugin("App");
   if (typeof capApp?.addListener !== "function") return;
   // Kommt auf beiden Plattformen auch beim Kaltstart. getLaunchUrl würde denselben Link ein zweites Mal liefern
-  capApp.addListener("appUrlOpen", event => openSharedLinkFromSystem(event?.url));
+  capApp.addListener("appUrlOpen", event => {
+    const open = () => openSharedLinkFromSystem(event?.url);
+    if (typeof whenExerciseScriptsReady === "function") whenExerciseScriptsReady(open);
+    else open();
+  });
   capApp.addListener("appStateChange", event => { if (event?.isActive) refreshSharedLinksSwitch(); });
   document.getElementById("sharedLinksSwitch")?.addEventListener("click", toggleSharedLinksInApp);
   refreshSharedLinksSwitch();
