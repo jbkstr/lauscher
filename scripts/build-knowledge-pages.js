@@ -35,6 +35,12 @@ const PUBLISHER = {
 const OG_IMAGE = `${SITE}share-preview-knowledge.jpg`;
 const LANGUAGES = JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/locales.json"), "utf8"));
 const LANG_CODES = Object.keys(LANGUAGES);
+const REF_PAGES = JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/reference-pages.json"), "utf8")).refs;
+const CONTENT_TOOLS = JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/content-pages.json"), "utf8")).tools;
+const TOOL_SLUG_BY_ID = {
+  de: Object.fromEntries(CONTENT_TOOLS.map(t => [t.id, t.de.slug])),
+  en: Object.fromEntries(CONTENT_TOOLS.map(t => [t.id, t.en.slug]))
+};
 
 const escape = text => String(text).replace(/[&<>"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
 const plain = html => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -155,9 +161,22 @@ function buildBody(article, lang, slugs) {
     const link = attributes.match(/data-open-article-link="([^"]+)"/)?.[1];
     if (link) return `<a class="more" href="/${folder}/${slugs[link]}">${label}</a>`;
     const ref = attributes.match(/data-jump-ref="([^"]+)"/)?.[1];
-    if (ref) return `<a class="more" href="${app}#go=ref/${ref}">${label}</a>`;
+    if (ref) {
+      const refEntry = REF_PAGES[ref];
+      if (refEntry && (lang === "de" || lang === "en")) {
+        const refFolder = lang === "de" ? "nachschlagewerk" : "en/reference";
+        return `<a class="more" href="/${refFolder}/${refEntry[lang][0]}">${label}</a>`;
+      }
+      return `<a class="more" href="${app}#go=ref/${ref}">${label}</a>`;
+    }
     const tool = attributes.match(/data-open-tool="([^"]+)"/)?.[1] || Object.entries(TOOL_BUTTONS).find(([name]) => attributes.includes(name))?.[1];
-    if (tool) return `<a class="more" href="${app}#go=tool/${tool}">${label}</a>`;
+    if (tool) {
+      if ((lang === "de" || lang === "en") && TOOL_SLUG_BY_ID[lang][tool]) {
+        const toolFolder = lang === "de" ? "werkzeuge" : "en/tools";
+        return `<a class="more" href="/${toolFolder}/${TOOL_SLUG_BY_ID[lang][tool]}">${label}</a>`;
+      }
+      return `<a class="more" href="${app}#go=tool/${tool}">${label}</a>`;
+    }
     throw new Error(`${article.id}: unbekannter Knopf ${source.slice(0, 160)}`);
   });
   const withoutTwin = html.replace(/<h2>([\s\S]*?)<\/h2>/, (heading, text) => sameText(article.title, plain(text)) ? "" : heading);
@@ -246,6 +265,9 @@ ${main}
 
   <footer class="band">
     <a href="${t.app}">${escape(t.footer.app)}</a>
+    <a href="${lang === "de" ? "/nachschlagewerk" : "/en/reference"}">${lang === "de" ? "Nachschlagewerk" : "Reference"}</a>
+    <a href="${lang === "de" ? "/werkzeuge" : "/en/tools"}">${lang === "de" ? "Werkzeuge" : "Tools"}</a>
+    <a href="${lang === "de" ? "/ueben" : "/en/practice"}">${lang === "de" ? "Üben" : "Practice"}</a>
     <a href="${t.discover}">${escape(t.footer.discover)}</a>
     <a href="${t.teachers}">${escape(t.footer.teachers)}</a>
     <a href="${t.android}">${escape(t.footer.android)}</a>

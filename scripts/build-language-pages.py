@@ -108,6 +108,41 @@ def load_article_meta() -> tuple[dict[str, str], list[list[tuple[str, str]]]]:
         hub_group.append((cfg["htmlLang"], cfg["folder"]))
     hub_group.append(("x-default", locales["en"]["folder"]))
     groups.insert(0, hub_group)
+
+    # Nachschlagewerk, Werkzeuge & Übungsseiten (scripts/build-content-pages.js)
+    ref_path = ROOT / "knowledge-pages" / "reference-pages.json"
+    if ref_path.is_file():
+        refs = json.loads(ref_path.read_text(encoding="utf-8")).get("refs", {})
+        ref_latest = ""
+        for entry in refs.values():
+            mod = entry.get("modified", "")
+            if mod > ref_latest:
+                ref_latest = mod
+            de_addr = f"nachschlagewerk/{entry['de'][0]}"
+            en_addr = f"en/reference/{entry['en'][0]}"
+            if mod:
+                lastmods[de_addr] = mod
+                lastmods[en_addr] = mod
+            groups.append([("de", de_addr), ("en", en_addr), ("x-default", en_addr)])
+        if ref_latest:
+            lastmods["nachschlagewerk"] = ref_latest
+            lastmods["en/reference"] = ref_latest
+        groups.append([("de", "nachschlagewerk"), ("en", "en/reference"), ("x-default", "en/reference")])
+
+    content_path = ROOT / "knowledge-pages" / "content-pages.json"
+    if content_path.is_file():
+        cfg = json.loads(content_path.read_text(encoding="utf-8"))
+        c_mod = git_lastmod("knowledge-pages/content-pages.json") or "2027-01-02"
+        for section, de_dir, en_dir in (("tools", "werkzeuge", "en/tools"), ("practice", "ueben", "en/practice")):
+            lastmods[de_dir] = c_mod
+            lastmods[en_dir] = c_mod
+            groups.append([("de", de_dir), ("en", en_dir), ("x-default", en_dir)])
+            for item in cfg.get(section, []):
+                de_addr = f"{de_dir}/{item['de']['slug']}"
+                en_addr = f"{en_dir}/{item['en']['slug']}"
+                lastmods[de_addr] = c_mod
+                lastmods[en_addr] = c_mod
+                groups.append([("de", de_addr), ("en", en_addr), ("x-default", en_addr)])
     return lastmods, groups
 
 
@@ -706,7 +741,10 @@ def build_site(site: Path) -> None:
     for page in pages:
         if not page:
             continue
-        if page.startswith("wissen/") or re.match(r"^[a-z]{2}/knowledge/", page):
+        if (
+            page.startswith(("wissen/", "nachschlagewerk/", "werkzeuge/", "ueben/", "en/reference/", "en/tools/", "en/practice/"))
+            or re.match(r"^[a-z]{2}/knowledge/", page)
+        ):
             prefix = page.rsplit("/", 1)[0]
             rule = f"/{prefix}/:page/ /{prefix}/:page 301\n"
             if rule not in dynamic_prefixes:

@@ -57,11 +57,14 @@ ONLINE_PAGES = (
 )
 KNOWLEDGE_PAGES = (
     "./wissen", "./knowledge",
+    "./nachschlagewerk", "./en/reference",
+    "./werkzeuge", "./en/tools",
+    "./ueben", "./en/practice",
     "./en/knowledge", "./fr/knowledge", "./es/knowledge", "./it/knowledge", "./nl/knowledge",
     "./da/knowledge", "./no/knowledge", "./pl/knowledge", "./cs/knowledge", "./hu/knowledge",
     "./sv/knowledge", "./tr/knowledge", "./el/knowledge", "./fi/knowledge", "./pt/knowledge",
     "./ja/knowledge", "./ko/knowledge", "./uk/knowledge", "./ur/knowledge", "./ar/knowledge",
-)  # samt allen Seiten darunter (scripts/build-knowledge-pages.js)
+)  # samt allen Seiten darunter (scripts/build-knowledge-pages.js, build-content-pages.js)
 ANDROID_DOWNLOADS = "./android/"  # darunter liegt die APK selbst (.github/cloudflare/apk-download.js)
 
 

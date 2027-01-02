@@ -204,6 +204,17 @@ main > .list:first-child { margin-top: 0; }
 footer { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-block: 18px 28px; border-top: 1px solid var(--border-soft); }
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* Nachschlagewerk, Werkzeuge & Übungsseiten (scripts/build-content-pages.js) */
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.go.secondary { background: var(--surface-white); color: var(--raccoon-dark); border: 1.5px solid var(--border-strong); }
+.content-section { display: grid; gap: 14px; margin-top: 32px; }
+.content-section ul, .content-section ol { display: grid; gap: 10px; margin: 0; padding-inline-start: 1.35em; }
+.faq-list { display: grid; gap: 16px; margin: 0; }
+.faq-item { padding: 16px 18px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface-white); }
+.faq-item dt { color: var(--raccoon-dark); font-weight: 700; margin-bottom: 6px; }
+.faq-item dd { margin: 0; }
+.ref-note { padding: 14px 16px; border-radius: 14px; background: var(--surface-warm); color: var(--raccoon-dark); }
+
 @media (max-width: 359px) { .top nav a { padding-inline: 8px; font-size: 1rem; } .article-highlight-box, .k-meta-box { padding: 16px; } }
 @media (min-width: 620px) {
   .k-compare-grid, .physics-fact-grid, .nns-legend-grid { grid-template-columns: 1fr 1fr; }

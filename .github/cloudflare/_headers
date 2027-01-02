@@ -32,6 +32,24 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /:lang/knowledge/:page
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/nachschlagewerk
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/nachschlagewerk/:page
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/en/reference/:page
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/werkzeuge
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/werkzeuge/:page
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/en/tools/:page
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ueben
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ueben/:page
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/en/practice/:page
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 # Statische Assets für die öffentlichen Nicht-SW-Seiten: 7 Tage im Browser-Cache (ohne no-transform, damit Kompression greift)
 /css/fonts/*
   Cache-Control: public, max-age=604800

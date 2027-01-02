@@ -1,0 +1,875 @@
+{
+  "tools": [
+    {
+      "id": "tuner",
+      "go": "#go=tool/tuner",
+      "refs": ["intonation", "physics", "plucked"],
+      "articles": ["art-matching-pitch", "art-temperament"],
+      "de": {
+        "slug": "stimmgeraet",
+        "title": "Online-Stimmgerät kostenlos & ohne Werbung",
+        "h1": "Online-Stimmgerät für Gitarre, Stimme & Instrumente",
+        "desc": "Kostenloses chromatisches Online-Stimmgerät im Browser: genaue Cent-Anzeige, Kammerton-Wahl, ohne Werbung und ohne Konto.",
+        "lead": "Stimme Gitarre, Bass, Ukulele, Streich- oder Blasinstrumente sowie deine Stimme direkt im Browser – lokal auf deinem Gerät, ohne Aufnahme und ohne Werbung.",
+        "bullets": [
+          "Chromatische Tonerkennung mit klarer Cent-Abweichung und Referenzton",
+          "Einstellbarer Kammerton (z. B. 440 Hz, 442 Hz, 432 Hz)",
+          "Funktioniert nach dem ersten Laden auch komplett offline",
+          "Mikrofon-Auswertung läuft ausschließlich lokal – kein Ton wird übertragen"
+        ],
+        "steps": [
+          "Stimmgerät in Lauscher öffnen und einmalig den Mikrofonzugriff erlauben.",
+          "Einen einzelnen Ton klar anspielen oder singen – die Anzeige zeigt Notenname und Cent-Abweichung.",
+          "Saite oder Tonhöhe nachstellen, bis der Zeiger ruhig in der Mitte steht."
+        ],
+        "faqs": [
+          ["Funktioniert das Stimmgerät für Gitarre, Bass und Gesang?", "Ja. Es erkennt chromatisch alle zwölf Halbtöne und eignet sich für Gitarre, Bass, Ukulele, Violine, Blasinstrumente und Gesang."],
+          ["Wird mein Mikrofonton aufgenommen oder gesendet?", "Nein. Die Tonhöhen-Auswertung läuft vollständig im Browser auf deinem Gerät; es wird nichts aufgezeichnet oder hochgeladen."],
+          ["Brauche ich eine Internetverbindung?", "Nach dem ersten Laden funktioniert das Stimmgerät dank Offline-Speicher auch im Proberaum ohne Empfang."]
+        ]
+      },
+      "en": {
+        "slug": "tuner",
+        "title": "Free Online Chromatic Tuner · No Ads",
+        "h1": "Free online chromatic tuner for guitar, voice & more",
+        "desc": "Free chromatic online tuner right in your browser: accurate cent readout, custom reference pitch, no ads and no account.",
+        "lead": "Tune guitar, bass, ukulele, strings, winds or your voice directly in your browser – processed locally on your device, with zero ads and zero recording.",
+        "bullets": [
+          "Chromatic pitch detection with clear cent readout and reference tone",
+          "Adjustable concert pitch (440 Hz, 442 Hz, 432 Hz and more)",
+          "Works offline once loaded — ideal for rehearsal rooms",
+          "Microphone audio is analyzed locally and never recorded or uploaded"
+        ],
+        "steps": [
+          "Open the tuner in Lauscher and allow microphone access.",
+          "Play or sing a single steady note to see the note name and cent offset.",
+          "Adjust until the indicator settles cleanly in the center."
+        ],
+        "faqs": [
+          ["Does this tuner work for guitar, bass and voice?", "Yes. It detects all twelve chromatic pitches and works with guitar, bass, ukulele, strings, winds and voice."],
+          ["Is my microphone audio recorded or sent to a server?", "No. Pitch analysis runs 100% locally in your browser; nothing is recorded or transmitted."],
+          ["Does it work offline?", "Yes. Once Lauscher has loaded once, the tuner works without an internet connection."]
+        ]
+      }
+    },
+    {
+      "id": "metronome",
+      "go": "#go=tool/metronome",
+      "refs": ["rhythm", "rhythm-instruments"],
+      "articles": ["art-downbeat", "art-jazz-phrasing"],
+      "de": {
+        "slug": "metronom",
+        "title": "Online-Metronom kostenlos · Takt & Unterteilungen",
+        "h1": "Kostenloses Online-Metronom mit Taktarten & Tap-Tempo",
+        "desc": "Präzises Online-Metronom direkt im Browser: BPM, Tap-Tempo, Taktarten, Unterteilungen und Offline-Modus, ganz ohne Werbung.",
+        "lead": "Halte deinen Puls stabil beim Üben: mit sauberem Web-Audio-Timing, betonter Eins, wählbaren Taktarten, Unterteilungen und Tap-Tempo.",
+        "bullets": [
+          "Präzises Audio-Clock-Timing statt ungenauer Browser-Timer",
+          "Frei wählbare Taktarten (2/4, 3/4, 4/4, 6/8 u. a.) und Unterteilungen",
+          "Tap-Tempo zum schnellen Ermitteln der Song-Geschwindigkeit",
+          "Kostenlos, werbefrei und offline nutzbar"
+        ],
+        "steps": [
+          "Metronom in Lauscher öffnen und BPM einstellen oder den Puls eintippen.",
+          "Gewünschte Taktart und ggf. Achtel- oder Triolen-Unterteilungen wählen.",
+          "Starten und zuerst einen Takt leise mitzählen, bevor du einsteigst."
+        ],
+        "faqs": [
+          ["Wie genau läuft das Online-Metronom?", "Lauscher plant jeden Klick direkt über die Web-Audio-Clock des Geräts, wodurch der Puls auch bei schwächeren Geräten stabil bleibt."],
+          ["Kann ich das Tempo eines Songs eintippen?", "Ja, über Tap-Tempo ermittelst du direkt die passende BPM-Zahl."],
+          ["Funktioniert das Metronom auch auf dem Handy?", "Ja, auf iPhone, Android, Tablet und Computer – auch installiert vom Home-Bildschirm oder als Android-App."]
+        ]
+      },
+      "en": {
+        "slug": "metronome",
+        "title": "Free Online Metronome · Tap Tempo & Subdivisions",
+        "h1": "Free online metronome with time signatures & tap tempo",
+        "desc": "Accurate online metronome in your browser: BPM, tap tempo, time signatures, subdivisions and offline use with no ads.",
+        "lead": "Keep your pulse steady while practicing: precise Web Audio timing, accented beat one, flexible meters, subdivisions and tap tempo.",
+        "bullets": [
+          "Sample-accurate Web Audio scheduling instead of jittery timers",
+          "Flexible time signatures (2/4, 3/4, 4/4, 6/8 and more) and subdivisions",
+          "Tap tempo to match any song’s BPM in seconds",
+          "Free, ad-free and works offline"
+        ],
+        "steps": [
+          "Open the metronome in Lauscher and dial in your BPM or tap the tempo.",
+          "Pick the time signature and any eighth-note or triplet subdivisions.",
+          "Press start and count one full bar before you play."
+        ],
+        "faqs": [
+          ["How accurate is this online metronome?", "Lauscher schedules clicks directly on the browser’s Web Audio clock for tight, steady timing."],
+          ["Does it include tap tempo?", "Yes — tap along to a song to set the BPM immediately."],
+          ["Can I use it on mobile without internet?", "Yes, it runs on phones, tablets and desktops and keeps working offline once loaded."]
+        ]
+      }
+    },
+    {
+      "id": "circle",
+      "go": "#go=tool/circle",
+      "refs": ["circle-of-fifths", "keys", "cadences"],
+      "articles": ["art-mnemonics", "art-finding-key"],
+      "de": {
+        "slug": "quintenzirkel",
+        "title": "Interaktiver Quintenzirkel mit Tonarten & Akkorden",
+        "h1": "Interaktiver Quintenzirkel zum Anhören & Nachschlagen",
+        "desc": "Interaktiver Quintenzirkel kostenlos im Browser: Dur- und Molltonarten, Vorzeichen, Stufenakkorde und echte Klangbeispiele.",
+        "lead": "Tippe jede Tonart im Quintenzirkel an, sieh sofort Vorzeichen, Paralleltonart und leitereigene Akkorde und hör dir Tonleiter oder Kadenz direkt an.",
+        "bullets": [
+          "Alle 12 Dur- und Molltonarten mit Vorzeichen-Anzeige im Notensystem",
+          "Leitereigene Stufenakkorde (I–vii°) auf einen Blick",
+          "Direktes Anhören von Tonika, Tonleiter und Kadenz",
+          "Umschaltbar zwischen deutscher (H/B) und internationaler (B/Bb) Notation"
+        ],
+        "steps": [
+          "Interaktiven Quintenzirkel in Lauscher öffnen.",
+          "Eine beliebige Tonart antippen, um Vorzeichen, Paralleltonart und Akkorde anzuzeigen.",
+          "Auf die Klangknöpfe tippen, um die Tonart sofort im Ohr zu verankern."
+        ],
+        "faqs": [
+          ["Zeigt der Quintenzirkel auch Molltonarten und Akkorde?", "Ja. Zu jeder Dur-Tonart siehst du die parallele Molltonart sowie die passenden Stufenakkorde."],
+          ["Kann ich die Tonarten auch anhören?", "Ja, jede gewählte Tonart lässt sich in Lauscher sofort als Klang und Kadenz abspielen."],
+          ["Unterstützt er deutsche Notennamen (H und B)?", "Ja. Auf Deutsch nutzt Lauscher standardmäßig H und B, auf Wunsch umschaltbar auf B und Bb."]
+        ]
+      },
+      "en": {
+        "slug": "circle-of-fifths",
+        "title": "Interactive Circle of Fifths · Keys & Chords",
+        "h1": "Interactive circle of fifths with audio & chords",
+        "desc": "Free interactive circle of fifths in your browser: major and minor keys, key signatures, diatonic chords and instant audio.",
+        "lead": "Tap any key on the circle of fifths to see its key signature, relative minor and diatonic chords — and hear the scale or cadence right away.",
+        "bullets": [
+          "All 12 major and minor keys with staff key signatures",
+          "Diatonic scale-degree chords (I–vii°) at a glance",
+          "Instant playback for tonic, scale and cadence",
+          "Free, offline-capable and ad-free"
+        ],
+        "steps": [
+          "Open the interactive circle of fifths in Lauscher.",
+          "Tap any key to inspect its sharps or flats, relative minor and chords.",
+          "Press play to hear how the key and its main chords sound."
+        ],
+        "faqs": [
+          ["Does it show minor keys and diatonic chords?", "Yes. Each major key displays its relative minor and the matching diatonic chords."],
+          ["Can I listen to the keys?", "Yes — you can play the chords and scale of every selected key directly inside Lauscher."],
+          ["Is it free for classroom use?", "Yes, completely free without accounts, ads or tracking."]
+        ]
+      }
+    },
+    {
+      "id": "capo",
+      "go": "#go=tool/capo",
+      "refs": ["tablature", "keys", "plucked"],
+      "articles": ["art-4chords", "art-nashville-number-system"],
+      "de": {
+        "slug": "kapodaster-rechner",
+        "title": "Kapodaster-Rechner kostenlos · Akkorde umrechnen",
+        "h1": "Kapodaster-Rechner für Gitarre & Ukulele",
+        "desc": "Kapodaster-Rechner online: Finde den besten Kapo-Bund für leichte Gitarren-Griffe, transponiere Akkorde sofort und hör sie an.",
+        "lead": "Finde in Sekunden heraus, in welchem Bund dein Kapodaster die einfachsten offenen Akkordgriffe für einen Song ergibt.",
+        "bullets": [
+          "Rechnet klingende Tonart und gegriffene Akkorde sofort ineinander um",
+          "Zeigt besonders gut spielbare Kapo-Positionen für Gitarre",
+          "Kein Rechnen im Kopf – ideal für Bandprobe, Unterricht und Lagerfeuer",
+          "Kostenlos, ohne Werbung und offline nutzbar"
+        ],
+        "steps": [
+          "Kapodaster-Rechner in Lauscher öffnen.",
+          "Original-Tonart oder Akkordfolge des Songs auswählen.",
+          "Kapo-Bund verschieben und die neuen offenen Griffbilder direkt ablesen."
+        ],
+        "faqs": [
+          ["Wofür brauche ich einen Kapodaster-Rechner?", "Er zeigt dir sofort, welche einfacheren offenen Griffe (z. B. C, G, Am, F) mit Kapodaster exakt dieselbe klingende Tonart ergeben."],
+          ["Hilft der Rechner beim Anpassen an meine Stimmlage?", "Ja. Du kannst sowohl die Kling-Tonart verschieben als auch den passenden Kapo-Bund für deine Stimme finden."],
+          ["Funktioniert er auch ohne Internet?", "Ja, nach einmaligem Laden läuft er komplett offline."]
+        ]
+      },
+      "en": {
+        "slug": "capo-calculator",
+        "title": "Free Guitar Capo Calculator · Easy Chord Shapes",
+        "h1": "Free guitar capo calculator for easy open chords",
+        "desc": "Online guitar capo calculator: find the best capo fret for easy open chords and convert sounding chords to shapes instantly.",
+        "lead": "Find the capo position that turns tricky barre-chord songs into comfortable open guitar shapes in seconds.",
+        "bullets": [
+          "Converts sounding keys and chords into capo shapes immediately",
+          "Highlights comfortable open-chord capo frets for guitar",
+          "Great for rehearsals, teaching and matching your vocal range",
+          "Free, ad-free and works offline"
+        ],
+        "steps": [
+          "Open the capo calculator in Lauscher.",
+          "Pick the song’s sounding key or chords.",
+          "Move the capo fret to compare open chord shapes immediately."
+        ],
+        "faqs": [
+          ["What does a guitar capo calculator do?", "It converts sounding chords into simpler open shapes for any capo fret so you can avoid awkward barre chords."],
+          ["Can I use it to match my vocal range?", "Yes — shift the sounding key to fit your voice and pick the capo fret that feels easiest to play."],
+          ["Is an account required?", "No account, no ads and no tracking."]
+        ]
+      }
+    },
+    {
+      "id": "nashville",
+      "go": "#go=tool/nashville",
+      "refs": ["cadences", "keys"],
+      "articles": ["art-nashville-number-system", "art-4chords"],
+      "de": {
+        "slug": "nashville-zahlensystem",
+        "title": "Nashville-Zahlensystem-Umrechner online kostenlos",
+        "h1": "Nashville-Zahlensystem-Umrechner für alle 12 Tonarten",
+        "desc": "Wandle Akkordfolgen zwischen Akkordsymbolen und Nashville Numbers (1–7) in allen 12 Tonarten um – mit Klangvorschau in Lauscher.",
+        "lead": "Denke Akkordfolgen in Stufenzahlen statt fester Buchstaben: Tippe eine Progression ein, wechsle die Tonart mit einem Klick und hör das Ergebnis an.",
+        "bullets": [
+          "Umrechnung zwischen Akkorden (z. B. C–G–Am–F) und Zahlen (1–5–6m–4)",
+          "Sofortiges Transponieren in alle 12 Dur- und Molltonarten",
+          "Hilft, Songstrukturen schneller auswendig zu lernen und nach Gehör zu spielen",
+          "Direkt verknüpft mit dem Artikel und Hörübungen in Lauscher"
+        ],
+        "steps": [
+          "Nashville-Umrechner in Lauscher öffnen.",
+          "Tonart auswählen und Stufen oder Akkorde antippen.",
+          "Tonart wechseln, um dieselbe Folge sofort in einer neuen Tonart zu lesen und zu hören."
+        ],
+        "faqs": [
+          ["Was ist das Nashville-Zahlensystem?", "Eine Methode, Akkorde nach ihrer Stufe in der Tonart (1 bis 7) zu notieren, damit Bands Songs sofort in jeder Tonart spielen können."],
+          ["Kann ich die Akkordfolge auch anhören?", "Ja, Lauscher spielt die ausgewählten Akkordstufen direkt ab."],
+          ["Ist das Werkzeug kostenlos?", "Ja, kostenlos, werbefrei und ohne Registrierung."]
+        ]
+      },
+      "en": {
+        "slug": "nashville-converter",
+        "title": "Nashville Number System Converter · Free Online",
+        "h1": "Nashville Number System converter for all 12 keys",
+        "desc": "Convert chord progressions between chord names and Nashville numbers (1–7) across all 12 keys with instant playback in Lauscher.",
+        "lead": "Think in scale degrees instead of fixed chord names: enter a progression, switch keys in one tap and listen right away.",
+        "bullets": [
+          "Converts between chord symbols (C–G–Am–F) and numbers (1–5–6m–4)",
+          "Instant transposition across all 12 keys",
+          "Builds pattern recognition for playing songs by ear",
+          "Directly paired with the Nashville Number System guide in Lauscher"
+        ],
+        "steps": [
+          "Open the Nashville converter in Lauscher.",
+          "Pick a key and tap the chords or scale degrees.",
+          "Switch the key to read and hear the same progression anywhere."
+        ],
+        "faqs": [
+          ["What is the Nashville Number System?", "A shorthand that writes chords as scale-degree numbers (1 to 7) so musicians can transpose songs on the spot."],
+          ["Can I hear the progression?", "Yes — Lauscher plays the chords directly in your browser."],
+          ["Does it work without signing up?", "Yes, completely free with no account and no ads."]
+        ]
+      }
+    },
+    {
+      "id": "transpose",
+      "go": "#go=tool/transpose",
+      "refs": ["keys", "brass", "woodwinds"],
+      "articles": ["art-enharmonics", "art-nashville-number-system"],
+      "de": {
+        "slug": "transponieren",
+        "title": "Tonart & Akkorde transponieren · Online-Rechner",
+        "h1": "Online-Transponier-Rechner für Akkorde & Instrumente",
+        "desc": "Akkorde und Töne kostenlos transponieren: nach Halbtönen, Zieltonart oder transponierendem Instrument (B-, Es-, F-Stimmung).",
+        "lead": "Transponiere Akkordfolgen für deine Stimmlage oder rechne Noten für transponierende Blasinstrumente (Klarinette, Trompete, Saxofon, Horn) sauber um.",
+        "bullets": [
+          "Transponieren nach Zieltonart oder Halbtonschritten (+/−)",
+          "Enthält Vorlagen für transponierende Instrumente (Bb, Eb, F)",
+          "Beachtet saubere Enharmonik je nach gewählter Zieltonart",
+          "Kostenlos, ohne Werbung und offline nutzbar"
+        ],
+        "steps": [
+          "Transponier-Rechner in Lauscher öffnen.",
+          "Ausgangstonart oder Akkord eingeben und Zieltonart bzw. Instrument wählen.",
+          "Transponierte Töne und Akkorde direkt ablesen."
+        ],
+        "faqs": [
+          ["Kann ich für Bb-Trompete oder Eb-Altsaxofon transponieren?", "Ja. Du kannst den genauen Halbton-Abstand oder das Instrument wählen und erhältst sofort die notierten Töne."],
+          ["Stimmt die Schreibweise mit Kreuzen und Bs?", "Ja, der Rechner berücksichtigt die passende Enharmonik der Zieltonart."],
+          ["Brauche ich ein Konto?", "Nein, das Werkzeug läuft direkt und kostenlos im Browser."]
+        ]
+      },
+      "en": {
+        "slug": "transpose-calculator",
+        "title": "Free Music Transposition Calculator · Chords & Keys",
+        "h1": "Free online music transposition calculator",
+        "desc": "Transpose chords and notes online for free: by semitones, target key or transposing instruments (Bb, Eb, F).",
+        "lead": "Shift chord sheets to fit your voice or convert concert pitch for transposing instruments like trumpet, clarinet, saxophone and French horn.",
+        "bullets": [
+          "Transpose by target key or semitone steps (+/−)",
+          "Handles transposing instruments (Bb, Eb, F)",
+          "Uses clean enharmonic spelling for the target key",
+          "Free, ad-free and works offline"
+        ],
+        "steps": [
+          "Open the transpose tool in Lauscher.",
+          "Select the starting key or chords and pick the target key or interval.",
+          "Read off the transposed chords immediately."
+        ],
+        "faqs": [
+          ["Can I transpose for Bb trumpet or Eb alto sax?", "Yes — pick the matching interval or instrument offset to get written or concert notes."],
+          ["Does it handle sharps and flats properly?", "Yes, it chooses clean enharmonic spellings for the target key."],
+          ["Is it free?", "Yes, completely free with no sign-up or ads."]
+        ]
+      }
+    },
+    {
+      "id": "drone",
+      "go": "#go=tool/drone",
+      "refs": ["intonation", "modes", "solfege"],
+      "articles": ["art-finding-key", "art-modes-colors"],
+      "de": {
+        "slug": "bordunton",
+        "title": "Bordunton / Drone-Generator online kostenlos",
+        "h1": "Kostenloser Bordunton- & Drone-Generator zum Üben",
+        "desc": "Dauerton (Drone) im Browser zum Intonations-, Gesangs- und Kirchentonarten-Üben: alle 12 Grundtöne, Quinte, warmes Klangbild.",
+        "lead": "Lass einen ruhigen Grundton (mit oder ohne Quinte) mitlaufen, um Intonation, Tonstufen, Kirchentonarten und Improvisation sauber im Ohr zu verankern.",
+        "bullets": [
+          "Alle 12 Grundtöne in wählbarer Oktavlage, optional mit Quinte",
+          "Weicher, ermüdungsfreier Klang für längere Übesessions",
+          "Ideal für Intonation, Streicher, Bläser, Gesang und Modi-Training",
+          "Kostenlos, werbefrei und offline verfügbar"
+        ],
+        "steps": [
+          "Bordunton in Lauscher öffnen und den Grundton deiner Tonart wählen.",
+          "Oktavlage und optional die Quinte zuschalten.",
+          "Tonleitern, Intervalle oder Phrasen langsam gegen den liegenden Grundton spielen oder singen."
+        ],
+        "faqs": [
+          ["Warum ist Üben mit Bordunton so effektiv?", "Gegen einen stehenden Grundton hörst du Schwebungen und Spannungen jedes Tons sofort – das schult Intonation und Stufenhören enorm."],
+          ["Kann ich die Quinte dazuschalten?", "Ja, Grundton allein oder Grundton + Quinte lassen sich direkt wählen."],
+          ["Funktioniert der Drone-Generator auch offline?", "Ja, nach dem ersten Laden läuft er komplett ohne Netz."]
+        ]
+      },
+      "en": {
+        "slug": "drone-pitch",
+        "title": "Free Online Drone Pitch Generator · Intonation Practice",
+        "h1": "Free online drone pitch generator for intonation & ear training",
+        "desc": "Play a steady musical drone in your browser for intonation, singing and modal practice: all 12 keys, optional fifth, no ads.",
+        "lead": "Hold a warm tonic drone (with or without the fifth) while practicing scales, modes, vocal pitch or string and wind intonation.",
+        "bullets": [
+          "All 12 root notes across octaves, with optional fifth",
+          "Smooth, non-fatiguing sound designed for focused practice",
+          "Ideal for intonation, singing, modes and improvisation",
+          "Free, ad-free and works offline"
+        ],
+        "steps": [
+          "Open the drone tool in Lauscher and choose your tonic note.",
+          "Pick an octave and toggle the fifth if you want an open drone.",
+          "Play or sing slowly against the drone and listen for beating to disappear."
+        ],
+        "faqs": [
+          ["Why practice with a drone pitch?", "Hearing every note against a steady tonic makes pitch drift and scale-degree tension immediately audible."],
+          ["Can I add a fifth to the drone?", "Yes — switch between root only and root plus fifth anytime."],
+          ["Does it work on mobile devices?", "Yes, on phones, tablets and desktops, including offline."]
+        ]
+      }
+    },
+    {
+      "id": "freeplay",
+      "go": "#go=tool/freeplay",
+      "refs": ["chords", "intervals", "keyboards"],
+      "articles": ["art-piano-comping", "art-why-ear-training"],
+      "de": {
+        "slug": "klavier",
+        "title": "Online-Klavier kostenlos spielen · Echter Klang",
+        "h1": "Kostenloses Online-Klavier im Browser mit echtem Klang",
+        "desc": "Spiele direkt im Browser auf einer reaktionsschnellen Klaviatur mit echten Klavier-Samples – perfekt für Intervalle, Akkorde & Gehör.",
+        "lead": "Probiere Intervalle, Akkorde und Melodien sofort auf einer klaren Klaviatur mit echten Klavier-Samples aus – per Touch, Maus, Tastatur oder MIDI-Keyboard.",
+        "bullets": [
+          "Echte gesampelte Klavierklänge statt synthetischem Piepton",
+          "Bedienbar per Touchscreen, Maus, Computertastatur und MIDI",
+          "Notennamen-Anzeige ein- und ausblendbar (DE H/B oder EN B/Bb)",
+          "Kostenlos, werbefrei und offline spielbar"
+        ],
+        "steps": [
+          "Freies Klavier in Lauscher öffnen.",
+          "Einzeltöne, Intervalle oder ganze Akkorde direkt antippen oder per MIDI spielen.",
+          "Klang vergleichen und anschließend im Übungsbereich gezielt trainieren."
+        ],
+        "faqs": [
+          ["Unterstützt das Online-Klavier MIDI-Keyboards?", "Ja, in unterstützten Browsern und Apps kannst du ein USB- oder Bluetooth-MIDI-Keyboard anschließen."],
+          ["Kann ich mehrere Töne gleichzeitig (Akkorde) spielen?", "Ja, die Klaviatur ist polyphon für mehrstimmige Akkorde und Begleitungen."],
+          ["Funktioniert es ohne Download?", "Ja, direkt im Browser – und auf Wunsch auch offline."]
+        ]
+      },
+      "en": {
+        "slug": "piano",
+        "title": "Free Online Piano Keyboard · Real Piano Sound",
+        "h1": "Free online piano keyboard with real piano samples",
+        "desc": "Play a responsive online piano right in your browser with real piano samples — great for chords, intervals and ear training.",
+        "lead": "Test intervals, chords and melodies immediately on a clean keyboard powered by real piano samples via touch, mouse, computer keyboard or MIDI.",
+        "bullets": [
+          "Real sampled piano sound instead of harsh synth beeps",
+          "Works with touchscreens, mouse, keyboard and MIDI controllers",
+          "Toggle note labels on or off anytime",
+          "Free, ad-free and playable offline"
+        ],
+        "steps": [
+          "Open the free-play piano in Lauscher.",
+          "Play notes, intervals or full chords by touch, mouse or MIDI.",
+          "Compare sounds freely, then jump straight into ear-training exercises."
+        ],
+        "faqs": [
+          ["Does the online piano support MIDI keyboards?", "Yes — connect a USB or Bluetooth MIDI keyboard in supported browsers and apps."],
+          ["Can I play full chords?", "Yes, it is fully polyphonic so you can play triads, seventh chords and voicings."],
+          ["Is any sign-up required?", "No account, no ads and no tracking."]
+        ]
+      }
+    },
+    {
+      "id": "fretboard",
+      "go": "#go=tool/fretboard",
+      "refs": ["tablature", "plucked", "chords"],
+      "articles": ["art-check-tabs", "art-mnemonics"],
+      "de": {
+        "slug": "griffbrett",
+        "title": "Interaktives Gitarren-Griffbrett · Töne & Griffe",
+        "h1": "Interaktives Gitarren-Griffbrett mit Tonnamen & Klang",
+        "desc": "Erkunde alle Töne, Tonleitern und Akkorde auf dem Gitarren-Griffbrett mit echtem Gitarrenklang – kostenlos im Browser.",
+        "lead": "Sieh und hör jeden Bund auf dem Gitarren-Griffbrett: Finde Töne schneller, vergleiche Voicings und verbinde Griffmuster mit deinem Gehör.",
+        "bullets": [
+          "Interaktive Saiten und Bünde mit echtem gesampeltem Gitarrenklang",
+          "Anzeige von Notennamen, Intervallen und Akkordtönen",
+          "Perfekt zum Lernen des Griffbretts und zum Prüfen eigener Griffe",
+          "Kostenlos, ohne Werbung und offline nutzbar"
+        ],
+        "steps": [
+          "Griffbrett in Lauscher öffnen.",
+          "Saiten und Bünde antippen, um Töne und Akkorde direkt zu hören.",
+          "Muster auf dem Griffbrett mit den Tabulatur-Übungen in Lauscher vertiefen."
+        ],
+        "faqs": [
+          ["Hilft das Griffbrett beim Lernen aller Noten auf der Gitarre?", "Ja. Du kannst jeden Bund antippen, den Tonnamen sehen und gleichzeitig den echten Gitarrenklang hören."],
+          ["Gibt es passende Gitarren-Übungen dazu?", "Ja, Lauscher enthält eigene Tabulatur- und Griffbrett-Übungen nach Gehör."],
+          ["Läuft es auch am Smartphone im Querformat?", "Ja, das Griffbrett passt sich automatisch an Hoch- und Querformat an."]
+        ]
+      },
+      "en": {
+        "slug": "guitar-fretboard",
+        "title": "Interactive Guitar Fretboard · Notes & Audio",
+        "h1": "Interactive guitar fretboard with note names & real sound",
+        "desc": "Explore notes, scales and chord shapes on an interactive guitar fretboard with real guitar samples — free in your browser.",
+        "lead": "See and hear every fret on the guitar neck: memorize notes faster, test chord voicings and connect fretboard shapes directly to your ear.",
+        "bullets": [
+          "Interactive strings and frets with real sampled guitar audio",
+          "Shows note names, intervals and chord tones clearly",
+          "Ideal for learning the fretboard and checking voicings",
+          "Free, ad-free and works offline"
+        ],
+        "steps": [
+          "Open the guitar fretboard in Lauscher.",
+          "Tap frets and strings to hear individual notes or full chords.",
+          "Follow up with Lauscher’s guitar ear-training and tablature exercises."
+        ],
+        "faqs": [
+          ["Does this help me memorize all notes on the guitar neck?", "Yes — tapping any fret shows the note name and plays its real pitch."],
+          ["Are there matching guitar exercises?", "Yes, Lauscher includes dedicated tablature and fretboard ear-training modes."],
+          ["Does it work on phones?", "Yes, it adapts cleanly to both portrait and landscape screens."]
+        ]
+      }
+    },
+    {
+      "id": "piano-guide",
+      "go": "#go=tool/piano-guide",
+      "refs": ["chords", "keyboards", "cadences"],
+      "articles": ["art-piano-comping", "art-4chords"],
+      "de": {
+        "slug": "klavierbegleitung",
+        "title": "Klavierbegleitung-Guide · Akkorde & Voicings",
+        "h1": "Klavierbegleitung-Guide: Akkord-Voicings direkt sehen",
+        "desc": "Finde flüssige Klavier-Voicings und Umkehrungen für Akkordfolgen mit minimaler Handbewegung – kostenlos im Browser.",
+        "lead": "Vom Akkordsymbol zur musikalischen Begleitung: Sieh dir geschmeidige Umkehrungen und Stimmführung auf der Klaviatur an und hör jedes Voicing sofort.",
+        "bullets": [
+          "Zeigt griffgünstige Umkehrungen und enge Stimmführung am Klavier",
+          "Hörbare Akkordfolgen direkt auf der Klaviatur visualisiert",
+          "Ideal für Pop-, Songwriting- und Liedbegleitung nach Akkordblättern",
+          "Direkt verknüpft mit dem Artikel zur Klavierbegleitung in Lauscher"
+        ],
+        "steps": [
+          "Klavierbegleitungs-Guide in Lauscher öffnen.",
+          "Akkord oder Folge wählen und die markierten Tasten für linke und rechte Hand ansehen.",
+          "Anhören und direkt am eigenen Klavier oder Keyboard nachspielen."
+        ],
+        "faqs": [
+          ["Für wen eignet sich der Klavierbegleitung-Guide?", "Für alle, die Songs frei nach Akkordsymbolen (Leadsheet) flüssig begleiten möchten, statt von Akkord zu Akkord zu springen."],
+          ["Zeigt der Guide auch Umkehrungen?", "Ja, gerade die Verbindung von Grundstellung und Umkehrungen sorgt für ruhige Handbewegungen."],
+          ["Kostet das Werkzeug etwas?", "Nein, es ist kostenlos, werbefrei und ohne Konto nutzbar."]
+        ]
+      },
+      "en": {
+        "slug": "piano-guide",
+        "title": "Piano Accompaniment Guide · Chords & Voicings",
+        "h1": "Piano accompaniment guide: smooth chord voicings",
+        "desc": "See smooth piano chord inversions and voice leading right on a keyboard with instant audio — free in your browser.",
+        "lead": "Turn a chord sheet into musical piano accompaniment: visualize close-position inversions, smooth voice leading and listen to every voicing.",
+        "bullets": [
+          "Shows smooth inversions with minimal hand movement",
+          "Visualizes left- and right-hand notes with real piano sound",
+          "Great for pop songs, songwriting and chord-sheet playing",
+          "Paired with Lauscher’s piano accompaniment article"
+        ],
+        "steps": [
+          "Open the piano accompaniment guide in Lauscher.",
+          "Pick chords or a progression to see highlighted keyboard voicings.",
+          "Listen and try the same hand positions on your piano or keyboard."
+        ],
+        "faqs": [
+          ["Who is the piano accompaniment guide for?", "Anyone who wants to accompany songs smoothly from chord symbols without jumping awkwardly across the keyboard."],
+          ["Does it teach chord inversions?", "Yes — it focuses on connecting root positions and inversions with clean voice leading."],
+          ["Do I need an account?", "No, it runs free right in your browser with no ads."]
+        ]
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "d1-d2-d3",
+      "go": "#hw=path=theory-ear-1",
+      "extraLinks": [
+        { "de": "Grundstufe (D1) öffnen", "en": "Open Foundation (D1)", "go": "#hw=path=theory-ear-1" },
+        { "de": "Aufbaustufe (D2) öffnen", "en": "Open Intermediate (D2)", "go": "#hw=path=theory-ear-2" },
+        { "de": "Oberstufe (D3) öffnen", "en": "Open Advanced (D3)", "go": "#hw=path=theory-ear-3" }
+      ],
+      "refs": ["intervals", "chords", "rhythm", "notation"],
+      "articles": ["art-why-ear-training", "art-song-tricks", "art-mnemonics"],
+      "de": {
+        "slug": "d1-d2-d3-pruefung",
+        "title": "D1-, D2- & D3-Prüfung Gehörbildung kostenlos üben",
+        "h1": "Gehörbildung & Musiklehre für D1, D2 und D3 üben",
+        "desc": "Bereite dich kostenlos auf die Gehörbildung in der D1-, D2- und D3-Prüfung vor: Intervalle, Dreiklänge, Rhythmus und Tonarten.",
+        "lead": "Drei strukturierte Lernpfade (Grundstufe, Aufbaustufe, Oberstufe) decken Intervalle, Dur/Moll-Dreiklänge, Tonleitern, Rhythmusdiktat und Notenlesen systematisch ab – unabhängig und nicht offiziell.",
+        "bullets": [
+          "Grundstufe (D1): Intervalle bis zur Quinte/Oktave, Dur & Moll, Grundrhythmen, Notenlesen",
+          "Aufbaustufe (D2): alle Intervalle, Dreiklangsumkehrungen, Moll-Tonleitern, Rhythmusdiktate",
+          "Oberstufe (D3): Septakkorde, Kadenzen, Kirchentonarten und anspruchsvolle Diktate",
+          "Auch als fertige Hausaufgabe per QR-Code für Jugendausbildung & Musikvereine teilbar"
+        ],
+        "faqs": [
+          ["Ist Lauscher eine offizielle D1/D2/D3-Prüfungs-App?", "Nein, Lauscher ist unabhängig und nicht offiziell, orientiert sich inhaltlich aber an den typischen Gehörbildungs- und Theorie-Anforderungen der D-Lehrgänge."],
+          ["Können Ausbilder Aufgaben an Jungmusiker weitergeben?", "Ja. Über die Seite für Lehrkräfte oder das QR-Zeichen in jeder Übung lassen sich Aufgaben und ganze Lernpfade ohne Konto teilen."],
+          ["Funktioniert das Üben ohne Anmeldung?", "Ja, komplett kostenlos, werbefrei und lokal auf dem eigenen Gerät."]
+        ]
+      },
+      "en": {
+        "slug": "music-theory-exams",
+        "title": "Graded Music Theory & Ear Exam Practice · Free",
+        "h1": "Structured ear training for graded music exams (D1–D3)",
+        "desc": "Prepare for graded ear tests and music theory exams for free: intervals, triads, scales, rhythm dictation and sight-reading.",
+        "lead": "Three structured learning paths (Foundation, Intermediate, Advanced) guide you step by step through intervals, triads, scales, rhythm dictation and notation — independent and free.",
+        "bullets": [
+          "Foundation: melodic intervals, major vs. minor triads, core rhythms and note reading",
+          "Intermediate: full octave intervals, chord inversions, minor scales and rhythm dictation",
+          "Advanced: seventh chords, cadences, modes and multi-bar dictations",
+          "Shareable as account-free homework links and QR codes for music teachers"
+        ],
+        "faqs": [
+          ["Are these official exam materials?", "No. Lauscher is independent and modeled on typical graded music theory and ear test requirements."],
+          ["Can teachers assign these paths to students?", "Yes — every exercise and learning path can be shared as a link or QR code without student accounts."],
+          ["Is it completely free?", "Yes, free, ad-free and available in your browser and offline."]
+        ]
+      }
+    },
+    {
+      "id": "abitur",
+      "go": "#hw=path=advanced-music",
+      "refs": ["cadences", "modes", "counterpoint", "notation-symbols"],
+      "articles": ["art-musical-form", "art-music-history", "art-gravity"],
+      "de": {
+        "slug": "musik-abitur",
+        "title": "Musik-Abitur Gehörbildung & Theorie kostenlos üben",
+        "h1": "Gehörbildung für das Musik-Abitur (Leistungsfach)",
+        "desc": "Trainiere für das Musik-Abitur kostenlos: Intervalle, Septakkorde, Kadenzen, Melodie- und Rhythmusdiktat sowie Prüfungsmodus.",
+        "lead": "Mit dem Lernpfad „Musik-Leistungskurs“ und der Kombi-Prüfung übst du genau die Hör- und Theorie-Bausteine, die im Musik-Abitur gefragt sind.",
+        "bullets": [
+          "Kombi-Prüfungsmodus „Wie in der echten Prüfung“ ohne Sofort-Lösung zwischendurch",
+          "Alle Intervalle (auf- und abwärts, harmonisch), Dreiklänge, Septakkorde und Umkehrungen",
+          "Funktions-Kadenzen, Schlussarten, Rhythmus- und Melodiediktate sowie Formenlehre",
+          "Gezieltes Wiederholen eigener Fehler statt planlosem Durchklicken"
+        ],
+        "faqs": [
+          ["Gibt es einen echten Prüfungsmodus?", "Ja. In der Kombi-Prüfung absolvierst du mehrere Aufgabenbereiche am Stück und erhältst danach eine klare Auswertung."],
+          ["Welche Theorie-Themen für das Abitur sind enthalten?", "Unter anderem Kadenzen, Schlussarten, Kirchentonarten, Formenlehre, Epochen, Gattungen, Kontrapunkt und Vortragszeichen."],
+          ["Brauche ich dafür ein Abo oder Konto?", "Nein. Alle Übungen und Prüfungsmodi sind kostenlos und ohne Konto zugänglich."]
+        ]
+      },
+      "en": {
+        "slug": "advanced-music-exam",
+        "title": "High School Music Exam Ear Training · Free",
+        "h1": "Ear training for advanced school music exams",
+        "desc": "Practice for advanced high school music exams for free: intervals, seventh chords, cadences, dictation and mock exams.",
+        "lead": "Use the Advanced Music learning path and combined exam mode to train intervals, harmony, cadences and dictation under realistic conditions.",
+        "bullets": [
+          "Combined mock-exam mode with realistic pacing and final review",
+          "All melodic and harmonic intervals, triads, seventh chords and inversions",
+          "Functional cadences, phrasing, rhythm and melody dictation plus musical form",
+          "Smart mistake review focuses automatically on tricky intervals and chords"
+        ],
+        "faqs": [
+          ["Does Lauscher include a realistic mock exam?", "Yes — combined exam mode tests multiple ear-training sections in one sitting and reviews your results afterward."],
+          ["Which music theory topics are covered?", "Cadences, modes, musical form, music history periods, genres, counterpoint and notation symbols."],
+          ["Is it free for students?", "Yes, completely free without accounts, ads or paywalls."]
+        ]
+      }
+    },
+    {
+      "id": "entrance",
+      "go": "#hw=path=entrance-ear",
+      "refs": ["intervals", "chords", "cadences", "counterpoint"],
+      "articles": ["art-functional", "art-gravity", "art-jazz-progressions"],
+      "de": {
+        "slug": "aufnahmepruefung-musikstudium",
+        "title": "Aufnahmeprüfung Musikstudium Gehörbildung üben",
+        "h1": "Gehörbildung für die Aufnahmeprüfung Musikstudium",
+        "desc": "Kostenlose Vorbereitung auf die Aufnahmeprüfung Musikhochschule: Intervalle, Vierklänge, Kadenzen, Zweistimmigkeit & Diktate.",
+        "lead": "Trainiere täglich strukturiert für die Eignungsprüfung an der Musikhochschule – mit echten Instrumentenklängen, Diktaten, Stimmführung und realistischem Prüfungsmodus.",
+        "bullets": [
+          "Lernpfad „Hochschul-Gehörbildung · Grundlagen“ für systematischen Aufbau",
+          "Dreiklänge, Septakkorde mit Umkehrungen, Funktions-Kadenzen und Modulationen",
+          "Rhythmus-, Melodie- und zweistimmige Diktate sowie Blattsingen mit Mikrofon",
+          "Kein Abo, keine Paywall – täglich im Browser oder offline üben"
+        ],
+        "faqs": [
+          ["Welche Übungen decken die Aufnahmeprüfung ab?", "Intervalle, Akkordtypen und Umkehrungen, Kadenzen, Rhythmus- und Melodiediktat, Zweistimmigkeit, Vom-Blatt-Singen und Intonation."],
+          ["Kann ich Fehler gezielt nacharbeiten?", "Ja, Lauscher merkt sich knifflige Intervalle und Akkorde lokal und wiederholt sie gezielt."],
+          ["Ersetzt die App einen Gehörbildungs-Lehrer?", "Sie ersetzt keinen Einzelunterricht, ermöglicht aber konsequentes tägliches Hörtraining zwischen den Stunden."]
+        ]
+      },
+      "en": {
+        "slug": "music-conservatory-entrance",
+        "title": "Music College Entrance Exam Ear Training · Free",
+        "h1": "Ear training for music conservatory entrance exams",
+        "desc": "Free daily prep for music college entrance exams: intervals, seventh chords, cadences, two-voice dictation and sight-singing.",
+        "lead": "Build exam-ready ears for conservatory auditions with real instrument samples, melodic and rhythmic dictation, two-voice listening and sight-singing.",
+        "bullets": [
+          "Dedicated Higher-Education Ear Training path for structured daily sessions",
+          "Triads, seventh-chord inversions, functional cadences and modulations",
+          "Rhythmic, melodic and two-voice dictation plus microphone sight-singing",
+          "Completely free with no subscription, ads or account"
+        ],
+        "faqs": [
+          ["What exam skills are included?", "Intervals, chord qualities and inversions, cadences, rhythmic/melodic/two-voice dictation, sight-singing and intonation."],
+          ["Does Lauscher adapt to my weak spots?", "Yes — tricky items are tracked locally on your device and brought back for focused review."],
+          ["Does it work offline?", "Yes, after the first load you can practice anywhere without internet."]
+        ]
+      }
+    },
+    {
+      "id": "choir",
+      "go": "#hw=path=choir-fit",
+      "refs": ["solfege", "vocals", "intonation"],
+      "articles": ["art-kodaly-method", "art-matching-pitch", "art-finding-key"],
+      "de": {
+        "slug": "chor-blattsingen",
+        "title": "Chorsänger & Blattsingen kostenlos trainieren",
+        "h1": "Gehörbildung für Chorsänger: Töne treffen & Blattsingen",
+        "desc": "Übe kostenlos für den Chor: relative Solmisation (Do-Re-Mi), Töne sicher nachsingen, Intervalle hören und Vom-Blatt-Singen.",
+        "lead": "Der Lernpfad „Chorsänger-Fit“ kombiniert Stufenhören (Do-Re-Mi), Nachsingen mit Mikrofon-Rückmeldung, Chorstimmen-Hören und erste Schritte ins Blattsingen.",
+        "bullets": [
+          "Relative Solmisation (Kodály / Do-Re-Mi) baut echtes Tonartgefühl auf",
+          "Nachsingen & Blattsingen mit lokaler Mikrofon-Tonhöhenerkennung",
+          "Auch mit echten Chorstimmen als Übungsklang",
+          "Ideal für Einzelübungen zu Hause oder als Chor-Hausaufgabe per QR-Code"
+        ],
+        "faqs": [
+          ["Brauche ich Notenkenntnisse für den Start?", "Nein. Viele Chor- und Solmisationsübungen starten rein nach Gehör und führen schrittweise zur Notenschrift."],
+          ["Funktioniert das Sing-Feedback auch ohne Aufnahme?", "Ja. Dein Mikrofon wird ausschließlich live auf dem Gerät ausgewertet und nie aufgezeichnet."],
+          ["Kann unsere Chorleitung Aufgaben teilen?", "Ja, per Link oder QR-Code auf /lehrkraefte – ohne dass Chormitglieder ein Konto brauchen."]
+        ]
+      },
+      "en": {
+        "slug": "choir-sight-singing",
+        "title": "Choir Ear Training & Sight-Singing · Free Online",
+        "h1": "Ear training for choir singers: pitch & sight-singing",
+        "desc": "Free ear training for choir singers: movable-do solfege, pitch matching with microphone feedback, intervals and sight-singing.",
+        "lead": "The Choir Singer Ready path combines scale-degree listening (Do-Re-Mi), live pitch matching, vocal timbres and step-by-step sight-singing.",
+        "bullets": [
+          "Movable-do solfege builds reliable key sense and intonation",
+          "Pitch matching and sight-singing with private local microphone feedback",
+          "Includes real vocal/choir timbres alongside piano and guitar",
+          "Easy for choir directors to share by link or QR code"
+        ],
+        "faqs": [
+          ["Do I need to read sheet music first?", "No. You can start completely by ear and move into sight-singing step by step."],
+          ["Is my singing recorded?", "Never. Microphone pitch analysis happens strictly on your device."],
+          ["Can choir directors assign homework?", "Yes — via shareable links or QR codes with zero student accounts."]
+        ]
+      }
+    },
+    {
+      "id": "intervals",
+      "go": "#go=category/interval",
+      "refs": ["intervals", "intonation"],
+      "articles": ["art-song-tricks", "art-song-intervals", "art-why-ear-training"],
+      "de": {
+        "slug": "intervalle-ueben",
+        "title": "Intervalle üben & hören · Kostenloses Training",
+        "h1": "Intervalle hören & erkennen kostenlos online üben",
+        "desc": "Trainiere alle Intervalle von kleiner Sekunde bis Oktave: melodisch, harmonisch, auf- und abwärts mit echten Instrumenten.",
+        "lead": "Vom ersten Unterscheiden von Quinte und Oktave bis zu allen zwölf Intervallen harmonisch und abwärts – mit direktem Vergleich nach Fehlern und Lied-Eselsbrücken.",
+        "bullets": [
+          "Melodische (auf-/abwärts) und harmonische Intervalle in kleinen Stufen",
+          "Echte Samples (Klavier, Gitarre, Streicher, Bläser, Stimme) statt steriler Sinustöne",
+          "Automatischer Hörvergleich nach einem Fehler („Warum klingt das so?“)",
+          "Gezieltes Nachüben verwechselter Intervall-Paare („Nur diese beiden üben“)"
+        ],
+        "faqs": [
+          ["In welcher Reihenfolge lerne ich Intervalle am besten?", "Starte mit wenigen klaren Intervallen (z. B. Quinte, Oktave, große Terz) und füge erst danach ähnliche Paare wie Quarte/Quinte oder kleine/große Terz hinzu."],
+          ["Kann ich bestimmte Intervalle gezielt auswählen?", "Ja. Über die Auswahl-Pille kannst du dir exakt die gewünschten Intervalle zusammenstellen."],
+          ["Hilft das auch beim Heraushören von Songs?", "Ja — zusammen mit Stufenhören sind Intervalle die Basis, um Melodien direkt nachzuspielen."]
+        ]
+      },
+      "en": {
+        "slug": "intervals",
+        "title": "Practice Musical Intervals by Ear · Free Online",
+        "h1": "Practice recognizing musical intervals by ear for free",
+        "desc": "Train all intervals from minor second to octave: melodic, harmonic, ascending and descending with real instrument samples.",
+        "lead": "Go from telling fifths and octaves apart to mastering every melodic and harmonic interval — with instant error comparison and song cues.",
+        "bullets": [
+          "Melodic (ascending/descending) and harmonic intervals in clear levels",
+          "Real sampled instruments (piano, guitar, strings, winds, voice)",
+          "Automatic audio comparison after mistakes to train your ear faster",
+          "Custom selection and “Practice just these two” for tricky pairs"
+        ],
+        "faqs": [
+          ["How should beginners start interval training?", "Begin with a small set of distinct intervals like fifth, octave and major third before adding close pairs."],
+          ["Can I choose which intervals to practice?", "Yes — customize your exact interval set directly inside the exercise."],
+          ["Is it free without an account?", "Yes, 100% free, ad-free and available offline."]
+        ]
+      }
+    },
+    {
+      "id": "chords-cadences",
+      "go": "#go=category/cadence",
+      "extraLinks": [
+        { "de": "Akkorde üben", "en": "Practice chords", "go": "#go=category/chords" },
+        { "de": "Kadenzen üben", "en": "Practice cadences", "go": "#go=category/cadence" }
+      ],
+      "refs": ["chords", "cadences", "circle-of-fifths"],
+      "articles": ["art-4chords", "art-major-mood", "art-minor-plagal"],
+      "de": {
+        "slug": "akkorde-kadenzen",
+        "title": "Akkorde & Kadenzen hören · Kostenlos üben",
+        "h1": "Akkorde, Umkehrungen & Kadenzen nach Gehör üben",
+        "desc": "Erkenne Dur, Moll, Septakkorde, Umkehrungen und ganze Akkordfolgen (I–IV–V–vi) nach Gehör – kostenlos und werbefrei.",
+        "lead": "Hör den Unterschied zwischen Dur und Moll, erkenne Septakkorde und Umkehrungen und ordne ganze Akkordfolgen wie in echten Popsongs und Klassik-Kadenzen sicher zu.",
+        "bullets": [
+          "Dur, Moll, vermindert, übermäßig, sus- und Septakkorde inkl. Umkehrungen",
+          "Kadenzen und Pop-Akkordfolgen (I, IV, V, vi, ii, iv) mit echten Instrumenten",
+          "Klangvergleich zwischen deiner Antwort und der Lösung nach jedem Fehler",
+          "Direkte Verbindung zum Akkord- und Kadenz-Nachschlagewerk"
+        ],
+        "faqs": [
+          ["Kann ich erst nur Dur und Moll üben?", "Ja, Stufe 1 startet ganz entspannt mit dem reinen Unterschied zwischen Dur- und Moll-Dreiklängen."],
+          ["Gibt es auch ganze Akkordfolgen statt einzelner Akkorde?", "Ja. Im Bereich Kadenzen erkennst du ganze Folgen (z. B. 4-Akkorde-Songs und klassische Schlusswendungen)."],
+          ["Funktioniert das auch für Jazz-Akkorde?", "Ja, es gibt eigene Modi für Jazz-Voicings und ii–V–I-Verbindungen."]
+        ]
+      },
+      "en": {
+        "slug": "chords-and-cadences",
+        "title": "Practice Chords & Cadences by Ear · Free Online",
+        "h1": "Recognize chords, inversions & cadences by ear",
+        "desc": "Hear major, minor, seventh chords, inversions and chord progressions (I–IV–V–vi) by ear — free, ad-free and without sign-up.",
+        "lead": "Start with major vs. minor triads, build up to seventh chords and inversions, and learn to hear full progressions in pop, classical and jazz.",
+        "bullets": [
+          "Major, minor, diminished, augmented, sus and seventh chords plus inversions",
+          "Functional cadences and pop progressions (I, IV, V, vi, ii, iv)",
+          "Instant side-by-side comparison whenever you miss an answer",
+          "Linked directly to the chords and cadences reference guides"
+        ],
+        "faqs": [
+          ["Can I start with just major and minor chords?", "Yes — level 1 focuses purely on major vs. minor triads with no sheet music required."],
+          ["Are full chord progressions included?", "Yes, the Cadences category trains real multi-chord progressions and endings."],
+          ["Are jazz chords covered too?", "Yes, Lauscher includes dedicated jazz voicings and ii–V–I progression exercises."]
+        ]
+      }
+    },
+    {
+      "id": "rhythm",
+      "go": "#go=category/rhythm",
+      "refs": ["rhythm", "rhythm-instruments"],
+      "articles": ["art-downbeat", "art-jazz-phrasing"],
+      "de": {
+        "slug": "rhythmus-diktat",
+        "title": "Rhythmus & Rhythmusdiktat kostenlos online üben",
+        "h1": "Rhythmusgefühl, Taktarten & Rhythmusdiktat trainieren",
+        "desc": "Übe Taktarten, Puls, Pausen, Nachklatschen (Tap) und Rhythmusdiktate direkt im Browser – kostenlos, ohne Konto und Werbung.",
+        "lead": "Finde sicher die Eins, klopfe Rhythmen im Puls nach und setze gehörte Rhythmen Schritt für Schritt in Notenwerte um.",
+        "bullets": [
+          "Taktarten erkennen (2/4, 3/4, 4/4, 6/8, ungerade Takte)",
+          "Rhythmus-Echo zum Mitklopfen mit automatischer Latenz-Kalibrierung",
+          "Interaktives Rhythmusdiktat von Vierteln und Pausen bis zu Synkopen & Triolen",
+          "Direkt kombinierbar mit dem kostenlosen Online-Metronom"
+        ],
+        "faqs": [
+          ["Brauche ich ein Mikrofon zum Rhythmus-Üben?", "Nein. Du klopfst einfach auf den Bildschirm oder die Leertaste bzw. wählst die passenden Notenwerte."],
+          ["Ist das auch für absolute Anfänger geeignet?", "Ja. Die ersten Stufen üben ruhigen Grundpuls, einfache Viertel und Pausen."],
+          ["Hilft das gegen Timing-Probleme in der Band?", "Ja — besonders Puls-und-Echo sowie Taktart-Erkennung festigen das innere Metrum."]
+        ]
+      },
+      "en": {
+        "slug": "rhythm-dictation",
+        "title": "Rhythm & Rhythm Dictation Practice · Free Online",
+        "h1": "Train rhythm, time signatures & rhythm dictation",
+        "desc": "Practice meter, steady pulse, rhythm tapping and interactive rhythm dictation right in your browser — free and ad-free.",
+        "lead": "Spot beat one with confidence, tap rhythms back in time and transcribe heard rhythms step by step into musical notation.",
+        "bullets": [
+          "Time-signature recognition (2/4, 3/4, 4/4, 6/8 and odd meters)",
+          "Pulse-and-echo tapping with latency calibration",
+          "Interactive rhythm dictation from quarter notes and rests to syncopation and triplets",
+          "Works smoothly alongside Lauscher’s free online metronome"
+        ],
+        "faqs": [
+          ["Do I need a microphone for rhythm practice?", "No — just tap your screen or keyboard, or assemble note values in rhythm dictation."],
+          ["Is it beginner-friendly?", "Yes. Early levels focus on steady pulse, quarter notes and simple rests."],
+          ["Does it work offline?", "Yes, once loaded you can practice rhythm anytime without internet."]
+        ]
+      }
+    },
+    {
+      "id": "songs-jazz",
+      "go": "#hw=path=songs-by-ear",
+      "extraLinks": [
+        { "de": "Songs nach Gehör", "en": "Songs by Ear path", "go": "#hw=path=songs-by-ear" },
+        { "de": "Jazz nach Gehör", "en": "Jazz by Ear path", "go": "#hw=path=jazz-ear" }
+      ],
+      "refs": ["cadences", "modes", "production"],
+      "articles": ["art-4chords", "art-hearing-the-band", "art-jazz-progressions"],
+      "de": {
+        "slug": "songs-nach-gehoer",
+        "title": "Songs & Jazz nach Gehör heraushören lernen",
+        "h1": "Songs, Akkorde & Jazz nach Gehör heraushören",
+        "desc": "Lerne Songs ohne Noten herauszuhören: Tonart finden, Bass und Instrumente im Mix trennen, 4-Akkorde-Songs und Jazz-Voicings.",
+        "lead": "Die Lernpfade „Songs nach Gehör“ und „Jazz nach Gehör“ trainieren genau das, was du zum freien Nachspielen brauchst: Grundton, Basslinie, Akkordstufen, Swing und Voicings.",
+        "bullets": [
+          "Tonart und Grundton eines Songs zielsicher heraushören",
+          "Typische Pop-Akkordfolgen und Bass-Bewegungen sofort erkennen",
+          "Jazz-Lernpfad für Septakkord-Voicings, ii–V–I-Verbindungen und Phrasierung",
+          "Studio-Hörübungen schulen zusätzlich das Trennen von Instrumenten im Band-Mix"
+        ],
+        "faqs": [
+          ["Kann jeder lernen, Songs nach Gehör nachzuspielen?", "Ja. Relatives Gehör ist trainierbar – mit Grundton, Stufenhören und den häufigsten 4 bis 6 Akkorden erschließt du bereits hunderte Songs."],
+          ["Welches Instrument brauche ich dafür?", "Kein bestimmtes. Alle Übungen funktionieren für Gitarre, Klavier, Bass, Gesang und jedes Melodieinstrument."],
+          ["Kostet das Training etwas?", "Nein, alle Lernpfade und Übungen in Lauscher sind kostenlos und ohne Konto nutzbar."]
+        ]
+      },
+      "en": {
+        "slug": "songs-by-ear",
+        "title": "Learn Songs & Jazz by Ear · Free Ear Training",
+        "h1": "Learn to play songs & jazz by ear",
+        "desc": "Train the exact skills to pick up songs without sheet music: find the key, hear bass & chords, pop progressions and jazz voicings.",
+        "lead": "The Songs by Ear and Jazz by Ear learning paths train real-world listening: finding the key, tracking bass and chord degrees, swing feel and jazz voicings.",
+        "bullets": [
+          "Find the tonic and key of a song quickly by ear",
+          "Recognize common pop chord progressions and bass motion immediately",
+          "Jazz path covering seventh voicings, ii–V–I progressions and phrasing",
+          "Studio mix exercises sharpen your ability to isolate instruments in a band"
+        ],
+        "faqs": [
+          ["Can anyone learn to play songs by ear?", "Yes. Relative pitch is a trainable skill — mastering the tonic and the most common chords unlocks hundreds of songs."],
+          ["Which instrument is this designed for?", "Any instrument or voice — guitar, piano, bass, singing and melody instruments all benefit equally."],
+          ["Is an account needed?", "No account, no ads and completely free."]
+        ]
+      }
+    }
+  ]
+}

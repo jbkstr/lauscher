@@ -438,7 +438,7 @@ module.exports = (t) => {
     assert.match(fs.readFileSync(path.join(dir, "_redirects"), "utf8"), /^\/ \/index\.html 200$/m, "Startseite fehlt");
     // Cloudflare fügt sonst je nach Einstellung ein Zählskript in die Seiten ein
     const headers = fs.readFileSync(path.join(dir, "_headers"), "utf8");
-    for (const page of ["/", "/*.html", "/404.html", "/android", "/entdecken", "/lehrkraefte", "/wissen", "/wissen/:page", "/en/:page", "/:lang/knowledge", "/:lang/knowledge/:page"]) {
+    for (const page of ["/", "/*.html", "/404.html", "/android", "/entdecken", "/lehrkraefte", "/wissen", "/wissen/:page", "/en/:page", "/:lang/knowledge", "/:lang/knowledge/:page", "/nachschlagewerk", "/nachschlagewerk/:page", "/en/reference/:page", "/werkzeuge", "/werkzeuge/:page", "/en/tools/:page", "/ueben", "/ueben/:page", "/en/practice/:page"]) {
       const rule = headers.split("\n").findIndex(line => line === page);
       assert.ok(rule >= 0 && /^\s+Cache-Control:.*\bno-transform\b/.test(headers.split("\n")[rule + 1]), `no-transform fehlt für ${page}`);
     }
@@ -462,6 +462,7 @@ module.exports = (t) => {
       }
       for (const file of ["_redirects", "_headers", "404.html"]) fs.copyFileSync(path.join(dir, file), path.join(site, file));
       execFileSync(process.execPath, [path.join(ROOT, "scripts/build-knowledge-pages.js"), "--site", site]);
+      execFileSync(process.execPath, [path.join(ROOT, "scripts/build-content-pages.js"), "--site", site]);
       execFileSync("python3", [path.join(ROOT, "scripts/build-language-pages.py"), "--site", site]);
       const out = file => fs.readFileSync(path.join(site, file), "utf8");
       const index = read("index.html");
@@ -486,12 +487,14 @@ module.exports = (t) => {
       const addresses = [...sitemapOut.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
       const legalDe = ["imprint.html", "privacy.html", "terms.html", "licenses.html"];
       const legalEn = ["en/imprint", "en/privacy", "en/terms", "en/licenses"];
-      // Inhalt und Links der Wissensseiten (alle 21 Sprachen) prüft die Suite knowledge-pages
+      // Inhalt und Links der Wissensseiten (alle 21 Sprachen) sowie Nachschlagewerk/Werkzeuge/Üben
       const articles = Object.keys(pages).filter(page => /^(?:wissen|[a-z]{2}\/knowledge)(\/|$)/.test(page));
+      const contentPages = Object.keys(pages).filter(page => /^(?:nachschlagewerk|en\/reference|werkzeuge|en\/tools|ueben|en\/practice)(\/|$)/.test(page));
       assert.equal(articles.length, (languages.length + 1) * (t.sb.getLocalizedKnowledgeArticles().length + 1));
+      assert.equal(contentPages.length, 96, "56 Nachschlagewerk + 22 Werkzeuge + 18 Üben");
       assert.deepEqual(
         addresses.sort(),
-        ["", "android", "en/android", "entdecken", "en/discover", "lehrkraefte", "en/teachers", ...legalDe, ...legalEn, ...articles, ...languages].map(page => `https://lauscher.app/${page}`).sort()
+        ["", "android", "en/android", "entdecken", "en/discover", "lehrkraefte", "en/teachers", ...legalDe, ...legalEn, ...articles, ...contentPages, ...languages].map(page => `https://lauscher.app/${page}`).sort()
       );
       assert.equal(redirects301.get("teachers"), "en/teachers", "301 /teachers -> /en/teachers");
       assert.equal(redirects301.get("knowledge"), "en/knowledge", "301 /knowledge -> /en/knowledge");
@@ -525,7 +528,7 @@ module.exports = (t) => {
         if (["lehrkraefte", "en/teachers"].includes(page)) return "https://lauscher.app/share-preview-teachers.jpg";
         if (["android", "en/android"].includes(page)) return "https://lauscher.app/share-preview-android.jpg";
         if (["entdecken", "en/discover"].includes(page)) return "https://lauscher.app/share-preview-discover.jpg";
-        if (/^(?:wissen|[a-z]{2}\/knowledge)(?:\/|$)/.test(page)) return "https://lauscher.app/share-preview-knowledge.jpg";
+        if (/^(?:wissen|[a-z]{2}\/knowledge|nachschlagewerk|en\/reference|werkzeuge|en\/tools|ueben|en\/practice)(?:\/|$)/.test(page)) return "https://lauscher.app/share-preview-knowledge.jpg";
         return "https://lauscher.app/share-preview.jpg";
       };
       for (const [page, file] of Object.entries(pages)) {
@@ -600,8 +603,9 @@ module.exports = (t) => {
     }
     assert.ok(deploy.includes(".github/cloudflare/share-preview*.jpg"), "share-preview*.jpg geht nicht online");
     assert.ok(deploy.includes("build-knowledge-pages.js --site _site"));
-    assert.ok(deploy.indexOf("build-knowledge-pages.js --site") < deploy.indexOf("build-language-pages.py --site"), "Die Sitemap entsteht zuletzt");
-    assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \[[^\]]*"\.\/wissen"[^\]]*"\.\/knowledge"[^\]]*"\.\/en\/knowledge"[^\]]*"\.\/ar\/knowledge"/, "Der Service Worker zeigt sonst die App statt der Seite");
+    assert.ok(deploy.includes("build-content-pages.js --site _site"));
+    assert.ok(deploy.indexOf("build-content-pages.js --site") < deploy.indexOf("build-language-pages.py --site"), "Die Sitemap entsteht zuletzt");
+    assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \[[^\]]*"\.\/wissen"[^\]]*"\.\/nachschlagewerk"[^\]]*"\.\/werkzeuge"[^\]]*"\.\/ueben"[^\]]*"\.\/en\/knowledge"[^\]]*"\.\/ar\/knowledge"/, "Der Service Worker zeigt sonst die App statt der Seite");
   });
 
   t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {

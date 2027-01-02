@@ -47,9 +47,20 @@ module.exports = (t) => {
     const playCount = Object.fromEntries([...articles].map(a => [a.id, (a.render().match(/<button\b[^>]*\sdata-play-/g) || []).length]));
     const allowedPages = new Set([
       "/", "/android", "/en/android", "/lehrkraefte", "/en/teachers", "/entdecken", "/en/discover",
+      "/nachschlagewerk", "/en/reference", "/werkzeuge", "/en/tools", "/ueben", "/en/practice",
       "/en/imprint", "/en/privacy", "/en/terms", "/en/licenses",
       ...Object.keys(locales).filter(c => c !== "de").map(c => `/${c}`)
     ]);
+    const refPages = JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/reference-pages.json"), "utf8")).refs;
+    for (const entry of Object.values(refPages)) {
+      allowedPages.add(`/nachschlagewerk/${entry.de[0]}`);
+      allowedPages.add(`/en/reference/${entry.en[0]}`);
+    }
+    const contentPages = JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/content-pages.json"), "utf8"));
+    for (const tool of contentPages.tools) {
+      allowedPages.add(`/werkzeuge/${tool.de.slug}`);
+      allowedPages.add(`/en/tools/${tool.en.slug}`);
+    }
     assert.match(pages.cssFile, /^knowledge-pages\/page\.[0-9a-f]{8}\.css$/, "Hash-CSS fehlt");
     assert.ok(pages.cssContent.includes("LauscherSansGreek") && pages.cssContent.includes("LauscherSansJP") && pages.cssContent.includes("LauscherSansKR"), "Sprach-Fonts fehlen in page.css");
     const byAddr = new Map(pages.map(p => [`/${p.address}`, p]));
@@ -109,25 +120,39 @@ module.exports = (t) => {
     }
   });
 
-  t.test("Links von den Wissensseiten: nur bekannte Ziele, einmalig, nie während einer Prüfung", { tier: "fast" }, ctx => {
+  t.test("Links von den Wissens-, Nachschlagewerk- & Werkzeugseiten: alle 10 Werkzeuge, Kategorien & Refs bekannt", { tier: "fast" }, ctx => {
     const state = ctx.resetAppState();
     const opened = [];
     sb.openKnowledgeArticle = (id, options) => opened.push(["article", id, options.example]);
     sb.openKnowledgeRef = id => opened.push(["ref", id]);
     sb.openTrainEarCategory = (category, sectionId) => opened.push(["practice", category, sectionId]);
     sb.openTunerView = () => opened.push(["tuner"]);
+    sb.openMetronomeView = () => opened.push(["metronome"]);
+    sb.openCircleOfFifthsView = () => opened.push(["circle"]);
+    sb.openCapoView = () => opened.push(["capo"]);
+    sb.openNashvilleView = () => opened.push(["nashville"]);
+    sb.openTransposeView = () => opened.push(["transpose"]);
+    sb.openDroneView = () => opened.push(["drone"]);
+    sb.openFreeplayView = () => opened.push(["freeplay"]);
+    sb.openFretboardView = () => opened.push(["fretboard"]);
+    sb.openPianoGuideView = () => opened.push(["piano-guide"]);
     const open = hash => { opened.length = 0; const ok = sb.captureGoTarget(hash) && sb.openPendingGoTarget(); return ok ? JSON.parse(JSON.stringify(opened[0])) : false; };
     assert.deepEqual(open("#go=article/art-downbeat"), ["article", "art-downbeat", null]);
     assert.deepEqual(open("#go=article/art-downbeat/3"), ["article", "art-downbeat", 3]);
     assert.deepEqual(open("#go=practice/art-downbeat"), ["practice", "rhythm", "rhythm-meter"]);
-    assert.deepEqual(open("#go=ref/circle-of-fifths"), ["ref", "circle-of-fifths"]);
-    assert.deepEqual(open("#go=tool/tuner"), ["tuner"]);
+    assert.deepEqual(open("#go=category/interval"), ["practice", "interval", null]);
+    for (const ref of ["circle-of-fifths", "physics", "keys", "arranging", "notation-symbols", "strings"]) {
+      assert.deepEqual(open(`#go=ref/${ref}`), ["ref", ref], ref);
+    }
+    for (const tool of ["tuner", "metronome", "circle", "capo", "nashville", "transpose", "drone", "freeplay", "fretboard", "piano-guide"]) {
+      assert.deepEqual(open(`#go=tool/${tool}`), [tool], tool);
+    }
     assert.equal(sb.openPendingGoTarget(), false, "nur einmal");
-    for (const bad of ["", null, "#go=", "#go=article/xyz", "#go=article/art-downbeat/x", "#go=practice/constructor", "#go=ref/__proto__", "#go=tool/settings", "#go=tool/tuner&x=1"]) {
+    for (const bad of ["", null, "#go=", "#go=article/xyz", "#go=article/art-downbeat/x", "#go=practice/constructor", "#go=category/unknown", "#go=ref/__proto__", "#go=tool/settings", "#go=tool/tuner&x=1"]) {
       assert.equal(open(bad), false, String(bad));
     }
     sb.markSharedLinksReady();
-    assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/en#go=tool/tuner"), true, "auch in den Apps");
+    assert.equal(sb.openSharedLinkFromSystem("https://lauscher.app/en#go=tool/metronome"), true, "auch in den Apps");
     state.exam = { active: true };
     sb.showAppToast = () => {};
     opened.length = 0;

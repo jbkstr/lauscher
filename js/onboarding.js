@@ -965,11 +965,22 @@ function openPendingDiscoverTarget() {
   return true;
 }
 
-// Links von den Wissensseiten lauscher.app/wissen und /knowledge (scripts/build-knowledge-pages.js). Jeder wird einmal eingelöst:
-// #go=article/<Artikel>[/<Hörbeispiel>], #go=practice/<Artikel>, #go=ref/<Nachschlagewerk>, #go=tool/<Werkzeug>
-const GO_TARGET_RE = /^#go=(article|practice|ref|tool)\/([a-z0-9-]{2,60})(?:\/(\d{1,2}))?$/;
+// Links von den Wissens-, Nachschlagewerk-, Werkzeug- und Übungsseiten. Jeder wird einmal eingelöst:
+// #go=article/<Artikel>[/<Hörbeispiel>], #go=practice/<Artikel>, #go=category/<Kategorie>, #go=ref/<Nachschlagewerk>, #go=tool/<Werkzeug>
+const GO_TARGET_RE = /^#go=(article|practice|category|ref|tool)\/([a-z0-9-]{2,60})(?:\/(\d{1,2}))?$/;
+const GO_EXTRA_REFS = new Set(["circle-of-fifths", "physics", "keys", "arranging"]);
+const GO_CATEGORIES = new Set(["interval", "chords", "cadence", "rhythm", "melody", "solfege", "modes", "notation", "warmup", "production"]);
 const GO_TOOLS = Object.freeze({
-  tuner: () => openTunerView(), nashville: () => openNashvilleView(), capo: () => openCapoView(), "piano-guide": () => openPianoGuideView()
+  tuner: () => openTunerView(),
+  metronome: () => openMetronomeView(),
+  circle: () => openCircleOfFifthsView(),
+  capo: () => openCapoView(),
+  nashville: () => openNashvilleView(),
+  transpose: () => openTransposeView(),
+  drone: () => openDroneView(),
+  freeplay: () => openFreeplayView(),
+  fretboard: () => openFretboardView(),
+  "piano-guide": () => openPianoGuideView()
 });
 let pendingGoTarget = null;
 
@@ -978,7 +989,8 @@ function parseGoTarget(hash) {
   const isKnown = {
     article: () => id.startsWith("art-"),
     practice: () => Object.hasOwn(KNOWLEDGE_ARTICLE_TRAIN_CATEGORY, id),
-    ref: () => id === "circle-of-fifths" || Object.hasOwn(KNOWLEDGE_REF_TRAIN_CATEGORY, id),
+    category: () => GO_CATEGORIES.has(id),
+    ref: () => GO_EXTRA_REFS.has(id) || Object.hasOwn(KNOWLEDGE_REF_TRAIN_CATEGORY, id),
     tool: () => Object.hasOwn(GO_TOOLS, id)
   }[kind];
   return isKnown?.() ? { kind, id, example: example === undefined ? null : Number(example) } : null;
@@ -1014,6 +1026,7 @@ function openPendingGoTarget() {
   if (target.kind === "article") openKnowledgeArticle(target.id, { example: target.example });
   else if (target.kind === "ref") openKnowledgeRef(target.id);
   else if (target.kind === "tool") GO_TOOLS[target.id]();
+  else if (target.kind === "category") openTrainEarCategory(target.id);
   else {
     const { category, sectionId } = resolveTrainEarTarget(KNOWLEDGE_ARTICLE_TRAIN_CATEGORY[target.id]);
     openTrainEarCategory(category, sectionId);
