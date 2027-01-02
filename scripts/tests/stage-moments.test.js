@@ -201,7 +201,7 @@ module.exports = (t) => {
     assert.deepEqual([...notes], [
       "Sitzt jetzt sicher: Melodische Intervalle (Aufwärts) · Stufe 5 (Alle Intervalle)",
       "Sitzt jetzt sicher: Melodische Intervalle (Aufwärts) · Stufe 1 (Einsteiger)",
-      "Aufgefrischt – sitzt weiter sicher: Akkord-Arpeggio (Aufwärts ↗) · Stufe 2 (Sept & Sus)"
+      "Aufgefrischt – sitzt weiter sicher: Akkord-Arpeggio (Aufwärts\u00a0↗) · Stufe 2 (Sept & Sus)"
     ], "alle Wechsel, auch mehr als zwei");
     // Am Ende wieder verlorene Stufen behauptet der Rückblick nicht
     for (let i = 0; i < 6; i++) sb.recordPracticeNodeResult(false, NODE);

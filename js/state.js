@@ -635,7 +635,7 @@ class AppState {
         "interval-chords": tr("Gleichzeitiger Klang", "Simultaneous")
       };
       const lvl = this.settings.chordDifficulty || 1;
-      const chordTypeLabel = includeCategory ? getLocalizedMixModeLabel(this.settings.mode) : chordTypeLabels[this.settings.mode];
+      const chordTypeLabel = includeCategory ? getLocalizedMixModeLabel(this.settings.mode) : chordTypeLabels[this.settings.mode].replace(/ (?=[↗↘])/, "\u00a0");
       if (isExerciseEntryLevel(this.settings.mode, lvl)) return `${chordTypeLabel} • ${getLevelDisplayForMix(this.settings.mode, lvl)}`;
       return `${chordTypeLabel} • ${formatLevelName(lvl)} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
     }

@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.75.0-beta-b95-7d1a8dff68e4";
+const CACHE_NAME = "lauscher-0.75.0-beta-b95-c8642d6b5805";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -216,7 +216,7 @@ const PRECACHE_KEYS = {
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=51dac80b3f4d",
   "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=0e177b71b397",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=3aeb9e2bc599",
-  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=d13b23c8d4e8",
+  "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=6d9e6b8c8052",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=05978444d51a",
   "./css/input-landscape-tools.css": "./css/input-landscape-tools.css?h=c1ad33b983b4",
   "./css/account-categories-hubs.css": "./css/account-categories-hubs.css?h=b5af0957c565",
@@ -239,7 +239,7 @@ const PRECACHE_KEYS = {
   "./audio.js": "./audio.js?h=1bb0a080e5fe",
   "./js/audio-demos.js": "./js/audio-demos.js?h=2b181818e341",
   "./js/audio-studio.js": "./js/audio-studio.js?h=183367ab84cc",
-  "./i18n.js": "./i18n.js?h=16c03379aef7",
+  "./i18n.js": "./i18n.js?h=3cc3a1006180",
   "./i18n/dist/lang-de.js": "./i18n/dist/lang-de.js?h=61f0351617a2",
   "./i18n/dist/lang-en.js": "./i18n/dist/lang-en.js?h=ec23685e55e4",
   "./knowledge.js": "./knowledge.js?h=f500dbb11258",
@@ -255,8 +255,8 @@ const PRECACHE_KEYS = {
   "./js/practice-stats.js": "./js/practice-stats.js?h=17e5c75be672",
   "./js/profile-merge.js": "./js/profile-merge.js?h=b67766e2b640",
   "./js/tuner-dsp.js": "./js/tuner-dsp.js?h=b4fc4e88f17a",
-  "./js/state.js": "./js/state.js?h=f2635fdbffb0",
-  "./js/notation.js": "./js/notation.js?h=db517b60134f",
+  "./js/state.js": "./js/state.js?h=e6b4201ff20a",
+  "./js/notation.js": "./js/notation.js?h=97f892fbc5e8",
   "./js/notation-theory.js": "./js/notation-theory.js?h=ae3a126f2f46",
   "./js/modulation.js": "./js/modulation.js?h=42f5ba651cac",
   "./js/phrase-listening.js": "./js/phrase-listening.js?h=4884c289f5fb",
@@ -283,7 +283,7 @@ const PRECACHE_KEYS = {
   "./js/notation-chord-entry.js": "./js/notation-chord-entry.js?h=4ba2e87ca394",
   "./js/notation-scale-entry.js": "./js/notation-scale-entry.js?h=25dbad323d03",
   "./js/first-steps.js": "./js/first-steps.js?h=8e3a3dece33c",
-  "./js/exercises.js": "./js/exercises.js?h=ee1935d88789",
+  "./js/exercises.js": "./js/exercises.js?h=9b6f500dc3fd",
   "./js/melody-staff.js": "./js/melody-staff.js?h=5e88d84ca258",
   "./js/sing-along.js": "./js/sing-along.js?h=9122e3e218d9",
   "./js/glass-controls.js": "./js/glass-controls.js?h=14b412d90362",
@@ -291,7 +291,7 @@ const PRECACHE_KEYS = {
   "./js/exercise-notation.js": "./js/exercise-notation.js?h=7ac83ef60319",
   "./js/playback.js": "./js/playback.js?h=ada2862bf6f2",
   "./js/tap-latency.js": "./js/tap-latency.js?h=02b0bbf8a91b",
-  "./js/rhythm-tap.js": "./js/rhythm-tap.js?h=adbdd49c97e8",
+  "./js/rhythm-tap.js": "./js/rhythm-tap.js?h=86f32b30032d",
   "./js/listen-only.js": "./js/listen-only.js?h=5398c73bb105",
   "./js/musical-moments.js": "./js/musical-moments.js?h=ba61b535c76c",
   "./js/musical-moments-harmony.js": "./js/musical-moments-harmony.js?h=230c5e8d301d",
@@ -370,7 +370,7 @@ const PRECACHE_KEYS = {
   "./js/reminders.js": "./js/reminders.js?h=08db0311b515",
   "./js/home-return.js": "./js/home-return.js?h=d5db5f8773c4",
   "./js/android-widgets.js": "./js/android-widgets.js?h=82a704d8fb14",
-  "./js/homework.js": "./js/homework.js?h=732797e9ec5e",
+  "./js/homework.js": "./js/homework.js?h=12d377e878eb",
   "./js/lesson-card.js": "./js/lesson-card.js?h=fb8685415cb8",
   "./js/web-move.js": "./js/web-move.js?h=ba6006210a6b",
   "./js/app-install.js": "./js/app-install.js?h=7eff52bdd01a",
@@ -483,7 +483,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/guide-figures-notation.js": "./js/guide-figures-notation.js?h=ae0dc2f8f6b2&v=2",
   "./js/guide-figures-production.js": "./js/guide-figures-production.js?h=8c202c385270&v=2",
   "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5dbb8b9704a0&v=2",
-  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=3abf2852084c&v=2",
+  "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=772562b2f1a4&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=1cfceb80300b&v=2",
   "./js/interval-lesson.js": "./js/interval-lesson.js?h=6d1839684044&v=2",
   "./js/tutorial-recipes.js": "./js/tutorial-recipes.js?h=e94817eaad19&v=2",

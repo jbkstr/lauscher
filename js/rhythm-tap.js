@@ -246,6 +246,20 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, inputEven
   return roundedMs;
 }
 
+/** Hinweis nach einer Runde mit Fehlern. Mit Merkwörtern ist das Mitsprechen der nächste Schritt. */
+function showRhythmTapHint(ex, diagnosis) {
+  const el = document.getElementById("stageFunctionText");
+  const hint = getRhythmTapHint(diagnosis);
+  const words = diagnosis.kind === "empty" ? null : getRhythmTapCueWords(ex);
+  el.textContent = words ? `${hint.match(/^[^.]+\./)[0]} ${words.sayAlong}` : hint;
+  if (!words) return;
+  // Die Wörter stehen sichtbar über den Noten, für die Ansage folgen sie hier ohne Silbenstriche
+  const spoken = document.createElement("span");
+  spoken.className = "visually-hidden";
+  spoken.textContent = ` ${ex.tapSlots.map(({ cellKey, cell }) => words[cellKey]?.replace(/-/g, "") || cell.short).join(", ")}.`;
+  el.appendChild(spoken);
+}
+
 function finishRhythmTapRound() {
   const session = state.rhythmTapSession;
   const ex = state.currentExercise;
@@ -270,10 +284,14 @@ function finishRhythmTapRound() {
   const padBtn = document.getElementById("rhythmTapPadBtn");
   padBtn?.classList.remove("is-counting", "is-ready", "is-hit");
   const diagnosis = diagnoseRhythmTaps(res, session.beatMs);
+  // Kam gar kein Schlag an, liegt es nicht am Rhythmus
+  if (!res.passed && diagnosis.kind !== "empty") ex.showCueWords = true;
 
   for (let i = 0; i < ex.beatsPerBar; i++) {
     const card = document.getElementById(`barCard_${i}`);
     if (!card) continue;
+    const tagEl = card.querySelector(".bar-tag");
+    if (tagEl) updateRhythmTapBeatTag(tagEl, ex, i);
     card.classList.remove("bar-active", "rhythm-blind", "melody-slot-pending", "rhythm-tap-exact", "rhythm-tap-close", "rhythm-tap-missed");
     const lblEl = card.querySelector(".bar-label");
     const beatEvents = res.expResults.filter(r => r.beatIdx === i);
@@ -350,7 +368,7 @@ function finishRhythmTapRound() {
       updateStageMascot("thinking");
       document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
       document.getElementById("stageMainText").textContent = tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: hitCount, tot: totalExpected });
-      document.getElementById("stageFunctionText").textContent = getRhythmTapHint(diagnosis);
+      showRhythmTapHint(ex, diagnosis);
     }
     announceStageFeedback();
   }
