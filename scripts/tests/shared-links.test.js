@@ -140,4 +140,57 @@ module.exports = (t) => {
     assert.strictEqual(link.target.package_name, "de.jbkstr.lauscher");
     assert.match(link.target.sha256_cert_fingerprints[0], /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/);
   });
+
+  t.test("Fuzzing: fremde Origins, mutierte URLs & Steuerzeichen werden abgewiesen und werfen nie", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    sb.getAppInstallPlatform = () => "android";
+    sb.isEmbeddedBrowser = () => false;
+    const runs = ctx.iterations({ fast: 60, standard: 250, deep: 1000 });
+    const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-._~:/?#[]@!$&'()*+,;=%\\ \t\r\n\u0000\uD83C";
+    const randStr = (max) => {
+      let s = "";
+      for (let k = ctx.rng.int(0, max); k > 0; k--) s += chars[ctx.rng.int(0, chars.length - 1)];
+      return s;
+    };
+    const validHashRe = /^#(hw|mix|set|sync)=/;
+    const hostileBases = [
+      "https://lauscher.app.evil.test/",
+      "https://evil-lauscher.app/",
+      "https://lauscher.app@evil.test/",
+      "http://lauscher.app/",
+      "javascript:alert(1)",
+      "data:text/html,hi",
+      "file:///lauscher.app/",
+      "lauscher://evil/",
+      "lauscher://open.evil/",
+      "https://lauscher.app/android",
+      "https://lauscher.app/entdecken",
+      "https://lauscher.app/wissen/intervalle",
+      "https://lauscher.app/en/android"
+    ];
+
+    for (let i = 0; i < runs; i++) {
+      // 1) Feindliche oder ungültige Herkunft darf niemals einen Hash durchlassen
+      const hostile = ctx.rng.pick(hostileBases) + ctx.rng.pick(["#hw=m=solfege&l=1", "#set=c=e1", "#sync=0123456789ABCDEFGHJKMNPQ", "#" + randStr(20)]);
+      assert.strictEqual(sb.readSharedLinkHash(hostile), "", `Feindliche URL #${i}: ${hostile}`);
+
+      // 2) Komplett mutierte URLs werfen nie und geben nur "" oder bekannte Hash-Präfixe zurück
+      const wild = i % 3 === 0
+        ? `https://lauscher.app/${randStr(12)}#${randStr(32)}`
+        : i % 3 === 1
+          ? `lauscher://${randStr(12)}#${randStr(32)}`
+          : randStr(60);
+      const parsed = sb.readSharedLinkHash(wild);
+      assert.strictEqual(typeof parsed, "string", `Wild #${i}`);
+      if (parsed !== "") assert.match(parsed, validHashRe, `Wild #${i}: ${parsed}`);
+
+      // 3) getOpenInAppUrl wirft nie und baut nur gültige Intent-URLs
+      const intent = sb.getOpenInAppUrl(i % 2 === 0 ? `#${randStr(30)}` : randStr(30));
+      assert.strictEqual(typeof intent, "string");
+      if (intent !== "") {
+        assert.ok(intent.startsWith("intent://open#"), `Intent #${i}: ${intent}`);
+        assert.ok(intent.endsWith(";package=de.jbkstr.lauscher;S.browser_fallback_url=https%3A%2F%2Flauscher.app%2Fandroid;end"), `Intent #${i}`);
+      }
+    }
+  });
 };

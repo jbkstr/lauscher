@@ -127,4 +127,88 @@ module.exports = (t) => {
       assert.strictEqual(toasts.length + opener.sent.length, 0);
     });
   });
+
+  t.test("Fuzzing: fremde/mutierte postMessage-Events werfen nie, übernehmen nichts und stören den echten Umzug nicht", { tier: "fast" }, (ctx) => {
+    const runs = ctx.iterations({ fast: 40, standard: 150, deep: 600 });
+    const badOrigins = [
+      "https://example.com",
+      "https://lauscher.app.evil.test",
+      "https://jbkstr.github.io.evil.test",
+      "http://lauscher.app",
+      "http://jbkstr.github.io",
+      "null",
+      "",
+      undefined
+    ];
+    const randData = (rng) => {
+      const k = rng.int(0, 7);
+      if (k === 0) return null;
+      if (k === 1) return undefined;
+      if (k === 2) return rng.pick(["lauscher-move-ready", 42, true, []]);
+      if (k === 3) return { type: rng.pick(["", "other", "lauscher-move-ready", "lauscher-move-backup", "lauscher-move-done", null]) };
+      if (k === 4) return { type: "lauscher-move-backup", backup: rng.pick(["", "{kaputt", "[]", "{}", null, 123, "x".repeat(500)]) };
+      if (k === 5) return JSON.parse('{"type":"lauscher-move-backup","__proto__":{"polluted":true},"backup":"{}"}');
+      if (k === 6) return { type: "lauscher-move-ready", extra: { nested: [1, 2, 3] } };
+      return { type: "lauscher-move-backup", backup: JSON.stringify({ app: "Lauschebaer", version: 2, profile: { name: "Fremd" } }) };
+    };
+
+    // 1) Alte Adresse unter Beschuss: keine fremde Übergabe, echter Handshake klappt danach trotzdem
+    const popup = fakeWindow();
+    withSite(ctx, { origin: OLD, hash: "#umzug", popup }, ({ state, listeners, clicks }) => {
+      state.profile.name = "Mira";
+      clicks.homeMoveBtn();
+      for (let i = 0; i < runs; i++) {
+        const useGoodOrigin = ctx.rng() < 0.3;
+        const useGoodSource = ctx.rng() < 0.3 && !useGoodOrigin;
+        listeners.message({
+          origin: useGoodOrigin ? NEW : ctx.rng.pick(badOrigins),
+          source: useGoodSource ? popup : ctx.rng.pick([fakeWindow(), null, undefined, {}]),
+          data: randData(ctx.rng)
+        });
+      }
+      // Auch echte Quelle + echte Herkunft, aber ungültiger/unbekannter Payload darf nichts senden
+      for (const bad of [null, undefined, "str", {}, { type: "unknown" }, { type: "lauscher-move-backup" }]) {
+        listeners.message({ origin: NEW, source: popup, data: bad });
+      }
+      assert.strictEqual(popup.sent.length, 0, "kein Versand an fremde oder ungültige Events");
+      listeners.message({ origin: NEW, source: popup, data: { type: "lauscher-move-ready" } });
+      assert.strictEqual(popup.sent.length, 1, "regulärer Handshake klappt weiterhin");
+      assert.strictEqual(({}).polluted, undefined);
+    });
+
+    // 2) Neue Adresse unter Beschuss: kein fremder Import, Profil bleibt unverändert
+    ctx.resetAppState().profile.name = "Echt";
+    const validBackup = sb.exportUserProfileJSON();
+    const opener = fakeWindow();
+    withSite(ctx, { origin: NEW, hash: "#umzug", opener }, ({ state, listeners }) => {
+      sb.setModalVisibility = () => {};
+      const before = state.profile.name;
+      for (let i = 0; i < runs; i++) {
+        const useGoodOrigin = ctx.rng() < 0.3;
+        const useGoodSource = ctx.rng() < 0.3 && !useGoodOrigin;
+        listeners.message({
+          origin: useGoodOrigin ? OLD : ctx.rng.pick(badOrigins),
+          source: useGoodSource ? opener : ctx.rng.pick([fakeWindow(), null, undefined, {}]),
+          data: randData(ctx.rng)
+        });
+      }
+      sb.confirmPendingProfileImport();
+      assert.strictEqual(state.profile.name, before, "kein fremder Import");
+      listeners.message({ origin: OLD, source: opener, data: { type: "lauscher-move-backup", backup: validBackup } });
+      sb.confirmPendingProfileImport();
+      assert.strictEqual(state.profile.name, "Echt", "echte Sicherung kommt danach noch an");
+      assert.strictEqual(({}).polluted, undefined);
+    });
+
+    // 3) Kaputte Backups selbst von echter Herkunft/Quelle werfen nie und lassen das Profil unberührt
+    for (const badBackup of [null, "", "{broken", "{}", "[]", 123]) {
+      withSite(ctx, { origin: NEW, hash: "#umzug", opener: fakeWindow() }, ({ state, listeners }) => {
+        sb.setModalVisibility = () => {};
+        const before = state.profile.name;
+        listeners.message({ origin: OLD, source: sb.window.opener, data: { type: "lauscher-move-backup", backup: badBackup } });
+        sb.confirmPendingProfileImport();
+        assert.strictEqual(state.profile.name, before, `kaputtes Backup ${String(badBackup)}`);
+      });
+    }
+  });
 };

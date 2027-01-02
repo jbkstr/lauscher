@@ -499,4 +499,89 @@ module.exports = (t) => {
     assert.equal(clean.pianoStretch, true);
     assert.deepEqual({ ...sb.sanitizeTunerPrefs(null) }, {});
   });
+
+  t.test("Fuzzing: pathologische Audio-Puffer, PCM16-Bytes & Prefs werfen nie und erzeugen kein NaN im Tuner-Zustand", { tier: "standard" }, (ctx) => {
+    const _tuner = getLex("_tuner");
+    const tunerInstruments = getLex("TUNER_INSTRUMENTS");
+    const runs = ctx.iterations({ fast: 15, standard: 60, deep: 250 });
+    const lengths = [0, 1, 2, 7, 64, 512, 2048];
+    const rates = [8000, 16000, 44100, 48000];
+    const instruments = Object.keys(tunerInstruments);
+    sb.resetTunerTrackingState(0);
+    _tuner.noiseInitUntil = 0;
+    try {
+      for (let i = 0; i < runs; i++) {
+        const len = ctx.rng.pick(lengths);
+        const sr = ctx.rng.pick(rates);
+        const buf = new Float32Array(len);
+        const shape = ctx.rng.int(0, 5);
+        for (let k = 0; k < len; k++) {
+          if (shape === 0) buf[k] = 0;
+          else if (shape === 1) buf[k] = (ctx.rng() * 2 - 1) * ctx.rng.pick([1, 1e-6, 1e6]);
+          else if (shape === 2) buf[k] = ctx.rng() < 0.2 ? ctx.rng.pick([NaN, Infinity, -Infinity]) : Math.sin(k * 0.1);
+          else if (shape === 3) buf[k] = ctx.rng.pick([-1, 1, 100, -100]); // starkes Clipping / DC
+          else if (shape === 4) buf[k] = Math.sin(2 * Math.PI * ctx.rng.int(30, 3000) * k / sr);
+          else buf[k] = k === 0 ? NaN : 0.5;
+        }
+        const instrument = ctx.rng.pick(instruments);
+        const isSingle = ctx.rng() < 0.5;
+        const prefs = {
+          instrument,
+          tuning: "standard",
+          a4: ctx.rng.int(415, 466),
+          mode: isSingle ? "single" : "auto",
+          displayMode: "gauge",
+          transposition: "C"
+        };
+        const ctxObj = {
+          prefs,
+          inst: tunerInstruments[instrument] || tunerInstruments.chromatic,
+          profile: sb.getTunerDspProfile(instrument),
+          tol: 4,
+          strings: sb.getTunerStrings(prefs),
+          flat: false,
+          isSingle,
+          targetMidi: isSingle ? ctx.rng.int(21, 108) : null,
+          now: 100 + i * 35
+        };
+        sb.analyzeTunerBuffer(buf, sr, null, ctxObj);
+        assert.ok(_tuner.emaFreq === 0 || Number.isFinite(_tuner.emaFreq), `Lauf #${i}: emaFreq=${_tuner.emaFreq}`);
+        assert.ok(_tuner.smoothCents === null || Number.isFinite(_tuner.smoothCents), `Lauf #${i}: smoothCents=${_tuner.smoothCents}`);
+        assert.ok(Number.isFinite(_tuner.noiseFloorDb), `Lauf #${i}: noiseFloorDb=${_tuner.noiseFloorDb}`);
+
+        // PCM16-Dekoder mit beliebigen Längen (auch 0 und ungerade Bytezahl)
+        const byteLen = ctx.rng.int(0, 257);
+        const rawBytes = Buffer.alloc(byteLen);
+        for (let b = 0; b < byteLen; b++) rawBytes[b] = ctx.rng.int(0, 255);
+        const pcm = sb.decodePcm16Base64ToFloat32(rawBytes.toString("base64"));
+        assert.equal(pcm.length, byteLen >> 1);
+        for (let s = 0; s < pcm.length; s++) {
+          assert.ok(Number.isFinite(pcm[s]) && pcm[s] >= -1 && pcm[s] <= 1, `PCM #${i}[${s}]=${pcm[s]}`);
+        }
+
+        // Pref-Sanitizer & Cents-Formatierung mit Müllwerten
+        const cleanPrefs = sb.sanitizeTunerPrefs({
+          instrument: ctx.rng.pick(["guitar", "unbekannt", null, 42]),
+          tuning: ctx.rng.pick(["standard", "bad!tuning", "", null]),
+          a4: ctx.rng.pick([NaN, Infinity, -50, 440, 9999, "abc"]),
+          mode: ctx.rng.pick(["auto", "single", "kaputt", null]),
+          targetMidi: ctx.rng.pick([NaN, -10, 0, 69, 999]),
+          displayMode: ctx.rng.pick(["gauge", "strobe", "anderes", 123]),
+          transposition: ctx.rng.pick(["C", "Bb", "Z", null])
+        });
+        assert.ok(cleanPrefs && typeof cleanPrefs === "object");
+        if (cleanPrefs.a4 !== undefined) assert.ok(Number.isFinite(cleanPrefs.a4));
+        if (cleanPrefs.targetMidi !== undefined) assert.ok(Number.isFinite(cleanPrefs.targetMidi));
+      }
+      for (const cents of [0, -0, 0.01, -0.01, 50, -50, 999, -999]) {
+        for (const strobe of [false, true]) {
+          const text = sb.formatTunerCentsText(cents, strobe);
+          assert.ok(typeof text === "string" && text.length > 0 && !text.includes("NaN"), `format(${cents}, ${strobe})=${text}`);
+        }
+      }
+    } finally {
+      sb.resetTunerTrackingState(0);
+      _tuner.tunedStrings.clear();
+    }
+  });
 };

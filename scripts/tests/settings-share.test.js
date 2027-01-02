@@ -2,6 +2,8 @@
 // Kürzel, nichts Privates im Link, Übernehmen & Rückgängig, eingefügter Text und der Schritt im Willkommens-Assistenten.
 "use strict";
 
+const { scanValue } = require("./lib/invariants.js");
+
 module.exports = (t) => {
   const { assert, sb, getLex } = t;
   t.suite("settings-share");
@@ -194,6 +196,66 @@ module.exports = (t) => {
     } finally {
       sb.clearWelcomeOnboardingTimers();
       Object.assign(wizard, saved);
+    }
+  });
+
+  t.test("Fuzzing: mutierte #set=-Hashes, Nachrichtentexte & Müll-Payloads werfen nie und liefern nur gültige Daten", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const allowed = new Set([...Array.from(FIELDS, field => field.id), "instruments", "focuses", "path"]);
+    const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz=&%+-_:/?#<> \t\n\u0000\uD83C🎹";
+    const runs = ctx.iterations({ fast: 40, standard: 200, deep: 1000 });
+    const randStr = (max) => {
+      let s = "";
+      for (let k = ctx.rng.int(0, max); k > 0; k--) s += chars[ctx.rng.int(0, chars.length - 1)];
+      return s;
+    };
+    const randJunk = (depth = 0) => {
+      const k = ctx.rng.int(0, depth > 2 ? 4 : 7);
+      if (k === 0) return null;
+      if (k === 1) return ctx.rng() < 0.5;
+      if (k === 2) return ctx.rng.pick([0, -1, 1, 6, 30, 999, NaN, Infinity]);
+      if (k === 3) return randStr(24);
+      if (k === 4) return [];
+      if (k === 5) return Array.from({ length: ctx.rng.int(0, 4) }, () => randJunk(depth + 1));
+      const obj = {};
+      const keys = ["kind", "values", "title", "explorer", "round", "instruments", "focuses", "path", "name", "explorerPin", "__proto__", "constructor"];
+      for (let n = ctx.rng.int(0, 5); n > 0; n--) obj[ctx.rng.pick(keys)] = randJunk(depth + 1);
+      return obj;
+    };
+    const checkClean = (res, label) => {
+      if (res === null) return;
+      assert.strictEqual(res.kind, "settings", label);
+      assert.deepStrictEqual(scanValue(res, { label }), [], label);
+      const unknown = Object.keys(res.values || {}).filter(k => !allowed.has(k));
+      assert.deepStrictEqual(unknown, [], `${label}: unerlaubte Schlüssel`);
+      assert.ok(Object.keys(res.values || {}).length > 0, `${label}: leere Werte`);
+      // Jeder gültig geparste Link übersteht den verlustfreien Rundlauf
+      assert.deepStrictEqual(read(hashOf(res)), res, `${label}: Rundlauf`);
+    };
+
+    for (let i = 0; i < runs; i++) {
+      // 1) Mutierter echter #set=-Hash oder freier Müll-Hash
+      let hash;
+      if (ctx.rng() < 0.6) {
+        const clean = plain(sb.sanitizeSharedSettingsPayload({ values: randomValues(ctx.rng), title: randStr(12) }));
+        hash = clean ? hashOf(clean) : "#set=c=e1";
+        for (let m = ctx.rng.int(1, 3); m > 0; m--) {
+          const cut = ctx.rng.int(0, hash.length);
+          hash = hash.slice(0, cut) + randStr(4) + hash.slice(cut + ctx.rng.int(0, 3));
+        }
+      } else {
+        hash = "#set=" + randStr(64);
+      }
+      checkClean(read(hash), `Hash #${i}`);
+
+      // 2) Mutierter Nachrichtentext für „Link einfügen“
+      const msg = `${randStr(15)} https://lauscher.app/${hash} ${randStr(15)}`;
+      const fromText = plain(sb.parseSharedLinkText(msg));
+      if (fromText && fromText.kind === "settings") checkClean(fromText, `Text #${i}`);
+
+      // 3) Müll-Payload direkt an sanitizeSharedSettingsPayload
+      checkClean(plain(sb.sanitizeSharedSettingsPayload(randJunk())), `Payload #${i}`);
+      assert.strictEqual(({}).polluted, undefined, "kein Prototype-Pollution");
     }
   });
 };

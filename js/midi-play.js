@@ -37,12 +37,15 @@ const _midiPlay = {
  * Erwartet die genaue Zielnote (passend zu Grundton + Richtung).
  */
 function evaluateMidiIntervalAttempt(task, playedMidi) {
-  const pMidi = Math.round(Number(playedMidi));
-  if (!task || !Number.isFinite(pMidi) || pMidi < 0 || pMidi > 127) {
-    return { ok: false, status: "wrong", playedMidi: pMidi, targetMidi: task?.targetMidi ?? null, octaveDiff: 0, playedSemis: 0 };
+  const rawPlayed = playedMidi === null || playedMidi === undefined ? NaN : Math.round(Number(playedMidi));
+  const pMidi = Number.isFinite(rawPlayed) && rawPlayed >= 0 && rawPlayed <= 127 ? rawPlayed : null;
+  const rawTarget = task && task.targetMidi !== null && task.targetMidi !== undefined ? Math.round(Number(task.targetMidi)) : NaN;
+  const targetMidi = Number.isFinite(rawTarget) && rawTarget >= 0 && rawTarget <= 127 ? rawTarget : null;
+  const rawRoot = task && task.rootMidi !== null && task.rootMidi !== undefined ? Math.round(Number(task.rootMidi)) : NaN;
+  const rootMidi = Number.isFinite(rawRoot) && rawRoot >= 0 && rawRoot <= 127 ? rawRoot : null;
+  if (!task || pMidi === null || targetMidi === null || rootMidi === null) {
+    return { ok: false, status: "wrong", playedMidi: pMidi, targetMidi, octaveDiff: 0, playedSemis: 0 };
   }
-  const targetMidi = Math.round(Number(task.targetMidi));
-  const rootMidi = Math.round(Number(task.rootMidi));
   const playedSemis = pMidi - rootMidi;
 
   if (pMidi === targetMidi) {
@@ -79,9 +82,12 @@ function evaluateMidiChordAttempt(task, heldMidis) {
  * sodass jede weitere Stufe sauber aufwärts erwartet wird.
  */
 function evaluateMidiScaleStep(task, stepIdx, playedMidi, anchorMidi = null, options = {}) {
-  const pMidi = Math.round(Number(playedMidi));
-  if (!task || !Array.isArray(task.scaleIntervals) || stepIdx < 0 || stepIdx >= task.scaleIntervals.length) {
-    return { ok: false, status: "wrong", nextAnchorMidi: anchorMidi, expectedMidi: null, expectedPc: null, playedMidi: pMidi };
+  const rawPlayed = playedMidi === null || playedMidi === undefined ? NaN : Math.round(Number(playedMidi));
+  const pMidi = Number.isFinite(rawPlayed) && rawPlayed >= 0 && rawPlayed <= 127 ? rawPlayed : null;
+  const rawAnchor = anchorMidi !== null && anchorMidi !== undefined ? Math.round(Number(anchorMidi)) : NaN;
+  const safeAnchor = Number.isFinite(rawAnchor) && rawAnchor >= 0 && rawAnchor <= 127 ? rawAnchor : null;
+  if (!task || !Array.isArray(task.scaleIntervals) || stepIdx < 0 || stepIdx >= task.scaleIntervals.length || pMidi === null) {
+    return { ok: false, status: "wrong", nextAnchorMidi: safeAnchor, expectedMidi: null, expectedPc: null, playedMidi: pMidi };
   }
   const rootPc = ((Math.round(Number(task.rootPc)) % 12) + 12) % 12;
   const interval = Math.round(Number(task.scaleIntervals[stepIdx]));
@@ -100,10 +106,14 @@ function evaluateMidiScaleStep(task, stepIdx, playedMidi, anchorMidi = null, opt
     return { ok: false, status: "wrong", nextAnchorMidi: null, expectedMidi: task.rootMidi, expectedPc: rootPc, playedMidi: pMidi };
   }
 
-  const baseAnchor = anchorMidi !== null && anchorMidi !== undefined && Number.isFinite(Number(anchorMidi))
-    ? Math.round(Number(anchorMidi))
+  const baseAnchor = safeAnchor !== null
+    ? safeAnchor
     : Math.round(Number(task.rootMidi));
-  const expectedMidi = baseAnchor + interval;
+  const rawExpected = baseAnchor + interval;
+  if (!Number.isFinite(rawExpected) || rawExpected < 0 || rawExpected > 127) {
+    return { ok: false, status: "wrong", nextAnchorMidi: baseAnchor, expectedMidi: null, expectedPc, playedMidi: pMidi };
+  }
+  const expectedMidi = rawExpected;
 
   if (pMidi === expectedMidi) {
     return { ok: true, status: "correct", nextAnchorMidi: baseAnchor, expectedMidi, expectedPc, playedMidi: pMidi };
@@ -124,13 +134,17 @@ function inferMidiScaleAnchorMidi(task, intervals, played, fallbackRoot) {
   const rootPc = ((Math.round(Number(task?.rootPc ?? fallbackRoot)) % 12) + 12) % 12;
   const samples = [];
   for (let i = 0; i < intervals.length && i < played.length; i++) {
-    const p = Math.round(Number(played[i]));
-    if (Number.isFinite(p)) samples.push({ p, interval: Math.round(Number(intervals[i])) });
+    const p = played[i] === null || played[i] === undefined ? NaN : Math.round(Number(played[i]));
+    if (Number.isFinite(p) && p >= 0 && p <= 127) samples.push({ p, interval: Math.round(Number(intervals[i])) });
   }
   if (!samples.length) return fallbackRoot;
+  const ints = intervals.map(n => Math.round(Number(n)) || 0);
+  const minInt = ints.length ? Math.min(0, ...ints) : 0;
+  const maxInt = ints.length ? Math.max(0, ...ints) : 0;
   let best = fallbackRoot;
   let bestCost = Infinity;
   for (let anchor = rootPc; anchor <= 127; anchor += 12) {
+    if (anchor + minInt < 0 || anchor + maxInt > 127) continue;
     const cost = samples.reduce((sum, s) => sum + Math.abs(s.p - (anchor + s.interval)), 0);
     const closerToFallback = Math.abs(anchor - fallbackRoot) < Math.abs(best - fallbackRoot);
     if (cost < bestCost || (cost === bestCost && closerToFallback)) {
@@ -153,16 +167,21 @@ function evaluateMidiScaleExamRun(task, playedMidis, options = {}) {
     return { total: 0, correctCount: 0, score: 0, status: "wrong", anchorMidi: fallbackRoot, expectedMidis: [], steps: [], wrongSteps: [] };
   }
   const played = Array.isArray(playedMidis) ? playedMidis : [];
+  const ints = intervals.map(n => Math.round(Number(n)) || 0);
+  const minInt = ints.length ? Math.min(0, ...ints) : 0;
+  const maxInt = ints.length ? Math.max(0, ...ints) : 0;
+  const fitsAnchor = a => Number.isFinite(a) && a + minInt >= 0 && a + maxInt <= 127;
   let anchorMidi = null;
   const steps = [];
   const expectedMidis = [];
 
   for (let i = 0; i < total; i++) {
-    const pMidi = i < played.length ? Math.round(Number(played[i])) : NaN;
+    const rawPlayed = i < played.length && played[i] !== null && played[i] !== undefined ? Math.round(Number(played[i])) : NaN;
+    const pMidi = Number.isFinite(rawPlayed) && rawPlayed >= 0 && rawPlayed <= 127 ? rawPlayed : NaN;
     const stepRes = evaluateMidiScaleStep(task, i, pMidi, anchorMidi, options);
     let firstExpected = null;
     if (i === 0) {
-      if (stepRes.ok && Number.isFinite(stepRes.nextAnchorMidi)) {
+      if (stepRes.ok && fitsAnchor(stepRes.nextAnchorMidi)) {
         anchorMidi = stepRes.nextAnchorMidi;
         firstExpected = Number.isFinite(stepRes.expectedMidi) ? stepRes.expectedMidi : anchorMidi;
       } else {

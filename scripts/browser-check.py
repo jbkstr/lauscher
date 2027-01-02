@@ -39,25 +39,30 @@ def parse_args():
     target.add_argument("--self-test", action="store_true", help="Selbsttest des Textlayouts, mit --a11y der A11y-Prüfung")
     target.add_argument("--start", action="store_true", help="App-Start mit leerem, altem und vollem Profil, geteilter Link, alle Ansichten und je Bereich eine Übung")
     target.add_argument("--pwa", action="store_true", help="Offline-Start nach dem ersten Besuch und Neuladen während der Installation")
+    target.add_argument("--monkey", action="store_true", help="Deterministisches UI-/Session-Monkey-Fuzzing im Browser")
     parser.add_argument("--browser", choices=["chrome", "firefox", "webkit"], default="chrome",
                         help="webkit ist auf dem Mac Safari, unter Linux WebKitGTK")
     parser.add_argument("--a11y", action="store_true",
                         help="Statt Layout: Namen, Zustände, Tastatur, Fokus, Ansagen, Tippflächen, Kontrast in allen Themes, Bewegung")
     parser.add_argument("--lang", action="append", choices=scope.ALL_LANGS, help="Wiederholbar, Standard de")
     parser.add_argument("--viewport", action="append", type=viewport, help="Wiederholbar, z. B. 375x667")
+    parser.add_argument("--seed", type=int, default=1, help="Seed für --monkey (Standard 1)")
+    parser.add_argument("--steps", type=int, default=45, help="Schritte je Fenstergröße für --monkey (Standard 45)")
     parser.add_argument("--base", default="main")
     parser.add_argument("--all-langs", action="store_true", help="Alle Sprachen")
     parser.add_argument("--timeout", type=int, default=3600, help="Zeitlimit für den Smoke in Sekunden")
     parser.add_argument("--chrome", "--browser-path", dest="chrome", help="Pfad zum Browser, sonst automatisch")
     args = parser.parse_args()
-    if args.timeout <= 0 or any(not v.strip() for v in (args.screen or args.mode or [])):
-        parser.error("Zeitlimit muss positiv sein, Namen dürfen nicht leer sein.")
+    if args.timeout <= 0 or args.steps <= 0 or any(not v.strip() for v in (args.screen or args.mode or [])):
+        parser.error("Zeitlimit und --steps müssen positiv sein, Namen dürfen nicht leer sein.")
     if args.lang and (args.all_langs or args.changed or args.all_text):
         parser.error("--lang nur für gezielte Prüfungen verwenden")
     if args.self_test and (args.lang or args.viewport or args.all_langs):
         parser.error("Der Selbsttest hat feste Vorgaben.")
     if args.a11y and args.browser != "chrome":
         parser.error("--a11y gibt es nur in Chrome: Namen und Rollen für Bildschirmleser liefert nur Chrome")
+    if args.monkey and args.a11y:
+        parser.error("--monkey läuft ohne --a11y.")
     if (args.pwa or args.start) and (args.a11y or args.lang or args.viewport or args.all_langs):
         parser.error("--pwa und --start haben feste Vorgaben.")
     if args.a11y and args.changed:
@@ -167,10 +172,50 @@ def evaluate_a11y(client):
     return 1 if errors or not probes else 0
 
 
+def run_monkey(client, options, timeout):
+    load_script(client, "monkey-smoke.js")
+    client.eval_js(f"void runLauscherMonkey({json.dumps(options)})")
+    end = time.monotonic() + timeout
+    while True:
+        status = client.eval_js("({status:window.__lauscherMonkey.status, current:window.__lauscherMonkey.current})")
+        if status["status"] != "running":
+            break
+        if time.monotonic() >= end:
+            raise TimeoutError(f"Zeitlimit {timeout}s überschritten bei {status['current'] or 'Start'}")
+        time.sleep(.25)
+    report = client.eval_js("""(() => {
+        const {status, done, total, seed, summary, fatal, failures, history} = window.__lauscherMonkey;
+        return {status, done, total, seed, summary, fatal, failures, history, consoleErrors: window.auditErrors};
+    })()""")
+    print(report["summary"] or f"Monkey-Fuzz: {report['done']}/{report['total']}")
+    problems = []
+    if report["status"] != "done" or report["done"] != report["total"]:
+        problems.append("Unvollständig: " + (report.get("fatal") or "Abbruch"))
+    problems.extend("Konsole: " + str(m) for m in (report.get("consoleErrors") or []))
+    for issue in report.get("failures") or []:
+        problems.append("{viewport} Schritt {step} ({action}) · {problems}".format(**issue))
+    for message in problems[:8]:
+        print("Fehler: " + message[:350])
+    if len(problems) > 8:
+        print(f"… {len(problems) - 8} weitere Fehler")
+    if problems and report.get("history"):
+        print("Letzte Aktionen: " + " → ".join(report["history"][-10:]))
+    return 1 if problems else 0
+
+
 def main():
     args = parse_args()
     if args.pwa:
         return pwa_check.run(args.chrome, args.browser)
+    if args.monkey:
+        options = {"seed": args.seed, "steps": args.steps}
+        if args.viewport:
+            options["viewports"] = args.viewport
+        if args.lang:
+            options["langs"] = args.lang
+        print(("" if args.browser == "chrome" else args.browser + " · ") + "Monkey · " + json.dumps(options, ensure_ascii=False), flush=True)
+        with browser(args.chrome, engine=args.browser) as client:
+            return run_monkey(client, options, args.timeout)
     if args.start:
         with browser(args.chrome, engine=args.browser) as client:
             code = start_check.run(client)

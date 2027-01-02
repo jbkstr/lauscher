@@ -6,6 +6,7 @@
 
 const path = require("path");
 const { pathToFileURL } = require("url");
+const { scanValue } = require("./lib/invariants.js");
 
 module.exports = (t) => {
   const { assert, sb, getLex, ROOT } = t;
@@ -478,5 +479,197 @@ module.exports = (t) => {
     assert.equal(await status(url, put("0")), 409);
     assert.equal(await status(url, { method: "POST" }), 405);
     for (const path of ["/sync/", "/sync/kurz", `${url}/x`, "/sync/../index.html"]) assert.equal(await status(path), 404, path);
+  });
+
+  t.test("Fuzzing: 3 Geräte mit zufälligen Änderungen, Konflikten & Offline-Phasen konvergieren stabil ohne Ping-Pong", { tier: "standard" }, async (ctx) => {
+    const names = ["handy", "tablet", "desktop"];
+    const examCategory = Object.keys(getLex("EXAM_CATEGORY_LEVELS"))[0];
+    const rounds = ctx.iterations({ fast: 2, standard: 6, deep: 20 });
+
+    for (let round = 0; round < rounds; round++) {
+      const d = await createDevices(ctx, names);
+      await d.start(names[0]);
+      for (const name of names.slice(1)) assert.equal((await d.join(name)).result, "ok");
+
+      let seq = 0;
+      let stamp = 1000;
+      let expectedTotal = 0;
+      let statsReset = false;
+      const steps = ctx.rng.int(10, 18);
+
+      for (let step = 0; step < steps; step++) {
+        const who = ctx.rng.pick(names);
+        const r = ctx.rng();
+        if (r < 0.25) {
+          const n = ctx.rng.int(1, 4);
+          d.practise(who, n);
+          expectedTotal += n;
+        } else if (r < 0.58) {
+          stamp += 50;
+          seq += 1;
+          d.change(who, profile => {
+            const pick = ctx.rng.int(0, 6);
+            if (pick === 0) {
+              profile.name = ctx.rng.pick(["Mira", "Alex", "Lina", ""]);
+            } else if (pick === 1) {
+              profile.weeklyGoalDays = ctx.rng.int(1, 7);
+            } else if (pick === 2 && profile.mixes.length < getLex("MIXES_MAX")) {
+              addMix(`fuzz_${who}_${seq}`, `Mix ${seq}`)(profile);
+            } else if (pick === 3) {
+              const custom = profile.mixes.filter(m => m.id.startsWith("fuzz_"));
+              if (custom.length > 0) {
+                const target = ctx.rng.pick(custom);
+                if (ctx.rng() < 0.5) profile.mixes = profile.mixes.filter(m => m.id !== target.id);
+                else Object.assign(target, { title: `Edit ${seq}`, updatedAt: stamp });
+              }
+            } else if (pick === 4) {
+              const slot = ctx.rng.int(0, 2);
+              profile.customThemes[slot] = ctx.rng() < 0.6
+                ? sb.sanitizeCustomThemeEntry({ name: `T${seq}`, colors: { bgBase: `#${(0x183048 + seq * 13).toString(16).slice(0, 6)}` }, updatedAt: stamp }, slot)
+                : null;
+            } else if (pick === 5) {
+              const node = ctx.rng.pick(["solfege:1", "solfege:2"]);
+              if (ctx.rng() < 0.35) delete profile.levelStats[node];
+              else profile.levelStats[node] = [10 + seq, 1023, 20500, 2, 1, 0, 20530, 0];
+            } else {
+              profile.examHistory = sb.sanitizeExamHistoryArray([
+                { id: `ex_${who}_${seq}`, categoryKey: examCategory, completedAt: 1000 + stamp, percent: ctx.rng.int(60, 100) },
+                ...profile.examHistory
+              ]);
+            }
+          });
+        } else if (r < 0.65) {
+          // Statistik löschen (manchmal mit sofortigem Rückgängig)
+          let undo = null;
+          stub("showUndoToast", (_msg, fn) => { undo = fn; });
+          d.use(who);
+          if (sb.deletePracticeStats()) {
+            // Sowohl Löschen als auch „Rückgängig“ erhöhen statsEpoch und setzen ältere ungesyncte Stände anderer Geräte zurück
+            statsReset = true;
+            if (ctx.rng() < 0.45 && undo) undo();
+          }
+        } else if (r < 0.73) {
+          // Offline-Versuch darf Zustand nicht beschädigen oder Verbindung trennen
+          d.server.online = false;
+          await d.sync(who, "offline");
+          assert.ok(sb.readDeviceSyncState(), `Runde ${round}: nach offline noch verbunden`);
+          d.server.online = true;
+        } else if (r < 0.80) {
+          // Konkurrierendes Schreiben genau zwischen GET und PUT provozieren
+          const rival = ctx.rng.pick(names.filter(n => n !== who));
+          d.server.beforePut = async () => {
+            const channel = [...d.server.channels.values()][0];
+            const rev = channel.data.get("revision") || 0;
+            channel.data.set("revision", rev + 1);
+          };
+          d.practise(rival, 1);
+          expectedTotal += 1;
+          await d.sync(who);
+          d.server.beforePut = null;
+        } else {
+          await d.sync(who);
+        }
+      }
+
+      d.server.online = true;
+      d.server.beforePut = null;
+      for (let pass = 0; pass < 3; pass++) {
+        for (const name of names) await d.sync(name);
+      }
+
+      const putsBefore = d.puts();
+      for (const name of names) await d.sync(name);
+      assert.equal(d.puts(), putsBefore, `Runde ${round} (Seed ${ctx.seed}): kein Ping-Pong nach Konvergenz`);
+
+      const snap = (name) => {
+        const p = plain(d.use(name));
+        assert.deepStrictEqual(scanValue(p, { label: `sync R${round} ${name}` }), []);
+        return {
+          count: p.achievements.stats.practiceDayCounts[DAY] || 0,
+          solved: p.achievements.stats.solvedCount,
+          name: p.name,
+          goal: p.weeklyGoalDays,
+          mixes: mixTitles(p),
+          themes: p.customThemes.filter(Boolean).map(x => x.name).sort(),
+          levels: Object.keys(p.levelStats).sort(),
+          exams: p.examHistory.map(e => e.id)
+        };
+      };
+
+      const ref = snap(names[0]);
+      if (!statsReset) {
+        assert.equal(ref.count, expectedTotal, `Runde ${round} (Seed ${ctx.seed}): count`);
+        assert.equal(ref.solved, expectedTotal, `Runde ${round} (Seed ${ctx.seed}): solvedCount`);
+      }
+      for (const name of names.slice(1)) {
+        assert.deepStrictEqual(snap(name), ref, `Runde ${round} (Seed ${ctx.seed}): Konvergenz ${name}`);
+      }
+    }
+  });
+
+  t.test("Fuzzing: Sync-Codes, Shared-State-Payloads & Server-Anfragen mit Müll/Mutation werfen nie", { tier: "fast" }, async (ctx) => {
+    stub("crypto", globalThis.crypto);
+    const server = await createServer();
+    const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_/#=?&% \t\n\r\u0000\uD83C🎹OILU";
+    const runs = ctx.iterations({ fast: 40, standard: 200, deep: 1000 });
+
+    const randStr = (maxLen) => {
+      let s = "";
+      for (let k = ctx.rng.int(0, maxLen); k > 0; k--) s += alphabet[ctx.rng.int(0, alphabet.length - 1)];
+      return s;
+    };
+
+    const randJunk = (depth = 0) => {
+      const kind = ctx.rng.int(0, depth > 2 ? 4 : 7);
+      if (kind === 0) return null;
+      if (kind === 1) return ctx.rng() < 0.5;
+      if (kind === 2) return ctx.rng.pick([0, -1, 1, 999, 1e12, -1e12, 1.5]);
+      if (kind === 3) return randStr(24);
+      if (kind === 4) return [];
+      if (kind === 5) return Array.from({ length: ctx.rng.int(0, 5) }, () => randJunk(depth + 1));
+      const obj = {};
+      const keys = ["version", "schemaVersion", "statsEpoch", "profile", "lists", "name", "mixes", "__proto__", "constructor", "prototype"];
+      for (let k = ctx.rng.int(0, 5); k > 0; k--) obj[ctx.rng.pick(keys)] = randJunk(depth + 1);
+      return obj;
+    };
+
+    for (let i = 0; i < runs; i++) {
+      // 1) Sync-Code-Parser: echter Code mutiert oder Zufalls-String
+      const rawCode = i % 2 === 0
+        ? (() => {
+            const base = sb.formatDeviceSyncCode(sb.createDeviceSyncCode());
+            const cut = ctx.rng.int(0, base.length);
+            return base.slice(0, cut) + randStr(4) + base.slice(cut + ctx.rng.int(0, 3));
+          })()
+        : randStr(48);
+      const parsedCode = sb.readDeviceSyncCode(rawCode);
+      assert.ok(parsedCode === "" || /^[0-9A-HJKMNP-TV-Z]{24}$/.test(parsedCode), `Code #${i}: ${parsedCode}`);
+
+      // 2) parseSharedState: kaputtes JSON oder zufälliges Objekt
+      const rawJson = i % 3 === 0 ? randStr(80) : JSON.stringify(randJunk());
+      const stateRes = sb.parseSharedState(rawJson);
+      assert.ok(stateRes && typeof stateRes === "object", `State #${i}`);
+      if (stateRes.error) {
+        assert.ok(stateRes.error === "invalid" || stateRes.error === "newer", `Unerwarteter Fehlercode #${i}: ${stateRes.error}`);
+      } else {
+        assert.ok(stateRes.profile && typeof stateRes.profile === "object");
+        assert.ok(stateRes.lists && typeof stateRes.lists === "object");
+      }
+      assert.strictEqual(({}).polluted, undefined, "kein Prototype-Pollution");
+    }
+
+    // 3) Server-Worker: zufällige Methoden, Pfade, Header & Bodies liefern nie 5xx oder Absturz
+    const methods = ["GET", "PUT", "DELETE", "OPTIONS", "POST", "HEAD", "PATCH"];
+    const serverRuns = ctx.iterations({ fast: 20, standard: 80, deep: 300 });
+    for (let i = 0; i < serverRuns; i++) {
+      const method = ctx.rng.pick(methods);
+      const pathPart = ctx.rng() < 0.5 ? `/sync/${randStr(26).replace(/[\r\n?#%]/g, "a")}` : `/sync/abcdefghijklmnopqrstuv`;
+      const headers = {};
+      if (ctx.rng() < 0.5) headers["Sync-Revision"] = ctx.rng.pick(["0", "1", "-1", "abc", "", "99999999999999999999"]);
+      if (ctx.rng() < 0.5) headers.Origin = ctx.rng.pick(["https://localhost", "capacitor://localhost", "https://evil.example", "null"]);
+      const body = method === "PUT" && ctx.rng() < 0.7 ? new Uint8Array(ctx.rng.int(0, 64)) : undefined;
+      const res = await server.fetch(pathPart, { method, headers, body });
+      assert.ok(res.status >= 200 && res.status < 500, `Worker #${i} (${method} ${pathPart}): HTTP ${res.status}`);
+    }
   });
 };

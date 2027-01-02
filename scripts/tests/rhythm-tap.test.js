@@ -2,6 +2,7 @@
 "use strict";
 
 const { setupPlayback, settle } = require("./lib/playback-setup.js");
+const { scanValue } = require("./lib/invariants.js");
 
 module.exports = (t) => {
   const { assert, sb, getLex } = t;
@@ -142,5 +143,68 @@ module.exports = (t) => {
     sb.tryConsumeExamReplay = () => true;
     await sb.playRhythmTapDemoOnly();
     assert.equal(spy.count("playRhythmSequence"), 1);
+  });
+
+  t.test("Fuzzing: evaluateRhythmTaps & Diagnose mit extremen Tap-Reihen werfen nie und halten alle Zähl-Invarianten", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const runs = ctx.iterations({ fast: 60, standard: 300, deep: 1500 });
+    const validKinds = new Set([null, "empty", "early", "late", "mixed", "missing", "extra"]);
+
+    for (let i = 0; i < runs; i++) {
+      const beatMs = ctx.rng.int(250, 1200);
+      const expCount = ctx.rng.int(1, 14);
+      const expected = [];
+      let tMs = 0;
+      for (let k = 0; k < expCount; k++) {
+        if (k > 0) tMs += ctx.rng.int(80, beatMs);
+        expected.push({ relMs: tMs, beatIdx: Math.floor(tMs / beatMs) });
+      }
+      const barMs = ctx.rng() < 0.5 ? Infinity : tMs + beatMs;
+      const toleranceMs = ctx.rng.int(35, 180);
+
+      // Verschiedene pathologische Tap-Verteilungen: leer, perfekt+Shift, Duplikate am selben Zeitpunkt, unsortiert, extrem viele/negative Zeiten
+      const shape = ctx.rng.int(0, 5);
+      let taps = [];
+      if (shape === 0) {
+        taps = [];
+      } else if (shape === 1) {
+        const shift = ctx.rng.int(-40, 40);
+        taps = expected.map(e => e.relMs + shift + ctx.rng.int(-10, 10));
+      } else if (shape === 2) {
+        // Viele Taps bei 0 ms Abstand
+        const at = ctx.rng.pick([0, expected[0].relMs, tMs]);
+        taps = Array.from({ length: ctx.rng.int(1, 40) }, () => at);
+      } else if (shape === 3) {
+        // Unsortierte & negative Zeiten + Ausreißer
+        taps = Array.from({ length: ctx.rng.int(1, 25) }, () => ctx.rng.pick([-5000, -10, 0, 1e6, ctx.rng.int(-500, tMs + 2000)]));
+      } else if (shape === 4) {
+        // Sehr viele schnelle Taps (Spam)
+        taps = Array.from({ length: ctx.rng.int(20, 80) }, (_, k) => k * ctx.rng.int(1, 25));
+      } else {
+        // Teilweise getroffen + Extras
+        taps = expected.filter(() => ctx.rng() < 0.6).map(e => e.relMs + ctx.rng.int(-toleranceMs * 2, toleranceMs * 2));
+        for (let e = ctx.rng.int(0, 6); e > 0; e--) taps.push(ctx.rng.int(-200, tMs + beatMs));
+      }
+
+      const label = `RhythmTap #${i} (shape=${shape})`;
+      const res = sb.evaluateRhythmTaps(expected, taps, toleranceMs, { barMs });
+      assert.deepStrictEqual(scanValue(res, { label }), [], label);
+      assert.equal(res.exactCount + res.closeCount + res.missedCount, expected.length, `${label}: Summe`);
+      assert.ok(res.exactCount >= 0 && res.closeCount >= 0 && res.missedCount >= 0 && res.extraCount >= 0, `${label}: negativ`);
+      assert.equal(res.passed, res.missedCount === 0 && res.extraCount === 0, `${label}: passed`);
+      assert.ok(res.avgDiffMs === null || Number.isFinite(res.avgDiffMs), `${label}: avgDiffMs=${res.avgDiffMs}`);
+
+      const diag = sb.diagnoseRhythmTaps(res, beatMs);
+      assert.ok(validKinds.has(diag.kind), `${label}: kind=${diag.kind}`);
+      assert.deepStrictEqual(scanValue(diag, { label: `${label} diag` }), []);
+      if (!res.passed) {
+        const hint = sb.getRhythmTapHint(diag);
+        assert.ok(typeof hint === "string" && hint.length > 0 && !hint.includes("NaN") && !hint.includes("undefined"), `${label}: hint=${hint}`);
+      }
+      if (diag.offBeats.length > 0) {
+        const missLabel = sb.getRhythmTapMissLabel(diag, diag.offBeats[0].beatIdx);
+        assert.ok(typeof missLabel === "string" && missLabel.length > 0, `${label}: missLabel`);
+      }
+    }
   });
 };

@@ -1,6 +1,8 @@
 /** Bestandstests für midi (aus scripts/run-tests.js überführt). */
 "use strict";
 
+const { scanValue } = require("./lib/invariants.js");
+
 module.exports = (t) => {
   const { assert, sb, getLex, fs, path, vm, ROOT, createStubElement, loadAppSandbox } = t;
   const appState = getLex("state");
@@ -744,6 +746,76 @@ module.exports = (t) => {
     } finally {
       sb.window.Capacitor = prevCap;
       sb.navigator.requestMIDIAccess = prevReq;
+    }
+  });
+
+  t.test("Fuzzing: beliebige MIDI-Byteströme & pathologische Auswertungs-Eingaben werfen nie und liefern gültige Werte", { tier: "fast" }, (ctx) => {
+    const runs = ctx.iterations({ fast: 80, standard: 400, deep: 2000 });
+    const validTypes = new Set(["noteon", "noteoff", "cc"]);
+
+    // 1) Bytestrom-Fuzzing für parseMidiMessageBytes (Arrays & Uint8Array, inkl. SysEx, Realtime, Running Status, abgeschnittene Frames)
+    for (let i = 0; i < runs; i++) {
+      const len = ctx.rng.int(0, 48);
+      const raw = new Array(len);
+      for (let j = 0; j < len; j++) {
+        const r = ctx.rng();
+        if (r < 0.25) raw[j] = ctx.rng.pick([0x80, 0x90, 0xA0, 0xB0, 0xC0, 0xD0, 0xE0]) | ctx.rng.int(0, 15);
+        else if (r < 0.35) raw[j] = ctx.rng.pick([0xF0, 0xF1, 0xF2, 0xF3, 0xF6, 0xF7, 0xF8, 0xFA, 0xFB, 0xFC, 0xFE, 0xFF]);
+        else if (r < 0.92) raw[j] = ctx.rng.int(0, 127);
+        else raw[j] = ctx.rng.int(0, 255);
+      }
+      const input = i % 2 === 0 ? new Uint8Array(raw) : raw;
+      const events = [...sb.parseMidiMessageBytes(input)];
+      for (let eIdx = 0; eIdx < events.length; eIdx++) {
+        const ev = events[eIdx];
+        const label = `MIDI #${i}[${eIdx}]`;
+        assert.ok(validTypes.has(ev.type), `${label}: unbekannter Typ ${ev.type}`);
+        assert.ok(Number.isInteger(ev.channel) && ev.channel >= 0 && ev.channel <= 15, `${label}: channel=${ev.channel}`);
+        if (ev.type === "cc") {
+          assert.ok(Number.isInteger(ev.cc) && ev.cc >= 0 && ev.cc <= 127, `${label}: cc=${ev.cc}`);
+          assert.ok(Number.isInteger(ev.value) && ev.value >= 0 && ev.value <= 127, `${label}: value=${ev.value}`);
+        } else {
+          assert.ok(Number.isInteger(ev.midi) && ev.midi >= 0 && ev.midi <= 127, `${label}: midi=${ev.midi}`);
+          assert.ok(Number.isInteger(ev.velocity) && ev.velocity >= 0 && ev.velocity <= 127, `${label}: velocity=${ev.velocity}`);
+        }
+      }
+    }
+
+    // 2) Evaluator-Fuzzing mit zufälligen & pathologischen Werten (nie Exception, kein NaN)
+    const randMidi = () => ctx.rng.pick([-50, -1, 0, 21, 60, 64, 67, 72, 127, 128, 999, NaN, Infinity, null, undefined, ctx.rng.int(0, 127)]);
+    const randMidiArr = (max) => Array.from({ length: ctx.rng.int(0, max) }, randMidi);
+    const evalRuns = ctx.iterations({ fast: 40, standard: 200, deep: 1000 });
+
+    for (let i = 0; i < evalRuns; i++) {
+      const targetNote = ctx.rng() < 0.15 ? null : { midi: randMidi(), pc: ctx.rng() < 0.5 ? ctx.rng.int(0, 11) : null };
+      const r1 = sb.evaluateMidiNotationMatch(targetNote, randMidi(), { exactOctave: ctx.rng() < 0.5 });
+      assert.strictEqual(typeof r1.status, "string");
+      assert.deepStrictEqual(scanValue(r1, { label: `notation #${i}` }), []);
+
+      const targetMidis = randMidiArr(6);
+      const playedMidis = randMidiArr(8);
+      const r2 = sb.evaluateMidiChordMatch(targetMidis, playedMidis, {
+        requireExactMidis: ctx.rng() < 0.5,
+        requireBassPc: ctx.rng() < 0.5 ? ctx.rng.int(0, 11) : null
+      });
+      assert.strictEqual(typeof r2.status, "string");
+      assert.deepStrictEqual(scanValue(r2, { label: `chord #${i}` }), []);
+
+      const r3 = sb.evaluateMidiIntervalAttempt(ctx.rng() < 0.15 ? null : { rootMidi: randMidi(), targetMidi: randMidi() }, randMidi());
+      assert.strictEqual(typeof r3.status, "string");
+      assert.deepStrictEqual(scanValue(r3, { label: `interval #${i}` }), []);
+
+      const scaleLen = ctx.rng.int(0, 9);
+      const scaleIntervals = Array.from({ length: scaleLen }, (_, k) => k * ctx.rng.pick([-2, -1, 1, 2]));
+      const scaleTask = ctx.rng() < 0.15 ? null : { rootMidi: ctx.rng.int(36, 84), rootPc: ctx.rng.int(0, 11), scaleIntervals };
+      const r4 = sb.evaluateMidiScaleStep(scaleTask, ctx.rng.int(-2, scaleLen + 2), randMidi(), ctx.rng() < 0.5 ? null : randMidi());
+      assert.strictEqual(typeof r4.status, "string");
+      assert.deepStrictEqual(scanValue(r4, { label: `scaleStep #${i}` }), []);
+
+      const r5 = sb.evaluateMidiScaleExamRun(scaleTask, randMidiArr(12));
+      assert.strictEqual(typeof r5.status, "string");
+      assert.ok(Number.isFinite(r5.score) && r5.score >= 0 && r5.score <= 1, `scaleExam #${i}: score=${r5.score}`);
+      assert.deepStrictEqual(scanValue(r5, { label: `scaleExam #${i}` }), []);
     }
   });
 };
