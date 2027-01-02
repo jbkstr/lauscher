@@ -27,6 +27,7 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parent.parent
 FAMILY_NAME = "Lauscher Sans Greek"
 GREEK = range(0x0370, 0x0400)
+GREEK_PICKER_TEXT = "ΕλληνικάΆκου λίγο πιο προσεκτικά."
 STYLES = (("LauscherSansGreek", "Regular", 0), ("LauscherSansGreek-Italic", "Italic", -10))
 # Verhältnis zur Geviertgröße wie in scripts/build-font.py (2376 / -922 bei 2048 UPEM)
 ASCENT, DESCENT = 2376 / 2048, -922 / 2048
@@ -100,6 +101,16 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     for file_name, style, slant in STYLES:
         build(args.src, out_dir / f"{file_name}.woff2", style, slant)
+    # Schlankes Name-Subset für die Sprachliste beim Erststart (analog JP/KR)
+    picker_opts = subset.Options()
+    picker_opts.flavor = "woff2"
+    picker_opts.layout_features = ["*"]
+    picker_opts.recalc_timestamp = False
+    picker_font = TTFont(str(out_dir / "LauscherSansGreek.woff2"))
+    picker_sub = subset.Subsetter(options=picker_opts)
+    picker_sub.populate(unicodes=sorted({ord(c) for c in GREEK_PICKER_TEXT if 0x0370 <= ord(c) <= 0x03FF}))
+    picker_sub.subset(picker_font)
+    picker_font.save(str(out_dir / "LauscherSansGreek-Name.woff2"))
     header = (
         "Lauscher Sans Greek — Customized derivative for Lauscher (2026)\n"
         "Based on Commissioner by Kostas Bartsokas (https://github.com/kosbarts/Commissioner),\n"

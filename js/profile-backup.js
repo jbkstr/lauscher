@@ -670,7 +670,7 @@ function commitProfileImport(prepared) {
   }
 
   // Ab hier sind alle Schlüssel sicher gespeichert; Fehler beim Neuzeichnen dürfen sie nicht mehr zurückdrehen
-  if (isHearingComparisonActive()) setModalVisibility(null);
+  if (typeof isHearingComparisonActive === "function" && isHearingComparisonActive()) setModalVisibility(null);
   try {
     if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
     if (hasPractice) applyPracticeProgressToSettings(next.practice);

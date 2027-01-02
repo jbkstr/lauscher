@@ -445,7 +445,7 @@ module.exports = (t) => {
     assert.match(headers, /^\/404\.html\n[\s\S]*?^\s+X-Robots-Tag:\s*noindex$/m, "404.html noindex");
     assert.match(headers, /^\/android\/\*\.json\n\s+X-Robots-Tag:\s*noindex$/m, "apk.json noindex");
     assert.match(headers, /^\/android\/\*\.part\*\n\s+X-Robots-Tag:\s*noindex$/m, "apk.part noindex");
-    assert.match(headers, /^\/css\/fonts\/\*\n\s+Cache-Control:\s*public, max-age=604800$/m, "Font-Caching");
+    assert.match(headers, /^\/css\/fonts\/\*\n\s+Cache-Control:\s*public, max-age=31536000, immutable$/m, "Font-Caching");
     assert.match(headers, /^\/knowledge-pages\/\*\.css\n\s+Cache-Control:\s*public, max-age=31536000, immutable$/m, "Knowledge-CSS-Caching");
     assert.match(read(".github/cloudflare/apk-download.js"), /"X-Robots-Tag":\s*"noindex"/, "APK noindex");
     assert.match(read(".github/cloudflare/device-sync.js"), /"X-Robots-Tag":\s*"noindex"/, "Sync noindex");
@@ -605,7 +605,63 @@ module.exports = (t) => {
     assert.ok(deploy.includes("build-knowledge-pages.js --site _site"));
     assert.ok(deploy.includes("build-content-pages.js --site _site"));
     assert.ok(deploy.indexOf("build-content-pages.js --site") < deploy.indexOf("build-language-pages.py --site"), "Die Sitemap entsteht zuletzt");
+    assert.ok(deploy.includes("minify-site.py --site _site"), "Deploy minifiziert HTML/CSS in _site");
+    assert.ok(deploy.indexOf("build-language-pages.py --site") < deploy.indexOf("minify-site.py --site"), "Minifizierung läuft nach dem Sprachseiten-Bau");
+    assert.ok(deploy.indexOf("minify-site.py --site") < deploy.indexOf("build-sw.py --root _site"), "sw.js wird nach der Minifizierung mit den echten _site-Hashes gebaut");
     assert.match(read("sw.js"), /KNOWLEDGE_PAGE_HREFS = \[[^\]]*"\.\/wissen"[^\]]*"\.\/nachschlagewerk"[^\]]*"\.\/werkzeuge"[^\]]*"\.\/ueben"[^\]]*"\.\/en\/knowledge"[^\]]*"\.\/ar\/knowledge"/, "Der Service Worker zeigt sonst die App statt der Seite");
+  });
+
+  t.test("Deploy-Minifizierung (scripts/minify-site.py) erhält CSS-Semantik, calc(), Strings, <script> und <pre>", { tier: "fast", isolate: false }, () => {
+    const { execFileSync } = require("child_process");
+    const { parseCss } = require("./lib/css.js");
+    const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "lauscher-mini-"));
+    try {
+      const sampleCss = [
+        "/* Kommentar */",
+        ".a :is(.b, .c) > .d {",
+        "  width: calc(100% - var(--gap, 1rem));",
+        '  content: "a : b /* kein Kommentar */";',
+        '  background: url("fonts/test.woff2") format("woff2");',
+        "  margin: 0 auto;",
+        "}",
+        "@media (max-width: 600px) and (min-height: 400px) {",
+        "  .x { color: red; }",
+        "}"
+      ].join("\n");
+      const sampleHtml = [
+        "<!DOCTYPE html>",
+        "<!-- Kommentar -->",
+        "<html><head><style>",
+        sampleCss,
+        "</style></head><body>",
+        "  <div class=\"x\">",
+        "    <span>Hallo</span> <span>Welt</span>",
+        "  </div>",
+        "  <pre>  bleibt   erhalten\n  Zeile 2</pre>",
+        '  <script>var s = "<!-- kein Kommentar -->  ";</script>',
+        "</body></html>"
+      ].join("\n");
+      fs.writeFileSync(path.join(tmp, "test.css"), sampleCss);
+      fs.writeFileSync(path.join(tmp, "test.html"), sampleHtml);
+      execFileSync("python3", [path.join(ROOT, "scripts/minify-site.py"), "--site", tmp]);
+      const cssOut = fs.readFileSync(path.join(tmp, "test.css"), "utf8");
+      const htmlOut = fs.readFileSync(path.join(tmp, "test.html"), "utf8");
+      assert.ok(cssOut.length < sampleCss.length, "CSS geschrumpft");
+      assert.ok(cssOut.includes(".a :is(.b,.c)>.d{"), "Nachfahre-Leerzeichen vor :is() erhalten");
+      assert.ok(cssOut.includes("calc(100% - var(--gap,1rem))"), "calc()-Leerzeichen um - erhalten");
+      assert.ok(cssOut.includes('"a : b /* kein Kommentar */"'), "String-Inhalt erhalten");
+      assert.ok(cssOut.includes('url("fonts/test.woff2") format("woff2")'), "url() + format() erhalten");
+      assert.ok(cssOut.includes("@media (max-width:600px) and (min-height:400px){"), "@media and (...) erhalten");
+      assert.ok(!cssOut.includes("/* Kommentar */"), "CSS-Kommentar entfernt");
+      const countNodes = n => (n.children || []).reduce((a, c) => ({ rules: a.rules + 1 + countNodes(c).rules, decls: a.decls + countNodes(c).decls }), { rules: 0, decls: (n.decls || []).length });
+      assert.deepStrictEqual(countNodes(parseCss(cssOut)), countNodes(parseCss(sampleCss)), "CSS-AST identisch");
+      assert.ok(!htmlOut.includes("<!-- Kommentar -->"), "HTML-Kommentar entfernt");
+      assert.ok(htmlOut.includes("<span>Hallo</span> <span>Welt</span>"), "Inline-Leerzeichen erhalten");
+      assert.ok(htmlOut.includes("<pre>  bleibt   erhalten\n  Zeile 2</pre>"), "<pre> unverändert");
+      assert.ok(htmlOut.includes('<script>var s = "<!-- kein Kommentar -->  ";</script>'), "<script> unverändert");
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 
   t.test("CSP der App kommt aus dem ersten Skript, damit Chrome die übrigen vorauslädt", { tier: "fast" }, () => {

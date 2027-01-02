@@ -127,16 +127,19 @@ function getExerciseFitViewSize() {
 function positionOpenModulePopovers() {
   const card = document.getElementById("exerciseModuleCard");
   const view = document.getElementById("viewExercise");
-  if (!card) return;
+  if (!card || (view && view.classList?.contains("hidden"))) return;
+  const openPopovers = [...card.querySelectorAll(":scope > .module-inline-popover")]
+    .filter(pop => !pop.classList.contains("hidden"));
+  if (openPopovers.length === 0) return;
   const header = card.querySelector(".module-header");
   const headerBottom = header ? (header.offsetTop + header.offsetHeight + 4) : 48;
   const cardTopInView = card.offsetTop || 0;
   const viewH = view && view.clientHeight > 0 ? view.clientHeight : window.innerHeight;
   const maxPopoverH = Math.max(110, Math.min(420, viewH - cardTopInView - headerBottom - 12));
-  card.querySelectorAll(":scope > .module-inline-popover").forEach(pop => {
-    if (pop.classList.contains("hidden")) return;
+  const isOverflow = Boolean(view?.classList.contains("fit-overflow"));
+  openPopovers.forEach(pop => {
     pop.style.top = `${headerBottom}px`;
-    pop.style.maxHeight = view?.classList.contains("fit-overflow") ? "none" : `${maxPopoverH}px`;
+    pop.style.maxHeight = isOverflow ? "none" : `${maxPopoverH}px`;
   });
 }
 
@@ -378,7 +381,8 @@ function initExerciseFitObserver() {
   if (typeof ResizeObserver !== "function") return;
   const ro = new ResizeObserver(() => {
     const snap = getExerciseFitSnapshot();
-    if (!snap || snap === lastExerciseFitSnapshot) {
+    if (!snap) return;
+    if (snap === lastExerciseFitSnapshot) {
       positionOpenModulePopovers();
       return;
     }
@@ -536,14 +540,15 @@ function initAnswerFeedbackAnnouncer() {
       const el = rec.target;
       if (!(el instanceof Element)) continue;
       const had = String(rec.oldValue || "");
-      const answer = getAnswerButtonA11yText(el);
       if (el.classList.contains("btn-correct") && !/\bbtn-correct\b/.test(had)) {
+        const answer = getAnswerButtonA11yText(el);
         announceForScreenReader(answer
           ? tf("Richtig: {answer}", "Correct: {answer}", { answer })
           : tr("Richtig!", "Correct!"));
         return;
       }
       if (el.classList.contains("btn-wrong") && !/\bbtn-wrong\b/.test(had)) {
+        const answer = getAnswerButtonA11yText(el);
         announceForScreenReader(answer
           ? tf("Noch nicht: {answer}", "Not quite: {answer}", { answer })
           : tr("Noch nicht ganz.", "Not quite."));
@@ -1069,7 +1074,7 @@ function resetCentralStage() {
   document.getElementById("stageFunctionText").textContent =
     mode === "rhythm-tap"
       ? tr("Klopfe den Rhythmus. Alle Schläge müssen sitzen.", "Tap the rhythm. Every beat has to be in place.")
-      : mode === JAZZ_VOICINGS
+      : mode === "jazz-voicings" && typeof jazzListeningTip === "function"
         ? jazzListeningTip(ex.level)
         : tr("Drücke unten auf Abspielen", "Press Play below to listen");
   renderStageStreakUI();

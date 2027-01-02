@@ -159,7 +159,16 @@ const performWelcomeMusic = (() => {
 
 /** Lädt die Instrumente schon während der ersten Schritte. Auf dem iPhone sind sonst nur die eingestellten geladen. */
 function prepareWelcomeMusic() {
-  if (WELCOME_MUSIC_ENABLED) audioEngine.prefetchClosingMusic(WELCOME_MUSIC_STEMS);
+  if (!WELCOME_MUSIC_ENABLED) return;
+  if (typeof audioEngine.prefetchClosingMusic === "function") {
+    audioEngine.prefetchClosingMusic(WELCOME_MUSIC_STEMS);
+  } else if (typeof whenExerciseScriptsReady === "function") {
+    whenExerciseScriptsReady(() => {
+      if (WELCOME_MUSIC_ENABLED && typeof audioEngine.prefetchClosingMusic === "function") {
+        audioEngine.prefetchClosingMusic(WELCOME_MUSIC_STEMS);
+      }
+    });
+  }
 }
 
 function canPlayWelcomeMusic() {
@@ -168,17 +177,19 @@ function canPlayWelcomeMusic() {
 
 /** false = die Musik könnte spielen, ihre Instrumente laden aber noch */
 function isWelcomeMusicSettled() {
-  return !canPlayWelcomeMusic() || audioEngine.isClosingMusicReady(WELCOME_MUSIC_STEMS);
+  return !canPlayWelcomeMusic() || (typeof audioEngine.isClosingMusicReady === "function" && audioEngine.isClosingMusicReady(WELCOME_MUSIC_STEMS));
 }
 
 /** Beginnt von vorn. Fehlen die Streicher noch, spielt das Klavier allein, ohne Klavier bleibt es still. */
 function startWelcomeMusic() {
-  if (!canPlayWelcomeMusic() || !audioEngine.isClosingMusicReady(["piano"])) return false;
+  if (!canPlayWelcomeMusic() || typeof audioEngine.isClosingMusicReady !== "function" || !audioEngine.isClosingMusicReady(["piano"])) return false;
   audioEngine.stopPlayback();
   const notes = performWelcomeMusic().filter(note => audioEngine.isClosingMusicReady([note.inst]));
   return audioEngine.playClosingMusic(notes, { gain: Math.pow(10, WELCOME_MUSIC_GAIN_DB / 20) }) !== null;
 }
 
 function fadeOutWelcomeMusic() {
-  audioEngine.fadeOutClosingMusic(WELCOME_MUSIC_FADE_SEC);
+  if (typeof audioEngine.fadeOutClosingMusic === "function") {
+    audioEngine.fadeOutClosingMusic(WELCOME_MUSIC_FADE_SEC);
+  }
 }

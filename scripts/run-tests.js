@@ -1662,8 +1662,8 @@ runAsyncTest("Service Worker anmelden: keine Update-Suche während der Installat
 suite("i18n");
 runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader (A-11)", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.ok(indexHtml.includes('<script src="i18n/dist/lang-de.js"></script>'), "lang-de.js muss synchron geladen werden");
-  assert.ok(indexHtml.includes('<script src="i18n/dist/lang-en.js"></script>'), "lang-en.js muss synchron geladen werden");
+  assert.ok(/<script(?:\s+defer)? src="i18n\/dist\/lang-de\.js"><\/script>/.test(indexHtml), "lang-de.js muss im Start geladen werden");
+  assert.ok(indexHtml.includes('data-lazy-i18n="en" data-lazy-src="i18n/dist/lang-en.js"'), "lang-en.js muss als lazy Platzhalter in index.html stehen");
   assert.ok(!indexHtml.includes('<script src="i18n/phrases-core.js"></script>'), "Ko-lokalisierte Quellen dürfen nicht mehr direkt in index.html geladen werden");
   for (const lazyLang of ["fr", "es", "it", "nl", "da", "no", "pl", "tr", "uk", "ur", "ar", "sv", "el", "fi", "pt", "ja", "cs", "ko", "hu"]) {
     assert.ok(

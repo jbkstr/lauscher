@@ -1,4 +1,10 @@
 
+/* Versteckte Ansichten, Schritte und Modale sofort beim ersten Parse ausblenden,
+   damit ausgeblendete Elemente weder blinken noch zusätzliche Webfont-Schnitte anfordern */
+.hidden, .modal-hidden {
+  display: none !important;
+}
+
 /* ==========================================
    SPRUNGLINK & FOKUS NACH DEM SEITENWECHSEL (js/a11y-focus.js)
    ========================================== */

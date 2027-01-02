@@ -61,7 +61,7 @@ module.exports = (t) => {
     const ctx = vm.createContext({ document, state: { settings: { language: "de" } } });
     const load = rel => vm.runInContext(read(rel), ctx, { filename: rel });
     load("i18n.js");
-    assert.equal(tags[0][0], '<script src="knowledge.js"></script>');
+    assert.match(tags[0][0], /^<script(?:\s+defer)? src="knowledge\.js"><\/script>$/);
     load("knowledge.js");
 
     // Vor dem Nachladen sind alle getter null-sicher und alle Sprachen stehen als data-lazy-lang in index.html

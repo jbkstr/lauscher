@@ -279,7 +279,7 @@ function initPwaServiceWorker() {
     checkForUpdate(reg);
   };
   // Beim allerersten Besuch lädt der Service Worker die ganze App noch einmal. Das Klavier geht vor, sonst teilen sich
-  // beide das Netz und der erste Ton käme vom Ersatzklang.
+  // beide das Netz und der erste Ton käme vom Ersatzklang. Auf Schritt 1 der Einführung (Sprachwahl) wartet beides auf die Wahl.
   const registerAfterPiano = () => {
     if (navigator.serviceWorker.controller) {
       register().catch(() => {});
@@ -290,10 +290,20 @@ function initPwaServiceWorker() {
       new Promise(resolve => setTimeout(resolve, SAMPLE_WAIT_MAX_MS))
     ]).then(register, register).catch(() => {});
   };
-  if (document.readyState === "complete") {
+  const scheduleRegister = () => {
+    const waitForFirstRun = typeof document !== "undefined"
+      && document.documentElement?.hasAttribute?.("data-first-run")
+      && !(typeof _deferredFirstRunDownloadsStarted !== "undefined" && _deferredFirstRunDownloadsStarted);
+    if (waitForFirstRun) {
+      _pwaUpdateState.deferredRegister = registerAfterPiano;
+      return;
+    }
     registerAfterPiano();
+  };
+  if (document.readyState === "complete") {
+    scheduleRegister();
   } else {
-    window.addEventListener("load", registerAfterPiano, { once: true });
+    window.addEventListener("load", scheduleRegister, { once: true });
   }
 }
 
@@ -384,6 +394,22 @@ function handleAudioSessionInterrupted(ctxState) {
   if (document.visibilityState === "visible") armAudioUnlockListeners();
 }
 
+let _initialHomeAndExerciseReady = false;
+function ensureInitialHomeRendered() {
+  if (_initialHomeAndExerciseReady) return;
+  _initialHomeAndExerciseReady = true;
+  renderHomeProfileGreeting();
+  renderProfileAccountView();
+  populateMixCreatorControls();
+
+  state.updateQuickStartLabel();
+  if (typeof renderKnowledgeHub === "function" && (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded())) {
+    renderKnowledgeHub();
+  }
+  // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
+  runWithoutProfilePersist(() => generateExercise());
+}
+
 /** Erste Ansicht: gemerkten Übungsstand übernehmen, Sprache und Texte setzen, Start-Aufgabe vorbereiten. */
 function showFirstView() {
   initExerciseFitObserver();
@@ -416,16 +442,12 @@ function showFirstView() {
   syncLanguageControls(state.settings.language);
   // Kopfzeilen-Titel steht statisch in index.html – beim Start passend zur Ansicht & Sprache setzen.
   state.updateHeaderSubtext();
-  renderHomeProfileGreeting();
-  renderProfileAccountView();
-  populateMixCreatorControls();
-
-  state.updateQuickStartLabel();
-  if (typeof renderKnowledgeHub === "function" && (typeof isKnowledgeBaseLoaded !== "function" || isKnowledgeBaseLoaded())) {
-    renderKnowledgeHub();
+  // Solange die Sprachwahl der Einführung die gesamte App überdeckt, Home/Profil/Start-Aufgabe erst danach rendern.
+  const deferBehindOnboarding = typeof document !== "undefined" && Boolean(document.documentElement?.hasAttribute?.("data-first-run"));
+  if (!deferBehindOnboarding) {
+    if (typeof loadMascotStartBundle === "function") loadMascotStartBundle();
+    ensureInitialHomeRendered();
   }
-  // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
-  runWithoutProfilePersist(() => generateExercise());
 }
 
 // Globale Aktivitätserfassung für die Hintergrund-Pausen-Erinnerung
@@ -1591,6 +1613,63 @@ function initHistoryNavigation() {
   });
 }
 
+let _deferredFirstRunDownloadsStarted = false;
+let _deferredFirstRunFallbackTimer = null;
+let _deferredAudioPreloadFn = null;
+let _deferredMascotDownloadFn = null;
+let _deferredExerciseScriptsFn = null;
+
+// Nach dem Laden der Sprachwahl starten Offline-Vorladung und Service Worker spätestens nach dieser
+// Ruhepause automatisch – spät genug, um den Erststart nicht zu bremsen, aber früh genug, damit
+// die Seite auch ohne Klick (z. B. iPhone-Flugmodus-Test) bald vollständig offline bereit ist.
+const FIRST_RUN_IDLE_PRELOAD_DELAY_MS = 6500;
+
+function isFirstRunLanguageGateActive() {
+  if (typeof isWelcomeLanguageStepOpen === "function" && isWelcomeLanguageStepOpen()) return true;
+  return typeof document !== "undefined" && Boolean(document.documentElement?.hasAttribute?.("data-first-run"));
+}
+
+function scheduleFirstRunIdleFallback() {
+  if (_deferredFirstRunDownloadsStarted || _deferredFirstRunFallbackTimer) return;
+  const arm = () => {
+    if (_deferredFirstRunDownloadsStarted || _deferredFirstRunFallbackTimer) return;
+    _deferredFirstRunFallbackTimer = setTimeout(() => {
+      _deferredFirstRunFallbackTimer = null;
+      triggerDeferredFirstRunDownloads();
+    }, FIRST_RUN_IDLE_PRELOAD_DELAY_MS);
+  };
+  if (document.readyState === "complete") {
+    arm();
+  } else {
+    window.addEventListener("load", arm, { once: true });
+  }
+}
+
+/** Startet zurückgestellte Erststart-Downloads (Klavier, Übungs-Skripte, Maskottchen, Service Worker) nach der Sprachwahl. */
+function triggerDeferredFirstRunDownloads() {
+  if (_deferredFirstRunFallbackTimer) {
+    clearTimeout(_deferredFirstRunFallbackTimer);
+    _deferredFirstRunFallbackTimer = null;
+  }
+  if (_deferredFirstRunDownloadsStarted) return;
+  _deferredFirstRunDownloadsStarted = true;
+  if (typeof activateLazyStylesheets === "function") activateLazyStylesheets(true);
+  if (typeof loadMascotStartBundle === "function") loadMascotStartBundle();
+  if (typeof preloadPianoSampleBundle === "function") preloadPianoSampleBundle();
+  const audioFn = _deferredAudioPreloadFn;
+  _deferredAudioPreloadFn = null;
+  if (typeof audioFn === "function") audioFn();
+  const exFn = _deferredExerciseScriptsFn;
+  _deferredExerciseScriptsFn = null;
+  if (typeof exFn === "function") exFn();
+  const mascotFn = _deferredMascotDownloadFn;
+  _deferredMascotDownloadFn = null;
+  if (typeof mascotFn === "function") mascotFn();
+  const swFn = _pwaUpdateState.deferredRegister;
+  _pwaUpdateState.deferredRegister = null;
+  if (typeof swFn === "function") swFn();
+}
+
 /** Klangeinstellungen übernehmen und den Ton nach dem ersten Bild vorbereiten. */
 function initAudioPreload() {
   if (typeof setWebAudioSessionType === "function") {
@@ -1607,6 +1686,10 @@ function initAudioPreload() {
       Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
     }
   };
+  if (isFirstRunLanguageGateActive()) {
+    _deferredAudioPreloadFn = scheduleAudioPreload;
+    return;
+  }
   if (typeof requestAnimationFrame === "function") {
     requestAnimationFrame(() => setTimeout(scheduleAudioPreload, 0));
   } else {
@@ -1614,13 +1697,11 @@ function initAudioPreload() {
   }
 }
 
-// Nach dem vollständigen Seitenstart (window.load) Wissenspaket der aktiven Sprache sowie die übrigen
-// Maskottchen-Posen gestaffelt nachladen, damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen.
+// Nach dem vollständigen Seitenstart (window.load) die übrigen Maskottchen-Posen gestaffelt nachladen,
+// damit sie weder den Kaltstart noch Welle-1-Klaviersamples ausbremsen. Wissenspakete laden on-demand bzw.
+// über den Service Worker (warmPwaRuntimeCache) ohne Hauptthread-Parsing beim Start.
 function initPostLoadDownloads() {
-  const schedulePostLoadEnhancements = () => {
-    setTimeout(() => {
-      requestKnowledgeLanguage(state.settings.language);
-    }, 0);
+  const startMascotChain = () => {
     const startHdMascot = () => {
       const runHd = () => {
         if (typeof loadMascotHdBundle === "function") loadMascotHdBundle();
@@ -1643,6 +1724,13 @@ function initPostLoadDownloads() {
         startMascots();
       }
     }, 900);
+  };
+  const schedulePostLoadEnhancements = () => {
+    if (isFirstRunLanguageGateActive() && !_deferredFirstRunDownloadsStarted) {
+      _deferredMascotDownloadFn = startMascotChain;
+      return;
+    }
+    startMascotChain();
   };
   if (document.readyState === "complete") {
     schedulePostLoadEnhancements();
@@ -1668,7 +1756,7 @@ function initAudioInterruptionHandling() {
       refreshHomeStaff();
     } else if (document.visibilityState === "hidden") {
       clearHomeStaffAnimation();
-      interruptHearingComparison();
+      if (typeof interruptHearingComparison === "function") interruptHearingComparison();
       // Mikrofon der Singübungen überall schließen (der Tuner stoppt in js/tuner.js selbst)
       if (typeof closeSingMatchMicUnattended === "function") closeSingMatchMicUnattended();
       if (typeof onMidiAppBackground === "function") onMidiAppBackground();
@@ -1695,9 +1783,13 @@ function initFeatures() {
   if (typeof initAchievementsSystem === "function") {
     initAchievementsSystem();
   }
-  initHearingComparison();
-  initListeningAid();
-  initMajorMinorBreak();
+  whenExerciseScriptsReady(() => {
+    if (typeof initHearingComparison === "function") initHearingComparison();
+    if (typeof initListeningAid === "function") initListeningAid();
+    if (typeof initMajorMinorBreak === "function") initMajorMinorBreak();
+    if (typeof initTapLatencySettings === "function") initTapLatencySettings();
+    if (typeof initMidiModule === "function") initMidiModule();
+  });
   initAnswerSelection();
   initScreenWake();
   if (typeof initPracticeInsights === "function") initPracticeInsights();
@@ -1712,8 +1804,6 @@ function initFeatures() {
   applyThemeAndAppearance();
   if (typeof initAndroidWidgets === "function") initAndroidWidgets();
   syncAutoNextControls();
-  if (typeof initTapLatencySettings === "function") initTapLatencySettings();
-  if (typeof initMidiModule === "function") initMidiModule();
   document.getElementById("midiDirChipBtn")?.addEventListener("click", () => {
     if (typeof cycleMidiIntervalDirection === "function") cycleMidiIntervalDirection();
   });
@@ -1978,6 +2068,21 @@ function startApp() {
   initGlobalKeys();
 }
 
+function scheduleIdleExerciseScriptsLoad() {
+  const run = () => {
+    if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => { loadExerciseScripts(); }, { timeout: 3000 });
+    } else {
+      setTimeout(() => { loadExerciseScripts(); }, 900);
+    }
+  };
+  if (document.readyState === "complete") {
+    run();
+  } else {
+    window.addEventListener("load", run, { once: true });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Gemerkten Übungsstand (Übung, Stufen, Optionen) übernehmen – erst hier sind alle Kataloge geladen
   applyPracticeProgressToSettings();
@@ -1986,5 +2091,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
   startApp();
-  loadExerciseScripts();
+  if (isFirstRunLanguageGateActive() && !_deferredFirstRunDownloadsStarted) {
+    _deferredExerciseScriptsFn = scheduleIdleExerciseScriptsLoad;
+    scheduleFirstRunIdleFallback();
+  } else {
+    scheduleIdleExerciseScriptsLoad();
+  }
 });

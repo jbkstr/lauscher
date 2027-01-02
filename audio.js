@@ -1225,17 +1225,17 @@ class AudioEngine {
     }
     this.activeNoiseSession = null;
     if (this.activeStudioMixSession) {
-      this.stopStudioMixSession(this.activeStudioMixSession);
+      this.stopStudioMixSession?.(this.activeStudioMixSession);
     }
 
     this.activeDemoNodes.forEach(entry => {
       try {
         if (entry.studioMixSession) {
-          this.stopStudioMixSession(entry);
+          this.stopStudioMixSession?.(entry);
           return;
         }
         if (entry.soundstageBus) {
-          this.stopSoundstageBusEntry(entry);
+          this.stopSoundstageBusEntry?.(entry);
           return;
         }
         if (entry.noise) {
@@ -2304,10 +2304,14 @@ function ensureSamplePackBundleLoaded(key) {
 /**
  * Holt das Klavier schon während des Seitenstarts mit niedriger Priorität aus dem Netz, ohne es auszuführen. Sonst
  * begänne der größte Klang (gut 3 MB) beim ersten Besuch erst nach allen Skripten, und der erste Ton käme vom Ersatzklang.
+ * Während der Sprachwahl beim allerersten Besuch (data-first-run) wird das Klavier erst nach der Sprachwahl angefordert.
  */
+let _pianoSamplePreloaded = false;
 function preloadPianoSampleBundle() {
+  if (_pianoSamplePreloaded) return;
   const src = getSamplePackPlaceholder("piano")?.getAttribute("data-lazy-src");
   if (!src || !document.head) return;
+  _pianoSamplePreloaded = true;
   const link = document.createElement("link");
   link.rel = "preload";
   link.as = "script";
@@ -2315,7 +2319,9 @@ function preloadPianoSampleBundle() {
   link.href = src;
   document.head.appendChild(link);
 }
-preloadPianoSampleBundle();
+if (typeof document === "undefined" || !document.documentElement?.hasAttribute?.("data-first-run")) {
+  preloadPianoSampleBundle();
+}
 
 function startSamplePackBundleLoading(keys = null) {
   if (typeof window === "undefined" || typeof document === "undefined") return;

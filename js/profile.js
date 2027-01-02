@@ -1802,7 +1802,7 @@ function disarmProfileResetConfirm() {
 }
 
 function resetUserProfile() {
-  if (isHearingComparisonActive()) setModalVisibility(null);
+  if (typeof isHearingComparisonActive === "function" && isHearingComparisonActive()) setModalVisibility(null);
   state.heroQuoteContext = null;
   state.profile = createDefaultProfile();
   if (typeof invalidateExerciseProgressResetUndo === "function") invalidateExerciseProgressResetUndo();
@@ -1978,7 +1978,7 @@ function disarmAppResetConfirm() {
 }
 
 function performFullAppReset() {
-  if (isHearingComparisonActive()) setModalVisibility(null);
+  if (typeof isHearingComparisonActive === "function" && isHearingComparisonActive()) setModalVisibility(null);
   if (typeof stopMetronome === "function") stopMetronome();
   if (typeof stopPlayback === "function") {
     stopPlayback();
