@@ -495,7 +495,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/drone.js": "./js/drone.js?h=b30a016f307a&v=2",
   "./js/transpose.js": "./js/transpose.js?h=0f1f4c477626&v=2",
   "./js/piano-guide.js": "./js/piano-guide.js?h=b6e6468f8f1c&v=2",
-  "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=4765883599e7&v=2",
+  "./js/welcome-blocks.js": "./js/welcome-blocks.js?h=2075f850f0eb&v=2",
   "./js/exam-review.js": "./js/exam-review.js?h=c2eec8ed7a4f&v=2",
   "./css/fonts/LauscherSans/LauscherSans-Bold-cyrillic.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold-cyrillic.woff2?h=b7b7599f9313",
   "./css/fonts/LauscherSans/LauscherSans-Bold-ext.woff2": "./css/fonts/LauscherSans/LauscherSans-Bold-ext.woff2?h=7c7a058af43e",
