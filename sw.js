@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.0-beta-b93-41d657eadc63";
+const CACHE_NAME = "lauscher-0.74.0-beta-b93-be66a65f2416";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -226,7 +226,7 @@ const PRECACHE_KEYS = {
   "./css/color-vision.css": "./css/color-vision.css?h=3ff2850228b9",
   "./css/tutti-frutti.css": "./css/tutti-frutti.css?h=f81cfdb8df26",
   "./css/exercise-fit-touch.css": "./css/exercise-fit-touch.css?h=227e6b14cf92",
-  "./css/forced-colors.css": "./css/forced-colors.css?h=2c4d0e8637b2",
+  "./css/forced-colors.css": "./css/forced-colors.css?h=cc8241a6ae37",
   "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=057b8cbf72cd",
   "./js/mascot-fx.js": "./js/mascot-fx.js?h=24cec8a1bb6c",
   "./samples/mascot-start-bundle.js": "./samples/mascot-start-bundle.js?h=da28f216ad5d",

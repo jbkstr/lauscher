@@ -125,9 +125,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4663–4726` SUCHFELDER: GLASPILLE MIT LUPE
 - `L4727–5102` AUSWAHLMENÜS IN ÜBUNGEN & EINSINGEN: GLAS
 
-## `css/forced-colors.css` (649 Zeilen)
+## `css/forced-colors.css` (650 Zeilen)
 
-- `L1–649` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
+- `L1–650` HOCHKONTRAST (Windows-Kontrastdesigns, @media forced-colors)
 
 ## `index.html` (5964 Zeilen) – Views, Modals & Haupt-Container
 

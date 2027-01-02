@@ -643,6 +643,7 @@
     }
     /* Griffbrett: Töne außerhalb der Lage oder der laufenden Tonleiter */
     :is(.fb-dot, .fb-nut-btn):is(.is-dimmed, .is-off-run) {
+      border-width: 2px !important;
       border-style: dotted !important;
     }
   }
