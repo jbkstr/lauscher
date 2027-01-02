@@ -37,7 +37,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Der Waschbär Lauschebär hält die Hand ans Ohr. Daneben steht: Lauscher.">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lauscher","alternateName":"lauscher.app","url":"https://lauscher.app/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Lauscher","alternateName":"lauscher.app","url":"https://lauscher.app/"},{"@type":"WebApplication","name":"Lauscher","url":"https://lauscher.app/","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Trainiere dein Gehör mit Lauschebär: Intervalle, Akkorde, Rhythmus und Notenlesen. Kostenlos, ohne Anmeldung, Werbung und Tracker, direkt im Browser.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]}</script>
   <meta name="theme-color" id="metaThemeColor" content="#FAF7F2">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,8 +51,6 @@
   <link rel="preload" href="samples/mascot-splash-bundle.js" as="script">
   <link rel="preload" href="js/mascot-fx.js" as="script">
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fonts/LauscherSans/LauscherSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens-themes.css">
@@ -229,6 +227,8 @@
           <div id="welcomeLangMascot" class="splash-mascot"></div>
         </div>
         <h1 id="welcomeLangTitle" class="welcome-brand-title">Lauscher</h1>
+        <p id="welcomeIntroTagline" class="welcome-intro-tagline">Gehörbildung und Musiktheorie üben</p>
+        <p id="welcomeIntroDesc" class="welcome-intro-desc">Trainiere dein Gehör mit Lauschebär: Intervalle, Akkorde, Rhythmus und Notenlesen. Kostenlos, ohne Anmeldung, Werbung und Tracker, direkt im Browser.</p>
         <p id="welcomeLangSub" class="welcome-lang-sub">Sprache wählen · Language · Langue · Мова</p>
         <!-- Fest im HTML, damit die Liste beim ersten Besuch sofort dasteht und nicht auf die Skripte wartet. Namen und Mottos
              stehen genauso in APP_LANGUAGES (i18n.js), ein Logik-Test vergleicht beide. -->
@@ -268,6 +268,14 @@
             btn.setAttribute("aria-busy", "true");
           });
         </script>
+        <nav id="welcomeSiteLinks" class="welcome-site-links" aria-label="Über Lauscher" data-i18n-aria="about.title">
+          <a href="/wissen" data-site-link="wissen" data-i18n="nav.knowledge">Wissen</a>
+          <a href="/entdecken" data-site-link="entdecken" data-i18n="about.linkDiscover">Lauscher entdecken</a>
+          <a href="/lehrkraefte" data-site-link="lehrkraefte" data-i18n="about.linkTeachers">Für Lehrkräfte</a>
+          <a href="/android" data-site-link="android" data-i18n="about.linkGetApp">Hol dir die App</a>
+          <a href="/imprint.html" data-site-link="imprint.html" data-i18n="about.linkImprint">Impressum</a>
+          <a href="/privacy.html" data-site-link="privacy.html" data-i18n="about.linkPrivacy">Datenschutz</a>
+        </nav>
       </div>
 
       <!-- Seite 2: Erster Klang, eine freiwillige Hörfrage vor allen Einstellungen (js/welcome-first-sound.js) -->

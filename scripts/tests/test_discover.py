@@ -21,8 +21,14 @@ class DiscoverPageTest(unittest.TestCase):
             required.add(f"android-page/bear-{bear}.webp")
         self.assertFalse(required - online)
         self.assertIn("./entdecken", build["ONLINE_PAGES"])
+        self.assertIn("./en/discover", build["ONLINE_PAGES"])
         routes = (ROOT / ".github/cloudflare/_redirects").read_text().splitlines()
         self.assertIn("/entdecken /discover.html 200", routes)
+        html = (ROOT / "discover.html").read_text()
+        self.assertIn('hreflang="en" href="https://lauscher.app/en/discover"', html)
+        self.assertIn('hreflang="x-default" href="https://lauscher.app/en/discover"', html)
+        self.assertNotIn('<div class="panel" hidden>', html)
+        self.assertIn('width="390" height="844"', html)
 
     def test_legal_actions_precede_discover(self):
         app = (ROOT / "index.html").read_text()

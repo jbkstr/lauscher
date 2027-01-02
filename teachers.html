@@ -21,8 +21,9 @@
   <meta property="og:image:alt" content="Der Waschbär Lauschebär hält die Hand ans Ohr. Daneben steht: Lauscher.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="de" href="https://lauscher.app/lehrkraefte">
-  <link rel="alternate" hreflang="en" href="https://lauscher.app/teachers">
-  <!-- Seite für Lehrkräfte (lauscher.app/lehrkraefte und /teachers). Der Service Worker speichert sie bewusst nicht (scripts/build-sw.py).
+  <link rel="alternate" hreflang="en" href="https://lauscher.app/en/teachers">
+  <link rel="alternate" hreflang="x-default" href="https://lauscher.app/en/teachers">
+  <!-- Seite für Lehrkräfte (lauscher.app/lehrkraefte und /en/teachers). Der Service Worker speichert sie bewusst nicht (scripts/build-sw.py).
        Deutsch und Englisch stehen nebeneinander im HTML (.de / .en), damit die Seite auch ohne JavaScript lesbar ist.
        Die fertigen Hausaufgaben sind normale #hw=-Links. Nach jeder Änderung daran: node scripts/build-teachers-page.js (QR-Codes). -->
   <style>
@@ -204,10 +205,10 @@
   <header class="hero">
     <svg class="staff" viewBox="0 0 1200 190" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 60C260 150 430 10 690 50S1040 130 1200 30"/><path vector-effect="non-scaling-stroke" d="M0 77C260 163 430 29 690 67S1040 142 1200 49"/><path vector-effect="non-scaling-stroke" d="M0 94C260 176 430 48 690 84S1040 154 1200 68"/><path vector-effect="non-scaling-stroke" d="M0 111C260 189 430 67 690 101S1040 166 1200 87"/><path vector-effect="non-scaling-stroke" d="M0 128C260 202 430 86 690 118S1040 178 1200 106"/></svg>
     <div class="band top">
-      <a class="brand" href="./"><img src="css/icons/app-icon.jpg" alt="" width="40" height="40">Lauscher</a>
+      <a class="brand" href="./" data-app-link><img src="css/icons/app-icon.jpg" alt="" width="40" height="40">Lauscher</a>
       <nav class="langs" aria-label="Sprache / Language">
-        <a href="?lang=de" data-lang="de" lang="de" aria-current="true">Deutsch</a>
-        <a href="?lang=en" data-lang="en" lang="en">English</a>
+        <a href="/lehrkraefte" data-lang="de" lang="de" hreflang="de" aria-current="true">Deutsch</a>
+        <a href="/en/teachers" data-lang="en" lang="en" hreflang="en">English</a>
       </nav>
     </div>
     <div class="band main">
@@ -219,7 +220,7 @@
         <a class="jump" href="#privacy"><span class="de">Datenschutz für die Schulleitung</span><span class="en" lang="en">Privacy facts for your school</span></a>
       </div>
       <div class="stage">
-        <div class="phone"><div><img class="de" src="teachers-page/task-de.webp" width="780" height="1688" alt="Karte „Deine Hausaufgabe“ auf dem Handy: Dur oder Moll, 10 Aufgaben und ein Hinweis"><img class="en" lang="en" src="teachers-page/task-en.webp" width="780" height="1688" alt="“Your homework” card on a phone: major or minor, 10 tasks and a note"></div></div>
+        <div class="phone"><div><img class="de" src="teachers-page/task-de.webp" width="780" height="1688" fetchpriority="high" alt="Karte „Deine Hausaufgabe“ auf dem Handy: Dur oder Moll, 10 Aufgaben und ein Hinweis"><img class="en" lang="en" src="teachers-page/task-en.webp" width="780" height="1688" fetchpriority="high" alt="“Your homework” card on a phone: major or minor, 10 tasks and a note"></div></div>
         <img class="bear" src="teachers-page/bear-reading.webp" width="384" height="384" alt="">
       </div>
     </div>
@@ -239,7 +240,7 @@
           </div>
           <button type="button" class="qr" aria-haspopup="dialog"><img class="de" src="teachers-page/qr-d1-de.svg" width="132" height="132" alt="QR-Code groß zeigen"><img class="en" lang="en" src="teachers-page/qr-d1-en.svg" width="132" height="132" alt="Enlarge QR code"></button>
           <div class="acts">
-            <a class="de try" data-task="d1" href="./#hw=m=interval-melodic&amp;l=11&amp;n=10&amp;h=Erst+nachsingen%2C+dann+antworten">Ausprobieren</a><a class="en try" lang="en" data-task="d1" href="./#hw=m=interval-melodic&amp;l=11&amp;n=10&amp;h=Sing+it+back+first%2C+then+answer">Try it</a>
+            <a class="de try" data-task="d1" href="./#hw=m=interval-melodic&amp;l=11&amp;n=10&amp;h=Erst+nachsingen%2C+dann+antworten">Ausprobieren</a><a class="en try" lang="en" data-task="d1" href="/en#hw=m=interval-melodic&amp;l=11&amp;n=10&amp;h=Sing+it+back+first%2C+then+answer">Try it</a>
             <button type="button" class="copy"><span class="de">Link kopieren</span><span class="en" lang="en">Copy link</span></button>
           </div>
           <p class="said" hidden></p>
@@ -253,7 +254,7 @@
           </div>
           <button type="button" class="qr" aria-haspopup="dialog"><img class="de" src="teachers-page/qr-class6-de.svg" width="132" height="132" alt="QR-Code groß zeigen"><img class="en" lang="en" src="teachers-page/qr-class6-en.svg" width="132" height="132" alt="Enlarge QR code"></button>
           <div class="acts">
-            <a class="de try" data-task="class6" href="./#hw=m=interval-chords&amp;l=6&amp;n=10&amp;h=Achte+auf+den+mittleren+Ton">Ausprobieren</a><a class="en try" lang="en" data-task="class6" href="./#hw=m=interval-chords&amp;l=6&amp;n=10&amp;h=Listen+for+the+middle+note">Try it</a>
+            <a class="de try" data-task="class6" href="./#hw=m=interval-chords&amp;l=6&amp;n=10&amp;h=Achte+auf+den+mittleren+Ton">Ausprobieren</a><a class="en try" lang="en" data-task="class6" href="/en#hw=m=interval-chords&amp;l=6&amp;n=10&amp;h=Listen+for+the+middle+note">Try it</a>
             <button type="button" class="copy"><span class="de">Link kopieren</span><span class="en" lang="en">Copy link</span></button>
           </div>
           <p class="said" hidden></p>
@@ -267,13 +268,13 @@
           </div>
           <button type="button" class="qr" aria-haspopup="dialog"><img class="de" src="teachers-page/qr-choir-de.svg" width="132" height="132" alt="QR-Code groß zeigen"><img class="en" lang="en" src="teachers-page/qr-choir-en.svg" width="132" height="132" alt="Enlarge QR code"></button>
           <div class="acts">
-            <a class="de try" data-task="choir" href="./#hw=m=solfege&amp;l=1&amp;min=5&amp;h=Erst+den+Grundton+summen%2C+dann+antworten">Ausprobieren</a><a class="en try" lang="en" data-task="choir" href="./#hw=m=solfege&amp;l=1&amp;min=5&amp;h=Hum+the+tonic+first%2C+then+answer">Try it</a>
+            <a class="de try" data-task="choir" href="./#hw=m=solfege&amp;l=1&amp;min=5&amp;h=Erst+den+Grundton+summen%2C+dann+antworten">Ausprobieren</a><a class="en try" lang="en" data-task="choir" href="/en#hw=m=solfege&amp;l=1&amp;min=5&amp;h=Hum+the+tonic+first%2C+then+answer">Try it</a>
             <button type="button" class="copy"><span class="de">Link kopieren</span><span class="en" lang="en">Copy link</span></button>
           </div>
           <p class="said" hidden></p>
         </article>
       </div>
-      <p class="de more">Für mehrere Wochen passt ein ganzer Lernpfad, zum Beispiel <a href="./#hw=path=theory-ear-1">„Musiklehre &amp; Gehör · Grundstufe“</a> für D1 oder <a href="./#hw=path=choir-fit">„Chorsänger-Fit“</a> für den Chor. Auch Lernpfade kannst du teilen.</p><p class="en more" lang="en">For several weeks, use a whole learning path, for example <a href="./#hw=path=theory-ear-1">“Theory &amp; Ear · Foundation”</a> for D1 or <a href="./#hw=path=choir-fit">“Choir Singer Ready”</a> for your choir. You can share learning paths too.</p>
+      <p class="de more">Für mehrere Wochen passt ein ganzer Lernpfad, zum Beispiel <a href="./#hw=path=theory-ear-1">„Musiklehre &amp; Gehör · Grundstufe“</a> für D1 oder <a href="./#hw=path=choir-fit">„Chorsänger-Fit“</a> für den Chor. Auch Lernpfade kannst du teilen.</p><p class="en more" lang="en">For several weeks, use a whole learning path, for example <a href="/en#hw=path=theory-ear-1">“Theory &amp; Ear · Foundation”</a> for D1 or <a href="/en#hw=path=choir-fit">“Choir Singer Ready”</a> for your choir. You can share learning paths too.</p>
       <dialog id="big" aria-labelledby="bigTitle">
         <form method="dialog"><h3 id="bigTitle"></h3><button autofocus><span class="de">Schließen</span><span class="en" lang="en">Close</span></button></form>
         <img id="bigQr" alt="">
@@ -343,7 +344,10 @@
   <p id="status" role="status"></p>
 
   <footer class="band">
-    <a href="./"><span class="de">Zur Web-App</span><span class="en" lang="en">Open the web app</span></a>
+    <a href="./" data-app-link><span class="de">Zur Web-App</span><span class="en" lang="en">Open the web app</span></a>
+    <a class="de" href="/wissen">Wissen</a><a class="en" lang="en" href="/en/knowledge">Knowledge</a>
+    <a class="de" href="/entdecken">Entdecken</a><a class="en" lang="en" href="/en/discover">Discover</a>
+    <a class="de" href="/android">Android-App</a><a class="en" lang="en" href="/en/android">Android app</a>
     <a href="imprint.html" data-legal><span class="de">Impressum</span><span class="en" lang="en">Legal notice</span></a>
     <a href="privacy.html" data-legal><span class="de">Datenschutz</span><span class="en" lang="en">Privacy</span></a>
     <a href="terms.html" data-legal><span class="de">Nutzungsbedingungen</span><span class="en" lang="en">Terms of use</span></a>
@@ -369,11 +373,15 @@
         document.querySelectorAll("[data-legal]").forEach(function (a) {
           a.href = a.getAttribute("href").split("?")[0] + (en ? "?lang=en" : "");
         });
+        document.querySelectorAll("[data-app-link]").forEach(function (a) {
+          a.href = en ? "/en" : "/";
+        });
         document.querySelectorAll(".said").forEach(function (el) { el.hidden = true; });
       }
 
       document.querySelectorAll(".langs a").forEach(function (a) {
         a.addEventListener("click", function (event) {
+          if (location.protocol !== "file:" && !/\/teachers\.html$/.test(location.pathname)) return;
           event.preventDefault();
           setLang(a.dataset.lang);
           try { history.replaceState(null, "", "?lang=" + a.dataset.lang); } catch (err) { /* Vorschau ohne eigene Adresse */ }
@@ -403,7 +411,7 @@
       document.querySelectorAll(".task").forEach(function (task) {
         task.querySelector(".copy").addEventListener("click", function () {
           var link = task.querySelector(".try." + root.lang);
-          copy(this, SITE + link.getAttribute("href").slice(2), task.querySelector(".said"), t("Kopiert", "Copied"));
+          copy(this, new URL(link.getAttribute("href"), SITE).href, task.querySelector(".said"), t("Kopiert", "Copied"));
         });
         task.querySelector(".qr").addEventListener("click", function () {
           var title = task.querySelector("h3 ." + root.lang).textContent + ": " + task.querySelector(".name." + root.lang).textContent;
@@ -422,10 +430,10 @@
         copy(this, lines.join("\n"), document.querySelector(".pass .said"), t("Kopiert", "Copied"));
       });
 
-      // Sprache: ausdrücklich gewählt, sonst nach der Adresse (/teachers, /lehrkraefte), sonst nach dem Browser
+      // Sprache: ausdrücklich gewählt (?lang=), sonst fest nach der Adresse (/en/teachers, /lehrkraefte), Standard Deutsch
       var wanted = /[?&]lang=(de|en)\b/.exec(location.search);
-      var byPath = /\/teachers\/?$/.test(location.pathname) ? "en" : /\/lehrkraefte\/?$/.test(location.pathname) ? "de" : "";
-      setLang(wanted ? wanted[1] : byPath || (/^de\b/i.test(navigator.language || "") ? "de" : "en"));
+      var byPath = /\/(?:en\/)?teachers\/?$/.test(location.pathname) ? "en" : /\/lehrkraefte\/?$/.test(location.pathname) ? "de" : "";
+      setLang(wanted ? wanted[1] : byPath || "de");
     })();
   </script>
 </body>

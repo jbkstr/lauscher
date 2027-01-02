@@ -35,7 +35,8 @@ export default {
       "Content-Disposition": `attachment; filename="${apk.file}"`,
       "Content-Length": String(apk.bytes),
       "Cache-Control": "public, max-age=300, no-transform",
-      "X-Content-Type-Options": "nosniff"
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex"
     };
     if (request.method === "HEAD") return new Response(null, { headers });
 

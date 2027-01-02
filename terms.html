@@ -220,8 +220,7 @@
     (function () {
       var params = new URLSearchParams(window.location.search);
       var requested = params.get("lang");
-      var browserLang = (navigator.language || "de").slice(0, 2).toLowerCase();
-      var lang = requested === "en" || requested === "de" ? requested : (browserLang === "de" ? "de" : "en");
+      var lang = requested === "en" || requested === "de" ? requested : "de";
       var doc = getLegalDocument("terms", lang);
       if (!doc) return;
       document.documentElement.lang = doc.lang;

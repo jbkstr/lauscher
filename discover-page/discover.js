@@ -6,8 +6,11 @@
 (() => {
   const $ = selector => document.querySelector(selector);
   const query = new URLSearchParams(location.search);
-  const lang = query.get("lang") || navigator.language;
+  const byPath = /\/en\/discover\/?$/.test(location.pathname) ? "en" : /\/entdecken\/?$/.test(location.pathname) ? "de" : "";
+  const lang = query.get("lang") || byPath || "de";
   const en = !/^de(?:-|$)/i.test(lang);
+  const assetBase = location.pathname.startsWith("/en/") ? "/" : "";
+  const appBase = location.protocol === "file:" || /\/discover\.html$/.test(location.pathname) ? "./" : (en ? "/en" : "/");
   const t = (de, english) => en ? english : de;
   const scenes = [
     {
@@ -69,8 +72,15 @@
   if (en) document.title = "Discover Lauscher · Six listening comparisons";
   document.querySelectorAll(".langs a").forEach(link => {
     if (link.lang === document.documentElement.lang) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+    if (location.protocol === "file:" || /\/discover\.html$/.test(location.pathname)) {
+      link.href = "?lang=" + link.lang;
+    }
   });
-  document.querySelectorAll("footer a").forEach(link => link.search = "?lang=" + document.documentElement.lang);
+  document.querySelectorAll("[data-app-link]").forEach(link => { link.href = appBase; });
+  document.querySelectorAll("footer a[data-legal]").forEach(link => {
+    link.href = link.getAttribute("href").split("?")[0] + (en ? "?lang=en" : "");
+  });
   const stage = $("#stage");
   const modal = $("dialog");
   const nav = $("#nav");
@@ -130,7 +140,7 @@
     $("#error").textContent = "";
     active = i;
     setButton(i, true);
-    audio.src = "discover-page/" + scene.id + (i ? "-b" : "-a") + ".m4a";
+    audio.src = assetBase + "discover-page/" + scene.id + (i ? "-b" : "-a") + ".m4a";
     // Direkt im Tipp starten, auch auf iOS. Kein Vorladen der übrigen Beispiele.
     audio.play().catch(error => {
       if (error.name === "AbortError" || active !== i) return;
@@ -154,7 +164,7 @@
   function picture() {
     const themes = scene.id === "sound";
     const image = themes ? (dark ? "pride-dark" : "pride-light") : scene.image;
-    $("#shot").src = "android-page/" + image + "-" + document.documentElement.lang + ".webp";
+    $("#shot").src = assetBase + "android-page/" + image + "-" + document.documentElement.lang + ".webp";
     $("#shot").alt = scene.alt + (themes ? (dark ? t(", dunkel", ", dark") : t(", hell", ", light")) : "");
     $("#light").hidden = !themes;
     $("#light").textContent = dark ? t("Hell zeigen", "Show light") : t("Dunkel zeigen", "Show dark");
@@ -171,20 +181,19 @@
     $("details").open = false;
     $("#error").textContent = "";
     $("#practice").textContent = scene.action + " →";
-    $("#practice").href = "./#discover=" + scene.id;
+    $("#practice").href = appBase + "#discover=" + scene.id;
     buttons.forEach((button, i) => setButton(i, false));
     resetScore();
     stage.className = scene.image;
     stage.classList.toggle("wide", scene.id === "piano" || scene.id === "guitar");
     picture();
-    $("#bear").src = "android-page/bear-" + scene.image + ".webp";
+    $("#bear").src = assetBase + "android-page/bear-" + scene.image + ".webp";
     Array.from(nav.children).forEach((button, i) => {
       if (i === index) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
       $(".steps").children[i].classList.toggle("on", i === index);
     });
     $("#next").textContent = index === scenes.length - 1 ? t("Von vorn ↺", "Start over ↺") : t("Weiter →", "Next →");
-    document.querySelectorAll(".langs a").forEach(link => link.hash = scene.id);
   }
 
   function go(next) {
