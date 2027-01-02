@@ -18,6 +18,7 @@
 
 ## Gerade in Arbeit
 
+- **SEO-Feinschliff (Hub-Links, 34 Titel, Schlagwerk, IndexNow & llms.txt)** (Gemini, Zweig `seo_polish_titles_links_indexnow`): Startseiten-Links zu `/nachschlagewerk`, `/werkzeuge`, `/ueben` (DE/EN), alle 34 abgeschnittenen `…`-Titel behoben, Schlagwerk-Referenz vollständig statisch gerendert, `/llms.txt` & IndexNow-Ping nach Deploy ergänzt. Bereit für PR/Merge nach Freigabe.
 - **Umzug auf `lauscher.app`** (Claude 1): Beide Adressen bekommen bei jedem Merge denselben Stand. Die alte Adresse zeigt allen die Karte „Fortschritt mitnehmen“ (`WEB_MOVE_NOTICE_ENABLED` in `js/web-move.js`). Sie bleibt vorerst online. Vor einer Umstellung des Repos auf privat die Liste in `python3 scripts/context.py --topic pwa-deploy#repository-auf-privat-stellen` abarbeiten, zuerst die Umleitung der alten Adresse.
 
 Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https://github.com/jbkstr/lauscher/pulls) und neue Zweige.

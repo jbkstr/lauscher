@@ -122,6 +122,8 @@ jobs:
           cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
           # Für Suchmaschinen, Fehlerseite und Vorschau beim Teilen, nur auf lauscher.app
           cp .github/cloudflare/robots.txt .github/cloudflare/share-preview*.jpg .github/cloudflare/404.html _site/
+          INDEXNOW_KEY=$(tr -d '[:space:]' < .github/cloudflare/indexnow.key)
+          cp .github/cloudflare/indexnow.key "_site/${INDEXNOW_KEY}.txt"
           # Wissensartikel (21 Sprachen), Nachschlagewerk/Werkzeuge/Üben (DE+EN), danach Sprach-Startseiten, EN-Unterseiten, Rechtstexte und sitemap.xml
           node scripts/build-knowledge-pages.js --site _site
           node scripts/build-content-pages.js --site _site
@@ -168,7 +170,9 @@ jobs:
           check() {
             local page source
             # release.js mitprüfen: Nach einem Android-Release ändert sich nur diese Datei
-            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml share-preview.jpg share-preview-teachers.jpg share-preview-android.jpg share-preview-discover.jpg share-preview-knowledge.jpg; do
+            local indexnow_key
+            indexnow_key=$(tr -d '[:space:]' < .github/cloudflare/indexnow.key)
+            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml llms.txt "${indexnow_key}.txt" share-preview.jpg share-preview-teachers.jpg share-preview-android.jpg share-preview-discover.jpg share-preview-knowledge.jpg; do
               curl -fsS --max-time 20 "https://lauscher.app/$page" -o live && cmp -s live "_site/$page" ||
                 { problem="lauscher.app/$page zeigt den neuen Stand nicht."; return 1; }
             done
@@ -209,6 +213,9 @@ jobs:
           done
           echo "::error::$problem"
           exit 1
+
+      - name: Suchmaschinen über IndexNow benachrichtigen
+        run: python3 scripts/ping-indexnow.py --site _site --key-file .github/cloudflare/indexnow.key
 
   github-pages:
     name: Alte Adresse (GitHub Pages)

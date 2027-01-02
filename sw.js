@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.1-beta-b94-e5c1fe95a730";
+const CACHE_NAME = "lauscher-0.74.1-beta-b94-d057375c1149";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -204,7 +204,7 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=f39aabe2b19b",
+  "./index.html": "./index.html?h=4e287b2f8f17",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
   "./imprint.html": "./imprint.html?h=88588356b181",
   "./privacy.html": "./privacy.html?h=7de901cafafc",
@@ -343,7 +343,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=322f303d8731",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=f26d5e6f7e3d",
+  "./js/onboarding.js": "./js/onboarding.js?h=ae5fbf45b8ff",
   "./js/exam-setup.js": "./js/exam-setup.js?h=1e7c1705cae9",
   "./js/exam.js": "./js/exam.js?h=263f0f963a5b",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -480,7 +480,7 @@ const RUNTIME_CACHE_KEYS = {
   "./js/guide-figures-tab-exercises.js": "./js/guide-figures-tab-exercises.js?h=fddb44209e51&v=2",
   "./js/guide-figures-notation.js": "./js/guide-figures-notation.js?h=ae0dc2f8f6b2&v=2",
   "./js/guide-figures-production.js": "./js/guide-figures-production.js?h=8c202c385270&v=2",
-  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=8a11ddb3eba7&v=2",
+  "./js/knowledge-ui.js": "./js/knowledge-ui.js?h=5dbb8b9704a0&v=2",
   "./js/rhythm-wheel.js": "./js/rhythm-wheel.js?h=3abf2852084c&v=2",
   "./js/inner-hearing.js": "./js/inner-hearing.js?h=1cfceb80300b&v=2",
   "./js/interval-lesson.js": "./js/interval-lesson.js?h=6d1839684044&v=2",
@@ -546,7 +546,7 @@ const RUNTIME_KEY_BY_HREF = new Map(
 );
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
-const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./en/android", "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers", "./entdecken", "./discover.html", "./en/discover", "./en/imprint", "./en/privacy", "./en/terms", "./en/licenses", "./404.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg", "./share-preview-teachers.jpg", "./share-preview-android.jpg", "./share-preview-discover.jpg", "./share-preview-knowledge.jpg"].map((url) => new URL(url, self.location).href));
+const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./en/android", "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers", "./entdecken", "./discover.html", "./en/discover", "./en/imprint", "./en/privacy", "./en/terms", "./en/licenses", "./404.html", "./robots.txt", "./sitemap.xml", "./llms.txt", "./share-preview.jpg", "./share-preview-teachers.jpg", "./share-preview-android.jpg", "./share-preview-discover.jpg", "./share-preview-knowledge.jpg"].map((url) => new URL(url, self.location).href));
 // Wissensartikel als Seiten (/wissen/…, /knowledge/…), ebenso
 const KNOWLEDGE_PAGE_HREFS = ["./wissen", "./knowledge", "./nachschlagewerk", "./en/reference", "./werkzeuge", "./en/tools", "./ueben", "./en/practice", "./en/knowledge", "./fr/knowledge", "./es/knowledge", "./it/knowledge", "./nl/knowledge", "./da/knowledge", "./no/knowledge", "./pl/knowledge", "./cs/knowledge", "./hu/knowledge", "./sv/knowledge", "./tr/knowledge", "./el/knowledge", "./fi/knowledge", "./pt/knowledge", "./ja/knowledge", "./ko/knowledge", "./uk/knowledge", "./ur/knowledge", "./ar/knowledge"].map((url) => new URL(url, self.location).href);
 const isOnlinePage = (href) => ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));

@@ -91,19 +91,53 @@ const plain = html => String(html || "").replace(/<[^>]+>/g, " ").replace(/&amp;
 function fitTitle(raw) {
   const suffix = " • Lauscher";
   const clean = String(raw || "").trim();
-  if (escape(`${clean}${suffix}`).length <= 60) return `${clean}${suffix}`;
+  if (`${clean}${suffix}`.length <= 60) return `${clean}${suffix}`;
   for (const sep of [":", " – ", " · "]) {
     const idx = clean.indexOf(sep);
-    if (idx >= 12 && escape(`${clean.slice(0, idx).trim()}${suffix}`).length <= 60) {
+    if (idx >= 12 && `${clean.slice(0, idx).trim()}${suffix}`.length <= 60) {
       return `${clean.slice(0, idx).trim()}${suffix}`;
     }
   }
   let cut = clean;
-  while (escape(`${cut}…${suffix}`).length > 60 && cut.length > 12) {
+  while (`${cut}…${suffix}`.length > 60 && cut.length > 12) {
     const sp = cut.lastIndexOf(" ");
-    cut = sp >= 12 ? cut.slice(0, sp).replace(/[,;:–—·-]+$/, "").trim() : cut.slice(0, -1).trim();
+    cut = sp >= 12 ? cut.slice(0, sp).replace(/[,;:–—·&+-]+$/, "").trim() : cut.slice(0, -1).trim();
   }
   return `${cut}…${suffix}`;
+}
+
+function buildLlmsTxt(refCfg, contentCfg, articlePagesCfg, maps) {
+  const lines = [
+    "# Lauscher",
+    "",
+    "> Free, ad-free, offline-capable ear training and music theory web app (and Android/iOS apps) with real instrument samples, 21 languages, zero sign-up and zero trackers.",
+    "",
+    "## Web App & Public Pages",
+    `- [Lauscher Web App (DE)](${SITE}): Free ear training & music theory right in the browser`,
+    `- [Lauscher Web App (EN)](${SITE}en): Free ear training & music theory in 21 languages`,
+    `- [Discover Lauscher (DE)](${SITE}entdecken) / [(EN)](${SITE}en/discover): Six interactive listening comparisons`,
+    `- [For Teachers (DE)](${SITE}lehrkraefte) / [(EN)](${SITE}en/teachers): Shareable homework links & QR codes without student accounts`,
+    `- [Android App APK (DE)](${SITE}android) / [(EN)](${SITE}en/android): Direct signed APK download`,
+    `- [Knowledge Articles (DE)](${SITE}wissen) / [(EN)](${SITE}en/knowledge): 34 illustrated ear-training and music theory articles in 21 languages`,
+    "",
+    "## Free Online Music Tools",
+    ...contentCfg.tools.map(t => `- [${t.en.h1}](${SITE}en/tools/${t.en.slug}) / [DE](${SITE}werkzeuge/${t.de.slug}): ${t.en.desc}`),
+    "",
+    "## Ear Training & Exam Practice",
+    ...contentCfg.practice.map(p => `- [${p.en.h1}](${SITE}en/practice/${p.en.slug}) / [DE](${SITE}ueben/${p.de.slug}): ${p.en.desc}`),
+    "",
+    "## Music Theory Reference & Instrument Guides",
+    `- [All 27 Reference Guides (EN)](${SITE}en/reference) / [(DE)](${SITE}nachschlagewerk)`,
+    ...Object.entries(refCfg.refs).map(([_id, r]) => `- [${r.en[1]}](${SITE}en/reference/${r.en[0]}) / [DE](${SITE}nachschlagewerk/${r.de[0]}): ${r.en[2]}`),
+    "",
+    "## Knowledge Articles (34 Articles in 21 Languages)",
+    ...Object.entries(articlePagesCfg).map(([id, entry]) => {
+      const title = maps.articleTitles.en[id]?.title || entry.en[1] || entry.en[0];
+      return `- [${title}](${SITE}en/knowledge/${entry.en[0]}) / [DE](${SITE}wissen/${entry.de[0]})`;
+    }),
+    ""
+  ];
+  return lines.join("\n");
 }
 
 function renderShell({ lang, cssHref, title, description, address, other, ogType, main, hero, data, published, modified }) {
@@ -639,6 +673,7 @@ ${relArts.map(id => `        <li><a href="/${t.knowledgeFolder}/${maps.articleSl
 
   pages.cssFile = sheet.file;
   pages.cssContent = sheet.css;
+  pages.llmsTxt = buildLlmsTxt(refCfg, contentCfg, articlePagesCfg, maps);
   return pages;
 }
 
@@ -656,9 +691,10 @@ function main() {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, html);
   }
+  fs.writeFileSync(path.join(site, "llms.txt"), pages.llmsTxt, "utf8");
   const rewrites = pages.map(({ address, file }) => `/${address} /${file} 200\n`);
   fs.appendFileSync(path.join(site, "_redirects"), rewrites.join(""));
-  console.log(`✓ ${pages.length} Nachschlagewerk-, Werkzeug- & Übungsseiten (DE + EN)`);
+  console.log(`✓ ${pages.length} Nachschlagewerk-, Werkzeug- & Übungsseiten (DE + EN) + llms.txt`);
 }
 
 if (require.main === module) main();

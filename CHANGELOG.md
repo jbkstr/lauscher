@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Improved**
+- SEO polish: linked `/nachschlagewerk`, `/werkzeuge`, `/ueben` (and `/en/reference`, `/en/tools`, `/en/practice`) directly from the start pages; eliminated all 34 truncated `…` page titles across DE, EN and 14 further languages (fixing `&amp;` length counting and adding concise localized search titles in `knowledge-pages/pages.json`); rendered the full drums & percussion reference cards statically on `/nachschlagewerk/schlagwerk-und-percussion` and `/en/reference/drums-and-percussion`; and added generated `/llms.txt` plus automated post-deploy IndexNow pings for Bing, DuckDuckGo, Ecosia and ChatGPT Search.
 - Security headers on `lauscher.app`: added `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security` (1 year, `includeSubDomains`, `preload`), `Cross-Origin-Opener-Policy: same-origin` (exempting `/index.html` so cross-origin progress transfer from the legacy address via `window.opener` keeps working) and an HTTP `Content-Security-Policy` header including `frame-ancestors 'none'`.
 - Setup, “What would you like to learn?”: the notes now sit centred between the headphones and inside the magnifying glass.
 

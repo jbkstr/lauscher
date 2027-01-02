@@ -772,17 +772,16 @@ function renderKnowledgeRefRhythmInstruments(container) {
       <button class="k-filter-pill" data-rfilter="world" aria-pressed="false">${tr("Hand- &amp; Weltpercussion", "Hand &amp; World Percussion")}</button>
       <button class="k-filter-pill" data-rfilter="small" aria-pressed="false">${tr("Kleinpercussion &amp; Taktgeber", "Aux Percussion &amp; Clocks")}</button>
     </div>
-    <div class="knowledge-list" id="rhythmInstCards"></div>
+    <div class="knowledge-list" id="rhythmInstCards">${renderRhythmInstrumentsHTML("all")}</div>
   `;
+  bindKnowledgeAudioButtons(container);
 
   function renderInstCards(filterCat) {
-    const list = document.getElementById("rhythmInstCards");
+    const list = container.querySelector?.("#rhythmInstCards") || document.getElementById("rhythmInstCards");
     if (!list) return;
     list.innerHTML = renderRhythmInstrumentsHTML(filterCat);
     bindKnowledgeAudioButtons(list);
   }
-
-  renderInstCards("all");
 
   container.querySelectorAll("[data-rfilter]").forEach(pill => {
     pill.addEventListener("click", () => {

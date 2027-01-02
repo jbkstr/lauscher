@@ -548,7 +548,9 @@ module.exports = (t) => {
         assert.ok(html.includes(`<link rel="canonical" href="https://lauscher.app/${page}">`), `${file}: canonical`);
         assert.equal(value("property", "og:url"), `https://lauscher.app/${page}`, `${file}: og:url`);
         const title = html.match(/<title>([^<]+)</)[1];
-        assert.ok(title.length <= 60, `${file}: Titel > 60 (${title.length}): ${title}`);
+        const visibleTitle = title.replace(/&amp;/g, "&");
+        assert.ok(visibleTitle.length <= 60, `${file}: Titel > 60 (${visibleTitle.length}): ${visibleTitle}`);
+        assert.ok(!visibleTitle.includes("…"), `${file}: Titel abgeschnitten: ${visibleTitle}`);
         assert.equal(value("property", "og:title"), title, `${file}: og:title`);
         assert.ok(value("name", "description"), `${file}: Beschreibung fehlt`);
         assert.equal(value("property", "og:description"), value("name", "description"), `${file}: og:description`);
@@ -597,17 +599,28 @@ module.exports = (t) => {
         assert.ok(!html.includes("Bitte JavaScript aktivieren"), `${file}: DE-Rechtstext nicht vorgerendert`);
         assert.ok(html.includes('hreflang="en"'), `${file}: hreflang fehlt`);
       }
+      for (const href of ["/wissen", "/nachschlagewerk", "/werkzeuge", "/ueben"]) {
+        assert.ok(out("index.html").includes(`href="${href}"`), `index.html: Hub-Link ${href} fehlt`);
+      }
+      for (const href of ["/en/knowledge", "/en/reference", "/en/tools", "/en/practice"]) {
+        assert.ok(out("en.html").includes(`href="${href}"`), `en.html: Hub-Link ${href} fehlt`);
+      }
+      assert.ok(fs.existsSync(path.join(site, "llms.txt")), "llms.txt fehlt in _site");
+      execFileSync("python3", [path.join(ROOT, "scripts/ping-indexnow.py"), "--site", site, "--key-file", path.join(dir, "indexnow.key"), "--dry-run"]);
     } finally {
       fs.rmSync(site, { recursive: true, force: true });
     }
+    const indexnowKey = fs.readFileSync(path.join(dir, "indexnow.key"), "utf8").trim();
+    assert.match(indexnowKey, /^[a-f0-9]{16,64}$/, "indexnow.key ungültig");
     const robotsTxt = fs.readFileSync(path.join(dir, "robots.txt"), "utf8");
     assert.match(robotsTxt, /^Sitemap: https:\/\/lauscher\.app\/sitemap\.xml$/m);
     assert.match(robotsTxt, /^Disallow: \/sync\/$/m);
     assert.match(robotsTxt, /^Disallow: \/android\/\*\.part\*$/m);
     const deploy = read(".github/workflows/deploy.yml");
-    for (const file of ["robots.txt", "share-preview.jpg", "share-preview-teachers.jpg", "share-preview-android.jpg", "share-preview-discover.jpg", "share-preview-knowledge.jpg", "404.html"]) {
+    for (const file of ["robots.txt", "indexnow.key", "share-preview.jpg", "share-preview-teachers.jpg", "share-preview-android.jpg", "share-preview-discover.jpg", "share-preview-knowledge.jpg", "404.html"]) {
       assert.ok(fs.existsSync(path.join(dir, file)), `${file} fehlt in .github/cloudflare/`);
     }
+    assert.ok(deploy.includes("scripts/ping-indexnow.py"), "Deploy ruft IndexNow-Ping nicht auf");
     assert.ok(deploy.includes(".github/cloudflare/share-preview*.jpg"), "share-preview*.jpg geht nicht online");
     assert.ok(deploy.includes("build-knowledge-pages.js --site _site"));
     assert.ok(deploy.includes("build-content-pages.js --site _site"));

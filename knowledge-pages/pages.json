@@ -9,6 +9,9 @@
   "art-functional": {
     "de": ["relatives-und-absolutes-gehoer", "Relatives und absolutes Gehör: der Unterschied"],
     "en": ["relative-vs-perfect-pitch", "Relative vs. perfect pitch: the difference"],
+    "titles": {
+      "ur": "نسبتی اور کامل سماعت میں فرق"
+    },
     "published": "2026-12-18",
     "modified": "2026-12-28",
     "related": ["art-why-ear-training", "art-finding-key", "art-kodaly-method", "art-gravity"]
@@ -30,6 +33,21 @@
   "art-matching-pitch": {
     "de": ["toene-treffen-beim-singen", "Töne beim Singen treffen: warum es klemmt"],
     "en": ["matching-pitch-when-singing"],
+    "titles": {
+      "fr": "Chanter juste : pourquoi on rate la note",
+      "es": "Por qué fallo al cantar una nota",
+      "nl": "Zuiver zingen: waarom je de toon mist",
+      "da": "Syng rent: hvorfor man rammer ved siden af",
+      "no": "Syng rent: hvorfor man treffer feil tone",
+      "pl": "Czyste śpiewanie: dlaczego mylisz dźwięk",
+      "hu": "Tiszta éneklés: miért csúszik el a hang",
+      "sv": "Sjunga rent: varför man missar tonen",
+      "tr": "Temiz söyleme: notayı neden kaçırırız?",
+      "el": "Σωστή τονικότητα στο τραγούδι",
+      "fi": "Laula puhtaasti: miksi sävel menee ohi?",
+      "uk": "Як чисто співати і влучати в ноту",
+      "ur": "گاتے وقت سُر کیسے ٹھیک لگائیں؟"
+    },
     "published": "2026-12-27",
     "modified": "2026-12-28",
     "related": ["art-kodaly-method", "art-functional", "art-why-ear-training", "art-earworms"]
@@ -58,6 +76,12 @@
   "art-song-tricks": {
     "de": ["intervalle-merken-mit-liedern", "Intervalle merken mit Liedanfängen"],
     "en": ["interval-songs", "Interval songs: the best cues for every interval"],
+    "titles": {
+      "es": "Canciones de referencia para intervalos",
+      "it": "Canzoni di riferimento per gli intervalli",
+      "nl": "Liedjes als ezelsbruggetje voor intervallen",
+      "el": "Τραγούδια αναφοράς για μουσικά διαστήματα"
+    },
     "published": "2026-12-18",
     "modified": "2027-01-02",
     "description": {
@@ -68,6 +92,13 @@
   "art-song-intervals": {
     "de": ["intervalle-in-songs-erkennen", "Intervalle in Songs erkennen"],
     "en": ["recognize-intervals-in-songs"],
+    "titles": {
+      "fr": "Reconnaître les intervalles dans les chansons",
+      "es": "Reconocer intervalos en canciones",
+      "it": "Riconoscere gli intervalli nelle canzoni",
+      "nl": "Intervallen herkennen in liedjes",
+      "no": "Kjenne igjen intervaller i sanger"
+    },
     "published": "2026-12-27",
     "modified": "2026-12-31",
     "related": ["art-song-tricks", "art-hearing-the-band", "art-finding-key", "art-4chords"]
