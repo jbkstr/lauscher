@@ -14,6 +14,7 @@
  */
 "use strict";
 
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
@@ -31,6 +32,7 @@ const PUBLISHER = {
   url: SITE,
   logo: { "@type": "ImageObject", url: `${SITE}icons/icon-512.png` }
 };
+const OG_IMAGE = `${SITE}share-preview-knowledge.jpg`;
 
 function describeArticle(text, fullSuffix, shortSuffix) {
   const full = `${text} ${fullSuffix}`;
@@ -41,13 +43,13 @@ function describeArticle(text, fullSuffix, shortSuffix) {
 
 const LANGUAGES = {
   de: {
-    folder: "wissen", app: "/", legal: "", locale: "de_DE",
+    folder: "wissen", app: "/", legalBase: "/", legalSuffix: ".html", locale: "de_DE", altLocale: "en_US",
     teachers: "/lehrkraefte", discover: "/entdecken", android: "/android",
     hubTitle: "Gehörbildung und Musiktheorie einfach erklärt",
     hubText: count => `${count} kurze Artikel über Hören, Harmonie und Klang. In Lauscher kannst du jedes Beispiel gleich anhören.`,
     hubCrumb: "Wissen", hubOpen: "Lauscher öffnen",
     describe: text => describeArticle(text, "Mit Hörbeispielen in Lauscher, kostenlos und ohne Konto.", "Mit Hörbeispielen in Lauscher."),
-    imageAlt: "Der Waschbär Lauschebär hält die Hand ans Ohr. Daneben steht: Lauscher.",
+    imageAlt: "Der Waschbär Lauschebär beim Lesen mit Notenlinien. Daneben steht: Lauscher.",
     languages: "Sprache", listen: "Anhören", open: "In Lauscher lesen und hören", fine: "Kostenlos, ohne Konto und direkt im Browser.",
     hint: "Die Klänge spielt Lauscher. Tippst du ein Beispiel an, öffnet sich dort dieselbe Stelle im Artikel.",
     tryTitle: "Jetzt im Gehör trainieren", tryButton: "Übung öffnen",
@@ -57,13 +59,13 @@ const LANGUAGES = {
     footer: { app: "Zur Web-App", discover: "Entdecken", teachers: "Lehrkräfte", android: "Android-App", imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen", licenses: "Lizenzen" }
   },
   en: {
-    folder: "en/knowledge", app: "/en", legal: "?lang=en", locale: "en_US",
+    folder: "en/knowledge", app: "/en", legalBase: "/en/", legalSuffix: "", locale: "en_US", altLocale: "de_DE",
     teachers: "/en/teachers", discover: "/en/discover", android: "/en/android",
     hubTitle: "Ear training and music theory made clear",
     hubText: count => `${count} short articles on listening, harmony and sound. In Lauscher, you can hear every example right away.`,
     hubCrumb: "Knowledge", hubOpen: "Open Lauscher",
     describe: text => describeArticle(text, "With listening examples in Lauscher, free and without an account.", "With listening examples in Lauscher."),
-    imageAlt: "Lauschebär the raccoon cups a hand to one ear. Next to it: Lauscher.",
+    imageAlt: "Lauschebär the raccoon reading with music staves. Next to it: Lauscher.",
     languages: "Language", listen: "Listen", open: "Read and listen in Lauscher", fine: "Free, no account, right in your browser.",
     hint: "Lauscher plays the sounds. Tap an example to open the same spot of this article there.",
     tryTitle: "Now train your ear", tryButton: "Open the exercise",
@@ -76,10 +78,28 @@ const LANGUAGES = {
 const NAMES = { de: "Deutsch", en: "English" };
 
 const escape = text => String(text).replace(/[&<>"]/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
-const plain = html => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const plain = html => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const sentence = text => /[.!?]$/.test(text) ? text : `${text}.`;
 // Gleiche Überschrift im Artikel und darüber: nur einmal zeigen
 const sameText = (a, b) => b.toLowerCase().startsWith(a.toLowerCase().replace(/[?!.]$/, ""));
+
+/** Konservatives CSS-Minifizieren (behält calc()-Leerzeichen um + und - bei). */
+function minifyCss(source) {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s*\n\s*/g, "")
+    .replace(/\s*([{}:;,])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function buildStylesheet() {
+  const raw = fs.readFileSync(path.join(ROOT, "knowledge-pages/page.css"), "utf8");
+  const css = minifyCss(raw);
+  const hash = crypto.createHash("sha256").update(css).digest("hex").slice(0, 8);
+  return { file: `knowledge-pages/page.${hash}.css`, css };
+}
 
 /** Liest alles aus der App, was die Seiten brauchen: Texte, Bilder, Gruppen und die passende Übung. */
 function readArticles() {
@@ -107,6 +127,8 @@ function readArticles() {
         byId.delete(id);
         return {
           id, title: article.title, subtitle: article.subtitle, slug: page[0], searchTitle: page[1] || article.title,
+          customDesc: entry.description?.[lang] || "",
+          related: Array.isArray(entry.related) ? entry.related : null,
           published: entry.published, modified: entry.modified,
           exercise: target ? app.getTrainEarTargetLabel(target.category, target.sectionId) : "",
           html: article.render()
@@ -153,13 +175,17 @@ function buildBody(article, lang, slugs) {
     level = Math.min(Number(own), level + 1);
     return `<h${level}${rest}>${text}</h${level}>`;
   });
-  return { html: outlined, examples: example + 1 };
+  const words = plain(outlined).split(" ").filter(Boolean).length;
+  return { html: outlined, examples: example + 1, words };
 }
 
-function buildPage({ lang, css, title, description, address, other, ogType, main, hero, data }) {
+function buildPage({ lang, cssHref, title, description, address, other, ogType, published, modified, main, hero, data }) {
   const t = LANGUAGES[lang];
   const addresses = { [lang]: address, [lang === "de" ? "en" : "de"]: other };
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  const articleMeta = ogType === "article" && published && modified
+    ? `\n  <meta property="article:published_time" content="${published}">\n  <meta property="article:modified_time" content="${modified}">`
+    : "";
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -168,6 +194,9 @@ function buildPage({ lang, css, title, description, address, other, ogType, main
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32-v3.png">
   <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64-v3.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-v3.png">
+  <link rel="preload" href="/css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/css/fonts/LauscherSans/LauscherSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="canonical" href="${SITE}${address}">
@@ -180,15 +209,15 @@ function buildPage({ lang, css, title, description, address, other, ogType, main
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${SITE}${address}">
   <meta property="og:locale" content="${t.locale}">
-  <meta property="og:image" content="${SITE}share-preview.jpg">
+  <meta property="og:locale:alternate" content="${t.altLocale}">${articleMeta}
+  <meta property="og:image" content="${OG_IMAGE}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${escape(t.imageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${json}</script>
   <!-- Automatisch erzeugt von scripts/build-knowledge-pages.js. Texte: knowledge/articles -->
-  <style>
-${css}  </style>
+  <link rel="stylesheet" href="/${cssHref}">
 </head>
 <body>
   <header class="hero">
@@ -212,7 +241,7 @@ ${main}
     <a href="${t.discover}">${t.footer.discover}</a>
     <a href="${t.teachers}">${t.footer.teachers}</a>
     <a href="${t.android}">${t.footer.android}</a>
-${["imprint", "privacy", "terms", "licenses"].map(name => `    <a href="/${name}.html${t.legal}">${t.footer[name]}</a>`).join("\n")}
+${["imprint", "privacy", "terms", "licenses"].map(name => `    <a href="${t.legalBase}${name}${t.legalSuffix}">${t.footer[name]}</a>`).join("\n")}
   </footer>
 </body>
 </html>
@@ -222,13 +251,14 @@ ${["imprint", "privacy", "terms", "licenses"].map(name => `    <a href="/${name}
 const buildList = (articles, folder) => `<ul>\n${articles.map(article =>
   `        <li><a href="/${folder}/${article.slug}"><b>${escape(article.title)}</b><span>${escape(article.subtitle)}</span></a></li>`).join("\n")}\n      </ul>`;
 
-/** Alle Seiten als { address, file, html, lastmod }. */
+/** Alle Seiten als { address, file, html, lastmod } plus cssFile/cssContent am Array. */
 function buildPages() {
-  // Kommentare bleiben in der Quelle
-  const css = fs.readFileSync(path.join(ROOT, "knowledge-pages/page.css"), "utf8").replace(/\/\*[\s\S]*?\*\/\n?/g, "");
+  const sheet = buildStylesheet();
   const content = readArticles();
   const slugs = Object.fromEntries(Object.entries(content).map(([lang, groups]) =>
     [lang, Object.fromEntries(groups.flatMap(group => group.articles).map(article => [article.id, article.slug]))]));
+  const articlesById = Object.fromEntries(Object.entries(content).map(([lang, groups]) =>
+    [lang, Object.fromEntries(groups.flatMap(group => group.articles).map(article => [article.id, article]))]));
   const pages = [];
   for (const [lang, groups] of Object.entries(content)) {
     const t = LANGUAGES[lang];
@@ -237,17 +267,41 @@ function buildPages() {
       address,
       file: `${address}.html`,
       lastmod: options.lastmod || "",
-      html: buildPage({ lang, css, address, ...options })
+      html: buildPage({ lang, cssHref: sheet.file, address, ...options })
     });
     const crumb = (position, name, address) => ({ "@type": "ListItem", position, name, item: SITE + address });
-    const hubCrumb = crumb(1, t.hubCrumb, t.folder);
-    const count = Object.keys(slugs[lang]).length;
-    const latestMod = groups.flatMap(g => g.articles).map(a => a.modified).sort().at(-1) || "";
+    const homeCrumb = crumb(1, "Lauscher", t.app === "/" ? "" : t.app.slice(1));
+    const hubCrumb = crumb(2, t.hubCrumb, t.folder);
+    const allArticles = groups.flatMap(g => g.articles);
+    const count = allArticles.length;
+    const latestMod = allArticles.map(a => a.modified).sort().at(-1) || "";
 
     add(t.folder, {
       title: `${t.hubTitle} • Lauscher`, description: t.hubText(count), other: LANGUAGES[other].folder,
       ogType: "website", lastmod: latestMod,
-      data: { "@context": "https://schema.org", "@type": "CollectionPage", name: t.hubTitle, url: SITE + t.folder, inLanguage: lang },
+      data: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            name: t.hubTitle,
+            description: t.hubText(count),
+            url: SITE + t.folder,
+            inLanguage: lang,
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: count,
+              itemListElement: allArticles.map((article, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: article.title,
+                url: `${SITE}${t.folder}/${article.slug}`
+              }))
+            }
+          },
+          { "@type": "BreadcrumbList", itemListElement: [homeCrumb, hubCrumb] }
+        ]
+      },
       hero: `      <h1>${escape(t.hubTitle)}</h1>
       <p class="sub">${escape(t.hubText(count))}</p>
       <a class="go" href="${t.app}">${t.hubOpen}</a>
@@ -261,30 +315,40 @@ function buildPages() {
     for (const group of groups) {
       group.articles.forEach((article, index) => {
         const address = `${t.folder}/${article.slug}`;
-        const description = t.describe(sentence(article.subtitle));
+        const description = article.customDesc || t.describe(sentence(article.subtitle));
         const body = buildBody(article, lang, slugs[lang]);
-        const more = [1, 2, 3].map(step => group.articles[(index + step) % group.articles.length]);
+        const curated = article.related
+          ? article.related.map(id => articlesById[lang][id]).filter(Boolean)
+          : [];
+        const more = curated.length >= 3
+          ? curated.slice(0, 4)
+          : [1, 2, 3].map(step => group.articles[(index + step) % group.articles.length]);
         const inApp = `${t.app}#go=article/${article.id}`;
         add(address, {
           title: `${article.searchTitle} • Lauscher`, description, other: `${LANGUAGES[other].folder}/${slugs[other][article.id]}`,
-          ogType: "article", lastmod: article.modified,
-          data: { "@context": "https://schema.org", "@graph": [
-            {
-              "@type": "Article",
-              headline: article.title,
-              description,
-              url: SITE + address,
-              mainEntityOfPage: { "@type": "WebPage", "@id": SITE + address },
-              inLanguage: lang,
-              image: `${SITE}share-preview.jpg`,
-              isAccessibleForFree: true,
-              datePublished: article.published,
-              dateModified: article.modified,
-              author: AUTHOR,
-              publisher: PUBLISHER
-            },
-            { "@type": "BreadcrumbList", itemListElement: [hubCrumb, crumb(2, article.title, address)] }
-          ] },
+          ogType: "article", published: article.published, modified: article.modified, lastmod: article.modified,
+          data: {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Article",
+                headline: article.title,
+                description,
+                url: SITE + address,
+                mainEntityOfPage: { "@type": "WebPage", "@id": SITE + address },
+                inLanguage: lang,
+                articleSection: group.title,
+                wordCount: body.words,
+                image: OG_IMAGE,
+                isAccessibleForFree: true,
+                datePublished: article.published,
+                dateModified: article.modified,
+                author: AUTHOR,
+                publisher: PUBLISHER
+              },
+              { "@type": "BreadcrumbList", itemListElement: [homeCrumb, hubCrumb, crumb(3, article.title, address)] }
+            ]
+          },
           hero: `      <a class="up" href="/${t.folder}">${t.hubCrumb}</a>
       <h1>${escape(article.title)}</h1>
       <p class="sub">${escape(article.subtitle)}</p>
@@ -306,6 +370,8 @@ function buildPages() {
       });
     }
   }
+  pages.cssFile = sheet.file;
+  pages.cssContent = sheet.css;
   return pages;
 }
 
@@ -313,6 +379,9 @@ function main() {
   const site = process.argv[process.argv.indexOf("--site") + 1];
   if (!process.argv.includes("--site") || !site) throw new Error("Aufruf: node scripts/build-knowledge-pages.js --site _site");
   const pages = buildPages();
+  const cssTarget = path.join(site, pages.cssFile);
+  fs.mkdirSync(path.dirname(cssTarget), { recursive: true });
+  fs.writeFileSync(cssTarget, pages.cssContent, "utf8");
   for (const { file, html } of pages) {
     const target = path.join(site, file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
@@ -325,8 +394,8 @@ function main() {
     .filter(({ address }) => address === "en/knowledge" || address.startsWith("en/knowledge/"))
     .map(({ address }) => `/${address.slice(3)} /${address} 301\n`);
   fs.appendFileSync(path.join(site, "_redirects"), rewrites.concat(legacyRedirects).join(""));
-  console.log(`✓ ${pages.length} Wissensseiten auf Deutsch und Englisch`);
+  console.log(`✓ ${pages.length} Wissensseiten auf Deutsch und Englisch + ${pages.cssFile} (${Math.round(pages.cssContent.length / 1024)} KB)`);
 }
 
 if (require.main === module) main();
-else module.exports = { buildPages };
+else module.exports = { buildPages, buildStylesheet };

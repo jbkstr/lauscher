@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v3.png">
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64-v3.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v3.png">
   <title>Datenschutzerklärung – Lauscher</title>
   <link rel="canonical" href="https://lauscher.app/privacy.html">
   <meta name="description" content="Datenschutzerklärung der App Lauscher (Gehörbildung & Musiktheorie).">
@@ -220,7 +221,8 @@
     (function () {
       var params = new URLSearchParams(window.location.search);
       var requested = params.get("lang");
-      var lang = requested === "en" || requested === "de" ? requested : "de";
+      var isEnPath = /^\/en\/(?:imprint|privacy|terms|licenses)\/?$/.test(window.location.pathname);
+      var lang = requested === "en" || requested === "de" ? requested : (isEnPath ? "en" : "de");
       var doc = getLegalDocument("privacy", lang);
       if (!doc) return;
       document.documentElement.lang = doc.lang;
@@ -242,18 +244,21 @@
       var siblingLink = document.getElementById("legalSiblingLink");
       var licensesLink = document.getElementById("legalLicensesLink");
       if (doc.lang === "en") {
-        if (appLink) appLink.textContent = "← Back to app";
+        if (appLink) {
+          appLink.textContent = "← Back to app";
+          if (isEnPath) appLink.href = "/en";
+        }
         if (imprintLink) {
           imprintLink.textContent = "Legal Notice";
-          imprintLink.href = "imprint.html?lang=en";
+          imprintLink.href = isEnPath ? "/en/imprint" : "imprint.html?lang=en";
         }
         if (siblingLink) {
           siblingLink.textContent = "Terms of Use";
-          siblingLink.href = "terms.html?lang=en";
+          siblingLink.href = isEnPath ? "/en/terms" : "terms.html?lang=en";
         }
         if (licensesLink) {
           licensesLink.textContent = "Licenses";
-          licensesLink.href = "licenses.html?lang=en";
+          licensesLink.href = isEnPath ? "/en/licenses" : "licenses.html?lang=en";
         }
       }
     })();

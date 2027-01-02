@@ -227,7 +227,9 @@ function bindWelcomeLanguageList() {
     listEl.setAttribute("data-bound", "1");
     listEl.addEventListener("click", e => {
       const btn = e.target.closest?.(".welcome-lang-btn");
-      if (btn) selectWelcomeLanguage(btn.dataset.welcomeLang, btn);
+      if (!btn) return;
+      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) e.preventDefault?.();
+      selectWelcomeLanguage(btn.dataset.welcomeLang, btn);
     });
   }
   const waiting = listEl.querySelector(".is-waiting");

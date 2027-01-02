@@ -121,7 +121,7 @@ jobs:
           set -euo pipefail
           cp .github/cloudflare/_redirects .github/cloudflare/_headers _site/
           # Für Suchmaschinen, Fehlerseite und Vorschau beim Teilen, nur auf lauscher.app
-          cp .github/cloudflare/robots.txt .github/cloudflare/share-preview.jpg .github/cloudflare/404.html _site/
+          cp .github/cloudflare/robots.txt .github/cloudflare/share-preview*.jpg .github/cloudflare/404.html _site/
           # Wissensartikel als Seiten (/wissen/…, /en/knowledge/…), danach Startadressen je Sprache (/en, /fr …), EN-Unterseiten und sitemap.xml
           node scripts/build-knowledge-pages.js --site _site
           python3 scripts/build-language-pages.py --site _site
@@ -164,13 +164,13 @@ jobs:
           check() {
             local page source
             # release.js mitprüfen: Nach einem Android-Release ändert sich nur diese Datei
-            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml share-preview.jpg; do
+            for page in sw.js android-page/release.js .well-known/assetlinks.json sitemap.xml share-preview.jpg share-preview-teachers.jpg share-preview-android.jpg share-preview-discover.jpg share-preview-knowledge.jpg; do
               curl -fsS --max-time 20 "https://lauscher.app/$page" -o live && cmp -s live "_site/$page" ||
                 { problem="lauscher.app/$page zeigt den neuen Stand nicht."; return 1; }
             done
             # Cloudflare fügt je nach Einstellung selbst Skripte in HTML-Seiten ein (Web Analytics, Bot Fight Mode), aber teils nur
             # bei Aufrufen wie aus einem Browser. Lauscher verspricht: keine Tracker
-            for page in "" $(python3 scripts/build-language-pages.py --list) index.html privacy.html 404.html android en/android entdecken en/discover lehrkraefte en/teachers wissen wissen/wo-ist-die-eins en/knowledge en/knowledge/find-beat-one; do
+            for page in "" $(python3 scripts/build-language-pages.py --list) index.html privacy.html en/privacy 404.html android en/android entdecken en/discover lehrkraefte en/teachers wissen wissen/wo-ist-die-eins en/knowledge en/knowledge/find-beat-one; do
               source="${page:-index.html}"
               case "$page" in
                 android) source=android.html ;;

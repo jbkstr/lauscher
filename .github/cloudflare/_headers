@@ -18,6 +18,8 @@
   X-Robots-Tag: noindex
 /android/*.json
   X-Robots-Tag: noindex
+/android/*.part*
+  X-Robots-Tag: noindex
 # Wissensartikel (scripts/build-knowledge-pages.js) und englische Unterseiten (/en/android, /en/teachers, /en/discover, /en/knowledge).
 # „:page“ meint genau einen Abschnitt, /knowledge/dist/… bleibt komprimiert.
 /wissen
@@ -43,3 +45,5 @@
   Cache-Control: public, max-age=604800
 /discover-page/*.m4a
   Cache-Control: public, max-age=604800
+/knowledge-pages/*.css
+  Cache-Control: public, max-age=31536000, immutable

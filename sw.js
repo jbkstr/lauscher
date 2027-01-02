@@ -6,7 +6,7 @@
 // - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, Wissens-/Sprachpakete, Rechtstexte
 //   & Zusatz-Fonts – Cache-First beim ersten Bedarf unter Inhalts-Hash-Schlüssel.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.74.0-beta-b93-d1c487cf93f5";
+const CACHE_NAME = "lauscher-0.74.0-beta-b93-23a8dafe1b9c";
 const PRECACHE_CACHE_NAME = "lauscher-precache";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
@@ -203,16 +203,16 @@ const PRECACHE_URLS = [
 ];
 // Core-Asset → inhalts-versionierter Cache-Schlüssel (für Delta-Updates ohne Version-Skew)
 const PRECACHE_KEYS = {
-  "./index.html": "./index.html?h=64e5602c3c88",
+  "./index.html": "./index.html?h=71c9f83f3a51",
   "./manifest.webmanifest": "./manifest.webmanifest?h=bd8c4ffab1d8",
-  "./imprint.html": "./imprint.html?h=b80337a5f4bc",
-  "./privacy.html": "./privacy.html?h=5e1f2a6247d3",
-  "./terms.html": "./terms.html?h=dbf74e302fc5",
-  "./licenses.html": "./licenses.html?h=1516176b09fb",
+  "./imprint.html": "./imprint.html?h=88588356b181",
+  "./privacy.html": "./privacy.html?h=7de901cafafc",
+  "./terms.html": "./terms.html?h=e39dc3aebea7",
+  "./licenses.html": "./licenses.html?h=68431d74234b",
   "./css/tokens-themes.css": "./css/tokens-themes.css?h=5dc06d573926",
   "./css/base-nav-views.css": "./css/base-nav-views.css?h=8915d1fe8b74",
   "./css/exercise-stage.css": "./css/exercise-stage.css?h=51dac80b3f4d",
-  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=fd56ef8cf515",
+  "./css/modals-onboarding.css": "./css/modals-onboarding.css?h=ceaf1f57a7f6",
   "./css/rhythm-home-exams.css": "./css/rhythm-home-exams.css?h=3aeb9e2bc599",
   "./css/tools-exercise-layout.css": "./css/tools-exercise-layout.css?h=13f61eb14e78",
   "./css/tutorials-notation-themes.css": "./css/tutorials-notation-themes.css?h=05978444d51a",
@@ -343,7 +343,7 @@ const PRECACHE_KEYS = {
   "./js/intonation.js": "./js/intonation.js?h=322f303d8731",
   "./js/piano-comping.js": "./js/piano-comping.js?h=b0dbba8de8e2",
   "./js/welcome-first-sound.js": "./js/welcome-first-sound.js?h=21b4a380b7b9",
-  "./js/onboarding.js": "./js/onboarding.js?h=18d0e6d34859",
+  "./js/onboarding.js": "./js/onboarding.js?h=77e8916fc3ff",
   "./js/exam-setup.js": "./js/exam-setup.js?h=1e7c1705cae9",
   "./js/exam.js": "./js/exam.js?h=263f0f963a5b",
   "./js/hearing-comparison.js": "./js/hearing-comparison.js?h=c6b607f260b2",
@@ -523,7 +523,7 @@ const RUNTIME_KEY_BY_HREF = new Map(
 );
 
 // Seiten, die immer frisch aus dem Netz kommen (Android-Download, Lehrkräfte). Ohne Netz erscheint die App.
-const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./en/android", "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers", "./entdecken", "./discover.html", "./en/discover", "./404.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg"].map((url) => new URL(url, self.location).href));
+const ONLINE_PAGE_HREFS = new Set(["./android", "./android.html", "./en/android", "./lehrkraefte", "./teachers", "./teachers.html", "./en/teachers", "./entdecken", "./discover.html", "./en/discover", "./en/imprint", "./en/privacy", "./en/terms", "./en/licenses", "./404.html", "./robots.txt", "./sitemap.xml", "./share-preview.jpg", "./share-preview-teachers.jpg", "./share-preview-android.jpg", "./share-preview-discover.jpg", "./share-preview-knowledge.jpg"].map((url) => new URL(url, self.location).href));
 // Wissensartikel als Seiten (/wissen/…, /knowledge/…), ebenso
 const KNOWLEDGE_PAGE_HREFS = ["./wissen", "./knowledge", "./en/knowledge"].map((url) => new URL(url, self.location).href);
 const isOnlinePage = (href) => ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));

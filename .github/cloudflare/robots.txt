@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /sync/
+Disallow: /android/*.part*
 
 Sitemap: https://lauscher.app/sitemap.xml

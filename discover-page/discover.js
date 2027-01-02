@@ -175,7 +175,7 @@
     index = (next + scenes.length) % scenes.length;
     scene = scenes[index];
     $("#counter").textContent = (index + 1) + " / " + scenes.length + " · " + scene.name + " · " + scene.theme;
-    $("h1").textContent = scene.question;
+    $("#question").textContent = scene.question;
     $("#prompt").textContent = scene.prompt;
     $("#hint").textContent = scene.hint;
     $("details").open = false;
@@ -201,7 +201,7 @@
     history.replaceState(null, "", "#" + scene.id);
     if ($("article").getBoundingClientRect().top < 0) {
       // Bei Tastaturbedienung den Fokus nicht außerhalb des sichtbaren Bereichs lassen.
-      $("h1").focus({ preventScroll: true });
+      $("#question").focus({ preventScroll: true });
       $("article").scrollIntoView();
     }
   }

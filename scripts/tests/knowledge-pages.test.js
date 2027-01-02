@@ -29,13 +29,23 @@ module.exports = (t) => {
     assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "knowledge-pages/pages.json"), "utf8"))).sort(), [...articles].map(a => a.id).sort());
   });
 
-  t.test("Wissensseiten: alle Links, Metadaten, Längen und Artikel-JSON-LD sind gültig", { tier: "fast" }, () => {
+  t.test("Wissensseiten: alle Links, Metadaten, Längen, externes CSS und Artikel-JSON-LD sind gültig", { tier: "fast" }, () => {
     const playCount = Object.fromEntries([...articles].map(a => [a.id, (a.render().match(/<button\b[^>]*\sdata-play-/g) || []).length]));
-    const allowedPages = new Set(["/", "/en", "/android", "/en/android", "/lehrkraefte", "/en/teachers", "/entdecken", "/en/discover"]);
+    const allowedPages = new Set([
+      "/", "/en", "/android", "/en/android", "/lehrkraefte", "/en/teachers", "/entdecken", "/en/discover",
+      "/en/imprint", "/en/privacy", "/en/terms", "/en/licenses"
+    ]);
+    assert.match(pages.cssFile, /^knowledge-pages\/page\.[0-9a-f]{8}\.css$/, "Hash-CSS fehlt");
     for (const { address, html } of pages) {
       const english = address.startsWith("en/knowledge");
       const isHub = address === "wissen" || address === "en/knowledge";
       assert.ok(!/<button|<script(?! type="application\/ld\+json")/.test(html), `${address}: Knöpfe und Skripte gibt es hier nicht`);
+      assert.ok(!/<style>/.test(html), `${address}: CSS soll extern gecacht liegen`);
+      assert.ok(html.includes(`<link rel="stylesheet" href="/${pages.cssFile}">`), `${address}: Stylesheet-Link fehlt`);
+      assert.ok(html.includes('rel="apple-touch-icon"'), `${address}: apple-touch-icon fehlt`);
+      assert.ok(html.includes('rel="preload" href="/css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"'), `${address}: Display-Font-Preload fehlt`);
+      assert.ok(html.includes('property="og:locale:alternate"'), `${address}: og:locale:alternate fehlt`);
+      assert.ok(html.includes('content="https://lauscher.app/share-preview-knowledge.jpg"'), `${address}: share-preview-knowledge.jpg fehlt`);
       assert.ok(!/G\/H/.test(html) || !english, `${address}: deutscher Notenname`);
       const title = html.match(/<title>([^<]+)<\/title>/)[1];
       const desc = html.match(/<meta name="description" content="([^"]+)">/)[1];
@@ -43,14 +53,26 @@ module.exports = (t) => {
       assert.ok(desc.length <= 160, `${address}: Beschreibung zu lang (${desc.length} > 160): ${desc}`);
       assert.ok(html.includes(`<meta property="og:type" content="${isHub ? "website" : "article"}">`), `${address}: og:type`);
       const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
-      if (!isHub) {
+      if (isHub) {
+        const col = ld["@graph"].find(n => n["@type"] === "CollectionPage");
+        const bc = ld["@graph"].find(n => n["@type"] === "BreadcrumbList");
+        assert.equal(col.mainEntity["@type"], "ItemList", `${address}: ItemList fehlt`);
+        assert.equal(col.mainEntity.numberOfItems, articles.length, `${address}: ItemList-Anzahl`);
+        assert.equal(bc.itemListElement.length, 2, `${address}: Hub-Breadcrumb`);
+      } else {
+        assert.ok(html.includes('property="article:published_time"'), `${address}: article:published_time fehlt`);
+        assert.ok(html.includes('property="article:modified_time"'), `${address}: article:modified_time fehlt`);
         const art = ld["@graph"].find(n => n["@type"] === "Article");
+        const bc = ld["@graph"].find(n => n["@type"] === "BreadcrumbList");
         assert.equal(art.author.name, "Jens Strauch", `${address}: author fehlt`);
         assert.equal(art.author.url, "https://lauscher.app/imprint.html", `${address}: author.url fehlt`);
         assert.match(art.datePublished, /^\d{4}-\d{2}-\d{2}$/, `${address}: datePublished`);
         assert.match(art.dateModified, /^\d{4}-\d{2}-\d{2}$/, `${address}: dateModified`);
+        assert.ok(art.wordCount > 50, `${address}: wordCount`);
+        assert.ok(art.articleSection, `${address}: articleSection fehlt`);
         assert.equal(art.mainEntityOfPage["@id"], `https://lauscher.app/${address}`, `${address}: mainEntityOfPage`);
         assert.equal(art.publisher.logo.url, "https://lauscher.app/icons/icon-512.png", `${address}: publisher.logo`);
+        assert.equal(bc.itemListElement.length, 3, `${address}: 3-stufiges BreadcrumbList`);
       }
       for (const [, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
         const [target, hash] = href.split("#");
