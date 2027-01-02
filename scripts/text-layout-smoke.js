@@ -954,6 +954,14 @@
       w.localStorage.removeItem(key);
     });
 
+    // „QR-Code scannen“ offen, mit Meldung zum falschen Code. Ohne Kamera, nur die Ansicht
+    modal("device-sync:scan", "account", "accountSheetBackdrop", () => {
+      w.openAccountSheet("sync");
+      d.getElementById("deviceSyncScanBtn").classList.add("hidden");
+      ["deviceSyncScanBox", "deviceSyncScanStatus"].forEach((id) => d.getElementById(id).classList.remove("hidden"));
+      d.getElementById("deviceSyncScanStatus").textContent = w.getDeviceSyncWrongQrText();
+    });
+
     modal("homework-share:assignment", "modals", "homeworkShareBackdrop", () => w.openHomeworkShareModal(homework));
     const lessonCard = { homework: w.sanitizeHomeworkPayload({ ...homework, title: "J. S. Bach, BWV 846" }), done: 10, firstTry: 6, tricky: [
       { scope: "interval-melodic", keys: ["M3", "P4"], count: 2 }, { scope: "interval-melodic", keys: ["m2", "M2"], count: 1 }] };

@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Gemini · veröffentlicht ist `0.74.1-beta` (Build 94), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.74.1-beta` (Build 94), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 1 | „Geräte abgleichen“: „QR-Code scannen“ mit der Kamera direkt in Lauscher (auch im Onboarding, jsQR lädt erst beim Scannen), in allen 21 Sprachen. Fenster öffnen wieder auch direkt nach dem Start (`js/closing-music.js` lädt sofort). In den Apps mit dem nächsten Release, dort vorher Native-Sync (Kamera-Berechtigung). | [325](https://github.com/jbkstr/lauscher/pull/325) |
 | 02.01.2027 | Gemini | SEO-Feinschliff: Startseiten-Links zu `/nachschlagewerk`, `/werkzeuge`, `/ueben` (DE/EN), alle 34 abgeschnittenen `…`-Titel behoben (Wächter auf 0), Schlagwerk-Referenz vollständig statisch gerendert (~777/868 Wörter), `/llms.txt` & IndexNow-Ping nach Deploy. App-Änderungen mit dem nächsten Release. | [324](https://github.com/jbkstr/lauscher/pull/324) |
 | 02.01.2027 | Gemini | Security-Header auf `lauscher.app` ergänzt (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `HSTS` 1 Jahr + `includeSubDomains; preload`, `COOP: same-origin` mit Ausnahme auf `/index.html` für `js/web-move.js`, HTTP-CSP inkl. `frame-ancestors 'none'`) + Wächter-Tests. Nur Web-Deploy. | [323](https://github.com/jbkstr/lauscher/pull/323) |
 | 02.01.2027 | Claude 1 | Einführung, „Was möchtest du lernen?“: Noten sitzen mittig zwischen den Kopfhörern und in der Lupe. In den Apps mit dem nächsten Release. | [322](https://github.com/jbkstr/lauscher/pull/322) |
 | 02.01.2027 | Gemini | PageSpeed-Mobile-Optimierung (Welle 1–4): Reflow-Fixes, Erststart-Aufschub mit 6,5-s-Offline-Fallback, 3 kritische CSS + on-demand Theme-CSS, WebP-Splash-Posen, `defer` + 13 weitere Lazy-Skripte, verlustfreie Font-Subsets (~107 KiB Erststart) + 1-Jahr-Cache, Deploy-Minifizierung in `_site/`. App-Änderungen mit dem nächsten Release. | [320](https://github.com/jbkstr/lauscher/pull/320) |
-| 02.01.2027 | Claude 1 | „Feedback geben“ in „Über Lauscher“ und in den Einstellungen: bereitet für Fehler, Idee oder Sonstiges eine E-Mail an feedback@lauscher.app vor, mit sichtbarer Infozeile (Version, Gerät, Browser, Sprache), in allen 21 Sprachen. In den Apps mit dem nächsten Release. | [319](https://github.com/jbkstr/lauscher/pull/319) |
 
 ## Gerade in Arbeit
 
@@ -43,7 +43,7 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] iPhone und Android: automatischen Vergleich nach einem Fehler in Intervallen, Kadenzen und Rhythmus anhören, auch mit VoiceOver und TalkBack
 - [ ] iPhone und Android: Hausaufgabe mit Umfang und Hinweis teilen, QR-Code mit einer echten Kamera scannen, Karte, Teilen-Fenster und die gemerkte Karte „Für deine Stunde“ mit VoiceOver und TalkBack durchgehen, ebenso die Seite für Lehrkräfte mit ihren drei QR-Codes
 - [ ] iPhone und Android: Kombi-Prüfung Leistungsfach mit „Wie in der echten Prüfung“: ein Diktat ganz anhören (Bildschirm bleibt an), einmal stoppen und weiterhören, mit VoiceOver und TalkBack durchgehen
-- [ ] iPhone und Android: Profil sichern, auf dem anderen Gerät laden und zusammenführen (nichts doppelt). „Geräte abgleichen“ ist zwischen den Geräten und Systemen geprüft, offen sind: QR-Code scannen, auf dem iPhone Code in die App vom Home-Bildschirm einfügen, Blatt mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Profil sichern, auf dem anderen Gerät laden und zusammenführen (nichts doppelt). „Geräte abgleichen“ ist zwischen den Geräten und Systemen geprüft, offen sind: „QR-Code scannen“ mit echter Kamera (im Browser, vom Home-Bildschirm und in den Apps, auch nach abgelehnter Freigabe), Blatt mit VoiceOver und TalkBack durchgehen
 - [ ] „Einstellungen teilen“: auf Android prüfen und den QR-Code mit einer echten Kamera scannen (Link auf dem iPhone ist geprüft). „Feedback geben“ auf beiden antippen: Das E-Mail-Programm öffnet sich mit Betreff, Fragen und Infozeile, auch vom Home-Bildschirm
 - [ ] iPhone und Android: Konzertsaal und Analog-Studio hell und dunkel ansehen, auch wie flüssig Scrollen und die Freischalt-Fenster laufen. Beim Analog-Studio soll der Regler im Takt der drei Akkorde einrasten
 

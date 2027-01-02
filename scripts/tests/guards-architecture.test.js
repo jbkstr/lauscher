@@ -17,6 +17,8 @@ const BACKGROUND_STOP_ALLOWLIST = new Map([
   ["stopBreakReminderTicker", "Pausen-Erinnerung ohne Klang"],
   ["stopPracticeMixTicker", "Minuten-Zähler eines Übe-Mixes ohne Klang"],
   ["stopActiveLearningPath", "setzt nur den gewählten Lernpfad zurück (kein Klang)"],
+  ["stopDeviceSyncScan", "QR-Code scannen ohne Klang; js/qr-scanner.js schaltet die Kamera im Hintergrund selbst aus"],
+  ["stopQrScan", "Kamera ohne Klang; endQrScan läuft im Hintergrund über visibilitychange"],
 ]);
 
 // Einträge in Popover-Listen ohne Element in index.html (mit Begründung)

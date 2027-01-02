@@ -672,4 +672,72 @@ module.exports = (t) => {
       assert.ok(res.status >= 200 && res.status < 500, `Worker #${i} (${method} ${pathPart}): HTTP ${res.status}`);
     }
   });
+
+  /** QR-Code als Kamerabild: weißer Rand, `scale` Pixel je Feld */
+  function drawQr(text, scale = 4) {
+    const { modules } = sb.generateQrMatrix(text);
+    const size = (modules.length + 8) * scale;
+    const data = new Uint8ClampedArray(size * size * 4).fill(255);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (modules[Math.floor(y / scale) - 4]?.[Math.floor(x / scale) - 4]) data.fill(0, (y * size + x) * 4, (y * size + x) * 4 + 3);
+      }
+    }
+    return { data, size };
+  }
+
+  /** Kamera zum Mitzählen: video zeigt, was `frame` gerade liefert */
+  function stubCamera(ctx, { error = null, frame = null } = {}) {
+    const cam = { running: 0, frame, release: null, timers: [] };
+    const track = () => ({ stop() { cam.running--; }, addEventListener() {} });
+    const open = () => {
+      cam.running++;
+      const tracks = [track()];
+      return { getTracks: () => tracks, getVideoTracks: () => tracks };
+    };
+    cam.video = { videoWidth: 0, videoHeight: 0, srcObject: null, play: async () => {} };
+    stub("navigator", { mediaDevices: { getUserMedia: () => error
+      ? Promise.reject(Object.assign(new Error(error), { name: error }))
+      : new Promise(resolve => { cam.release = () => resolve(open()); if (cam.frame) cam.release(); }) } });
+    stub("setTimeout", fn => cam.timers.push(fn));
+    stub("clearTimeout", () => { cam.timers = []; });
+    stub("readQrFrame", () => cam.frame);
+    return cam;
+  }
+
+  t.test("QR-Code: Der Leser versteht den eigenen QR-Code mit Link, und daraus wird wieder der Code", () => {
+    stub("crypto", globalThis.crypto);
+    const code = sb.createDeviceSyncCode();
+    const { data, size } = drawQr(sb.getDeviceSyncLink(code));
+    const found = getLex("jsQR")(data, size, size, { inversionAttempts: "dontInvert" });
+    assert.strictEqual(sb.readDeviceSyncCode(found?.data || ""), code);
+    assert.strictEqual(sb.readDeviceSyncCode("https://lauscher.app/#hw=abc"), "", "eine Hausaufgabe ist kein Abgleich-Code");
+  });
+
+  t.test("QR-Code: falscher Code sucht weiter, der passende schaltet die Kamera aus", async ctx => {
+    const cam = stubCamera(ctx, { frame: "falsch" });
+    const seen = [];
+    assert.strictEqual(await sb.startQrScan(cam.video, { onText: text => { seen.push(text); return text === "richtig"; } }), "ok");
+    assert.strictEqual(cam.running, 1);
+    cam.frame = "richtig";
+    cam.timers.shift()();
+    assert.deepStrictEqual(seen, ["falsch", "richtig"]);
+    assert.strictEqual(cam.running, 0);
+    assert.strictEqual(cam.video.srcObject, null);
+    assert.strictEqual(cam.timers.length, 0);
+  });
+
+  t.test("QR-Code: Abbrechen während der Nachfrage lässt keine Kamera an, Fehler haben klare Gründe", async ctx => {
+    const cam = stubCamera(ctx);
+    const pending = sb.startQrScan(cam.video, { onText: () => true });
+    sb.stopQrScan();
+    cam.release();
+    assert.strictEqual(await pending, "stopped");
+    assert.strictEqual(cam.running, 0);
+    for (const [error, result] of [["NotAllowedError", "denied"], ["NotFoundError", "no-camera"], ["NotReadableError", "failed"]]) {
+      const broken = stubCamera(ctx, { error });
+      assert.strictEqual(await sb.startQrScan(broken.video, { onText: () => true }), result);
+      assert.ok(sb.getDeviceSyncScanProblemText(result));
+    }
+  });
 };

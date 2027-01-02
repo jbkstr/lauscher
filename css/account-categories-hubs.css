@@ -2056,6 +2056,51 @@ button.account-row:focus-visible {
   cursor: default;
 }
 
+.device-sync-scan-btn {
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+/* Kamerabild: derselbe quadratische Ausschnitt, den js/qr-scanner.js auswertet */
+.device-sync-scan-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  scroll-margin-top: 0.75rem;
+}
+
+.device-sync-scan-view {
+  position: relative;
+  width: min(100%, 320px, 44svh);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #000;
+}
+
+.device-sync-scan-view video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.device-sync-scan-view::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 3px solid #fff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.device-sync-scan-box > button {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+}
+
 .device-sync-code-box {
   display: flex;
   flex-direction: column;

@@ -127,9 +127,7 @@ This license becomes null and void if any of the above conditions are not met.
 DISCLAIMER
 THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE FONT SOFTWARE.`;
 
-const LAUSCHER_APACHE_2_0_NOTICE = `Copyright (c) The Android Open Source Project
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use these libraries except in compliance with the License. You may obtain a copy of the License at:
+const LAUSCHER_APACHE_2_0_NOTICE = `Licensed under the Apache License, Version 2.0 (the "License"); you may not use these libraries except in compliance with the License. You may obtain a copy of the License at:
 
 https://www.apache.org/licenses/LICENSE-2.0
 
@@ -203,6 +201,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li>Der <strong>Abgleich zwischen deinen Geräten</strong> ist freiwillig und zunächst ausgeschaltet. Dafür liegt dein Stand verschlüsselt auf einem Server. Lesen können ihn nur Geräte mit deinem Code (Abschnitt 4).</li>
   <li>Die <strong>Übungsstatistik</strong> ist freiwillig und zunächst ausgeschaltet. Erst wenn du sie einschaltest, erfasst Lauscher deine Übungstage und Übezeit auf deinem Gerät. Vorhandene Statistikdaten können in Profil- und Geräte-Backups enthalten sein.</li>
   <li>Das <strong>Mikrofon</strong> wird nur im Stimmgerät und in den Singübungen („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“, „Vom Blatt singen“, „Eine Stimme nachsingen“) genutzt, und nur, wenn du es startest. Lauscher erkennt die Tonhöhe auf deinem Gerät. Es entsteht <strong>keine Tondatei</strong> und kein Ton wird verschickt.</li>
+  <li>Die <strong>Kamera</strong> wird nur genutzt, wenn du beim Abgleich auf „QR-Code scannen“ tippst. Lauscher liest den Code auf deinem Gerät, speichert keine Bilder und verschickt keine (Abschnitt 4).</li>
   <li>Beim Laden und Aktualisieren der Web-Version verarbeitet Cloudflare Verbindungsdaten, auf der früheren Adresse sind es GitHub und Fastly. Weitere Empfänger können Daten erhalten, wenn du eine Sicherung, eine Hausaufgabe, Einstellungen oder die App teilst, einen Link öffnest oder mir schreibst.</li>
 </ul>
 
@@ -281,6 +280,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li><strong>Was abgeglichen wird:</strong> Name, Rolle, Instrumente, Schwerpunkte, Ziele, Lernpfad, Übungsstand, Prüfungsergebnisse, Hörvergleiche, Meilensteine, gesehene Hinweise, Übe-Mixe, gemerkte Übungen, Metronom-Profile und eigene Farbschemata. Die Übungsstatistik gibt nur ein Gerät ab, auf dem sie eingeschaltet ist. Nicht dabei sind Darstellung, Sprache, Klang- und App-Einstellungen, Übe-Erinnerungen und die Eltern-PIN.</li>
   <li><strong>Verschlüsselung:</strong> Dein Gerät erzeugt einen zufälligen Code und daraus einen Schlüssel. Es verschlüsselt den Stand, bevor es ihn überträgt. Code und Schlüssel schickt Lauscher nicht an den Server. Ich und der Hosting-Anbieter können den Inhalt deshalb nicht lesen. Wer deinen Code kennt, kann den Stand lesen, ändern und löschen. Gib ihn nur auf deinen eigenen Geräten ein.</li>
+  <li><strong>Kamera:</strong> Tippst du auf „QR-Code scannen“, fragt dein Gerät bei Bedarf nach der Kamerafreigabe. Lauscher wertet das Kamerabild im Arbeitsspeicher deines Geräts aus und sucht darin nur den QR-Code. Bilder werden weder gespeichert noch verschickt. Die Kamera schaltet sich aus, sobald der Code erkannt ist, du das Scannen beendest oder die App in den Hintergrund wechselt. Ohne Kamera gibst du den Code von Hand ein. Die Freigabe kannst du jederzeit in den Geräte- oder Browsereinstellungen entziehen.</li>
   <li><strong>Was auf dem Server liegt:</strong> der verschlüsselte Stand, seine Größe, eine laufende Nummer der Fassung, der Tag, an dem er gelöscht wird, und eine aus dem Code errechnete Kennung, unter der deine Geräte ihn finden. Beim Übertragen fallen wie bei jedem Seitenaufruf Verbindungsdaten an, darunter deine IP-Adresse (Abschnitt 6). Lauscher speichert sie nicht zusammen mit deinem Stand.</li>
   <li><strong>Wo:</strong> bei <strong>Cloudflare</strong> (Abschnitt 6), das den Stand in meinem Auftrag speichert. Als Speicherort ist die Europäische Union festgelegt. Es gilt die <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener">Vereinbarung zur Datenverarbeitung von Cloudflare</a>.</li>
   <li><strong>Wann:</strong> beim Öffnen und Verlassen der App, nach Änderungen höchstens etwa einmal pro Minute, sonst etwa alle fünf Minuten, solange die App offen ist, und wenn du auf „Jetzt abgleichen“ tippst. Schaltest du „Automatisch abgleichen“ aus, überträgt dieses Gerät nur noch, wenn du auf „Jetzt abgleichen“ tippst.</li>
@@ -324,6 +324,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <thead><tr><th>Berechtigung</th><th>Wofür</th><th>Wann</th></tr></thead>
   <tbody>
     <tr><td>Mikrofon</td><td>Tonhöhenerkennung im Stimmgerät und in den Singübungen</td><td>nur bei freigegebenem Mikrofon, wenn du die Funktion startest</td></tr>
+    <tr><td>Kamera</td><td>QR-Code für den Abgleich zwischen deinen Geräten lesen (Abschnitt 4)</td><td>nur bei freigegebener Kamera, wenn du auf „QR-Code scannen“ tippst</td></tr>
     <tr><td>MIDI &amp;&nbsp;Bluetooth (Geräte in der Nähe, Suche ab Android&nbsp;12)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben (ohne Standortzugriff)</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. ab Android&nbsp;12 nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
     <tr><td>Vibration</td><td>Kurze Impulse als Rückmeldung auf Antworten</td><td>nur bei eingeschalteter Vibration in den App-Einstellungen, ohne zusätzliche Abfrage</td></tr>
     <tr><td>Benachrichtigungen (ab Android 13)</td><td>Freundliche Übe-Erinnerungen an deinen gewählten Tagen und Uhrzeiten – rein lokal auf dem Gerät geplant, ohne Server oder Push-Dienst</td><td>nur nach deiner Zustimmung, wenn du die Übe-Erinnerung in den Einstellungen einschaltest</td></tr>
@@ -333,7 +334,7 @@ const LAUSCHER_LEGAL_DOCS = {
     <tr><td>Internet</td><td>Freiwilliger Abgleich zwischen deinen Geräten über lauscher.app (Abschnitt 4); Inhalte lädt die App nicht nach</td><td>nur wenn du den Abgleich einschaltest, ohne zusätzliche Abfrage</td></tr>
   </tbody>
 </table></div>
-<p>Die iOS-App (auch auf iPad und Apple-Silicon-Macs) fragt bei Bedarf nach der Mikrofonfreigabe, wenn du das Stimmgerät oder eine Singübung startest, nach der Erlaubnis für Benachrichtigungen, wenn du die Übe-Erinnerung einschaltest, sowie nach der Bluetooth-Freigabe, wenn du in den MIDI-Einstellungen nach einem kabellosen Bluetooth-MIDI-Instrument suchst (gespielte Töne werden nicht aufgezeichnet oder übertragen; USB-MIDI funktioniert ohne zusätzliche Abfrage). Den Standort nutzt sie nicht.</p>
+<p>Die iOS-App (auch auf iPad und Apple-Silicon-Macs) fragt bei Bedarf nach der Mikrofonfreigabe, wenn du das Stimmgerät oder eine Singübung startest, nach der Kamerafreigabe, wenn du auf „QR-Code scannen“ tippst, nach der Erlaubnis für Benachrichtigungen, wenn du die Übe-Erinnerung einschaltest, sowie nach der Bluetooth-Freigabe, wenn du in den MIDI-Einstellungen nach einem kabellosen Bluetooth-MIDI-Instrument suchst (gespielte Töne werden nicht aufgezeichnet oder übertragen; USB-MIDI funktioniert ohne zusätzliche Abfrage). Den Standort nutzt sie nicht.</p>
 <p>Beim Üben senden die installierten Apps weder Ton noch Lernprofil an mich. Eine Verbindung zu lauscher.app bauen sie nur auf, wenn du den Abgleich zwischen deinen Geräten nutzt. Dabei verarbeitet Cloudflare deine Verbindungsdaten (Abschnitte 4 und 6).</p>
 <p><strong>Geteilte Links in der Android-App.</strong> Damit geteilte Links direkt in der App öffnen können, prüft Android selbst, etwa bei der Installation, ob App und Website zusammengehören. Dafür wird eine öffentliche Datei auf lauscher.app abgerufen, möglicherweise über Dienste von Google. Dein Lernprofil und die Inhalte deiner Links gehören nicht dazu. In den Einstellungen wählst du, ob Links in der App oder im Browser öffnen.</p>
 
@@ -385,6 +386,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Syncing between your devices</strong> is optional and off by default. Your progress is then stored encrypted on a server. Only devices with your code can read it (section 4).</li>
   <li><strong>Practice statistics</strong> are optional and off by default. Lauscher only starts recording your practice days and practice time on your device when you turn them on. Profile and device backups may include existing statistics.</li>
   <li>The <strong>microphone</strong> is used only by the tuner and the singing exercises (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”, “Sight-Singing”, “Sing a voice back”), and only when you start them. Lauscher detects pitch on your device. It creates <strong>no audio file</strong> and sends no audio off your device.</li>
+  <li>The <strong>camera</strong> is used only when you tap “Scan QR code” while setting up syncing. Lauscher reads the code on your device and neither stores nor sends any images (section 4).</li>
   <li>Cloudflare processes connection data when the web version loads or updates. At the previous address, GitHub and Fastly do. Others may receive data when you share a backup, homework, settings or the app, open a link or email me.</li>
 </ul>
 
@@ -463,6 +465,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li><strong>What is synced:</strong> name, role, instruments, focus areas, goals, learning path, practice progress, exam results, listening comparisons, milestones, hints already seen, practice mixes, saved exercises, metronome profiles and custom color themes. A device only contributes practice statistics if they are turned on there. Appearance, language, sound and app settings, practice reminders and the parent PIN are not included.</li>
   <li><strong>Encryption:</strong> Your device creates a random code and derives a key from it. It encrypts your progress before sending it. Lauscher does not send the code or the key to the server. This means that neither I nor the hosting provider can read the content. Anyone who knows your code can read, change and delete it. Only enter it on your own devices.</li>
+  <li><strong>Camera:</strong> When you tap “Scan QR code”, your device asks for camera permission if needed. Lauscher analyzes the camera image in your device’s memory and only looks for the QR code. Images are neither stored nor sent. The camera switches off as soon as the code is recognized, you stop scanning or the app moves to the background. Without a camera, you can type in the code. You can withdraw the permission at any time in your device or browser settings.</li>
   <li><strong>What is stored on the server:</strong> the encrypted data, its size, a version number, the day on which it will be deleted and an identifier derived from the code that your devices use to find it. As with any page view, connection data including your IP address is processed during the transfer (section 6). Lauscher does not store it together with your data.</li>
   <li><strong>Where:</strong> at <strong>Cloudflare</strong> (section 6), which stores the data on my behalf. The storage location is set to the European Union. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener">Cloudflare’s data processing addendum</a> applies.</li>
   <li><strong>When:</strong> when you open and leave the app, about once a minute at most after changes, otherwise about every five minutes while the app is open, and when you tap “Sync now”. If you switch off “Sync automatically”, this device only transfers data when you tap “Sync now”.</li>
@@ -506,6 +509,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <thead><tr><th>Permission</th><th>Purpose</th><th>When</th></tr></thead>
   <tbody>
     <tr><td>Microphone</td><td>Pitch detection in the tuner and singing exercises</td><td>only when you start the feature and microphone access is enabled</td></tr>
+    <tr><td>Camera</td><td>Reading the QR code for syncing between your devices (section 4)</td><td>only when you tap “Scan QR code” and camera access is enabled</td></tr>
     <tr><td>MIDI &amp;&nbsp;Bluetooth (Nearby devices, scan from Android&nbsp;12)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input (without location access)</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments on Android&nbsp;12 and later; played notes are never recorded or transmitted</td></tr>
     <tr><td>Vibration</td><td>Short pulses to give feedback on answers</td><td>only when you enable vibration in the app settings, without a separate prompt</td></tr>
     <tr><td>Notifications (Android 13+)</td><td>Gentle practice reminders on your chosen weekdays and time — scheduled locally on your device only, with no server or push service</td><td>only after your consent when you turn on practice reminders in settings</td></tr>
@@ -515,7 +519,7 @@ const LAUSCHER_LEGAL_DOCS = {
     <tr><td>Internet</td><td>Optional syncing between your devices via lauscher.app (section 4); the app does not load content from the internet</td><td>only when you turn on syncing, without a separate prompt</td></tr>
   </tbody>
 </table></div>
-<p>The iOS app (including on iPad and Apple Silicon Macs) requests microphone access if needed when you start the tuner or a singing exercise, permission for notifications when you turn on practice reminders, and Bluetooth access only when you search for a wireless Bluetooth MIDI instrument in MIDI settings (played notes are never recorded or transmitted; USB MIDI works without an extra prompt). It does not use location.</p>
+<p>The iOS app (including on iPad and Apple Silicon Macs) requests microphone access if needed when you start the tuner or a singing exercise, camera access when you tap “Scan QR code”, permission for notifications when you turn on practice reminders, and Bluetooth access only when you search for a wireless Bluetooth MIDI instrument in MIDI settings (played notes are never recorded or transmitted; USB MIDI works without an extra prompt). It does not use location.</p>
 <p>When you practice, the installed apps send me neither audio nor your learning profile. They only connect to lauscher.app if you use syncing between your devices. Cloudflare then processes your connection data (sections 4 and 6).</p>
 <p><strong>Shared links in the Android app.</strong> So that shared links can open directly in the app, Android itself checks, for example during installation, whether the app and the website belong together. For this, a public file on lauscher.app is requested, possibly through Google services. Your learning profile and the contents of your links are not part of this. In the settings you choose whether links open in the app or in the browser.</p>
 
@@ -727,7 +731,7 @@ const LAUSCHER_LEGAL_DOCS = {
   licenses: {
     de: {
       title: "Lizenzen",
-      updated: "Stand: 26.12.2026",
+      updated: "Stand: 02.01.2027",
       html: `
 <p>Alle von <strong>Lauscher</strong> verwendeten Open-Source-Komponenten gehören zum App-Paket. Die Web-Version lädt sie von derselben Adresse wie die App. Hier findest du die Komponenten mit ihren Lizenzhinweisen.</p>
 
@@ -844,7 +848,24 @@ ${LAUSCHER_MIT_BODY}</div>
     <p class="legal-license-copy">Copyright © The Android Open Source Project (<a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">developer.android.com/<wbr>jetpack/<wbr>androidx</a>).</p>
     <details class="legal-license-details">
       <summary>Lizenzhinweis anzeigen (Apache 2.0)</summary>
-      <div class="legal-license-text">${LAUSCHER_APACHE_2_0_NOTICE}</div>
+      <div class="legal-license-text">Copyright (c) The Android Open Source Project
+
+${LAUSCHER_APACHE_2_0_NOTICE}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
+      <strong class="legal-license-name">jsQR 1.4.0</strong>
+      <span class="legal-license-badge">Apache 2.0</span>
+    </div>
+    <p class="legal-license-meta">Liest den QR-Code aus dem Kamerabild · Web, Android- und iOS-App</p>
+    <p class="legal-license-copy">Cosmo Wolfe, Jefff Nelson (<a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/<wbr>cozmo/<wbr>jsQR</a>). Von Lauscher geändert: Kopfkommentar und „use strict“ ergänzt, Modul-Hülle ersetzt.</p>
+    <details class="legal-license-details">
+      <summary>Lizenzhinweis anzeigen (Apache 2.0)</summary>
+      <div class="legal-license-text">jsQR 1.4.0 – Cosmo Wolfe, Jefff Nelson
+
+${LAUSCHER_APACHE_2_0_NOTICE}</div>
     </details>
   </article>
 </div>
@@ -856,7 +877,7 @@ ${LAUSCHER_MIT_BODY}</div>
     },
     en: {
       title: "Licenses",
-      updated: "Last updated: 26 December 2026",
+      updated: "Last updated: 2 January 2027",
       langNotice: "Original license texts of third-party components are binding in their English wording.",
       html: `
 <p>All open-source components used by <strong>Lauscher</strong> are bundled with the app. The web version loads them from the same website as the app. They are listed below with their license notices.</p>
@@ -974,7 +995,24 @@ ${LAUSCHER_MIT_BODY}</div>
     <p class="legal-license-copy">Copyright © The Android Open Source Project (<a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">developer.android.com/<wbr>jetpack/<wbr>androidx</a>).</p>
     <details class="legal-license-details">
       <summary>Show license notice (Apache 2.0)</summary>
-      <div class="legal-license-text">${LAUSCHER_APACHE_2_0_NOTICE}</div>
+      <div class="legal-license-text">Copyright (c) The Android Open Source Project
+
+${LAUSCHER_APACHE_2_0_NOTICE}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
+      <strong class="legal-license-name">jsQR 1.4.0</strong>
+      <span class="legal-license-badge">Apache 2.0</span>
+    </div>
+    <p class="legal-license-meta">Reads the QR code from the camera image · web, Android and iOS app</p>
+    <p class="legal-license-copy">Cosmo Wolfe, Jefff Nelson (<a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/<wbr>cozmo/<wbr>jsQR</a>). Changed by Lauscher: header comment and “use strict” added, module wrapper replaced.</p>
+    <details class="legal-license-details">
+      <summary>Show license notice (Apache 2.0)</summary>
+      <div class="legal-license-text">jsQR 1.4.0 – Cosmo Wolfe, Jefff Nelson
+
+${LAUSCHER_APACHE_2_0_NOTICE}</div>
     </details>
   </article>
 </div>
