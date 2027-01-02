@@ -504,7 +504,7 @@ function stopSingMatchCapture() {
   renderSingMatchPad();
 }
 
-/** Reagiert auf unerwarteten Stopp des nativen Rohmikrofon-Captures (z. B. Anruf/Assistent unter Android). */
+/** Die Aufnahme endete ohne Zutun (z. B. Anruf oder Assistent unter Android, Bluetooth-Mikrofon weg). */
 function onSingMatchCaptureStopped() {
   clearSingMatchIdleTimer();
   setPitchCaptureListener(null);

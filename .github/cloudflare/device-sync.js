@@ -25,6 +25,30 @@ function readRevision(request) {
   return /^\d{1,12}$/.test(raw) ? Number(raw) : NaN;
 }
 
+/** Inhalt lesen, aber nie mehr als erlaubt: null = zu groß. Auf Content-Length ist kein Verlass, manche Wege lassen sie weg. */
+async function readBlock(request) {
+  const chunks = [];
+  let size = 0;
+  const reader = request.body?.getReader();
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const block = new Uint8Array(size);
+  let at = 0;
+  for (const chunk of chunks) {
+    block.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return block.buffer;
+}
+
 export class SyncChannel {
   constructor(ctx) {
     this.storage = ctx.storage;
@@ -49,7 +73,8 @@ export class SyncChannel {
   async fetch(request) {
     const known = readRevision(request);
     // Den Inhalt zuerst ganz lesen: Zwischen Prüfen und Schreiben darf keine andere Anfrage dazwischenkommen
-    const body = request.method === "PUT" ? await request.arrayBuffer() : null;
+    const body = request.method === "PUT" ? await readBlock(request) : null;
+    if (request.method === "PUT" && !body?.byteLength) return reply(body ? 400 : 413);
     const revision = (await this.storage.get("revision")) || 0;
 
     if (request.method === "PUT") {
@@ -95,9 +120,8 @@ async function answer(request, env) {
   if (request.method === "OPTIONS" && APP_ORIGINS.includes(request.headers.get("Origin"))) return reply(204);
   if (!["GET", "PUT", "DELETE"].includes(request.method)) return reply(405);
   if (request.method === "PUT") {
-    const length = Number(request.headers.get("Content-Length"));
-    if (Number.isNaN(readRevision(request)) || !length) return reply(400);
-    if (length > MAX_BYTES) return reply(413);
+    if (Number.isNaN(readRevision(request))) return reply(400);
+    if (Number(request.headers.get("Content-Length")) > MAX_BYTES) return reply(413);
   }
   const channels = env.SYNC_CHANNELS.jurisdiction("eu");
   return channels.get(channels.idFromName(channel)).fetch(request);

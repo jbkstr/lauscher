@@ -64,6 +64,41 @@ module.exports = (t) => {
 
   t.suite("playback");
 
+  t.test("Hörproben: aufgeräumt wird erst nach dem Ausklang, auch bei spätem Einsatz", { tier: "fast" }, () => {
+    const engine = getLex("audioEngine");
+    engine.getAudioTime = () => 10;
+    assert.equal(engine.getDemoCleanupMs(10, 1.2), 1200);
+    assert.equal(engine.getDemoCleanupMs(11.5, 1.2), 2700);
+    assert.equal(engine.getDemoCleanupMs(9, 1.2), 1200);
+  });
+
+  t.test("Raum „Trocken“: Nur die Hörprobe „Hall“ öffnet den Hall, andere Klänge bleiben trocken", { tier: "fast" }, () => {
+    const engine = getLex("audioEngine");
+    engine.instrumentReverbMix = { piano: 0, guitar: 0 };
+    engine.activeDroneSession = null;
+    engine.activeDemoNodes = [{ demoSampler: {}, opensReverb: false }];
+    assert.equal(engine.hasAnyActiveReverb(), false);
+    engine.activeDemoNodes.push({ demoSampler: {}, opensReverb: true });
+    assert.equal(engine.hasAnyActiveReverb(), true);
+  });
+
+  t.test("Schlagzeug-Aufnahmen: nach einem Ladefehler versucht es ein späterer Schlag erneut", { tier: "fast" }, async (ctx) => {
+    const engine = getLex("audioEngine");
+    let tries = 0;
+    sb.waitForSamplePackBundle = async () => { tries++; return false; };
+    Object.assign(engine, { isInitialized: true, rawCtx: { state: "running", currentTime: 1 }, percUsingSamples: false, percLoadPromise: null, percRetryAt: 0,
+      triggerNativePercussionSynth() {} });
+    sb.window.EARLAB_SAMPLE_PACKS = {};
+    await engine.loadPercussionSamples();
+    engine.triggerPercussion("kick");
+    assert.equal(tries, 1, "nicht bei jedem Schlag");
+    ctx.clock.advance(getLex("PERCUSSION_RETRY_MS"));
+    engine.triggerPercussion("kick");
+    engine.triggerPercussion("kick");
+    await engine.percLoadPromise;
+    assert.equal(tries, 2);
+  });
+
   t.test("Dreiklänge: Zeit, Dauer und Anschlag verraten die Lösung nicht, nur die Tonhöhe unterscheidet sich", async (ctx) => {
     const { state, timers, spy } = setup(ctx);
     const noteToMidi = getLex("noteToMidi");

@@ -736,7 +736,7 @@ module.exports = (t) => {
 
     try {
       // 1. Sample-Bundle-Loader gibt bei Netzwerkfehler (offline) den Cache frei, sodass ein zweiter Versuch lädt
-      vm.runInContext('delete window.EARLAB_SAMPLE_PACKS.guitar; delete _samplePackBundleLoads.guitar;', sb);
+      vm.runInContext('delete window.EARLAB_SAMPLE_PACKS.guitar; delete _samplePackBundleLoads.guitar; delete _samplePackBundleTries.guitar;', sb);
       sb.document.querySelector = (sel) => {
         if (sel === 'script[data-lazy-sample="guitar"][data-lazy-src]') {
           return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/guitar-bundle.js" : null) };
@@ -765,6 +765,7 @@ module.exports = (t) => {
 
       const p2 = sb.ensureSamplePackBundleLoaded("guitar");
       assert.equal(created.length, 2, "Nach onerror muss ein erneuter Abruf starten");
+      assert.equal(created[1].src, "samples/guitar-bundle.js?retry=1", "eigene Adresse, sonst meldet Chrome das gescheiterte Vorladen");
       vm.runInContext('window.EARLAB_SAMPLE_PACKS.guitar = { notes: {} };', sb);
       created[1].onload();
       assert.equal(await p2, true, "Zweiter Versuch nach Wiederherstellung liefert true");
@@ -806,7 +807,7 @@ module.exports = (t) => {
       else sb.document.documentElement.setAttribute("data-theme", prevTheme);
       appState.currentView = prevView;
       if (appState.listenOnly && prevListenOnly) Object.assign(appState.listenOnly, prevListenOnly);
-      vm.runInContext('delete window.EARLAB_SAMPLE_PACKS.guitar; delete _samplePackBundleLoads.guitar; _mascotHdBundleLoad = null; _mascotMetalHdBundleLoad = null;', sb);
+      vm.runInContext('delete window.EARLAB_SAMPLE_PACKS.guitar; delete _samplePackBundleLoads.guitar; delete _samplePackBundleTries.guitar; _mascotHdBundleLoad = null; _mascotMetalHdBundleLoad = null;', sb);
     }
   });
 
@@ -981,6 +982,30 @@ module.exports = (t) => {
     sb.localStorage.setItem(key, tab2NextRaw);
     assert.equal(sb.handleExternalProfileStorageChange(tab2NextRaw), true);
     assert.equal(state.profile.name, "Tab2Updated");
+  });
+
+  t.test("In einem anderen Tab zurückgesetzt: dieser lädt neu und schreibt nichts zurück", { tier: "fast" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const key = getLex("PERSONAL_PROFILE_STORAGE_KEY");
+    const depth = getLex("_profilePersistSuspendDepth");
+    let onStorage = null;
+    let reloads = 0;
+    getLex("_crossTabSyncBound = false");
+    sb.window.addEventListener = (type, fn) => { if (type === "storage") onStorage = fn; };
+    sb.window.location = { reload: () => { reloads++; } };
+    sb.initCrossTabProfileSync();
+    sb.saveUserProfile(state.profile, { forceOverwrite: true });
+    sb.localStorage.removeItem(key);
+    try {
+      onStorage({ key: "etwas_anderes", newValue: null });
+      assert.equal(reloads, 0);
+      onStorage({ key, newValue: null });
+      assert.equal(reloads, 1);
+      sb.saveUserProfile(state.profile);
+      assert.equal(sb.localStorage.getItem(key), null);
+    } finally {
+      getLex(`_profilePersistSuspendDepth = ${depth}`);
+    }
   });
 
   t.test("Audit B-24: Wissenssuche-Highlighting zerstört weder <mark>-Tags noch HTML-Entities", () => {

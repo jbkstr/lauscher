@@ -1465,13 +1465,30 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   await installPromise;
   assert.equal(skipWaitingCalls, 0, "Bei offenen Tabs darf install kein skipWaiting() erzwingen");
   // Update aus app.js: nie aktivieren, solange ein Fenster sichtbar ist (alle Fenster laden dabei neu)
+  swCtx.MessageChannel = function MessageChannel() {
+    this.port1 = {};
+    this.port2 = { postMessage: data => this.port1.onmessage({ data }) };
+  };
+  Object.assign(swCtx, { setTimeout, clearTimeout });
   const matchAllBefore = swCtx.self.clients.matchAll;
   for (const [states, expected] of [[["hidden", "visible"], 0], [["hidden", "hidden"], 1]]) {
     let done = null;
-    swCtx.self.clients.matchAll = async () => states.map(visibilityState => ({ visibilityState }));
-    listeners.message({ data: { type: "SKIP_WAITING", onlyIfHidden: true }, waitUntil(p) { done = p; } });
+    swCtx.self.clients.matchAll = async () => states.map((visibilityState, id) => ({ visibilityState, id, postMessage(_msg, [port]) { port.postMessage(true); } }));
+    listeners.message({ data: { type: "SKIP_WAITING", onlyIfHidden: true }, source: { id: 0 }, waitUntil(p) { done = p; } });
     await done;
     assert.equal(skipWaitingCalls, expected, `SKIP_WAITING bei Fenstern ${states.join("/")}`);
+  }
+  // Ein anderes verdecktes Fenster in einer Übung oder Prüfung darf ablehnen, das anfragende selbst wird nicht gefragt
+  for (const answer of [false, true]) {
+    skipWaitingCalls = 0;
+    let done = null;
+    swCtx.self.clients.matchAll = async () => [
+      { id: "a", visibilityState: "hidden", postMessage() { assert.fail("anfragendes Fenster gefragt"); } },
+      { id: "b", visibilityState: "hidden", postMessage(msg, [port]) { assert.equal(msg.type, "CAN_RELOAD"); port.postMessage(answer); } }
+    ];
+    listeners.message({ data: { type: "SKIP_WAITING", onlyIfHidden: true }, source: { id: "a" }, waitUntil(p) { done = p; } });
+    await done;
+    assert.equal(skipWaitingCalls, answer ? 1 : 0, `anderes Fenster antwortet ${answer}`);
   }
   swCtx.self.clients.matchAll = matchAllBefore;
   skipWaitingCalls = 0;
@@ -1523,6 +1540,9 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   };
   assert.equal((await openOnlinePage("android")).body, "resp:https://example.test/android?lang=de", "/android darf nicht die App zeigen");
   assert.equal((await openOnlinePage("entdecken")).body, "resp:https://example.test/entdecken?lang=de", "/entdecken lädt die Hörseite");
+  for (const page of ["lehrkraefte/", "en/teachers/", "wissen/"]) {
+    assert.equal((await openOnlinePage(page)).body, `resp:https://example.test/${page}?lang=de`, `/${page} leitet der Server um`);
+  }
   const onlineFetch = swCtx.fetch;
   swCtx.fetch = async () => { throw new Error("offline"); };
   assert.equal((await openOnlinePage("android")).body, "resp:./index.html", "/android ohne Netz zeigt die App");

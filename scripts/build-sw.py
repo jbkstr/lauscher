@@ -238,7 +238,11 @@ const RUNTIME_KEY_BY_HREF = new Map(
 const ONLINE_PAGE_HREFS = new Set(__ONLINE_PAGES__.map((url) => new URL(url, self.location).href));
 // Wissensartikel als Seiten (/wissen/…, /knowledge/…), ebenso
 const KNOWLEDGE_PAGE_HREFS = __KNOWLEDGE_PAGES__.map((url) => new URL(url, self.location).href);
-const isOnlinePage = (href) => ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
+// Mit Schrägstrich am Ende (/lehrkraefte/) leitet erst der Server um, deshalb auch diese Adressen dorthin lassen
+const isOnlinePage = (address) => {
+  const href = address.replace(/\/+$/, "");
+  return ONLINE_PAGE_HREFS.has(href) || KNOWLEDGE_PAGE_HREFS.some((page) => href === page || href.startsWith(`${page}/`));
+};
 // Die APK lädt der Browser selbst. Sonst käme beim Antippen die App statt der Datei.
 const DOWNLOADS_HREF = new URL(__DOWNLOADS__, self.location).href;
 
@@ -283,14 +287,38 @@ self.addEventListener("install", (event) => {
   })());
 });
 
+const RELOAD_ANSWER_MS = 1000;
+
+/** Fragt ein Fenster (app.js, CAN_RELOAD). Ohne Antwort ist es eingefroren oder noch auf einer Fassung ohne diese Frage: kein Grund zu warten */
+function canReloadWindow(client) {
+  return new Promise((resolve) => {
+    const channel = new MessageChannel();
+    const timer = setTimeout(() => resolve(true), RELOAD_ANSWER_MS);
+    channel.port1.onmessage = (answer) => {
+      clearTimeout(timer);
+      resolve(answer.data !== false);
+    };
+    client.postMessage({ type: "CAN_RELOAD" }, [channel.port2]);
+  });
+}
+
+async function hasVisibleWindow() {
+  const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  return windows.some((client) => client.visibilityState === "visible");
+}
+
 self.addEventListener("message", (event) => {
   if (!event.data) return;
   if (event.data.type === "SKIP_WAITING") {
     // Mit onlyIfHidden (tryActivatePendingPwaUpdate, app.js) nie aktivieren, solange irgendein Fenster sichtbar ist
     event.waitUntil((async () => {
       if (event.data.onlyIfHidden) {
+        if (await hasVisibleWindow()) return;
         const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-        if (windows.some((client) => client.visibilityState === "visible")) return;
+        // Alle Fenster laden neu: Steckt ein anderes mitten in Übung, Prüfung oder Bearbeitung, wartet die neue Fassung weiter
+        const others = windows.filter((client) => client.id !== event.source?.id);
+        if (!(await Promise.all(others.map(canReloadWindow))).every(Boolean)) return;
+        if (others.length && await hasVisibleWindow()) return;
       }
       await self.skipWaiting();
     })());

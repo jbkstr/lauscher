@@ -10,7 +10,8 @@ const { buildPages } = require("../build-knowledge-pages.js");
 const ROOT = path.join(__dirname, "../..");
 
 module.exports = (t) => {
-  const { assert, sb } = t;
+  const { assert, sb, getLex } = t;
+  const symbolCount = getLex("NOTATION_TERMS_CATALOG").length;
   t.suite("content-pages");
   const pages = buildContentPages();
   const articlePages = buildPages();
@@ -61,6 +62,7 @@ module.exports = (t) => {
       assert.ok(bc && bc.itemListElement.length >= 2, `${address}: BreadcrumbList fehlt`);
       if (address.includes("notenschrift-zeichen") || address.includes("music-notation-symbols")) {
         assert.ok(ld["@graph"].some(n => n["@type"] === "DefinedTermSet"), `${address}: DefinedTermSet fehlt`);
+        assert.equal((html.match(/class="nts-card"/g) || []).length, symbolCount, `${address}: Zeichen fehlen`);
       }
       if (/^(?:werkzeuge|en\/tools)\//.test(address)) {
         assert.ok(ld["@graph"].some(n => n["@type"] === "WebApplication"), `${address}: WebApplication fehlt`);

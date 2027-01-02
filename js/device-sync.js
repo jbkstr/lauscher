@@ -20,6 +20,7 @@ const DEVICE_SYNC_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const DEVICE_SYNC_CODE_LENGTH = 24;
 const DEVICE_SYNC_BLOCK_VERSION = 1;
 const DEVICE_SYNC_MAX_BYTES = 1024 * 1024;
+const DEVICE_SYNC_KEEPALIVE_BYTES = 60 * 1024; // mehr nimmt der Browser beim Verlassen nicht an (64 KB)
 const DEVICE_SYNC_TIMEOUT_MS = 20000;
 const DEVICE_SYNC_CHANGE_DELAY_MS = 60000;
 const DEVICE_SYNC_RETURN_GAP_MS = 30000;
@@ -30,6 +31,7 @@ const DEVICE_SYNC_CALM_MS = 1500;
 
 let _deviceSyncRun = null;        // laufender Abgleich (Promise)
 let _deviceSyncTimer = null;
+let _deviceSyncMissed = false;    // während eines Abgleichs wurde gespeichert
 let _deviceSyncLastTry = 0;
 let _deviceSyncLastInput = 0;     // letzte Berührung, Taste oder Scrollbewegung
 let _deviceSyncKeys = null;       // { code, channel, key }
@@ -188,8 +190,10 @@ async function requestDeviceSync(method, channel, { revision = null, block = nul
       referrerPolicy: "no-referrer",
       signal: abort.signal,
       headers: revision === null ? {} : { "Sync-Revision": String(revision) },
-      ...(block ? { body: block } : {})
+      // keepalive: Auch wenn die App gleich zugeht, kommt der Block noch an
+      ...(block ? { body: block, keepalive: block.length <= DEVICE_SYNC_KEEPALIVE_BYTES } : {})
     });
+    if (response.status === 413) return { status: 413, revision: 0, block: null };
     // Ohne diese Angabe hat nicht die Ablage geantwortet: kein Grund, den Abgleich für beendet zu halten
     if (!response.headers.has("Sync-Revision")) return { status: 0, revision: 0, block: null };
     return {
@@ -317,6 +321,7 @@ async function performDeviceSync(sync, { manual = false, create = false } = {}) 
     const pushed = await requestDeviceSync("PUT", keys.channel, { revision: pulled.revision, block });
     if (pushed.status === 409) continue;
     if (pushed.status === 404) return { result: "ended" };
+    if (pushed.status === 413) return { result: "too-large" };
     if (pushed.status !== 200 && pushed.status !== 201) return { result: "offline" };
     if (!create && readDeviceSyncState()?.code !== sync.code) return { result: "off" };
     // Inzwischen gelöschte Statistik: der höhere Zähler bleibt und geht beim nächsten Mal mit
@@ -328,7 +333,17 @@ async function performDeviceSync(sync, { manual = false, create = false } = {}) 
   return { result: "offline" };
 }
 
-/** Immer nur ein Abgleich, auch über mehrere Tabs hinweg */
+/** Immer nur ein Abgleich oder Beenden, auch über mehrere Tabs hinweg */
+function withDeviceSyncLock(task) {
+  return navigator.locks?.request ? navigator.locks.request("lauscher-device-sync", task) : task();
+}
+
+/** Liegt nach einem Abgleich noch etwas da, das währenddessen gespeichert wurde? Das Übernehmen selbst speichert auch, zählt aber nicht. */
+function hasUnsentDeviceSyncChanges() {
+  const sync = readDeviceSyncState();
+  return Boolean(sync) && sync.mark !== getLocalSyncMark(state.profile, sync.statsEpoch, isPracticeStatsEnabled());
+}
+
 function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
   if (_deviceSyncRun) return _deviceSyncRun.then(done => manual ? runDeviceSync({ manual, sync, create }) : done);
   const start = async () => {
@@ -338,8 +353,9 @@ function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
   };
   clearTimeout(_deviceSyncTimer);
   _deviceSyncTimer = null;
+  _deviceSyncMissed = false;
   _deviceSyncLastTry = Date.now();
-  _deviceSyncRun = (navigator.locks?.request ? navigator.locks.request("lauscher-device-sync", start) : start())
+  _deviceSyncRun = withDeviceSyncLock(start)
     .catch(() => ({ result: "invalid" }))
     .then(done => {
       _deviceSyncRun = null;
@@ -348,7 +364,9 @@ function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
         _deviceSyncProblem = "ended";
         showAppToast(getDeviceSyncProblemText("ended"), "error", 7000);
       }
-      if (done.result === "busy") scheduleDeviceSync();
+      const missed = _deviceSyncMissed && done.result !== "busy" && hasUnsentDeviceSyncChanges();
+      if (missed && done.result === "ok" && document.hidden && isDeviceSyncAuto()) runDeviceSync(); // Im Hintergrund liefe der Timer vielleicht nie ab
+      else if (missed || done.result === "busy") scheduleDeviceSync();
       renderDeviceSync();
       return done;
     });
@@ -358,6 +376,7 @@ function runDeviceSync({ manual = false, sync = null, create = false } = {}) {
 
 /** Nach jedem Speichern aufgerufen (js/profile-schema.js): sammelt Änderungen, statt jede einzeln zu schicken. */
 function scheduleDeviceSync() {
+  if (_deviceSyncRun) _deviceSyncMissed = true; // runDeviceSync sieht danach selbst nach
   if (_deviceSyncTimer || _deviceSyncRun || !isDeviceSyncAuto()) return;
   _deviceSyncTimer = setTimeout(() => {
     _deviceSyncTimer = null;
@@ -522,16 +541,24 @@ async function endDeviceSyncEverywhere() {
   if (!sync || _deviceSyncPanel.busy) return;
   _deviceSyncPanel.busy = true;
   renderDeviceSync();
-  await _deviceSyncRun;
-  const { channel } = await getDeviceSyncKeys(sync.code);
-  const answer = await requestDeviceSync("DELETE", channel);
+  while (_deviceSyncRun) await _deviceSyncRun;
+  // Löschen und Trennen in einem Zug: Ein Abgleich dazwischen (auch aus einem anderen Tab) hielte den Abgleich für fremd beendet
+  _deviceSyncRun = withDeviceSyncLock(async () => {
+    const { channel } = await getDeviceSyncKeys(sync.code);
+    const answer = await requestDeviceSync("DELETE", channel);
+    if (![204, 404].includes(answer.status)) return { result: "offline" };
+    leaveDeviceSync();
+    return { result: "off" };
+  }).catch(() => ({ result: "offline" }));
+  const done = await _deviceSyncRun;
+  _deviceSyncRun = null;
   _deviceSyncPanel.busy = false;
-  if (![204, 404].includes(answer.status)) {
+  if (done.result === "offline") {
     _deviceSyncProblem = "offline";
     renderDeviceSync();
     return;
   }
-  leaveDeviceSync();
+  renderDeviceSync();
   showAppToast(tr("Abgleich beendet. Die Daten auf dem Server sind gelöscht.", "Sync ended. The data on the server has been deleted."), "success", 5000);
   document.getElementById("deviceSyncStartBtn")?.focus();
 }

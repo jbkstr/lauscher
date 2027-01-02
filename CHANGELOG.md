@@ -12,6 +12,12 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - On narrow phones, the arrow in names such as “Chord Arpeggio (Ascending ↗)” no longer slips onto a line of its own.
+- iPhone and iPad: starting the microphone for singing exercises or the tuner can no longer cancel itself. If a Bluetooth microphone disconnects, listening now ends properly instead of going on silently. In the Android app, leaving and restarting quickly no longer stops the new recording.
+- Listening examples with several instruments play every note to the end; the second guitar chord in the rhythm section and the second violin in the string quartet used to be cut off. The “Reverb” effect example can be heard even when the room is set to “Dry”.
+- After a short time offline, percussion, the changing instruments and other recordings load again without reloading the app.
+- “Sync devices”: changes made while a sync is running are sent right afterwards, also when you leave the app. “End sync everywhere” no longer shows an error when another tab syncs at the same moment, and a profile that is too large is reported as such instead of as “no connection”.
+- With several tabs open, an update waits while another tab in the background is in the middle of an exercise or exam, and resetting Lauscher in one tab now applies to all of them.
+- lauscher.app: the music symbols page lists all 75 symbols instead of 4, addresses with a trailing slash such as `/lehrkraefte/` open the right page for returning visitors, the sitemap names real change dates, and the licenses of the Japanese and Korean fonts are published with them.
 
 ## 0.75.0-beta (Build 95) – 2027-01-02
 
