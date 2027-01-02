@@ -54,6 +54,7 @@ function createStubElement() {
       contains(n) { return classes.has(n); }
     },
     getClientRects() { return classes.has("hidden") ? [] : [{}]; },
+    contains(node) { return node === el; },
     style: {
       setProperty(k, v) { styleMap.set(k, String(v)); },
       removeProperty(k) { styleMap.delete(k); },

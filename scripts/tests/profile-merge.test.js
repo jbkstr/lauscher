@@ -4,6 +4,8 @@
  */
 "use strict";
 
+const { scanValue } = require("./lib/invariants.js");
+
 module.exports = (t) => {
   const { assert, sb, getLex } = t;
   const plain = value => JSON.parse(JSON.stringify(value));
@@ -274,5 +276,109 @@ module.exports = (t) => {
     sb.setProfileImportMode(false);
     sb.confirmPendingProfileImport();
     assert.equal(day(d.state.profile)[0], 15);
+  });
+
+  t.test("Fuzzing: 3 Geräte mit zufälligen Übungen, Sicherungen & Zusammenführen – keine Doppelzählung, Konvergenz, Idempotenz", { tier: "standard" }, (ctx) => {
+    const names = ["a", "b", "c"];
+    const days = ["2026-03-15", "2026-03-16", "2026-03-17"];
+    const examCategory = Object.keys(getLex("EXAM_CATEGORY_LEVELS"))[0];
+    const rounds = ctx.iterations({ fast: 2, standard: 8, deep: 35 });
+
+    for (let round = 0; round < rounds; round++) {
+      const d = createDevices(ctx, names);
+      const backups = [];
+      const expectedByDay = Object.fromEntries(days.map(k => [k, 0]));
+      let expectedTotal = 0;
+      let stamp = 1000;
+      let seq = 0;
+
+      const steps = ctx.rng.int(10, 22);
+      for (let step = 0; step < steps; step++) {
+        const who = ctx.rng.pick(names);
+        const action = ctx.rng();
+        if (action < 0.42) {
+          const dayKey = ctx.rng.pick(days);
+          const count = ctx.rng.int(1, 5);
+          d.practise(who, count, Date.parse(`${dayKey}T12:00:00`));
+          expectedByDay[dayKey] += count;
+          expectedTotal += count;
+        } else if (action < 0.62) {
+          const profile = d.use(who);
+          stamp += 100;
+          seq += 1;
+          const kind = ctx.rng.int(0, 3);
+          if (kind === 0 && profile.mixes.length < getLex("MIXES_MAX")) {
+            profile.mixes.push(sb.sanitizeMixEntry({
+              id: `fuzz_${who}_${seq}`,
+              title: `Mix ${who} ${seq}`,
+              updatedAt: stamp,
+              steps: [{ mode: "solfege", level: 1, limitType: "tasks", limitValue: 5 }]
+            }));
+          } else if (kind === 1) {
+            const slot = ctx.rng.int(0, 2);
+            if (!profile.customThemes[slot]) {
+              profile.customThemes[slot] = sb.sanitizeCustomThemeEntry({
+                name: `Theme ${who} ${seq}`,
+                colors: { bgBase: `#${(0x224466 + seq * 17).toString(16).slice(0, 6)}` },
+                updatedAt: stamp
+              }, slot);
+            }
+          } else if (kind === 2) {
+            const node = ctx.rng.pick(["solfege:1", "solfege:2", "interval-melodic:1"]);
+            const mastered = ctx.rng() < 0.5 ? 1 : 0;
+            profile.levelStats[node] = [10 + seq, 511, 20500, 1 + mastered, mastered, 0, mastered ? 20514 : 0, 0];
+          } else {
+            const next = { id: `ex_${who}_${seq}`, categoryKey: examCategory, levelId: "", completedAt: Date.parse("2026-03-17T12:00:00") + stamp, percent: ctx.rng.int(50, 100), totalQuestions: 10, correctCount: 8 };
+            profile.examHistory = sb.sanitizeExamHistoryArray([next, ...profile.examHistory]);
+          }
+          assert.ok(sb.saveUserProfile(profile));
+        } else if (action < 0.78) {
+          backups.push(d.backup(who));
+        } else if (backups.length > 0) {
+          const snap = ctx.rng.pick(backups);
+          d.load(who, snap, true);
+        } else {
+          const other = ctx.rng.pick(names.filter(n => n !== who));
+          d.load(who, d.backup(other), true);
+        }
+      }
+
+      // Vollständige Verteilung: alle Geräte führen ihre Stände zusammen
+      for (let pass = 0; pass < 2; pass++) {
+        for (const from of names) {
+          const snap = d.backup(from);
+          for (const to of names) {
+            if (to !== from) d.load(to, snap, true);
+          }
+        }
+      }
+
+      const finalProfiles = names.map(name => plain(d.reload(name)));
+      for (let i = 0; i < names.length; i++) {
+        const p = finalProfiles[i];
+        const label = `Runde ${round} (${names[i]}, Seed ${ctx.seed})`;
+        assert.deepStrictEqual(scanValue(p, { label }), [], label);
+        assert.equal(stats(p).solvedCount, expectedTotal, `${label}: solvedCount`);
+        for (const dayKey of days) {
+          assert.deepEqual(day(p, dayKey), [expectedByDay[dayKey], expectedByDay[dayKey] * 10], `${label}: ${dayKey}`);
+          assert.equal(stats(p).practiceDayLog[dayKey]?.modes?.solfege?.[0] || 0, expectedByDay[dayKey], `${label}: log ${dayKey}`);
+        }
+        // Idempotenz & Unveränderlichkeit der Ausgangsprofile
+        const beforeSelf = plain(p);
+        const selfMerged = sb.mergeProfiles(p, p);
+        assert.deepEqual(plain(p), beforeSelf, `${label}: Ausgangsprofil unverändert`);
+        assert.equal(stats(selfMerged.profile).solvedCount, expectedTotal, `${label}: Idempotenz solvedCount`);
+        assert.equal(selfMerged.profile.mixes.length, p.mixes.length, `${label}: Idempotenz mixes`);
+        assert.equal(selfMerged.profile.examHistory.length, p.examHistory.length, `${label}: Idempotenz exams`);
+      }
+
+      // Konvergenz zwischen den Geräten: Statistik, Prüfungen und mastered-Level stimmen überall überein
+      const refExams = finalProfiles[0].examHistory.map(e => e.id);
+      const refMastered = Object.entries(finalProfiles[0].levelStats).filter(([, v]) => v[4] === 1).map(([k]) => k).sort();
+      for (let i = 1; i < names.length; i++) {
+        assert.deepEqual(finalProfiles[i].examHistory.map(e => e.id), refExams, `Runde ${round}: examHistory Konvergenz`);
+        assert.deepEqual(Object.entries(finalProfiles[i].levelStats).filter(([, v]) => v[4] === 1).map(([k]) => k).sort(), refMastered, `Runde ${round}: mastered Konvergenz`);
+      }
+    }
   });
 };

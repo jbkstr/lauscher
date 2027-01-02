@@ -193,12 +193,14 @@ function parseMidiMessageBytes(bytes) {
  */
 function evaluateMidiNotationMatch(target, playedMidi, options = {}) {
   const exactOctave = options.exactOctave !== false;
-  const pMidi = Math.round(Number(playedMidi));
-  if (!target || !Number.isFinite(pMidi) || pMidi < 0 || pMidi > 127) {
+  const rawPlayed = playedMidi === null || playedMidi === undefined ? NaN : Math.round(Number(playedMidi));
+  const pMidi = Number.isFinite(rawPlayed) && rawPlayed >= 0 && rawPlayed <= 127 ? rawPlayed : null;
+  if (!target || pMidi === null) {
     return { ok: false, status: "wrong", octaveDiff: 0, expectedMidi: null, playedMidi: pMidi };
   }
-  const targetMidi = target.midi !== null && target.midi !== undefined && Number.isFinite(Number(target.midi))
-    ? Math.round(Number(target.midi))
+  const rawTarget = target.midi !== null && target.midi !== undefined ? Math.round(Number(target.midi)) : NaN;
+  const targetMidi = Number.isFinite(rawTarget) && rawTarget >= 0 && rawTarget <= 127
+    ? rawTarget
     : null;
   const targetPc = target.pc !== null && target.pc !== undefined && Number.isFinite(Number(target.pc))
     ? ((Math.round(Number(target.pc)) % 12) + 12) % 12
@@ -256,11 +258,13 @@ function evaluateMidiChordMatch(targetMidis, heldMidis, options = {}) {
     ? (((Math.round(Number(options.requireBassPc)) % 12) + 12) % 12)
     : null;
 
+  const toMidi = n => (n === null || n === undefined ? NaN : Math.round(Number(n)));
+  const isMidi = m => Number.isFinite(m) && m >= 0 && m <= 127;
   const cleanTarget = Array.from(new Set(
-    (Array.isArray(targetMidis) ? targetMidis : []).map(n => Math.round(Number(n))).filter(Number.isFinite)
+    (Array.isArray(targetMidis) ? targetMidis : []).map(toMidi).filter(isMidi)
   )).sort((a, b) => a - b);
   const cleanHeld = Array.from(new Set(
-    (Array.isArray(heldMidis) ? heldMidis : []).map(n => Math.round(Number(n))).filter(Number.isFinite)
+    (Array.isArray(heldMidis) ? heldMidis : []).map(toMidi).filter(isMidi)
   )).sort((a, b) => a - b);
 
   if (cleanTarget.length === 0) {

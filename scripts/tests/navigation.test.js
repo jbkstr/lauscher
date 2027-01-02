@@ -1908,4 +1908,132 @@ module.exports = (t) => {
     assert.equal(unlocked, 3);
     assert.equal(tap(button("danach")), false);
   });
+
+  t.test("Fuzzing: Session-, Modal-, Übungs- & Navigations-Chaos hinterlässt keine hängenden Modals, Timer oder Audio-Sitzungen", { tier: "standard" }, (ctx) => {
+    const { state, timers, dom, shell } = setupDom(ctx);
+    const body = functionBody(NAV_SRC(), "switchView");
+    const viewMap = {};
+    for (const mm of body.matchAll(/"?([\w-]+)"?: document\.getElementById\("(view\w+)"\)/g)) viewMap[mm[1]] = mm[2];
+    const views = Object.keys(viewMap);
+    const modalNames = Object.keys(getLex("MODAL_BACKDROP_IDS"));
+    const modes = Object.entries(getLex("EXERCISE_MODE_REGISTRY"));
+    const hasActiveSession = getLex("hasActiveRegisteredSession");
+    const steps = ctx.iterations({ fast: 25, standard: 120, deep: 500 });
+    const history = [];
+
+    const setModeLevel = (mode, level) => {
+      state.settings.mode = mode;
+      const key = getLex("getExerciseModeLevelSettingKey")(mode);
+      if (key) state.settings[key] = level;
+    };
+
+    for (let i = 0; i < steps; i++) {
+      const r = ctx.rng();
+      let action = "";
+      if (r < 0.24) {
+        const view = ctx.rng.pick(views);
+        action = `switchView(${view})`;
+        history.push(action);
+        sb.switchView(view, { animate: false });
+        assert.strictEqual(state.currentView, view, `Schritt ${i} (${action}): currentView`);
+        const visible = views.filter(v => !dom.el(viewMap[v]).classList.contains("hidden"));
+        assert.deepStrictEqual(visible, [view], `Schritt ${i} (${action}): exklusiv sichtbar`);
+        if (view !== "exercise") assert.strictEqual(state.isPlaying, false, `Schritt ${i} (${action}): kein laufender Ton`);
+      } else if (r < 0.46) {
+        const [mode, spec] = ctx.rng.pick(modes);
+        const level = ctx.rng.pick(spec.levels);
+        action = `exercise(${mode}@L${level})`;
+        history.push(action);
+        setModeLevel(mode, level);
+        sb.switchView("exercise", { animate: false });
+        sb.generateExercise();
+        assert.ok(state.currentExercise && typeof state.currentExercise === "object", `Schritt ${i} (${action}): Aufgabe fehlt`);
+        assert.strictEqual(state.currentView, "exercise");
+      } else if (r < 0.64) {
+        action = "doubleAnswer";
+        history.push(action);
+        if (state.currentView !== "exercise" || !state.currentExercise) {
+          const [mode, spec] = ctx.rng.pick(modes.filter(([, s]) => s.kind === "mix"));
+          setModeLevel(mode, ctx.rng.pick(spec.levels));
+          sb.switchView("exercise", { animate: false });
+          sb.generateExercise();
+        }
+        const ex = state.currentExercise;
+        if (Array.isArray(ex?.choices) && ex.choices.length > 0 && typeof sb.handleAnswer === "function") {
+          const taps = ctx.rng.int(1, 3);
+          for (let k = 0; k < taps; k++) {
+            const pick = ctx.rng.pick(ex.choices);
+            sb.handleAnswer(pick);
+            if (ctx.rng() < 0.5) timers.advance(ctx.rng.int(5, 80));
+          }
+        }
+      } else if (r < 0.78) {
+        const open = ctx.rng() < 0.65 ? ctx.rng.pick(modalNames) : null;
+        action = `modal(${open})`;
+        history.push(action);
+        sb.setModalVisibility(open);
+        assert.strictEqual(sb.getOpenModalName(), open, `Schritt ${i} (${action}): getOpenModalName`);
+        assert.strictEqual(Boolean(shell.inert), Boolean(open), `Schritt ${i} (${action}): shell.inert`);
+      } else if (r < 0.88) {
+        const useNative = ctx.rng() < 0.6;
+        action = useNative ? "nativeBack" : "uiBack";
+        history.push(action);
+        if (useNative) sb.handleNativeBackButton();
+        else sb.navigateBackFromUI();
+        assert.ok(views.includes(state.currentView), `Schritt ${i} (${action}): ungültige Ansicht ${state.currentView}`);
+      } else if (r < 0.95) {
+        const interrupted = ctx.rng() < 0.5;
+        action = interrupted ? "interrupt" : "backgroundStop";
+        history.push(action);
+        if (interrupted) sb.handleAudioSessionInterrupted("interrupted");
+        else sb.stopAllAudioSessionsForBackground();
+        assert.strictEqual(state.isPlaying, false, `Schritt ${i} (${action}): isPlaying nach Stopp`);
+      } else if (r < 0.98) {
+        // Sprache/Theme oder laufende Tagesrunde/Prüfung mitten im Zustand wechseln bzw. abbrechen
+        const sub = ctx.rng.int(0, 2);
+        if (sub === 0) {
+          const lang = ctx.rng.pick(["de", "en", "fr"]);
+          action = `lang(${lang})`;
+          history.push(action);
+          state.settings.language = lang;
+          if (typeof sb.applyLanguage === "function") sb.applyLanguage();
+        } else if (sub === 1) {
+          action = "startAndAbortSession";
+          history.push(action);
+          if (ctx.rng() < 0.5 && typeof sb.startDailyRound === "function") {
+            sb.startDailyRound();
+          } else {
+            sb.switchView("exercise", { animate: false });
+            state.exam = { active: true, categoryKey: "intervals", questions: [], index: 0 };
+          }
+          sb.switchView("home", { animate: false });
+          assert.strictEqual(Boolean(state.dailyRound?.active), false, `Schritt ${i}: Tagesrunde beendet`);
+          assert.strictEqual(Boolean(state.exam?.active), false, `Schritt ${i}: Prüfung beendet`);
+        } else {
+          const theme = ctx.rng.pick(["klassik", "nacht", "wald"]);
+          action = `theme(${theme})`;
+          history.push(action);
+          state.settings.theme = theme;
+          if (typeof sb.applyTheme === "function") sb.applyTheme();
+        }
+      } else {
+        const dt = ctx.rng.int(10, 400);
+        action = `advance(${dt}ms)`;
+        history.push(action);
+        timers.advance(dt);
+      }
+      assert.ok(timers.pending() < 200, `Schritt ${i} (${action}, Seed ${ctx.seed}): zu viele offene Timer (${timers.pending()}); letzte Aktionen: ${history.slice(-8).join(" → ")}`);
+    }
+
+    // Sauberes Aufräumen: alles schließt, Ruhe auf der Startseite
+    sb.setModalVisibility(null);
+    sb.stopAllAudioSessionsForBackground();
+    sb.switchView("home", { animate: false });
+    timers.advance(5000);
+    assert.strictEqual(state.currentView, "home");
+    assert.strictEqual(sb.getOpenModalName(), null);
+    assert.strictEqual(Boolean(shell.inert), false);
+    assert.strictEqual(state.isPlaying, false);
+    assert.strictEqual(hasActiveSession(), false);
+  });
 };
