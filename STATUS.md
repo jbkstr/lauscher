@@ -4,17 +4,17 @@
 
 **Dieses Repository ist öffentlich.** Nichts Privates, keine Zugangsdaten und keine internen Berichte eintragen.
 
-**Stand:** 02.01.2027, Claude 1 · veröffentlicht ist `0.75.0-beta` (Build 95), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
+**Stand:** 02.01.2027, Claude 2 · veröffentlicht ist `0.75.0-beta` (Build 95), alles danach steht im [CHANGELOG](CHANGELOG.md) unter „Unreleased“
 
 ## Zuletzt gemacht
 
 | Wann | Wer | Was | PR |
 |---|---|---|---|
+| 02.01.2027 | Claude 2 | Web, Android und iOS angeglichen: Schnellzugriffe am App-Symbol, Bildschirm bleibt bei Metronom, Rhythmus-Rad, Bordun, Einsingen und Stimmgerät an, Vibration im Browser auf Android, `Permissions-Policy`. iOS-App: kein Geräte-Backup, Rohmikrofon fürs Stimmgerät, Startbild, Berechtigungstexte in allen Sprachen. In den Apps mit dem nächsten Release. | [333](https://github.com/jbkstr/lauscher/pull/333) |
 | 02.01.2027 | Claude 1 | Wissen „Modi & Tonleitern“ und „Akkorde“: Die gespielte Stufe behält ihre Farbe für Dur, Moll oder vermindert und bekommt einen Ring (`.is-degrees` in `css/knowledge-figures.css`). In den Apps mit dem nächsten Release. | [332](https://github.com/jbkstr/lauscher/pull/332) |
 | 02.01.2027 | Gemini | Weniger Arbeitsspeicher auf iPhone und iPad (N-07): ungenutzte Instrumente und Studio-Hall werden entladen und bei Bedarf neu geladen, Klänge nach dem Stoppen ganz abgebaut, kein großes Maskottchen im Datensparmodus. Die Apps warten beim Start nicht mehr auf alle Übungen, „Wissen“ lädt parallel. In den Apps mit dem nächsten Release. | [330](https://github.com/jbkstr/lauscher/pull/330) |
 | 02.01.2027 | Claude 1 | Fehlerpaket: Mikrofonstart auf dem iPhone, abgeschnittene Töne in Hörproben, Klänge nach kurzem Offline, Geräte-Abgleich (Änderungen während eines Abgleichs, überall beenden), mehrere offene Tabs (Update, Zurücksetzen), Seite mit allen 75 Notenzeichen, Sitemap-Datum und Schriftlizenzen. In den Apps mit dem nächsten Release. | [331](https://github.com/jbkstr/lauscher/pull/331) |
 | 02.01.2027 | Claude 1 | „Rhythmus nachklopfen“: Nach einem Fehler stehen auf Stufe 1 und 2 Merkwörter („Brot“, „Ap-fel“) über den Noten, auf Deutsch und Englisch (`RHYTHM_CUE_WORDS`). Der Pfeil in „Akkord-Arpeggio (Aufwärts ↗)“ steht nie mehr allein in einer Zeile. In den Apps mit dem nächsten Release. | [329](https://github.com/jbkstr/lauscher/pull/329) |
-| 02.01.2027 | Claude 1 | Tagesrunde: Ohne Lernpfad bleibt „Neuer Impuls“ bei derselben Stufe, bis dort 20 Aufgaben gelöst sind (`profile.dailyRoundNewLevel`, auch im Geräte-Abgleich). In den Apps mit dem nächsten Release. | [328](https://github.com/jbkstr/lauscher/pull/328) |
 
 ## Gerade in Arbeit
 
@@ -33,9 +33,9 @@ Ob inzwischen etwas dazugekommen ist, zeigen die [offenen Pull Requests](https:/
 - [ ] Lernbegleitung und Intervalle: Anfängertest durchführen (zuerst zwei bis drei Personen, später Nachprüfung mit neuen). Teststand mit Bogen liegt lokal in `docs/p4-lernbegleitung-neu/`, vorher per „Teststand aktualisieren.command“ auffrischen, Ton und Handy im WLAN prüfen. Der kurze Weg läuft direkt auf lauscher.app
 - [ ] Dänisch, Finnisch, Portugiesisch, Japanisch, Tschechisch, Koreanisch und Ungarisch: Sprachwahl auf iPhone und Android ansehen.
 - [ ] iPhone: mit „Wechselndes Instrument“ auf einem älteren Gerät länger üben und auf Abstürze achten (N-07). Dazu Siri oder Wecker bei laufendem Metronom
-- [ ] iPhone: Tuner und eine Singübung mehrmals starten, auch gleich nach einem Klang und mit Bluetooth-Kopfhörern. Das Mikrofon geht jedes Mal beim ersten Tipp an
+- [ ] iPhone: Tuner und eine Singübung mehrmals starten, auch gleich nach einem Klang und mit Bluetooth-Kopfhörern. Das Mikrofon geht jedes Mal beim ersten Tipp an. Nach dem nächsten Release auch in der iPhone-App (neues Rohmikrofon), dort mit Referenzton und einem Anruf dazwischen, danach ein Klang. Startbild hell und dunkel ansehen
 - [ ] iPhone und Android: „Puls und Echo“ mit etwas zu frühem letztem Tipp lösen und anhören, ob der Groove auf dem Schlag einsetzt. „Rhythmus nachklopfen“ auf Stufe 2 absichtlich falsch klopfen: Merkwörter über den Noten ansehen, Ansage mit VoiceOver und TalkBack anhören
-- [ ] iPhone und Android: „Nur hören“ einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind. „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
+- [ ] iPhone und Android: Schnellzugriffe am App-Symbol bei offener und geschlossener App, im Android-Browser die Vibration einschalten. „Nur hören“, Metronom und Bordun einige Minuten ohne Tippen laufen lassen (Bildschirm bleibt an) und anhören, ob Aufgabe und Lösung ohne Hinsehen klar zu trennen sind. „Noch nachhören“ bis zum Ende laufen lassen (Ton startet beim Tipp, Bildschirm bleibt an), Fenster mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: Pille „Auswahl“ und „Nur diese beiden üben“ mit VoiceOver und TalkBack durchgehen, dazu „Gerade knifflig“ mit dem Wechsel nach vier Aufgaben (neuer Hinweis wird angesagt, Fokus bleibt auf der Kachel)
 - [ ] iPhone und Android: melodische Intervalle mit frischem Profil anhören (Wechsel nach 5 und 15 Aufgaben, Ankündigung) und das Fenster „Noch knifflig?“ mit VoiceOver und TalkBack durchgehen
 - [ ] iPhone und Android: „Tonleitern bilden“, die Chorstimme und „EQ im Band-Mix“ (Stufe 4) anhören. „Tonleitern bilden“ und „Welcher Akkord passt?“ mit VoiceOver und TalkBack durchgehen
@@ -66,7 +66,7 @@ Die Kürzel stammen aus den internen Audit-Berichten. Erledigt sind A1 bis A11, 
 ## Fahrplan und Ideen
 
 - **Gefunden werden & Zeigen:** Roh-Screenshot-Bibliothek 3.2 (`scripts/capture-screenshots.py`, 40 Motive + Galerie), offen sind kurze Showcase-Videos mit echtem App-Ton.
-- **Apps gleichziehen** (`--topic native-apps#unterschiede-zwischen-den-plattformen`): Widgets für iOS, Vibration im Browser auf Android. MIDI in der iPhone- und iPad-App mit Instrument prüfen (Tester gesucht). Store-Grafiken sind zurückgestellt.
+- **Apps gleichziehen** (`--topic native-apps#unterschiede-zwischen-den-plattformen`): Widgets für iOS. MIDI in der iPhone- und iPad-App mit Instrument prüfen (Tester gesucht). Store-Grafiken sind zurückgestellt.
 - **Größere Ideen:** Studio-Mix-Lernpfad, eigenes Instrument per Mikrofon als Antwort.
 
 ## So bleibt die Datei aktuell

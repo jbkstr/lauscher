@@ -980,9 +980,11 @@ function openPendingDiscoverTarget() {
   return true;
 }
 
-// Links von den Wissens-, Nachschlagewerk-, Werkzeug- und Übungsseiten. Jeder wird einmal eingelöst:
-// #go=article/<Artikel>[/<Hörbeispiel>], #go=practice/<Artikel>, #go=category/<Kategorie>, #go=ref/<Nachschlagewerk>, #go=tool/<Werkzeug>
-const GO_TARGET_RE = /^#go=(article|practice|category|ref|tool)\/([a-z0-9-]{2,60})(?:\/(\d{1,2}))?$/;
+// Links von den Wissens-, Nachschlagewerk-, Werkzeug- und Übungsseiten sowie Schnellzugriffe am App-Symbol (manifest.webmanifest,
+// scripts/android/res/xml/lauscher_shortcuts.xml, scripts/sync-ios.sh). Jeder wird einmal eingelöst:
+// #go=article/<Artikel>[/<Hörbeispiel>], #go=practice/<Artikel>, #go=category/<Kategorie>, #go=ref/<Nachschlagewerk>, #go=tool/<Werkzeug>,
+// #go=open/round (Tagesrunde)
+const GO_TARGET_RE = /^#go=(article|practice|category|ref|tool|open)\/([a-z0-9-]{2,60})(?:\/(\d{1,2}))?$/;
 const GO_EXTRA_REFS = new Set(["circle-of-fifths", "physics", "keys", "arranging"]);
 const GO_CATEGORIES = new Set(["interval", "chords", "cadence", "rhythm", "melody", "solfege", "modes", "notation", "warmup", "production"]);
 const GO_TOOLS = Object.freeze({
@@ -1006,7 +1008,8 @@ function parseGoTarget(hash) {
     practice: () => Object.hasOwn(KNOWLEDGE_ARTICLE_TRAIN_CATEGORY, id),
     category: () => GO_CATEGORIES.has(id),
     ref: () => GO_EXTRA_REFS.has(id) || Object.hasOwn(KNOWLEDGE_REF_TRAIN_CATEGORY, id),
-    tool: () => Object.hasOwn(GO_TOOLS, id)
+    tool: () => Object.hasOwn(GO_TOOLS, id),
+    open: () => id === "round"
   }[kind];
   return isKnown?.() ? { kind, id, example: example === undefined ? null : Number(example) } : null;
 }
@@ -1043,6 +1046,7 @@ function openPendingGoTarget() {
   if (target.kind === "article") openKnowledgeArticle(target.id, { example: target.example });
   else if (target.kind === "ref") openKnowledgeRef(target.id);
   else if (target.kind === "tool") GO_TOOLS[target.id]();
+  else if (target.kind === "open") openReminderTarget(target.id); // lässt Laufendes in Ruhe und startet nichts
   else if (target.kind === "category") openTrainEarCategory(target.id);
   else {
     const { category, sectionId } = resolveTrainEarTarget(KNOWLEDGE_ARTICLE_TRAIN_CATEGORY[target.id]);

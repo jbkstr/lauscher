@@ -461,6 +461,24 @@ if s_new != s:
     print('  → android:launchMode="singleTask" für MainActivity im AndroidManifest abgesichert')
 PYEOF
 
+  # Schnellzugriffe beim langen Drücken auf das App-Symbol (scripts/android/res/xml/lauscher_shortcuts.xml).
+  # Der Eintrag muss in der Activity mit dem LAUNCHER-Filter stehen.
+  python3 - "$MANIFEST" <<'PYEOF'
+import re, sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+if "android.app.shortcuts" not in s:
+    entry = """
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/lauscher_shortcuts" />
+        """
+    s_new = re.sub(r'(<activity\b[^>]*android:name="[^"]*MainActivity"[^>]*>.*?)\s*(</activity>)', lambda m: m.group(1) + "\n" + entry + m.group(2), s, count=1, flags=re.DOTALL)
+    if s_new != s:
+        open(path, "w", encoding="utf-8").write(s_new)
+        print("  → Schnellzugriffe im AndroidManifest eingetragen")
+PYEOF
+
   # Android-Homescreen-Widgets im Manifest registrieren (Marker LAUSCHER_WIDGET_RECEIVERS: bei neuen Providern oder Activities hochzählen)
   python3 - "$MANIFEST" <<'PYEOF'
 import re, sys
@@ -651,12 +669,13 @@ PYEOF
   fi
 fi
 
-# Native Plugins (Rohmikrofon für Tuner, USB/Bluetooth-MIDI, Android-Widgets) kopieren & in MainActivity registrieren
+# Native Plugins (Rohmikrofon für Tuner, USB/Bluetooth-MIDI, geteilte Links, Bildschirm anlassen, Android-Widgets) kopieren & in MainActivity registrieren
 ANDROID_JAVA_DIR="$TARGET_DIR/android/app/src/main/java/de/jbkstr/lauscher"
 RAW_PLUGIN_SRC="$REPO_ROOT/scripts/android/RawAudioTunerPlugin.java"
 MIDI_PLUGIN_SRC="$REPO_ROOT/scripts/android/MidiInputPlugin.java"
 WAKE_GUARD_SRC="$REPO_ROOT/scripts/android/WebViewWakeGuard.java"
 SHARED_LINKS_SRC="$REPO_ROOT/scripts/android/SharedLinksPlugin.java"
+SCREEN_WAKE_SRC="$REPO_ROOT/scripts/android/ScreenWakePlugin.java"
 WIDGETS_JAVA_DIR="$REPO_ROOT/scripts/android/widgets"
 WIDGETS_RES_DIR="$REPO_ROOT/scripts/android/res"
 if [ -d "$ANDROID_JAVA_DIR" ]; then
@@ -668,6 +687,7 @@ if [ -d "$ANDROID_JAVA_DIR" ]; then
   fi
   cp "$WAKE_GUARD_SRC" "$ANDROID_JAVA_DIR/WebViewWakeGuard.java"
   cp "$SHARED_LINKS_SRC" "$ANDROID_JAVA_DIR/SharedLinksPlugin.java"
+  cp "$SCREEN_WAKE_SRC" "$ANDROID_JAVA_DIR/ScreenWakePlugin.java"
   if [ -d "$WIDGETS_JAVA_DIR" ]; then
     for JAVA_FILE in "$WIDGETS_JAVA_DIR"/*.java; do
       [ -f "$JAVA_FILE" ] || continue
@@ -676,7 +696,7 @@ if [ -d "$ANDROID_JAVA_DIR" ]; then
   fi
   MAIN_ACTIVITY="$ANDROID_JAVA_DIR/MainActivity.java"
   # Marker LAUSCHER_MAIN_ACTIVITY: bei Änderungen an der Vorlage hochzählen, damit bestehende Projekte neu geschrieben werden
-  if [ -f "$MAIN_ACTIVITY" ] && ! grep -q "LAUSCHER_MAIN_ACTIVITY v4" "$MAIN_ACTIVITY"; then
+  if [ -f "$MAIN_ACTIVITY" ] && ! grep -q "LAUSCHER_MAIN_ACTIVITY v5" "$MAIN_ACTIVITY"; then
     cat > "$MAIN_ACTIVITY" <<'EOF'
 package de.jbkstr.lauscher;
 
@@ -686,7 +706,7 @@ import android.webkit.WebView;
 import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 
-// LAUSCHER_MAIN_ACTIVITY v4: von scripts/sync-android.sh geschrieben
+// LAUSCHER_MAIN_ACTIVITY v5: von scripts/sync-android.sh geschrieben
 public class MainActivity extends BridgeActivity {
     private WebViewWakeGuard wakeGuard;
 
@@ -696,6 +716,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(MidiInputPlugin.class);
         registerPlugin(LauscherWidgetsPlugin.class);
         registerPlugin(SharedLinksPlugin.class);
+        registerPlugin(ScreenWakePlugin.class);
         SharedLinksPlugin.dropStaleLink(getIntent(), savedInstanceState);
         super.onCreate(savedInstanceState);
         lockWebViewTextZoom();

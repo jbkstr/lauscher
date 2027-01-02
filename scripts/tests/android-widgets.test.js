@@ -450,6 +450,10 @@ module.exports = (t) => {
     const stringNames = extractNames(stringsDefault, "string");
 
     assert.deepStrictEqual([...nightColorNames].sort(), [...colorNames].sort(), "values-night/widget_colors.xml weicht von values/ ab");
+    // Schnellzugriffe am App-Symbol liegen in eigenen Dateien (Sprachen prüft shared-links.test.js)
+    const shortcutValues = name => fs.readFileSync(path.join(resDir, "values", name), "utf8");
+    const knownColors = new Set([...colorNames, ...extractNames(shortcutValues("shortcut_colors.xml"), "color")]);
+    const knownStrings = new Set([...stringNames, ...extractNames(shortcutValues("shortcut_strings.xml"), "string")]);
 
     // Alle 17 App-Sprachen (inkl. values-nb + values-no für Norwegisch auf Android) vollständig & aapt2-sicher
     const expectedLocaleDirs = [
@@ -494,8 +498,8 @@ module.exports = (t) => {
         const [, kind, ref] = m;
         if (kind === "drawable") assert.ok(drawables.has(ref), `${f.sub}/${f.name}: unbekanntes @drawable/${ref}`);
         if (kind === "layout") assert.ok(layouts.has(ref), `${f.sub}/${f.name}: unbekanntes @layout/${ref}`);
-        if (kind === "color") assert.ok(colorNames.has(ref), `${f.sub}/${f.name}: unbekanntes @color/${ref}`);
-        if (kind === "string") assert.ok(stringNames.has(ref), `${f.sub}/${f.name}: unbekanntes @string/${ref}`);
+        if (kind === "color") assert.ok(knownColors.has(ref), `${f.sub}/${f.name}: unbekanntes @color/${ref}`);
+        if (kind === "string") assert.ok(knownStrings.has(ref), `${f.sub}/${f.name}: unbekanntes @string/${ref}`);
         if (kind === "xml") assert.ok(xmlInfos.has(ref), `${f.sub}/${f.name}: unbekanntes @xml/${ref}`);
       }
       if (f.sub === "layout") {

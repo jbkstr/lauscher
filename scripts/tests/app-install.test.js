@@ -143,8 +143,9 @@ module.exports = (t) => {
     const file = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
     const abs = value => new URL(value, base).href;
     assert.ok(!("theme_color" in file), "mit fester theme_color bliebe die Navigationsleiste in Chrome wohl immer hell");
+    const { shortcuts, ...shared } = file;
     const expected = {
-      ...file, start_url: abs(file.start_url), scope: abs(file.scope),
+      ...shared, start_url: abs(file.start_url), scope: abs(file.scope),
       background_color: "#191C21", theme_color: "#191C21",
       icons: file.icons.map(icon => ({ ...icon, src: `${abs(icon.src)}?i=7` }))
     };

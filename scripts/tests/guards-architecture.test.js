@@ -452,6 +452,11 @@ module.exports = (t) => {
     assert.match(headers, /^\/\*\n[\s\S]*?^\s+X-Frame-Options:\s*DENY$/m, "X-Frame-Options");
     assert.match(headers, /^\/\*\n[\s\S]*?^\s+X-Content-Type-Options:\s*nosniff$/m, "X-Content-Type-Options");
     assert.match(headers, /^\/\*\n[\s\S]*?^\s+Referrer-Policy:\s*strict-origin-when-cross-origin$/m, "Referrer-Policy");
+    const permissions = headers.match(/^\/\*\n[\s\S]*?^\s+Permissions-Policy:\s*(.+)$/m)?.[1] || "";
+    for (const used of ["camera", "microphone", "midi", "screen-wake-lock"]) {
+      assert.ok(permissions.includes(`${used}=(self)`), `Permissions-Policy: Lauscher braucht ${used} (Kamera: QR-Code beim Geräte-Abgleich)`);
+    }
+    for (const unused of ["geolocation", "payment", "usb"]) assert.ok(permissions.includes(`${unused}=()`), `Permissions-Policy: ${unused}`);
     assert.match(headers, /^\/\*\n[\s\S]*?^\s+Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains;\s*preload$/m, "HSTS");
     assert.match(headers, /^\/\*\n[\s\S]*?^\s+Cross-Origin-Opener-Policy:\s*same-origin$/m, "COOP");
     assert.match(headers, /^\/\*\n[\s\S]*?^\s+Content-Security-Policy:[^\n]*\bframe-ancestors 'none'$/m, "HTTP-CSP mit frame-ancestors");

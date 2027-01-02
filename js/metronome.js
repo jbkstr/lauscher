@@ -316,6 +316,7 @@ async function startMetronome() {
   _metroRuntime.runToken += 1;
   const token = _metroRuntime.runToken;
   state.metronome.running = true;
+  keepScreenAwake("metronome", true);
   syncMetronomeTransportUI();
 
   await ensureAudioReady();
@@ -343,6 +344,7 @@ async function startMetronome() {
 
 function stopMetronome() {
   _metroRuntime.runToken += 1;
+  keepScreenAwake("metronome", false);
   if (_metroRuntime.intervalId) {
     clearInterval(_metroRuntime.intervalId);
     _metroRuntime.intervalId = null;

@@ -1,7 +1,8 @@
-/** Lauscher • Optionale Antwortimpulse in der Android- und iOS-App. */
+/** Lauscher • Optionale Antwortimpulse in den Apps und in Browsern auf Android. Safari auf dem iPhone kann nicht vibrieren. */
 "use strict";
 
 const HAPTICS_STORAGE_KEY = "lauschebaer_haptics_v1";
+const HAPTICS_BROWSER_PULSE_MS = 20; // kürzere Impulse spürt man auf vielen Android-Geräten nicht
 let exerciseHapticsEnabled = false;
 let exerciseHapticsTimer = null;
 
@@ -10,11 +11,18 @@ function cancelExerciseHaptics() {
   exerciseHapticsTimer = null;
 }
 
+/** Nur Android: Am Computer gibt es die Funktion in Chrome auch, sie bewirkt dort aber nichts. */
+function canVibrateInBrowser() {
+  return typeof navigator.vibrate === "function" && getAppInstallPlatform() === "android";
+}
+
 async function playLightImpact() {
   if (!exerciseHapticsEnabled || document.hidden) return;
   try {
     // Die native Rückmeldung darf weder Audio noch Auswertung aufhalten.
-    await getCapacitorNativePlugin("Haptics")?.impact({ style: "LIGHT" });
+    const plugin = getCapacitorNativePlugin("Haptics");
+    if (plugin) await plugin.impact({ style: "LIGHT" });
+    else if (canVibrateInBrowser()) navigator.vibrate(HAPTICS_BROWSER_PULSE_MS);
   } catch (_) {}
 }
 
@@ -30,7 +38,7 @@ function setExerciseHaptics(enabled) {
 
 function initExerciseHaptics() {
   const button = document.getElementById("exerciseHapticsSwitch");
-  if (!button || !getCapacitorNativePlugin("Haptics")) return;
+  if (!button || !(getCapacitorNativePlugin("Haptics") || canVibrateInBrowser())) return;
   try {
     exerciseHapticsEnabled = localStorage.getItem(HAPTICS_STORAGE_KEY) === "1";
   } catch (_) {}

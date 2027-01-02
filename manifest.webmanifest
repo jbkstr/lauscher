@@ -33,5 +33,106 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tagesrunde",
+      "name_localized": {
+        "en": "Daily round",
+        "fr": "Séance du jour",
+        "es": "Ronda diaria",
+        "it": "Giro del giorno",
+        "pl": "Runda dnia",
+        "cs": "Denní kolo",
+        "uk": "Щоденне коло",
+        "ur": "روزانہ راؤنڈ",
+        "tr": "Günlük tur",
+        "ar": "جولة اليوم",
+        "nl": "Dagronde",
+        "sv": "Dagens runda",
+        "da": "Dagens runde",
+        "no": "Dagens runde",
+        "el": "Γύρος της ημέρας",
+        "fi": "Päivän kierros",
+        "pt": "Rodada do dia",
+        "ja": "今日の練習",
+        "ko": "오늘의 연습",
+        "hu": "Napi kör"
+      },
+      "url": "./#go=open/round",
+      "icons": [
+        {
+          "src": "icons/shortcut-round.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Stimmgerät",
+      "name_localized": {
+        "en": "Tuner",
+        "fr": "Accordeur",
+        "es": "Afinador",
+        "it": "Accordatore",
+        "pl": "Stroik",
+        "cs": "Ladička",
+        "uk": "Тюнер",
+        "ur": "ٹیونر",
+        "tr": "Akort Aleti",
+        "ar": "الموالِف",
+        "nl": "Tuner",
+        "sv": "Stämapparat",
+        "da": "Tuner",
+        "no": "Stemmeapparat",
+        "el": "Κουρδιστήρι",
+        "fi": "Viritysmittari",
+        "pt": "Afinador",
+        "ja": "チューナー",
+        "ko": "튜너",
+        "hu": "Hangoló"
+      },
+      "url": "./#go=tool/tuner",
+      "icons": [
+        {
+          "src": "icons/shortcut-tuner.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Metronom",
+      "name_localized": {
+        "en": "Metronome",
+        "fr": "Métronome",
+        "es": "Metrónomo",
+        "it": "Metronomo",
+        "pl": "Metronom",
+        "cs": "Metronom",
+        "uk": "Метроном",
+        "ur": "میٹرونوم",
+        "tr": "Metronom",
+        "ar": "المترونوم",
+        "nl": "Metronoom",
+        "sv": "Metronom",
+        "da": "Metronom",
+        "no": "Metronom",
+        "el": "Μετρονόμος",
+        "fi": "Metronomi",
+        "pt": "Metrônomo",
+        "ja": "メトロノーム",
+        "ko": "메트로놈",
+        "hu": "Metronóm"
+      },
+      "url": "./#go=tool/metronome",
+      "icons": [
+        {
+          "src": "icons/shortcut-metronome.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

@@ -60,6 +60,32 @@ module.exports = (t) => {
     assert.equal(pulses.length, 1);
   });
 
+  t.test("Haptik im Browser: nur auf Android, am Computer und auf dem iPhone bleibt der Schalter weg", options, async (ctx) => {
+    const { dom, timers, pulses, ex } = setup(ctx);
+    const vibrations = [];
+    const row = dom.el("exerciseHapticsRow");
+    const original = sb.navigator.vibrate;
+    let platform;
+    sb.getAppInstallPlatform = () => platform;
+    sb.window.Capacitor.isNativePlatform = () => false;
+    try {
+      const isShown = () => { row.classList.add("hidden"); sb.initExerciseHaptics(); return !row.classList.contains("hidden"); };
+      sb.navigator.vibrate = ms => vibrations.push(ms);
+      platform = "desktop";
+      assert.equal(isShown(), false);
+      platform = "android";
+      assert.equal(isShown(), true);
+      sb.setExerciseHaptics(true);
+      sb.playExerciseHaptics(ex, true);
+      timers.advance(200);
+      assert.deepEqual(vibrations, [20]);
+      assert.equal(pulses.length, 0);
+      sb.navigator.vibrate = undefined;
+      platform = "ios";
+      assert.equal(isShown(), false);
+    } finally { sb.navigator.vibrate = original; }
+  });
+
   t.test("Haptik: Fehlversuch zweimal, Korrektur einmal, keine Impulse nach dem Lösen", options, (ctx) => {
     const { ex, timers, pulses } = setup(ctx);
     const wrong = ex.choices.find(key => key !== ex.targetItem.key);

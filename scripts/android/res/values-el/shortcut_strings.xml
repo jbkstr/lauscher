@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Schnellzugriffe am App-Symbol (xml/lauscher_shortcuts.xml), wörtlich aus i18n/static.js -->
+    <string name="lauscher_shortcut_round">Γύρος της ημέρας</string>
+    <string name="lauscher_shortcut_tuner">Κουρδιστήρι</string>
+    <string name="lauscher_shortcut_metronome">Μετρονόμος</string>
+</resources>

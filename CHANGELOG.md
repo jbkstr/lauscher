@@ -4,10 +4,19 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- Shortcuts on the app icon: press and hold the Lauscher icon to jump straight to the daily round, the tuner or the metronome, in the Android and iOS apps and in the web app installed from Chrome or Edge.
+- Vibration on answers now also works in browsers on Android (Settings, off by default).
+- iOS app: the tuner uses the microphone in iOS measurement mode, with as little system processing as possible. If that fails, it falls back to the previous way.
+
 **Changed**
+- iOS app: your data is no longer included in iCloud or computer backups, as in the Android app. To move to a new iPhone, use “Sync devices” or “Back Up Profile”.
 - Daily round: without a learning path, “Something new” now stays with the same new level until you have solved 20 tasks there, instead of usually moving on the next day. If you skip that whole part, the next round picks a different new level. With a learning path, nothing changes.
 
 **Improved**
+- The screen now stays on while the metronome, rhythm wheel, drone or warm-up is running, for up to an hour. In the apps this no longer depends on the browser engine.
+- iOS app: the launch screen uses Lauscher’s own background color in light and dark mode, and permission prompts appear in your language (all 21).
+- `lauscher.app` sends a `Permissions-Policy` header that blocks device features Lauscher does not use.
 - “Rhythm Tap-Back”: after a round with mistakes on levels 1 and 2, word cues such as “Drum” and “Cof-fee” appear above the notes and stay there for your next try, so you can say them as you tap (German and English for now).
 
 **Fixed**

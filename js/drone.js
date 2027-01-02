@@ -134,6 +134,7 @@ function restartDroneWithCurrentState() {
       volume: ds.volume
     });
   }
+  keepScreenAwake("drone", isDroneRunning());
   if (typeof markSessionActivity === "function") markSessionActivity();
 }
 
@@ -146,6 +147,7 @@ function applyDroneChange() {
 function toggleDronePlayback() {
   if (isDroneRunning()) {
     audioEngine.stopDroneGenerator(0.18);
+    keepScreenAwake("drone", false);
   } else {
     restartDroneWithCurrentState();
   }
@@ -156,6 +158,7 @@ function stopDroneSession() {
   if (typeof audioEngine !== "undefined" && typeof audioEngine.stopDroneGenerator === "function") {
     audioEngine.stopDroneGenerator(0.12);
   }
+  keepScreenAwake("drone", false);
   if (state?.currentView === "drone") {
     syncDroneView();
   }

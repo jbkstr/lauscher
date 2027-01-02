@@ -1,12 +1,14 @@
 # Sicherheits-Header für alle statischen Seiten und Assets auf lauscher.app.
 # frame-ancestors wirkt nur im HTTP-Header (nicht in <meta>); HSTS, COOP und XFO sichern gegen
-# Protokoll-Downgrade, fehlende Origin-Isolation und Clickjacking.
+# Protokoll-Downgrade, fehlende Origin-Isolation und Clickjacking. Permissions-Policy sperrt Gerätefunktionen, die Lauscher
+# nie braucht. Erlaubt bleiben Kamera (QR-Code im Geräte-Abgleich), Mikrofon, MIDI und der wache Bildschirm.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(self), microphone=(self), midi=(self), screen-wake-lock=(self), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), display-capture=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 # Umzug von jbkstr.github.io/lauscher (js/web-move.js) öffnet explizit /index.html#umzug
 # und benötigt window.opener für postMessage; COOP darf deshalb nur auf /index.html entfallen.

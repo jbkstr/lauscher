@@ -122,7 +122,7 @@ async function startPitchCaptureInternal() {
   if (typeof _tuner !== "undefined" && (_tuner.running || _tuner.starting) && typeof stopTunerSession === "function") {
     stopTunerSession();
   }
-  const nativePlugin = typeof getNativeRawAudioTunerPlugin === "function" ? getNativeRawAudioTunerPlugin() : null;
+  const nativePlugin = getPitchCaptureNativePlugin();
   const hasMedia = typeof navigator !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia);
   if (!nativePlugin && (!hasMedia || window.isSecureContext === false)) {
     return { ok: false, reason: "insecure" };
@@ -256,6 +256,16 @@ async function startPitchCaptureInternal() {
   }
 }
 
+/**
+ * Rohmikrofon der Android-App. In der iOS-App gehört es nur dem Tuner: Übungen spielen Töne bei offenem Mikrofon,
+ * und der Messmodus von iOS dämpft die Wiedergabe.
+ */
+function getPitchCaptureNativePlugin() {
+  if (typeof getNativeRawAudioTunerPlugin !== "function") return null;
+  if (typeof isNativeIOSProfileApp === "function" && isNativeIOSProfileApp()) return null;
+  return getNativeRawAudioTunerPlugin();
+}
+
 /** Nutzt gerade eine Übung oder der Tuner das native Rohmikrofon, auch wenn es erst startet? */
 function isNativeMicInUse() {
   return _pitchCapture.running || isPitchCaptureStarting()
@@ -282,7 +292,7 @@ function stopPitchCapture() {
   if (_pitchCapture.native) {
     _pitchCapture.native = false;
     _pitchCapture.nativePending = false;
-    try { getNativeRawAudioTunerPlugin()?.stop?.().catch?.(() => {}); } catch (_) {}
+    try { getPitchCaptureNativePlugin()?.stop?.().catch?.(() => {}); } catch (_) {}
   }
   if (_pitchCapture.stream) {
     try { _pitchCapture.stream.getTracks().forEach(t => { safeStopAudioNode(t); }); } catch (_) {}
@@ -320,7 +330,7 @@ function pitchCaptureTick() {
 
 function pollPitchCaptureNativeFrame() {
   if (_pitchCapture.nativePending) return;
-  const plugin = getNativeRawAudioTunerPlugin();
+  const plugin = getPitchCaptureNativePlugin();
   if (!plugin) return;
   _pitchCapture.nativePending = true;
   // Eine späte Antwort der vorigen Aufnahme darf die neue weder beenden noch freigeben

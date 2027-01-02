@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Schnellzugriffe am App-Symbol (xml/lauscher_shortcuts.xml), wörtlich aus i18n/static.js -->
+    <string name="lauscher_shortcut_round">Dagens runde</string>
+    <string name="lauscher_shortcut_tuner">Stemmeapparat</string>
+    <string name="lauscher_shortcut_metronome">Metronom</string>
+</resources>
