@@ -302,8 +302,9 @@ module.exports = (t) => {
 
     await addFromPhone("mix_a");
     let before = requests();
+    assert.equal(getLex("DEVICE_SYNC_POLL_MS"), 10 * 60000, "Hintergrund-Abgleich läuft alle zehn Minuten");
     await poll({ due: false });
-    assert.equal(requests(), before, "erst nach fünf Minuten wieder");
+    assert.equal(requests(), before, "erst nach zehn Minuten wieder");
     for (const view of ["exercise", "warmup"]) {
       d.state.currentView = view;
       await poll();

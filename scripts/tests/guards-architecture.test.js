@@ -426,8 +426,8 @@ module.exports = (t) => {
     // Umgeleitete Antworten darf der Service Worker nicht als Seite ausgeben; fehlende Adressen zeigen 404.html mit Status 404
     assert.strictEqual(config.assets.html_handling, "none");
     assert.strictEqual(config.assets.not_found_handling, "404-page");
-    // Server-Code nur für die Android-APK (liest nur eigene Dateien) und den Abgleich (bewahrt nur verschlüsselte Blöcke auf)
-    assert.deepEqual([config.main, config.assets.run_worker_first], ["worker.js", ["/android/*.apk", "/sync/*"]], "Server-Code nur für APK und Abgleich");
+    // Server-Code nur für die Android-APK samt Versionsinfo (liest nur eigene Dateien) und den Abgleich (bewahrt nur verschlüsselte Blöcke auf)
+    assert.deepEqual([config.main, config.assets.run_worker_first], ["worker.js", ["/android/*.apk", "/android/apk.json", "/sync/*"]], "Server-Code nur für APK, apk.json und Abgleich");
     assert.strictEqual(config.observability.enabled, false, "Der Server protokolliert nichts");
     for (const file of [config.main, "apk-download.js", "device-sync.js"]) {
       const worker = fs.readFileSync(path.join(dir, file), "utf8").replace(/^\s*\/\/.*$/gm, "");

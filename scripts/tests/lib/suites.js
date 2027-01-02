@@ -277,6 +277,10 @@ const SUITES = {
     files: ["js/device-sync.js", "js/qr-scanner.js", "js/jsqr.js", "js/sync-merge.js", "js/profile-merge.js", "js/profile-backup.js", "js/profile-schema.js", "js/practice-stats.js",
       ".github/cloudflare/device-sync.js", ".github/cloudflare/worker.js"]
   },
+  "pull-refresh": {
+    title: "Pull-to-Refresh: Ansichten, Gummiband-Physik, Wheel-Normierung, PWA-Update-Flow & Android-APK-Versionscheck",
+    files: ["js/pull-refresh.js", "js/device-sync.js", "app.js", ".github/cloudflare/apk-download.js", ".github/cloudflare/worker.js", ".github/cloudflare/wrangler.jsonc"]
+  },
   "practice-stats": {
     title: "Freiwillige Übungsstatistik: Entscheidung, Sperre, Löschen, Import & Reset",
     files: ["js/practice-stats.js", "js/achievements.js", "js/practice-insights.js", "js/profile.js", "js/profile-backup.js", "js/themes-mascot.js",

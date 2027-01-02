@@ -646,5 +646,33 @@
       border-width: 2px !important;
       border-style: dotted !important;
     }
+
+    /* Pull-to-Refresh-Kapsel */
+    .ptr-pill {
+      background: Canvas !important;
+      color: CanvasText !important;
+      border: 2px solid CanvasText !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    .ptr-indicator:is(.is-armed, .is-complete) .ptr-pill {
+      border-color: Highlight !important;
+    }
+    .ptr-indicator.is-offline .ptr-pill {
+      border-style: dashed !important;
+    }
+    .ptr-track {
+      stroke: GrayText !important;
+      stroke-opacity: 1 !important;
+    }
+    .ptr-arc,
+    .ptr-check {
+      stroke: Highlight !important;
+    }
+    .ptr-arrow,
+    .ptr-dot {
+      stroke: CanvasText !important;
+    }
   }
 }

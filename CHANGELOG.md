@@ -5,7 +5,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Pull-to-refresh across all overview screens (Home, Category, Learning Paths, Tools overview, Knowledge overview and Account), supporting both touch and desktop mouse wheel / trackpad with momentum protection and a slow, polished glass-capsule animation. Pulling down syncs connected devices right away and checks for updates: the web app installs new versions directly and keeps your overview screen, while the Android app checks `lauscher.app/android` for a newer APK and offers a download link.
 - “Sync devices”: “Scan QR code” opens the camera right inside Lauscher and connects the device as soon as it sees the code, also during setup. The image is read on your device and never stored or sent. Entering the code still works. In the Android and iOS apps, the camera is asked for only when you tap the button.
+
+**Changed**
+- “Sync devices”: background polling while the app stays open now runs every ten minutes instead of every five minutes, saving requests while pull-to-refresh lets you sync on demand anytime.
 
 **Improved**
 - SEO polish: linked `/nachschlagewerk`, `/werkzeuge`, `/ueben` (and `/en/reference`, `/en/tools`, `/en/practice`) directly from the start pages; eliminated all 34 truncated `…` page titles across DE, EN and 14 further languages (fixing `&amp;` length counting and adding concise localized search titles in `knowledge-pages/pages.json`); rendered the full drums & percussion reference cards statically on `/nachschlagewerk/schlagwerk-und-percussion` and `/en/reference/drums-and-percussion`; and added generated `/llms.txt` plus automated post-deploy IndexNow pings for Bing, DuckDuckGo, Ecosia and ChatGPT Search.

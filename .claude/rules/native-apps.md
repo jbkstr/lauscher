@@ -23,6 +23,7 @@ Was heute nicht überall läuft. Neue Lücken hier eintragen, geschlossene strei
 - **Widgets:** nur Android-App. Für iOS fehlen sie noch, im Browser gibt es sie nicht.
 - **MIDI-Instrumente:** Android-App und Browser mit Web MIDI. Auf dem iPhone kann Safari es nicht, in der iOS-App ist es eingebaut, aber nicht mit einem Instrument geprüft.
 - **Geteilte Links:** In der Android-App wählbar (App oder Browser). Auf dem iPhone nimmt die App `lauscher://open#…` an, der Knopf im Browser dafür ist noch aus (`SHARED_LINK_IOS_BUTTON_ENABLED`), weil Safari ohne installierte App nur einen Fehler zeigt. Direkt aus Nachrichten öffnen dort erst „Universal Links“, die ein bezahltes Apple-Entwicklerkonto brauchen. Die Web-App vom Home-Bildschirm kann auf dem iPhone kein Link öffnen, dafür gibt es „Link einfügen“.
+- **Versionsprüfung per Pull-to-Refresh (`js/pull-refresh.js`):** Der Geräte-Abgleich läuft überall gleich. Die Web-App (Browser & Home-Bildschirm) sucht und installiert neue Versionen direkt über den Service Worker. Die Android-App prüft gegen `lauscher.app/android/apk.json` und öffnet bei neuerer APK die Downloadseite (ohne Store erlaubt Android keine stille Selbst-Installation). Die iOS-App prüft ohne App Store / TestFlight nicht auf App-Updates.
 
 ## Projekte & Sync
 

@@ -5100,3 +5100,307 @@ input[type="range"].metro-mix-slider {
     min-width: 44px;
   }
 }
+
+/* ==========================================
+   PULL-TO-REFRESH (js/pull-refresh.js)
+   ==========================================
+   Schwebende Glas-Kapsel unterhalb der Kopfzeile für alle übergreifenden Ansichten.
+   Langsame, flüssige und hochpolierte Bewegung mit weicher Feder-Kurve und voller
+   Unterstützung für alle Themes, „Transparenz reduzieren“ und „Bewegung reduzieren“. */
+.ptr-indicator {
+  position: absolute;
+  top: calc(var(--head-h, 0px) + 10px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -14px, 0) scale(0.92);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease,
+    visibility 0s linear 480ms;
+  will-change: transform, opacity;
+}
+
+.ptr-indicator.is-pulling {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, var(--ptr-y, 0px), 0) scale(var(--ptr-scale, 0.92));
+  transition: opacity 180ms ease, visibility 0s;
+}
+
+.ptr-indicator.is-pulling.is-wheel {
+  transition: transform 110ms ease-out, opacity 180ms ease, visibility 0s;
+}
+
+.ptr-indicator:is(.is-refreshing, .is-updating, .is-complete, .is-offline) {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 6px, 0) scale(1);
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease,
+    visibility 0s;
+}
+
+.ptr-indicator.is-settling {
+  opacity: 0;
+  visibility: visible;
+  transform: translate3d(0, -18px, 0) scale(0.92);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 340ms ease,
+    visibility 0s linear 480ms;
+}
+
+.ptr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  max-width: min(calc(100vw - 2rem), 340px);
+  min-height: 38px;
+  padding: 0.42rem 0.92rem 0.42rem 0.56rem;
+  border-radius: 999px;
+  background: var(--capsule-bg);
+  color: var(--raccoon-dark);
+  border: 1px solid var(--border-soft);
+  box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--capsule-shadow);
+  transition:
+    border-color 360ms ease,
+    box-shadow 420ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[dir="rtl"] .ptr-pill {
+  padding: 0.42rem 0.56rem 0.42rem 0.92rem;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:not([data-transparency="reduced"]) .ptr-pill {
+    -webkit-backdrop-filter: blur(12px) saturate(1.5);
+    backdrop-filter: blur(12px) saturate(1.5);
+  }
+}
+
+:root[data-transparency="reduced"] .ptr-pill {
+  background: var(--surface-white);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .ptr-pill {
+    background: var(--surface-white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.ptr-indicator.is-armed .ptr-pill {
+  border-color: var(--sage-strong);
+  border-color: color-mix(in srgb, var(--sage-strong) 55%, var(--border-soft));
+  animation: ptrArmBloom 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ptr-indicator:is(.is-refreshing, .is-updating) .ptr-pill {
+  border-color: var(--sage-strong);
+  border-color: color-mix(in srgb, var(--sage-strong) 48%, var(--border-soft));
+  animation: ptrPillGlow 2.6s ease-in-out infinite;
+}
+
+.ptr-indicator.is-complete .ptr-pill {
+  border-color: var(--sage-strong);
+  border-color: color-mix(in srgb, var(--sage-strong) 62%, var(--border-soft));
+}
+
+.ptr-indicator.is-offline .ptr-pill {
+  border-color: var(--status-warn-text);
+  border-color: color-mix(in srgb, var(--status-warn-text) 55%, var(--border-soft));
+}
+
+.ptr-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.ptr-svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+}
+
+.ptr-track {
+  stroke: var(--border-strong);
+  stroke-opacity: 0.36;
+  stroke-width: 2.1;
+}
+
+.ptr-arc {
+  stroke: var(--sage-strong);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-dasharray: 65.97;
+  stroke-dashoffset: 65.97;
+  transform: rotate(-90deg);
+  transform-origin: 14px 14px;
+  transition: stroke 320ms ease;
+}
+
+.ptr-indicator:is(.is-refreshing, .is-updating) .ptr-arc {
+  stroke-dasharray: 65.97;
+  animation:
+    ptrOrbit 1.9s linear infinite,
+    ptrArcBreath 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.ptr-indicator.is-complete .ptr-arc {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1), stroke 320ms ease;
+}
+
+.ptr-indicator.is-offline .ptr-arc {
+  stroke: var(--status-warn-text);
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 420ms cubic-bezier(0.22, 1, 0.36, 1), stroke 320ms ease;
+}
+
+.ptr-arrow {
+  stroke: var(--raccoon-dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 14px 14px;
+  opacity: 0;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 300ms ease,
+    opacity 240ms ease;
+}
+
+.ptr-indicator.is-pulling .ptr-arrow {
+  opacity: 1;
+}
+
+.ptr-indicator.is-armed .ptr-arrow {
+  stroke: var(--sage-strong);
+  transform: rotate(180deg);
+}
+
+.ptr-check {
+  stroke: var(--sage-strong);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  opacity: 0;
+}
+
+.ptr-indicator.is-complete .ptr-check {
+  opacity: 1;
+  animation: ptrCheckDraw 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ptr-dot {
+  stroke: var(--status-warn-text);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.ptr-indicator.is-offline .ptr-dot {
+  opacity: 1;
+}
+
+.ptr-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--raccoon-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.view-container.is-ptr-pulled {
+  will-change: transform;
+}
+
+.app-shell.has-head-fade .view-container.is-ptr-pulled:not(.is-scrolled) {
+  clip-path: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.view-container.is-ptr-wheel {
+  transition: transform 110ms ease-out;
+}
+
+.view-container.is-ptr-settling {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ptrOrbit {
+  0% { transform: rotate(-90deg); }
+  100% { transform: rotate(270deg); }
+}
+
+@keyframes ptrArcBreath {
+  0%, 100% { stroke-dashoffset: 48; }
+  50% { stroke-dashoffset: 18; }
+}
+
+@keyframes ptrArmBloom {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ptrPillGlow {
+  0%, 100% {
+    box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 1px var(--capsule-rim), var(--capsule-shadow);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 var(--capsule-light), 0 0 0 2px var(--sage-strong), var(--capsule-shadow);
+  }
+}
+
+@keyframes ptrCheckDraw {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptr-indicator,
+  .ptr-pill,
+  .ptr-arc,
+  .ptr-arrow,
+  .ptr-check,
+  .ptr-dot,
+  .view-container.is-ptr-wheel,
+  .view-container.is-ptr-settling {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ptr-indicator:is(.is-pulling, .is-refreshing, .is-updating, .is-complete, .is-offline) {
+    transform: translate3d(0, 6px, 0) scale(1);
+  }
+  .ptr-indicator:is(.is-refreshing, .is-updating) .ptr-arc {
+    stroke-dashoffset: 24;
+  }
+  .ptr-indicator.is-complete .ptr-check {
+    stroke-dashoffset: 0;
+  }
+}

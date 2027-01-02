@@ -1975,6 +1975,7 @@ function getDefaultExerciseBpm(mode = state?.settings?.mode) {
 
 function switchView(targetView, options = {}) {
   const prevView = state.currentView;
+  if (prevView !== targetView && typeof resetPullToRefresh === "function") resetPullToRefresh();
   const viewLoadGen = ++_lazyViewLoadGen;
   if (prevView !== targetView && typeof isHearingComparisonActive === "function" && isHearingComparisonActive()) setModalVisibility(null);
   // Aktive Übezeit (js/practice-insights.js): Übe-Phase beim Verlassen einer Übe-Ansicht abschließen

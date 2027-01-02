@@ -17,6 +17,7 @@ try {
 const PWA_UPDATE_TOAST_ENABLED = true;
 const PWA_UPDATE_TOAST_KEY = "lauscher_pwa_updated_v1";
 const PWA_UPDATE_RELOAD_GUARD_KEY = "lauscher_pwa_reload_at_v1";
+const PWA_UPDATE_RETURN_VIEW_KEY = "lauscher_pwa_return_view_v1";
 const PWA_UPDATE_RELOAD_GUARD_MS = 10000;
 const PWA_UPDATE_CHECK_COOLDOWN_MS = 5 * 60 * 1000;
 
@@ -29,21 +30,24 @@ const _pwaUpdateState = {
   listenersBound: false
 };
 
-function canApplyPwaUpdateNow() {
+function canApplyPwaUpdateNow({ allowOverviewViews = false } = {}) {
   if (typeof hasActiveRegisteredSession === "function" && hasActiveRegisteredSession({ forPwaUpdate: true })) {
     return false;
   }
   if (typeof _openMixMenuId !== "undefined" && _openMixMenuId) return false;
   if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey) return false;
   if (typeof state !== "undefined" && state) {
-    if (state.currentView && state.currentView !== "home") return false;
+    const viewAllowed = allowOverviewViews && typeof isPullToRefreshView === "function"
+      ? isPullToRefreshView(state.currentView)
+      : state.currentView === "home";
+    if (state.currentView && !viewAllowed) return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
   }
   if (typeof document !== "undefined") {
     const onboarding = document.getElementById("welcomeOnboarding");
     if (onboarding && !onboarding.classList.contains("hidden")) return false;
     const toast = document.getElementById("appToast");
-    if (toast && toast.classList.contains("is-visible") && toast.classList.contains("has-action")) return false;
+    if (!allowOverviewViews && toast && toast.classList.contains("is-visible") && toast.classList.contains("has-action")) return false;
     if (typeof document.querySelector === "function" && document.querySelector(".modal-backdrop:not(.modal-hidden)")) {
       return false;
     }
@@ -57,6 +61,152 @@ function canApplyPwaUpdateNow() {
     }
   } catch (_) {}
   return true;
+}
+
+/**
+ * Wartet auf den Abschluss einer laufenden Service-Worker-Installation (mit Timeout).
+ * Nie währenddessen reg.update() rufen (Safari-Warteschlange).
+ */
+function waitForServiceWorkerInstall(worker, timeoutMs = 15000) {
+  if (!worker) return Promise.resolve("none");
+  if (worker.state === "installed" || worker.state === "activated" || worker.state === "redundant") {
+    return Promise.resolve(worker.state);
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (outcome) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      worker.removeEventListener?.("statechange", onStateChange);
+      resolve(outcome);
+    };
+    const onStateChange = () => {
+      if (worker.state === "installed" || worker.state === "activated" || worker.state === "redundant") {
+        finish(worker.state);
+      }
+    };
+    const timer = setTimeout(() => finish("timeout"), timeoutMs);
+    worker.addEventListener?.("statechange", onStateChange);
+  });
+}
+
+/**
+ * Prüft aktiv auf eine neue Web-App-Version (für Pull-to-Refresh).
+ * Beachtet die Safari-Regel: läuft bereits eine Installation, wartet sie diese ab statt reg.update() zu rufen.
+ */
+async function checkForPwaUpdateNow({ onStateChange = null, timeoutMs = 15000 } = {}) {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return { status: "unsupported" };
+  try {
+    if (window.Capacitor?.isNativePlatform?.()) return { status: "unsupported" };
+  } catch (_) {}
+  const reg = _pwaUpdateState.registration
+    || await navigator.serviceWorker.getRegistration?.().catch(() => null);
+  if (!reg) return { status: "unsupported" };
+  _pwaUpdateState.registration = reg;
+
+  if (reg.waiting && navigator.serviceWorker.controller) {
+    _pwaUpdateState.pendingWorker = reg.waiting;
+    return { status: "ready", worker: reg.waiting };
+  }
+
+  const awaitInstalling = async (installing) => {
+    if (!installing) return { status: "current" };
+    if (typeof onStateChange === "function") onStateChange("downloading");
+    const outcome = await waitForServiceWorkerInstall(installing, timeoutMs);
+    const readyWorker = reg.waiting || (outcome === "installed" ? installing : null);
+    if (readyWorker && navigator.serviceWorker.controller) {
+      _pwaUpdateState.pendingWorker = readyWorker;
+      return { status: "ready", worker: readyWorker };
+    }
+    if (outcome === "timeout") return { status: "timeout" };
+    return { status: "current" };
+  };
+
+  if (reg.installing) {
+    return awaitInstalling(reg.installing);
+  }
+  if (!reg.active) return { status: "current" };
+
+  _pwaUpdateState.lastCheckAt = Date.now();
+  try {
+    await reg.update();
+  } catch (_) {
+    return { status: "offline" };
+  }
+
+  if (reg.waiting && navigator.serviceWorker.controller) {
+    _pwaUpdateState.pendingWorker = reg.waiting;
+    return { status: "ready", worker: reg.waiting };
+  }
+  if (reg.installing) {
+    return awaitInstalling(reg.installing);
+  }
+  return { status: "current" };
+}
+
+/**
+ * Übernimmt eine neue Web-App-Version nach bewusstem Pull-to-Refresh sofort und lädt sauber neu.
+ */
+function activateManualPwaUpdate(worker = null, { returnTarget = null } = {}) {
+  const waiting = worker || _pwaUpdateState.registration?.waiting || _pwaUpdateState.pendingWorker || null;
+  if (!waiting) return false;
+  if (typeof navigator === "undefined" || !navigator.serviceWorker?.controller) return false;
+  if (!canApplyPwaUpdateNow({ allowOverviewViews: true })) return false;
+  _pwaUpdateState.pendingWorker = null;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.setItem(PWA_UPDATE_RELOAD_GUARD_KEY, String(Date.now()));
+      if (PWA_UPDATE_TOAST_ENABLED) sessionStorage.setItem(PWA_UPDATE_TOAST_KEY, "1");
+      if (returnTarget && returnTarget.view && returnTarget.view !== "home") {
+        sessionStorage.setItem(PWA_UPDATE_RETURN_VIEW_KEY, JSON.stringify(returnTarget));
+      } else {
+        sessionStorage.removeItem(PWA_UPDATE_RETURN_VIEW_KEY);
+      }
+    }
+  } catch (_) {}
+  try {
+    waiting.postMessage({ type: "SKIP_WAITING" });
+    setTimeout(() => {
+      if (!_pwaUpdateState.reloadInFlight && waiting.state === "activated") {
+        _pwaUpdateState.reloadInFlight = true;
+        window.location.reload();
+      }
+    }, 1800);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/** Öffnet nach einem manuellen Update-Reload wieder die zuvor gezeigte Übersichts-Ansicht. */
+function restorePwaUpdateReturnView() {
+  let raw = null;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      raw = sessionStorage.getItem(PWA_UPDATE_RETURN_VIEW_KEY);
+      if (raw) sessionStorage.removeItem(PWA_UPDATE_RETURN_VIEW_KEY);
+    }
+  } catch (_) {}
+  if (!raw) return false;
+  if (typeof document !== "undefined" && document.documentElement?.hasAttribute?.("data-first-run")) return false;
+  if (typeof getOpenModalName === "function" && getOpenModalName() !== null) return false;
+  let saved = null;
+  try { saved = JSON.parse(raw); } catch (_) { return false; }
+  if (!saved || typeof saved.view !== "string") return false;
+  if (["space", "tools", "knowledge", "paths"].includes(saved.view)) {
+    switchView(saved.view, { skipHistory: true });
+    return true;
+  }
+  if (saved.view === "category" && saved.category && typeof CATEGORY_CATALOG !== "undefined" && CATEGORY_CATALOG[saved.category] && typeof openCategoryPage === "function") {
+    openCategoryPage(saved.category, { sectionId: saved.sectionId || null, skipHistoryPush: true });
+    return true;
+  }
+  if (saved.view === "path-detail" && saved.pathId && typeof openLearningPathDetail === "function") {
+    openLearningPathDetail(saved.pathId);
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -1777,9 +1927,11 @@ function initAudioInterruptionHandling() {
 /** Bereiche mit eigener Datei starten. Reihenfolge beibehalten. */
 function initFeatures() {
   initTabSwipeNavigation();
+  if (typeof initPullToRefresh === "function") initPullToRefresh();
   initCapacitorNativeBridge();
   cleanupSharedProfileBackups();
   initPwaServiceWorker();
+  restorePwaUpdateReturnView();
   if (typeof initAchievementsSystem === "function") {
     initAchievementsSystem();
   }
